@@ -17,6 +17,7 @@ export default function FloorPlans({
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
+  const [mailto, setMailto] = useState('');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   if (!floorPlans || floorPlans.length === 0) return null;
@@ -25,17 +26,19 @@ export default function FloorPlans({
     e.preventDefault();
     if (!email || !name) return;
     setLoading(true);
+    // The plans open either way; if the request was not recorded the visitor is told, with a ready-written email
+    const fallback = `mailto:contact@preconstructionmiami.net?subject=${encodeURIComponent('Floor plans: ' + projectName)}&body=${encodeURIComponent([`I looked at the floor plans for ${projectName} and would like to hear more.`, '', `Name: ${name}`, `Email: ${email}`, `Page: ${window.location.href}`].join('\n'))}`;
     try {
-      await fetch('/api/leads', {
+      const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, projectId, source: 'floor_plan' }),
       });
-
-      setUnlocked(true);
+      if (!res.ok) setMailto(fallback);
     } catch {
-      setUnlocked(true);
+      setMailto(fallback);
     }
+    setUnlocked(true);
     setLoading(false);
   };
 
@@ -92,6 +95,12 @@ export default function FloorPlans({
         </div>
       ) : (
         <>
+          {mailto && (
+            <p role="alert" className="mb-3 rounded-xl border border-border bg-surface2 px-4 py-3 text-sm text-text-primary">
+              The plans are open below, but we could not record your details just now. If you would like an agent to contact you,{' '}
+              <a href={mailto} className="underline font-medium">send them to us by email</a>.
+            </p>
+          )}
           <div className="grid grid-cols-2 gap-3">
             {floorPlans.map((fp, i) => (
               <button

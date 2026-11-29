@@ -24,6 +24,8 @@ export default function ChatWidget() {
   const [showLeadForm, setShowLeadForm] = useState(false);
   const [leadSubmitted, setLeadSubmitted] = useState(false);
   const [leadData, setLeadData] = useState({ name: '', email: '', phone: '' });
+  const [leadMailto, setLeadMailto] = useState('');
+  const [leadSending, setLeadSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -113,16 +115,23 @@ export default function ChatWidget() {
 
   const submitLead = async () => {
     if (!leadData.name || !leadData.email) return;
+    const fallback = `mailto:contact@preconstructionmiami.net?subject=${encodeURIComponent('Condo enquiry from ' + leadData.name)}&body=${encodeURIComponent(['Please have an agent contact me.', '', `Name: ${leadData.name}`, `Email: ${leadData.email}`, leadData.phone ? `Phone: ${leadData.phone}` : '', `Page: ${window.location.href}`].join('\n'))}`;
+    setLeadSending(true);
     try {
-      await fetch('/api/leads', {
+      const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...leadData, source: 'chat_assistant' }),
       });
-
+      if (!res.ok) throw new Error('not saved');
+      setLeadMailto('');
       setLeadSubmitted(true);
       setShowLeadForm(false);
-    } catch {}
+    } catch {
+      // Never tell the visitor it went through when it did not: give them a ready-written email instead
+      setLeadMailto(fallback);
+    }
+    setLeadSending(false);
   };
 
   // Render markdown links: [text](/url) -> <a>
@@ -257,11 +266,17 @@ export default function ChatWidget() {
                 />
                 <button
                   onClick={submitLead}
-                  disabled={!leadData.name || !leadData.email}
+                  disabled={!leadData.name || !leadData.email || leadSending}
                   className="w-full bg-accent-green text-bg text-xs font-semibold py-2 rounded-lg hover:brightness-110 transition-all disabled:opacity-40"
                 >
-                  Connect Me with an Agent
+                  {leadSending ? 'Sending…' : 'Connect Me with an Agent'}
                 </button>
+                {leadMailto && (
+                  <p role="alert" className="text-xs text-text-primary">
+                    We could not record your details just now. Try again in a few minutes, or{' '}
+                    <a href={leadMailto} className="underline font-medium">send them to us by email</a>.
+                  </p>
+                )}
                 <p className="text-[9px] text-text-muted/50">
                   PreConstructionMiami partners with licensed local real estate professionals to assist you.
                 </p>
