@@ -25,3 +25,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Not possible with the current tower generator: Faena's bridge between the two towers, Aria's slanted top.
 - Idea: several "new projects" are finished (Aria Reserve, per Wikipedia's 2025 completion). Audit statuses against completion sources and move finished ones to building profiles.
 - Next: "finished buildings nearby" on project pages; status audit.
+
+## 29 Nov 2026, 9:20 am round
+- Shipped: every new-project page now has "Finished condo buildings near <project>": up to six building profiles within a ten-minute walk, nearest first, with year built, storeys, residences, walking minutes and street address, each linking to its profile. Shown only when at least two are nearby. Checked on ORA, Waldorf Astoria, Bentley Residences and Villa17 at 1440 and 390: six cards each, no errors, no sideways scroll.
+- Why: it links the 100-odd project pages to the 382 building profiles (which had few inbound links), and it is the slot where resale prices will sit once IDX arrives.
+- Idea (own, not from outside research this round): once IDX sold data flows, show each nearby building's recent price per square foot beside the new project's asking price per square foot.
+- Next: status audit of "new projects" that are already finished (report to Tal before changing listings); then facts for the remaining ~330 profiles.

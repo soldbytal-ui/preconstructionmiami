@@ -19,6 +19,7 @@ import FollowButton from '@/components/account/FollowButton';
 import ListingHero from '@/components/projects/ListingHero';
 import { getSkyline } from '@/lib/skyline';
 import ProjectCard from '@/components/projects/ProjectCard';
+import { buildingsNear } from '@/lib/buildings';
 import SafeImage from '@/components/ui/SafeImage';
 import ImageGallery from '@/components/projects/ImageGallery';
 import FloorPlans from '@/components/projects/FloorPlans';
@@ -96,6 +97,9 @@ export default async function PropertyDetailPage({ params }: Props) {
     .eq('neighborhoodId', project.neighborhoodId)
     .neq('id', project.id)
     .limit(3);
+
+  // Finished condo buildings a short walk away: what a buyer can compare this project with today
+  const nearby = await buildingsNear(project.latitude, project.longitude);
 
   // How this project sits among the others in its area, worked out from the listings themselves
   const { data: areaRows } = project.neighborhoodId
@@ -379,6 +383,29 @@ export default async function PropertyDetailPage({ params }: Props) {
             </div>
           </div>
         </div>
+
+        {/* Finished buildings nearby */}
+        {nearby.length >= 2 && (
+          <div className="mt-20 pt-10 border-t border-border">
+            <h2 className="text-2xl font-semibold text-text-primary">Finished condo buildings near {project.name}</h2>
+            <p className="mt-2 max-w-2xl text-text-muted">
+              Buildings already standing within a ten-minute walk. Units in them are bought and sold on the resale market, which makes them the natural comparison for a new project.
+            </p>
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {nearby.map((b) => (
+                <li key={b.id}>
+                  <Link href={`/buildings/${b.slug}`} className="block h-full rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-text-primary">
+                    <span className="block font-semibold text-text-primary">{b.name}</span>
+                    <span className="mt-1 block text-sm text-text-muted">
+                      {[b.yearBuilt ? `Built ${b.yearBuilt}` : null, b.floors ? `${b.floors} storeys` : null, b.totalUnits ? `${b.totalUnits.toLocaleString('en-US')} residences` : null].filter(Boolean).join(' · ') || 'Condo building'}
+                    </span>
+                    <span className="mt-2 block text-sm text-text-muted">{Math.max(1, Math.round(b.distanceM / 80))} min walk{b.address ? ` · ${b.address.split(',')[0]}` : ''}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Related Projects */}
         {(relatedProjects || []).length > 0 && (

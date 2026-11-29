@@ -19,3 +19,17 @@ export async function buildingsByDeveloper(ids: string[]): Promise<Building[]> {
   const { data } = await supabase.from('buildings').select(BUILDING_COLUMNS).in('developerId', ids).order('yearBuilt', { ascending: false });
   return (data || []) as unknown as Building[];
 }
+
+/** Finished buildings within walking distance of a point, nearest first. For "what else stands here" on a new project's page. */
+export async function buildingsNear(lat: number | null | undefined, lng: number | null | undefined, opts: { withinM?: number; limit?: number } = {}): Promise<(Building & { distanceM: number })[]> {
+  if (!lat || !lng) return [];
+  const within = opts.withinM ?? 800;
+  const dLat = within / 110540, dLng = within / (111320 * Math.cos((lat * Math.PI) / 180));
+  const { data } = await supabase.from('buildings').select(BUILDING_COLUMNS)
+    .gte('latitude', lat - dLat).lte('latitude', lat + dLat).gte('longitude', lng - dLng).lte('longitude', lng + dLng).limit(80);
+  return ((data || []) as unknown as Building[])
+    .map((b) => ({ ...b, distanceM: Math.hypot(((b.longitude as number) - lng) * 111320 * Math.cos((lat * Math.PI) / 180), ((b.latitude as number) - lat) * 110540) }))
+    .filter((b) => b.distanceM <= within && b.distanceM > 25)
+    .sort((a, b) => a.distanceM - b.distanceM)
+    .slice(0, opts.limit ?? 6);
+}
