@@ -22,6 +22,11 @@ export default function FloorPlans({
 
   if (!floorPlans || floorPlans.length === 0) return null;
 
+  // Only real pictures go in image tags. PDFs and other documents are offered as links, never as broken images.
+  const isPicture = (u: string) => /\.(jpe?g|png|webp|avif|gif)(\?|#|$)/i.test(u || '');
+  const pics = floorPlans.filter((f) => isPicture(f.url));
+  const docs = floorPlans.filter((f) => !isPicture(f.url));
+
   const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !name) return;
@@ -50,7 +55,8 @@ export default function FloorPlans({
         <div className="relative rounded-2xl overflow-hidden border border-border">
           {/* Blurred preview */}
           <div className="grid grid-cols-2 gap-3 p-4 filter blur-md pointer-events-none select-none">
-            {floorPlans.slice(0, 4).map((fp, i) => (
+            {pics.length === 0 && [0, 1].map((i) => <div key={`ph${i}`} className="aspect-[3/4] bg-surface2 rounded-xl" />)}
+            {pics.slice(0, 4).map((fp, i) => (
               <div key={i} className="aspect-[3/4] bg-surface2 rounded-xl overflow-hidden">
                 <img src={fp.url} alt={fp.label || `${projectName} floor plan preview ${i + 1}`} className="w-full h-full object-cover" />
               </div>
@@ -101,8 +107,20 @@ export default function FloorPlans({
               <a href={mailto} className="underline font-medium">send them to us by email</a>.
             </p>
           )}
-          <div className="grid grid-cols-2 gap-3">
-            {floorPlans.map((fp, i) => (
+          {docs.length > 0 && (
+            <ul className={`space-y-2 ${pics.length ? 'mb-3' : ''}`}>
+              {docs.map((d, i) => (
+                <li key={d.url}>
+                  <a href={d.url} target="_blank" rel="noopener noreferrer nofollow" className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-sm text-text-primary hover:border-accent-green/40 transition-colors">
+                    <span className="font-medium">{d.label || `Floor plan ${i + 1}`}</span>
+                    <span className="shrink-0 text-xs text-text-muted">{/\.pdf(\?|#|$)/i.test(d.url) ? 'PDF, opens in a new tab' : 'Opens in a new tab'}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className={pics.length ? 'grid grid-cols-2 gap-3' : 'hidden'}>
+            {pics.map((fp, i) => (
               <button
                 key={i}
                 onClick={() => setLightboxIndex(i)}
@@ -133,23 +151,23 @@ export default function FloorPlans({
                 &times;
               </button>
               <button
-                onClick={(e) => { e.stopPropagation(); setLightboxIndex(i => i !== null && i > 0 ? i - 1 : floorPlans.length - 1); }}
+                onClick={(e) => { e.stopPropagation(); setLightboxIndex(i => i !== null && i > 0 ? i - 1 : pics.length - 1); }}
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white text-4xl z-10"
               >
                 &#8249;
               </button>
               <div className="bg-white rounded-lg p-4 max-h-[85vh] max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
                 <img
-                  src={floorPlans[lightboxIndex].url}
-                  alt={floorPlans[lightboxIndex].label || `Floor Plan ${lightboxIndex + 1}`}
+                  src={pics[lightboxIndex].url}
+                  alt={pics[lightboxIndex].label || `Floor Plan ${lightboxIndex + 1}`}
                   className="max-h-[80vh] max-w-full object-contain"
                 />
-                {floorPlans[lightboxIndex].label && (
-                  <p className="text-center text-sm text-gray-600 mt-2">{floorPlans[lightboxIndex].label}</p>
+                {pics[lightboxIndex].label && (
+                  <p className="text-center text-sm text-gray-600 mt-2">{pics[lightboxIndex].label}</p>
                 )}
               </div>
               <button
-                onClick={(e) => { e.stopPropagation(); setLightboxIndex(i => i !== null && i < floorPlans.length - 1 ? i + 1 : 0); }}
+                onClick={(e) => { e.stopPropagation(); setLightboxIndex(i => i !== null && i < pics.length - 1 ? i + 1 : 0); }}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white text-4xl z-10"
               >
                 &#8250;
