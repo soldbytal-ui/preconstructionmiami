@@ -19,9 +19,13 @@ export default function InquiryForm({
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>();
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const mountedAt = useRef(Date.now());
+  // If the enquiry cannot be recorded, the visitor is offered the same message as a ready-written email
+  const [mailto, setMailto] = useState('');
 
   const onSubmit = async (data: FormData) => {
     setStatus('loading');
+    const d = data as Record<string, string | undefined>;
+    setMailto(`mailto:info@preconstructionmiami.net?subject=${encodeURIComponent('Condo enquiry from ' + (d.name || 'the website'))}&body=${encodeURIComponent([d.message, '', `Name: ${d.name || ''}`, `Email: ${d.email || ''}`, d.phone ? `Phone: ${d.phone}` : '', `Page: ${typeof window !== 'undefined' ? window.location.href : ''}`].filter((l) => l !== undefined).join('\n'))}`);
     try {
       const res = await fetch('/api/leads', {
         method: 'POST',
@@ -90,7 +94,12 @@ export default function InquiryForm({
       <button type="submit" disabled={status === 'loading'} className="btn-primary w-full disabled:opacity-50">
         {status === 'loading' ? 'Sending...' : 'Send Inquiry'}
       </button>
-      {status === 'error' && <p className="text-accent-orange text-sm text-center">Something went wrong. Please try again.</p>}
+      {status === 'error' && (
+        <p className="text-accent-orange text-sm text-center">
+          We could not record your request just now. Please try again, or{' '}
+          <a href={mailto} className="underline font-medium">send it to us by email</a>.
+        </p>
+      )}
     </form>
   );
 }
