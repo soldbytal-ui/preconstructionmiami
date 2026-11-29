@@ -151,7 +151,8 @@ export default function MiamiWorld() {
   // Towers with a detailed glass model, and the one currently shown that way (selected, or the nearest when zoomed in)
   const [detail, setDetail] = useState<Record<string, any>>({});
   const [nearDetail, setNearDetail] = useState<string | null>(null);
-  const [detailBase, setDetailBase] = useState<number[]>([]);   // base-map shapes the shown model stands in for
+  const [detailBase, setDetailBase] = useState<number[]>([]);
+  const [builtOver, setBuiltOver] = useState<number[]>([]);       // base-map blocks standing where a project tower is drawn   // base-map shapes the shown model stands in for
   const detailRef = useRef<{ id: string; setSun: (s: { alt: number; az: number }, night: boolean) => void; hit: (x: number, y: number) => boolean } | null>(null);
   const dayPaint = useRef<Record<string, Record<string, any>>>({});
   const [isTouch] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches);
@@ -243,9 +244,41 @@ export default function MiamiWorld() {
     const map = mapRef.current?.getMap();
     if (!map || !data || !map.getLayer('city')) return;
     const base: any = ['==', ['get', 'extrude'], 'true'];
-    const ids = [...(data.hiddenBaseIds || []), ...(hlId != null ? [hlId] : []), ...detailBase];
+    const ids = [...(data.hiddenBaseIds || []), ...(hlId != null ? [hlId] : []), ...detailBase, ...builtOver];
     map.setFilter('city', ids.length ? ['all', base, ['!', ['in', ['id'], ['literal', ids]]]] : base);
-  }, [data, hlId, detailBase]);
+  }, [data, hlId, detailBase, builtOver, loaded]);
+
+  // A project that has since been built is also in the base map, as a plain block standing on the same spot and
+  // swallowing our tower. Where a tall base-map building contains a project's position, the base one is hidden.
+  useEffect(() => {
+    const map = mapRef.current?.getMap();
+    if (!map || !data || !loaded) return;
+    const projects = Object.values(data.projects).filter((p) => p.latitude && p.longitude).map((p) => ({ lng: p.longitude as number, lat: p.latitude as number, h: heightOf(data, p.id) }));
+    const found = new Set<number>();
+    const scan = () => {
+      let grew = false;
+      for (const b of map.querySourceFeatures('composite', { sourceLayer: 'building' })) {
+        const h = Number((b.properties as any)?.height) || 0;
+        if (b.id == null || h < 30 || found.has(b.id as number) || (b.properties as any)?.extrude !== 'true') continue;
+        const rings: number[][][] = b.geometry.type === 'Polygon' ? [b.geometry.coordinates[0] as number[][]] : b.geometry.type === 'MultiPolygon' ? (b.geometry.coordinates as number[][][][]).map((g) => g[0]) : [];
+        for (const ring of rings) {
+          let x0 = 180, x1 = -180, y0 = 90, y1 = -90;
+          for (const [x, y] of ring) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+          const hit = projects.some((p) => {
+            if (p.lng < x0 || p.lng > x1 || p.lat < y0 || p.lat > y1 || h < p.h * 0.4) return false;
+            let c = false;
+            for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > p.lat) !== (yj > p.lat) && p.lng < ((xj - xi) * (p.lat - yi)) / (yj - yi) + xi) c = !c; }
+            return c;
+          });
+          if (hit) { found.add(b.id as number); grew = true; break; }
+        }
+      }
+      if (grew) setBuiltOver([...found]);
+    };
+    scan();
+    map.on('idle', scan);
+    return () => { map.off('idle', scan); };
+  }, [data, loaded]);
 
   // Find the base-map building that stands on the selected existing tower's spot
   useEffect(() => {

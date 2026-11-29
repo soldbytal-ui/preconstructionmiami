@@ -17,3 +17,11 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Yield was low: those two sources cover about 120 Miami buildings and most of ours are not in them. The county parcel record has no year built for condo towers. A broader source is needed for the other ~330 (candidates: CTBUH Skyscraper Center pages, individual Wikipedia articles, city building permits).
 - Idea: Wikidata also has coordinates for towers we have no profile for; use it to find gaps in Brickell and Downtown.
 - Next: tower realism on the 3D map (slab towers), then "finished buildings nearby" on project pages.
+
+## 29 Nov 2026, 6:20 am round
+- Shipped: a project that has since been built was being swallowed by the base map's own plain block on the same spot (Aria Reserve North showed only its roof). The map now hides a tall base-map building wherever it contains a project's position, on every 3D view, automatically.
+- Recipes from official renderings: Aria Reserve North (rounded ends, white balcony bands, grey-blue glass; was tan and square) and Faena Residences Miami (dark blue glass, pale balcony bands). Backup in work/backup_massing_20261129.json.
+- Looked at the main image of the eight tallest slab towers: only two show the tower. ORA, 1428 Brickell, JEM, Viceroy Brickell, HUB and One Twenty show interiors, views or the podium, so their recipes need a gallery image that shows the whole building. 106 slab towers remain.
+- Not possible with the current tower generator: Faena's bridge between the two towers, Aria's slanted top.
+- Idea: several "new projects" are finished (Aria Reserve, per Wikipedia's 2025 completion). Audit statuses against completion sources and move finished ones to building profiles.
+- Next: "finished buildings nearby" on project pages; status audit.
