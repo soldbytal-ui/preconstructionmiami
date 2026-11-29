@@ -31,3 +31,13 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Why: it links the 100-odd project pages to the 382 building profiles (which had few inbound links), and it is the slot where resale prices will sit once IDX arrives.
 - Idea (own, not from outside research this round): once IDX sold data flows, show each nearby building's recent price per square foot beside the new project's asking price per square foot.
 - Next: status audit of "new projects" that are already finished (report to Tal before changing listings); then facts for the remaining ~330 profiles.
+
+## 29 Nov 2026, 12:26 pm round
+- Status audit (read only, nothing changed in the database). 175 projects: 19 already marked completed and handled correctly across the site. Five are marked "near completion" with a 2025 date that has passed: The Crosby, La Baia Bay Harbor, District 225, 42 Pine, Indian Creek Residences.
+  - The Crosby: finished. Several third-party sources (rehubmiami guide citing MLS year built 2025 and resales through 2026; a broker page citing a certificate dated 20 March 2026).
+  - E11EVEN Hotel & Residences (ours: near completion, 2026): rehubmiami cites a City of Miami temporary certificate of occupancy of 7 May 2026 and closings from March 2026.
+  - 42 Pine: sources disagree (one says delivered 2024, one says under construction in Nov 2026). Indian Creek Residences: one source says sold out, no closings as of Oct 2026, so not finished. District 225 and La Baia: nothing conclusive found.
+  - Statuses left as they are; reported to Tal. A city permit record would be the clear source.
+- Shipped: a completion date that has already passed is no longer shown as an estimate. On an unfinished project with a past year, the project page, listing cards, map card and 3D map card now say "Originally due 2025" / "Was due 2025"; completed projects say "Completed" instead of an estimated year; the "also due in 2025" comparison line is dropped for past years. One helper (completionInfo in src/lib/utils.ts). Checked at 1440 and 390 on Crosby, Aria Reserve North and ORA, /new-condos and the 3D map: no errors, no sideways scroll, tests pass.
+- Idea from research: competitor guides answer "is X finished?" with the city's temporary certificate of occupancy date and recorded deed counts. City of Miami and county permit data are public; a periodic check could flag projects whose certificate has been issued so statuses stop going stale.
+- Next: facts for the remaining ~330 building profiles (broader source), or tower recipes from gallery images.

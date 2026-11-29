@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import StatusBadge from './StatusBadge';
 import SafeImage from '@/components/ui/SafeImage';
-import { formatPrice, CATEGORY_LABELS, thumbUrl } from '@/lib/utils';
+import { formatPrice, CATEGORY_LABELS, thumbUrl, completionInfo } from '@/lib/utils';
 
 const NEIGHBORHOOD_FALLBACK_IMAGES: Record<string, string> = {
   brickell: 'https://images.unsplash.com/photo-1535498730771-e735b998cd64?w=600&h=400&fit=crop',
@@ -100,7 +100,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <div className="mt-3 pt-3 border-t border-border flex items-center gap-4 text-xs text-text-muted">
           {project.totalUnits && <span><span className="font-mono text-text-primary">{project.totalUnits}</span> Units</span>}
           {project.floors && <span><span className="font-mono text-text-primary">{project.floors}</span> Floors</span>}
-          {project.estCompletion && <span>Est. {project.estCompletion}</span>}
+          {completionInfo(project.estCompletion, project.status).short && <span>{completionInfo(project.estCompletion, project.status).short}</span>}
         </div>
       </div>
     </Link>

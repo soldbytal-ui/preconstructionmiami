@@ -60,3 +60,13 @@ export function thumbUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   return /\/listing-media\/projects\/[^/]+\/main(-b)?\.webp$/.test(url) ? url.replace(/\.webp$/, '-720.webp') : url;
 }
+
+/** How to word a project's completion date. A finished project says so, and a
+ *  date that has already passed on an unfinished project is never shown as an estimate. */
+export function completionInfo(est: string | null | undefined, status: string | null | undefined) {
+  const e = (est || '').trim();
+  if (status === 'COMPLETED') return { label: 'Completion', value: 'Completed', short: 'Completed', sentence: '', overdue: false };
+  const overdue = /^\d{4}$/.test(e) && Number(e) < new Date().getFullYear();
+  if (overdue) return { label: 'Originally due', value: e, short: `Was due ${e}`, sentence: `Originally due ${e}.`, overdue };
+  return { label: 'Est. Completion', value: e || 'TBD', short: e ? `Est. ${e}` : '', sentence: e ? `Completion expected ${e}.` : '', overdue };
+}

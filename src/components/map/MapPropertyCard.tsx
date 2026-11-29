@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import type { MapProject } from './mapShared';
 import SafeImage from '@/components/ui/SafeImage';
-import { thumbUrl } from '@/lib/utils';
+import { thumbUrl, completionInfo } from '@/lib/utils';
 import FollowButton from '@/components/account/FollowButton';
 
 const STATUS_LABELS: Record<string, string> = {
@@ -96,9 +96,9 @@ export default function MapPropertyCard({ project: p, onClose }: Props) {
               </div>
             </div>
             <div className="bg-surface2 rounded-xl px-3 py-2">
-              <div className="text-[10px] uppercase tracking-wider text-text-muted">Completion</div>
+              <div className="text-[10px] uppercase tracking-wider text-text-muted">{completionInfo(p.estCompletion, p.status).overdue ? 'Originally due' : 'Completion'}</div>
               <div className="text-text-primary font-mono font-medium mt-0.5">
-                {p.estCompletion || 'TBD'}
+                {completionInfo(p.estCompletion, p.status).value}
               </div>
             </div>
           </div>

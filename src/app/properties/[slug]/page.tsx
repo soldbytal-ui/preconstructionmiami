@@ -10,7 +10,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
-import { formatPrice, formatPriceRange, STATUS_LABELS, CATEGORY_LABELS } from '@/lib/utils';
+import { formatPrice, formatPriceRange, STATUS_LABELS, CATEGORY_LABELS, completionInfo } from '@/lib/utils';
 import { generateRealEstateListingSchema, generateBreadcrumbSchema, fitDesc, pickTitle, DEFAULT_OG } from '@/lib/seo';
 import Markdown from 'react-markdown';
 import StatusBadge from '@/components/projects/StatusBadge';
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = fitDesc([
     `${project.name} is a ${what} in ${area}${project.developer?.name ? ` by ${project.developer.name}` : ''}.`,
     project.totalUnits ? `${project.totalUnits.toLocaleString()} residences${project.soldOut ? ', sold out' : project.priceMin ? ` from ${formatPrice(project.priceMin)}` : ''}.` : project.priceMin && !project.soldOut ? `From ${formatPrice(project.priceMin)}.` : '',
-    project.estCompletion && project.status !== 'COMPLETED' ? `Completion expected ${project.estCompletion}.` : '',
+    completionInfo(project.estCompletion, project.status).sentence,
     'Photos, facts and its place on the 3D map.',
   ].filter(Boolean).join(' '), 160);
   return {
@@ -123,7 +123,7 @@ export default async function PropertyDetailPage({ params }: Props) {
       const cheaper = priced.filter((v) => v < project.priceMin).length;
       compare.push(`Its starting price of ${formatPrice(project.priceMin)} is ${cheaper === 0 ? 'the lowest' : cheaper === priced.length - 1 ? 'the highest' : `higher than ${cheaper} and lower than ${priced.length - 1 - cheaper}`} of the ${priced.length} projects in ${areaName} with a published price, which run from ${formatPrice(priced[0])} to ${formatPrice(priced[priced.length - 1])}.`);
     }
-    const sameYear = project.estCompletion && project.status !== 'COMPLETED' ? peers.filter((q) => q.id !== project.id && q.estCompletion === project.estCompletion && q.status !== 'COMPLETED') : [];
+    const sameYear = project.estCompletion && project.status !== 'COMPLETED' && !completionInfo(project.estCompletion, project.status).overdue ? peers.filter((q) => q.id !== project.id && q.estCompletion === project.estCompletion && q.status !== 'COMPLETED') : [];
     if (sameYear.length) compare.push(`${sameYear.length === 1 ? 'One other project' : `${sameYear.length} other projects`} in ${areaName} ${sameYear.length === 1 ? 'is' : 'are'} also due in ${project.estCompletion}: ${sameYear.slice(0, 4).map((q) => q.name).join(', ')}${sameYear.length > 4 ? ' and others' : ''}.`);
   }
 
@@ -215,7 +215,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 { label: 'Price', value: formatPriceRange(project.priceMin, project.priceMax) },
                 { label: 'Total Units', value: project.totalUnits ? `${project.totalUnits} Residences` : 'TBD' },
                 { label: 'Floors', value: project.floors ? `${project.floors} Stories` : 'TBD' },
-                { label: 'Est. Completion', value: project.estCompletion || 'TBD' },
+                { label: completionInfo(project.estCompletion, project.status).label, value: completionInfo(project.estCompletion, project.status).value },
               ].map((spec) => (
                 <div key={spec.label} className="glass-panel rounded-xl p-4">
                   <div className="text-xs text-text-muted uppercase tracking-wider">{spec.label}</div>

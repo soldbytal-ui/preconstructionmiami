@@ -7,7 +7,7 @@ import mapboxgl from 'mapbox-gl';
 import Map, { Source, Layer, NavigationControl } from 'react-map-gl/mapbox';
 import type { MapMouseEvent, MapRef } from 'react-map-gl/mapbox';
 import { type BuildingsData, type MapProject, loadBuildings, shortPrice } from '@/components/map/mapShared';
-import { thumbUrl, STATUS_LABELS } from '@/lib/utils';
+import { thumbUrl, STATUS_LABELS, completionInfo } from '@/lib/utils';
 import { RESIDENTIAL_FLOOR_M } from '@/lib/massing';
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
@@ -856,7 +856,7 @@ export default function MiamiWorld() {
               </p>
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
-              {[['Completion', selected.estCompletion || 'TBD'], ['Floors', selected.floors ? String(selected.floors) : 'TBD'], ['Height', selHeight ? `~${Math.round(selHeight)} m` : 'TBD']].map(([k, v]) => (
+              {[[completionInfo(selected.estCompletion, selected.status).overdue ? 'Was due' : 'Completion', completionInfo(selected.estCompletion, selected.status).value], ['Floors', selected.floors ? String(selected.floors) : 'TBD'], ['Height', selHeight ? `~${Math.round(selHeight)} m` : 'TBD']].map(([k, v]) => (
                 <div key={k} className="rounded-lg bg-[#f4f6f8] py-2">
                   <div className="text-[10px] uppercase tracking-wide text-[#7a8791]">{k}</div>
                   <div className="text-sm font-semibold">{v}</div>
