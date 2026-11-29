@@ -25,7 +25,7 @@ export default function InquiryForm({
   const onSubmit = async (data: FormData) => {
     setStatus('loading');
     const d = data as Record<string, string | undefined>;
-    setMailto(`mailto:info@preconstructionmiami.net?subject=${encodeURIComponent('Condo enquiry from ' + (d.name || 'the website'))}&body=${encodeURIComponent([d.message, '', `Name: ${d.name || ''}`, `Email: ${d.email || ''}`, d.phone ? `Phone: ${d.phone}` : '', `Page: ${typeof window !== 'undefined' ? window.location.href : ''}`].filter((l) => l !== undefined).join('\n'))}`);
+    setMailto(`mailto:contact@preconstructionmiami.net?subject=${encodeURIComponent('Condo enquiry from ' + (d.name || 'the website'))}&body=${encodeURIComponent([d.message, '', `Name: ${d.name || ''}`, `Email: ${d.email || ''}`, d.phone ? `Phone: ${d.phone}` : '', `Page: ${typeof window !== 'undefined' ? window.location.href : ''}`].filter((l) => l !== undefined).join('\n'))}`);
     try {
       const res = await fetch('/api/leads', {
         method: 'POST',

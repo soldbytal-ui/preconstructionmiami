@@ -63,8 +63,8 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="text-sm text-text-muted/60 uppercase tracking-wider mb-1">Email</p>
-                <a href="mailto:info@preconstructionmiami.net" className="text-accent-green hover:underline">
-                  info@preconstructionmiami.net
+                <a href="mailto:contact@preconstructionmiami.net" className="text-accent-green hover:underline">
+                  contact@preconstructionmiami.net
                 </a>
               </div>
               <div>

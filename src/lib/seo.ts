@@ -46,7 +46,7 @@ export function generateLocalBusinessSchema() {
     url: 'https://preconstructionmiami.net',
     logo: 'https://preconstructionmiami.net/icon.png',
     image: 'https://preconstructionmiami.net/og-image.png',
-    email: 'info@preconstructionmiami.net',
+    email: 'contact@preconstructionmiami.net',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '3250 NE 1st Ave Unit 305',
@@ -96,7 +96,7 @@ export function generateOrganizationSchema() {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      email: 'info@preconstructionmiami.net',
+      email: 'contact@preconstructionmiami.net',
       contactType: 'customer service',
       availableLanguage: ['English', 'Spanish'],
     },
