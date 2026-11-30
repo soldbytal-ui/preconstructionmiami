@@ -603,7 +603,7 @@ export default function MiamiWorld() {
       map.addLayer(made.layer, map.getLayer('w-ex-pad') ? 'w-ex-pad' : undefined);
       archRef.current = made;
       (window as any).__pcmArch = made;
-      setArchNote(Object.fromEntries(profiles.filter((m) => m.designSummary).map((m) => [m.id, m.designSummary as string])));
+      setArchNote(Object.fromEntries(profiles.filter((m) => m.designSummary && !/confirm|corroborat|current project|reference|brand|render|source|listing|catalog/i.test(m.designSummary)).map((m) => [m.id, m.designSummary as string])));
       setArchOn(true);
     }).catch((e) => { console.warn('tower models', e); });
     return () => { cancelled = true; if (map.getLayer('w-arch')) map.removeLayer('w-arch'); archRef.current = null; setArchOn(false); setArchShown([]); };

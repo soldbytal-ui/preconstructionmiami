@@ -96,3 +96,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 ## 30 Nov 2026, 11:05 am: admin sign-in fix and database outage
 - Database outage from about 13:25 UTC (data API 504/522, direct connections timing out, Postgres not restarted since 19 Nov); answering again by about 16:00 UTC, flapping in between. Cause not yet found. The model viewer for project pages is held on branch `model-viewer`, untested.
 - Tal could not sign in to /admin: the form "just refreshed". Cause: after a successful sign-in the page moved to /admin with a client-side navigation, but the admin frame only checks who is signed in when it first loads, so it still saw nobody and sent him back to the form. Fix: a full page load after sign-in. Tested with a mocked login at 1440 and 390. Admin password was reset to a temporary one at his request.
+
+## 30 Nov 2026, 11:15 am: model viewer on project pages
+- Database back from about 15:33 UTC (outage roughly 13:25 to 15:33). pg_stat_activity afterwards: everything idle, nothing stuck; cause still unknown.
+- Shipped: "<Project> in 3D" on every project page that has a model: a turnable three.js model (same geometry as the 3D map), built only when it scrolls into view, slow auto-turn that stops on first drag and respects reduced-motion, a caption saying the shape is an illustration, and a link to the tower on the 3D map. Checked on Faena, Bentley and Waldorf at 1440 and Faena at 390: model fits the frame, nothing fetched before scrolling, no errors, no sideways scroll.
+- GPT's per-tower design notes turned out to include working notes ("corroborated by...", "current project uses..."); 24 of 175 are now hidden from the map card's "As drawn" line and none are shown in the viewer.
+- Admin: Tal signed in with the temporary password after the sign-in fix.

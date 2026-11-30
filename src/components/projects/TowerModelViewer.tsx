@@ -11,7 +11,6 @@ import Link from 'next/link';
 export default function TowerModelViewer({ slug, name }: { slug: string; name: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'idle' | 'loading' | 'ready' | 'none'>('idle');
-  const [summary, setSummary] = useState('');
 
   useEffect(() => {
     const el = box.current;
@@ -67,11 +66,13 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
 
           const camera = new THREE.PerspectiveCamera(32, 1, 1, 20000);
           const size = Math.max(h, w * 1.2);
-          camera.position.set(size * 1.25, h * 0.62, size * 1.25);
+          // Far enough back that the whole height fits with room above the roof
+          const back = size * 1.72;
+          camera.position.set(back, h * 0.7, back);
           const controls = new OrbitControls(camera, renderer.domElement);
-          controls.target.set(0, h * 0.46, 0);
+          controls.target.set(0, h * 0.47, 0);
           controls.enablePan = false; controls.enableDamping = true;
-          controls.minDistance = size * 0.6; controls.maxDistance = size * 3.2;
+          controls.minDistance = size * 0.7; controls.maxDistance = size * 4;
           controls.maxPolarAngle = Math.PI / 2 - 0.03;
           controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           controls.autoRotateSpeed = 0.9;
@@ -89,7 +90,6 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
           vis.observe(el);
           const tick = () => { raf = requestAnimationFrame(tick); if (!visible) return; controls.update(); renderer.render(scene, camera); };
           tick();
-          setSummary(profile.designSummary || '');
           setState('ready');
           stop = () => {
             cancelAnimationFrame(raf); ro.disconnect(); vis.disconnect(); controls.dispose();
@@ -112,7 +112,7 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
     <div className="mb-12">
       <h2 className="text-2xl font-semibold text-text-primary mb-2">{name} in 3D</h2>
       <p className="text-sm text-text-muted mb-4 max-w-2xl">
-        {summary ? `${summary} ` : ''}Drag to turn the model. The shape is an illustration based on the project&rsquo;s rendering, not a measured drawing.
+        Drag to turn the model. The shape is an illustration based on the project&rsquo;s rendering, not a measured drawing.
       </p>
       <div ref={box} className="relative h-[380px] sm:h-[460px] rounded-2xl overflow-hidden border border-border bg-gradient-to-b from-[#dfeaf1] to-[#f3f1ea]">
         {state !== 'ready' && <div className="absolute inset-0 flex items-center justify-center text-sm text-text-muted">{state === 'loading' ? 'Building the model…' : ''}</div>}
