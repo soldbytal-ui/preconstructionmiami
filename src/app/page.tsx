@@ -1,5 +1,5 @@
 // Rebuilt at most every 5 minutes; served from the CDN in between.
-export const revalidate = 300;
+export const revalidate = 1800;
 
 import Link from 'next/link';
 import { supabase, throwIfOutage } from '@/lib/supabase';

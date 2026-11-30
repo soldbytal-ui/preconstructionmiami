@@ -1,5 +1,5 @@
 // Cached and refreshed in the background every 5 minutes.
-export const revalidate = 300;
+export const revalidate = 1800;
 
 import type { Metadata } from 'next';
 import Link from 'next/link';

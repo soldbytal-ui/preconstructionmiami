@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 
 // Finished towers with a profile, as points for the 3D maps
-export const revalidate = 300;
+export const revalidate = 1800;
 
 export async function GET() {
   const { data, error } = await supabase

@@ -4,7 +4,7 @@ import { supabase, throwIfOutage } from '@/lib/supabase';
 import { formatPrice } from '@/lib/utils';
 import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
 
-export const revalidate = 300;
+export const revalidate = 1800;
 
 const URL = 'https://preconstructionmiami.net/areas';
 const TITLE = 'Miami Neighborhoods with New Condos | PreConstructionMiami';

@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase';
 import { buildTower } from '@/lib/massing';
 
 // Rebuilt at most every 5 minutes and served from the CDN in between.
-export const revalidate = 300;
+export const revalidate = 1800;
 
 const FLOOR_HEIGHT_M = 3.4;
 

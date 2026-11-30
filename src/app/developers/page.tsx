@@ -1,5 +1,5 @@
 // Cached and refreshed in the background every 5 minutes.
-export const revalidate = 300;
+export const revalidate = 1800;
 // fix: moved devsWithProjects before itemList to prevent ReferenceError
 import Link from 'next/link';
 import type { Metadata } from 'next';
