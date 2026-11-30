@@ -91,4 +91,4 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - Old links backed up at /home/claude/work/backup_images_20261130b.json.
 - Held: La Mare Bay Harbor Islands. The official site (lamarebayharbor.com) covers three collections (Regency, Bay, Signature); our listing's current gallery is the Bay collection and the images I could reach are Regency. Which collection the listing is meant to be is Tal's call.
 - Idea: the official Ocean House site publishes floor-plan PDFs per residence; where an official site has them, link those instead of the broker-hosted plans.
-- 31 listings still have a missing or hotlinked main image. Next: 2 to 3 more (E11EVEN Residences Beyond, Casa Cipriani, Kempinski), then the model viewer on project pages.
+- 33 listings still have a missing or hotlinked main image. Next: 2 to 3 more (E11EVEN Residences Beyond, Casa Cipriani, Kempinski), then the model viewer on project pages.
