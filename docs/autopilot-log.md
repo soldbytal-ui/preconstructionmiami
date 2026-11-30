@@ -83,3 +83,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Observed, not fixed: Villa17's rows still sit at the back edge of its lot (the model itself is off-centre, its seat is within 1 m). In the software test browser the models fill in at about one every two seconds; on a real graphics card that is one per frame, but it is not measurable here.
 - Idea (from watching the fill-in): build the nearest models in a web worker so even the first neighbourhood appears without any main-thread work; the geometry builder is plain JavaScript with typed arrays, so it can move as is.
 - Next: re-host images for 2 to 3 more projects from official sites; then the model viewer on project pages.
+
+## 30 Nov 2026, 6:36 am round
+- Shipped (data): two more listings moved from broker-hotlinked images to official ones on our storage, each image with its source URL.
+  - Ocean House Surfside: 8 renderings from oceanhouseresidences.com (oceanfront exterior as main). Replaced a screenshot and three images from newconstructioncondomiami.com, one of them a form background.
+  - Viceroy Residences Aventura: 6 renderings from developer Related Group's page (relatedgroup.com/properties/viceroy-aventura), tower exterior as main. Replaced 8 hotlinked images.
+  - Old links backed up at /home/claude/work/backup_images_20261130b.json.
+- Held: La Mare Bay Harbor Islands. The official site (lamarebayharbor.com) covers three collections (Regency, Bay, Signature); our listing's current gallery is the Bay collection and the images I could reach are Regency. Which collection the listing is meant to be is Tal's call.
+- Idea: the official Ocean House site publishes floor-plan PDFs per residence; where an official site has them, link those instead of the broker-hosted plans.
+- 31 listings still have a missing or hotlinked main image. Next: 2 to 3 more (E11EVEN Residences Beyond, Casa Cipriani, Kempinski), then the model viewer on project pages.
