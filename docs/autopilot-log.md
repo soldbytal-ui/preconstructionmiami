@@ -92,3 +92,7 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Held: La Mare Bay Harbor Islands. The official site (lamarebayharbor.com) covers three collections (Regency, Bay, Signature); our listing's current gallery is the Bay collection and the images I could reach are Regency. Which collection the listing is meant to be is Tal's call.
 - Idea: the official Ocean House site publishes floor-plan PDFs per residence; where an official site has them, link those instead of the broker-hosted plans.
 - 33 listings still have a missing or hotlinked main image. Next: 2 to 3 more (E11EVEN Residences Beyond, Casa Cipriani, Kempinski), then the model viewer on project pages.
+
+## 30 Nov 2026, 11:05 am: admin sign-in fix and database outage
+- Database outage from about 13:25 UTC (data API 504/522, direct connections timing out, Postgres not restarted since 19 Nov); answering again by about 16:00 UTC, flapping in between. Cause not yet found. The model viewer for project pages is held on branch `model-viewer`, untested.
+- Tal could not sign in to /admin: the form "just refreshed". Cause: after a successful sign-in the page moved to /admin with a client-side navigation, but the admin frame only checks who is signed in when it first loads, so it still saw nobody and sent him back to the form. Fix: a full page load after sign-in. Tested with a mocked login at 1440 and 390. Admin password was reset to a temporary one at his request.
