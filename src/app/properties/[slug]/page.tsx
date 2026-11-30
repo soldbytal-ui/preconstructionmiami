@@ -22,6 +22,7 @@ import ProjectCard from '@/components/projects/ProjectCard';
 import { buildingsNear } from '@/lib/buildings';
 import SafeImage from '@/components/ui/SafeImage';
 import ImageGallery from '@/components/projects/ImageGallery';
+import TowerModelViewer from '@/components/projects/TowerModelViewer';
 import FloorPlans from '@/components/projects/FloorPlans';
 import ArchitectLinks from '@/components/projects/ArchitectLinks';
 import { architectProfileSlugs } from '@/lib/architects';
@@ -299,6 +300,7 @@ export default async function PropertyDetailPage({ params }: Props) {
             <div id="gallery" className="scroll-mt-24"><ImageGallery images={galleryImages} projectName={project.name} /></div>
 
             {/* Floor Plans — gated */}
+            <TowerModelViewer slug={project.slug} name={project.name} />
             <FloorPlans floorPlans={floorPlanImages} projectId={project.id} projectName={project.name} />
 
             {/* Architect */}
