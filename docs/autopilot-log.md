@@ -109,3 +109,13 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Idea: add an on-demand refresh call (revalidate by path) to the listing pipeline and the admin tower editor, so edits appear at once while the cache stays long; then the cache could go to several hours.
 - For Tal: the free database tier is the likely root cause; the paid tier (dedicated small instance) costs money, so it is his decision.
 - Next: on-demand refresh; continue image re-hosting (33 left).
+
+## 30 Nov 2026, 3:42 pm round
+- Database answering normally (no errors since about 15:33 UTC).
+- Shipped (site health): instant refresh after edits, so the 30-minute cache no longer delays them.
+  - New `POST /api/revalidate` (paths, or everything when none are given). Allowed for a signed-in admin or for the listing pipeline; the pipeline's token is checked by asking the database's ingest function, so no new secret or environment variable was needed. Rate-limited; it cannot change data.
+  - Saving a tower in Admin > Map Towers now refreshes the map's data routes at once.
+  - `refresh()` added to the pipeline helper (/home/claude/work/pipeline.py); call it after any listing change.
+  - Tested locally: no token 403, wrong token 403, right token 200 for chosen paths and for everything; pages still load.
+- Idea: with instant refresh in place, the page cache can be raised from 30 minutes to several hours, cutting database reads further; do it after a day of watching that refresh works on the live site.
+- Next: call refresh for the four listings whose images changed; continue image re-hosting (33 left).

@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { supabaseAdmin as supabase } from '@/lib/supabase';
 import { getSession } from '@/lib/auth';
 
@@ -82,5 +83,8 @@ export async function PATCH(request: Request) {
     .select('id, floors, heightM, heightIsPublished, massing, massingConfirmed')
     .single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  // The map reads its towers through a cached route; refresh it now so the edit shows at once
+  revalidatePath('/api/buildings-geojson');
+  revalidatePath('/api/tower-detail');
   return NextResponse.json(data);
 }
