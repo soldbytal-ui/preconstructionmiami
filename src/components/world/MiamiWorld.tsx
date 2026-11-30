@@ -153,6 +153,12 @@ export default function MiamiWorld() {
   const [nearDetail, setNearDetail] = useState<string | null>(null);
   const [detailBase, setDetailBase] = useState<number[]>([]);
   const [builtOver, setBuiltOver] = useState<number[]>([]);       // base-map blocks standing where a project tower is drawn   // base-map shapes the shown model stands in for
+  // Project towers drawn as individual architectural models (see archLayer.ts)
+  const archRef = useRef<{ pick: (x: number, y: number) => string | null; setActive: (slugs: string[]) => void; setSelected: (slug: string | null) => void; setSun: (s: { alt: number; az: number }, night: boolean) => void } | null>(null);
+  const [archShown, setArchShown] = useState<string[]>([]);       // project ids currently drawn as models, so their plain blocks are hidden
+  const [archOn, setArchOn] = useState(false);
+  const [archNote, setArchNote] = useState<Record<string, string>>({});   // one line on each tower's design, by project id
+  const [fxReady, setFxReady] = useState(false);                  // the first view has been drawn
   const detailRef = useRef<{ id: string; setSun: (s: { alt: number; az: number }, night: boolean) => void; hit: (x: number, y: number) => boolean } | null>(null);
   const dayPaint = useRef<Record<string, Record<string, any>>>({});
   const [isTouch] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches);
@@ -211,6 +217,7 @@ export default function MiamiWorld() {
     applyLights(map, { az: 135, alt: 60, night: false });
     // Shadows are the costly part of the scene: draw the city first, then switch them on. Phones go without
     if (!isTouch) map.once('idle', () => setFx(true));
+    map.once('idle', () => setFxReady(true));
     paintScene(map);
     if (!map.getLayer('city')) {
       const labelId = (map.getStyle()?.layers || []).find((l: any) => l.type === 'symbol' && l.layout?.['text-field'])?.id;
@@ -307,6 +314,7 @@ export default function MiamiWorld() {
     let id = (e.features?.[0]?.properties as any)?.id;
     // The detailed tower is drawn by its own layer, so it is hit-tested against its real shape
     if (!id && detailRef.current?.hit(e.point.x, e.point.y)) id = detailRef.current.id;
+    if (!id) id = archRef.current?.pick(e.point.x, e.point.y);
     return (id && data?.projects[id]) || null;
   }, [data]);
 
@@ -507,8 +515,9 @@ export default function MiamiWorld() {
   const detailId = view ? null : selected && detail[selected.id] ? selected.id : selB && !selected && detail[`b:${selB.slug}`] ? `b:${selB.slug}` : nearDetail;
   useEffect(() => { setDetailBase((detailId && detail[detailId]?.baseIds) || []); }, [detailId, detail]);
   const notDetail: any = detailId ? ['!=', ['get', 'id'], detailId] : ['has', 'id'];
-  const towerFilter: any = ['all', notSelected, notDetail, inStage, ['!', isPlanned]];
-  const plannedFilter: any = ['all', notSelected, notDetail, inStage, isPlanned];
+  const notModel: any = archShown.length ? ['!', ['in', ['get', 'id'], ['literal', archShown]]] : ['has', 'id'];
+  const towerFilter: any = ['all', notSelected, notDetail, notModel, inStage, ['!', isPlanned]];
+  const plannedFilter: any = ['all', notSelected, notDetail, notModel, inStage, isPlanned];
   const stageIds = data && stageSet ? Object.values(data.projects).filter((p) => stageSet.includes(p.status)).map((p) => p.id) : null;
   const lotFilter: any = stageIds ? ['in', ['get', 'id'], ['literal', stageIds]] : ['has', 'id'];
   const showExisting = !view && (stage === 'all' || stage === 'done');
@@ -559,6 +568,38 @@ export default function MiamiWorld() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [detailId, detail, loaded, night]);
   useEffect(() => { detailRef.current?.setSun(sun, night); }, [sun, night]);
+
+  // The architectural models: added once the first view has been drawn, so they never slow the opening
+  useEffect(() => {
+    const map = mapRef.current?.getMap();
+    if (!map || !loaded || !fxReady || !data) return;
+    let cancelled = false;
+    Promise.all([import('./archLayer'), fetch('/tower-models.json').then((r) => (r.ok ? r.json() : null))]).then(([mod, json]) => {
+      if (cancelled || !json?.projects) return;
+      const bySlug: Record<string, MapProject> = {};
+      for (const p of Object.values(data.projects)) bySlug[p.slug] = p;
+      // Towers that already have a model from filed drawings keep it
+      const profiles = (json.projects as any[]).filter((m) => bySlug[m.slug] && !detail[bySlug[m.slug].id])
+        .map((m) => ({ ...m, id: bySlug[m.slug].id, latitude: bySlug[m.slug].latitude, longitude: bySlug[m.slug].longitude }));
+      if (map.getLayer('w-arch')) map.removeLayer('w-arch');
+      const made = mod.createArchLayer('w-arch', profiles, { night, sun, mobile: isTouch || narrow, onShown: setArchShown });
+      map.addLayer(made.layer, map.getLayer('w-ex-pad') ? 'w-ex-pad' : undefined);
+      archRef.current = made;
+      setArchNote(Object.fromEntries(profiles.filter((m) => m.designSummary).map((m) => [m.id, m.designSummary as string])));
+      setArchOn(true);
+    }).catch((e) => { console.warn('tower models', e); });
+    return () => { cancelled = true; if (map.getLayer('w-arch')) map.removeLayer('w-arch'); archRef.current = null; setArchOn(false); setArchShown([]); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded, fxReady, data, detail]);
+  useEffect(() => { archRef.current?.setSun(sun, night); }, [sun, night, archOn]);
+  // Which models are drawn follows the stage filter; in the window view the tower you are standing in is left out
+  useEffect(() => {
+    if (!data || !archRef.current) return;
+    const slugs = Object.values(data.projects).filter((p) => (!stageSet || stageSet.includes(p.status)) && !(view && selected && p.id === selected.id)).map((p) => p.slug);
+    archRef.current.setActive(slugs);
+    archRef.current.setSelected(selected && !view ? selected.slug : null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, stage, view, selected, archOn]);
 
   useEffect(() => {
     const map = mapRef.current?.getMap();
@@ -813,6 +854,7 @@ export default function MiamiWorld() {
             <ul className="mt-2.5 space-y-1 text-[11px] text-[#3d4852]">
               <li className="flex items-center gap-2"><span className="w-3 h-3 shrink-0 rounded-sm" style={{ background: 'linear-gradient(135deg,#8aa3b3,#cfc6b8)', outline: `2px dashed ${OFFPLAN_LINE}`, outlineOffset: 1 }} /> New project, click for details</li>
               <li className="flex items-center gap-2"><span className="w-3 h-3 shrink-0 rounded-full border-[1.5px] border-[#4A515B] bg-[#6F7782]/25" /> Finished tower with a profile</li>
+              {archOn && <li className="text-text-muted leading-snug">Tower shapes are illustrations based on each project&rsquo;s rendering, not measured drawings.</li>}
             </ul>
           </div>
         </div>
@@ -854,6 +896,7 @@ export default function MiamiWorld() {
               <p className="text-xs text-[#5b6770] mt-0.5">
                 {selected.developer ? `by ${selected.developer.name} · ` : ''}{selected.neighborhood?.name || 'South Florida'}
               </p>
+              {archNote[selected.id] && <p className="hidden sm:block text-xs text-[#5b6770] mt-1.5 leading-snug">As drawn: {archNote[selected.id]}</p>}
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
               {[[completionInfo(selected.estCompletion, selected.status).overdue ? 'Was due' : 'Completion', completionInfo(selected.estCompletion, selected.status).value], ['Floors', selected.floors ? String(selected.floors) : 'TBD'], ['Height', selHeight ? `~${Math.round(selHeight)} m` : 'TBD']].map(([k, v]) => (
