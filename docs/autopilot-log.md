@@ -76,3 +76,10 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Not done: Onda Residences (official site ondaresidences.com has a broken certificate, not bypassed; its existing hotlinked official images are probably failing too). Atelier Residences (official site says "Launching soon", no images).
 - Idea: a small admin report page listing projects whose main image is missing or hosted off our storage, so the list shrinks visibly; pairs with the "photography on request" placeholder.
 - Next: continue re-hosting from official sites, 2 to 3 projects per round (33 left), starting with those under construction.
+
+## 30 Nov 2026, 3:34 am round
+- Shipped (map): each architectural model now stands on the centre of the footprint we already draw for its project, when that is within 150 m of the listing's point (Faena moves about 51 m, ORA about 18 m, most others under 2 m). Added a small diagnostic (`window.__pcmArch.state()`) listing which models are drawn, at which level, and how many are queued.
+- Checked: Villa17, Bentley, ORA selected at 1440 and Villa17 at 390; no page errors; ORA confirmed drawn at the fine level on its lot.
+- Observed, not fixed: Villa17's rows still sit at the back edge of its lot (the model itself is off-centre, its seat is within 1 m). In the software test browser the models fill in at about one every two seconds; on a real graphics card that is one per frame, but it is not measurable here.
+- Idea (from watching the fill-in): build the nearest models in a web worker so even the first neighbourhood appears without any main-thread work; the geometry builder is plain JavaScript with typed arrays, so it can move as is.
+- Next: re-host images for 2 to 3 more projects from official sites; then the model viewer on project pages.

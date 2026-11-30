@@ -197,7 +197,8 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     setActive(slugs: string[]) { active = new Set(slugs); update(); },
     setSelected(slug: string | null) { selected = slug; update(); },
     setSun(sun: Sun, isNight: boolean) { setSun(sun, isNight); map?.triggerRepaint(); },
-    count: () => cache.size,
+    /** For checks: which models are drawn, at what level, and how many are still queued. */
+    state: () => ({ shown: [...cache].filter(([, r]) => r.group.visible).map(([slug, r]) => `${slug}:${r.detail}`), queued: wanted.length, selected }),
   };
 }
 
