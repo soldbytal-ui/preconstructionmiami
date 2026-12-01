@@ -1,5 +1,5 @@
 // Cached and refreshed in the background every 5 minutes.
-export const revalidate = 1800;
+export const revalidate = 21600;
 // Pages are generated on first visit, then cached (ISR).
 export async function generateStaticParams() {
   return [];

@@ -1,4 +1,4 @@
-export const revalidate = 1800;
+export const revalidate = 21600;
 export async function generateStaticParams() { return []; }
 
 import { notFound } from 'next/navigation';

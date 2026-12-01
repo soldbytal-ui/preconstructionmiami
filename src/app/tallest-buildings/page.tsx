@@ -4,7 +4,7 @@ import { getSkyline, fmtFt, fmtM } from '@/lib/skyline';
 import SkylineLineup from '@/components/skyline/SkylineLineup';
 import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
 
-export const revalidate = 1800;
+export const revalidate = 21600;
 
 const URL = 'https://preconstructionmiami.net/tallest-buildings';
 const TITLE = 'Tallest Buildings Coming to Miami, Ranked by Height';

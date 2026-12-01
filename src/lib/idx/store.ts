@@ -6,6 +6,9 @@ export type StoredListing = Listing & { buildingId: string; syncedAt: string };
 /** Listings for one building, newest first. Empty until the feed is connected and its table exists. */
 export async function listingsForBuilding(buildingId: string): Promise<{ byBucket: Record<Bucket, StoredListing[]>; updatedAt: string | null }> {
   const byBucket: Record<Bucket, StoredListing[]> = { forSale: [], forLease: [], sold: [], leased: [] };
+  // Until the MLS feed is connected its table does not exist, and every building page was still asking for it
+  // (about 100 failed database requests an hour on 1 Dec 2026). Ask only once the feed's token is configured.
+  if (!process.env.BRIDGE_API_TOKEN && !process.env.IDX_LISTINGS_ENABLED) return { byBucket, updatedAt: null };
   try {
     const { data, error } = await supabase.from('idx_listings').select('*').eq('buildingId', buildingId).order('modifiedAt', { ascending: false }).limit(400);
     if (error || !data) return { byBucket, updatedAt: null };

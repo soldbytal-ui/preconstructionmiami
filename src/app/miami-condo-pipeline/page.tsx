@@ -4,7 +4,7 @@ import { throwIfOutage } from '@/lib/supabase';
 import { DEFAULT_OG, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo';
 import { getPipeline, yearOf, type PipeRow } from '@/lib/pipeline';
 
-export const revalidate = 1800;
+export const revalidate = 21600;
 
 const URL = 'https://preconstructionmiami.net/miami-condo-pipeline';
 const TITLE = 'Miami Condo Pipeline: Units by Year, Area and Developer';

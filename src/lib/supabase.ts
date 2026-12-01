@@ -14,10 +14,11 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   global: {
     // Next.js keeps fetched data in a cache that survives deployments. Without an
     // explicit lifetime, pages that read listings can serve old data forever.
-    // 30 minutes, not 5: the database is a small shared instance and froze twice in three days (28 and 30 Nov 2026)
-    // while ~700 pages were each re-reading it every five minutes. Listing edits now show within half an hour.
+    // 6 hours. The database is a free-tier instance that has frozen at the same hour on 30 Nov and 1 Dec 2026, after
+    // busy mornings of ~700 pages re-reading it. Edits made through the admin tower editor or the listing pipeline
+    // refresh their pages at once (POST /api/revalidate); only edits made directly in the Supabase dashboard wait.
     fetch: (input: RequestInfo | URL, init?: RequestInit) =>
-      fetch(input, { ...init, next: { revalidate: 1800 } } as RequestInit),
+      fetch(input, { ...init, next: { revalidate: 21600 } } as RequestInit),
   },
 });
 

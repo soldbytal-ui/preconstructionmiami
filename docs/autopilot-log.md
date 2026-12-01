@@ -119,3 +119,15 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - Tested locally: no token 403, wrong token 403, right token 200 for chosen paths and for everything; pages still load.
 - Idea: with instant refresh in place, the page cache can be raised from 30 minutes to several hours, cutting database reads further; do it after a day of watching that refresh works on the live site.
 - Next: call refresh for the four listings whose images changed; continue image re-hosting (33 left).
+
+## 1 Dec 2026, 10:42 am round (Tal re-sent the round prompt)
+- The 6:43 pm round on 30 Nov fired but did not run, so the 3-hour chain broke for about 16 hours; rescheduled first thing (next 18:43 UTC). Only one site-autopilot round is scheduled now.
+- Second daily outage: 1 Dec 13:25 to 15:35 UTC, almost exactly the 30 Nov window (13:25 to 15:33). Traffic at the start was low (about 40 requests per 5 minutes); the database logs show nothing triggering it, only statement timeouts. Supabase's status page lists no incidents for 28 Nov to 1 Dec. Revised reading: Supabase's compute docs say the free (Nano) size has shared CPU, up to 0.5 GB memory and a disk IO budget (baseline 5 MB/s, 250 IOPS) that falls back to baseline once spent; a busy morning of page regeneration plausibly spends it. Not proven: the dashboard's IO graphs would confirm it.
+- Where the morning's database traffic came from (08:00 to 13:25 UTC): all from our own server. projects 1,725, buildings 843, idx_listings 484, developers 465, neighborhoods 449, blog 140. idx_listings does not exist yet (migration not applied), so every building page made a failing request.
+- Shipped (site health):
+  - Building pages no longer ask for MLS listings until the feed is configured (BRIDGE_API_TOKEN or IDX_LISTINGS_ENABLED set).
+  - Page and data cache raised from 30 minutes to 6 hours (16 pages plus the shared client). Instant refresh was proven on the live site on 30 Nov (pipeline refresh of 6 paths returned 200). Edits through the admin tower editor or the pipeline show at once; edits made directly in the Supabase dashboard can take up to 6 hours.
+  - Checked at 1440 and 390: home, ORA, buildings, a building, Brickell area page, blog, 3D map (tower models present): all 200, no page errors, no sideways scroll; refresh endpoint still 200 with the token and 403 without.
+- Idea: publish a nightly JSON snapshot of listings to storage and render pages from it, so the database is read only by the pipeline and the admin; the site would keep working through a database outage.
+- For Tal: the cheapest paid compute (Micro, 1 GB) is listed at about $10 a month on top of the paid plan; his decision.
+- Next: watch tomorrow's 13:25 UTC window; continue image re-hosting (33 left).

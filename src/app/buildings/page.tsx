@@ -5,7 +5,7 @@ import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
 import { BUILDING_COLUMNS, type Building } from '@/lib/buildings';
 import BuildingsBrowser from '@/components/projects/BuildingsBrowser';
 
-export const revalidate = 1800;
+export const revalidate = 21600;
 
 const URL = 'https://preconstructionmiami.net/buildings';
 const TITLE = 'Miami Condo Buildings: Profiles of Existing Towers';
