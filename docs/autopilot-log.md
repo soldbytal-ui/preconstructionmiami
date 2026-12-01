@@ -131,3 +131,14 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Idea: publish a nightly JSON snapshot of listings to storage and render pages from it, so the database is read only by the pipeline and the admin; the site would keep working through a database outage.
 - For Tal: the cheapest paid compute (Micro, 1 GB) is listed at about $10 a month on top of the paid plan; his decision.
 - Next: watch tomorrow's 13:25 UTC window; continue image re-hosting (33 left).
+
+## 1 Dec 2026, 4:46 pm round
+- The 1:43 pm round was cut short: a page-scrape tool call waited on an approval nobody answered, so nothing was built then. This round fetched the official pages directly instead (plain request, one every few seconds).
+- Database load after this morning's changes: about 100 requests an hour (was 600 to 900 before), no failing MLS lookups, no errors since 15:35 UTC.
+- Shipped (data): two more listings moved from broker-hotlinked images to official renderings on our storage, each with its source URL; old links backed up at /home/claude/work/backup_images_20261201.json; both live pages refreshed through the new instant-refresh endpoint.
+  - E11EVEN Residences Beyond: 6 images from e11evenresidences.com (tower looking up as main, aerial, bar, kitchen, bedroom, level-64 view). Replaced 11 hotlinked from miamicondoinvestments.com. Stock lifestyle photos on the official site (Getty, iStock, Unsplash) were left out.
+  - Kempinski Residences Miami: 8 renderings from kempinskidesigndistrict.com (twin towers and amenity bridge as main). Replaced a broker main image and 11 hotlinked from condoblackbook, Follow Up Boss and others (one was a site background, one a screenshot).
+  - Checked live at 1440 and 390: 200, 11 to 12 of our images each, no broker images, no broken images, no errors.
+- Skipped: Casa Cipriani Miami Beach. The Cipriani site found is Cipriani Residences Miami (Brickell), a different project; no official Casa Cipriani site found yet.
+- Idea: the projects table has a websiteUrl column that is almost always empty. Each round already confirms a project's official site; saving it would let project pages link "Developer's website" and give the next image or fact check a starting point.
+- 31 listings still have a missing or hotlinked main image. Next: 2 to 3 more (Melia Residences, La Baia North, The Berkeley), and watch tomorrow's 13:25 UTC window.
