@@ -188,3 +188,23 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Not found: official sites for Sereno Fort Lauderdale (domain fails with a certificate error, not bypassed) and Ombelle (ombelleresidences.com is a parked page; ombelle.com is an unrelated Japanese site). Note: Ombelle is in downtown Fort Lauderdale, not Miami.
 - Idea: for listings with no reachable official site, the architect's own portfolio page often publishes the renderings with credit (Oppenheim for Ziggurat, ODA for Ombelle); a second permitted source where the developer site is gone.
 - 28 listings still have a missing or hotlinked main image.
+
+## 2 Dec 2026, 11:00 am round
+
+- **Database:** answering normally (0.5 s).
+- **Tower realism (Tal, 2 Dec: refine the method on Faena, then carry it to every model).**
+  - Branch `hero-faena` (not live): Faena rebuilt from the published design (two angled towers opening to the
+    river, wedge bridge with oculus), reusable kit `heroKit.ts`, written method `docs/hero-model-method.md`.
+    Found and fixed: hand-built models were drawn inside out on the map (triangle winding); each now has a compass
+    facing. Open: bridge glass too pale from river level; model overlaps the neighbouring basemap tower, needs a
+    site boundary from Tal.
+  - Branch `model-glazing` (not live): shader-drawn window bays, blinds and lit windows for all generated models.
+    Clear before/after captures from the bay (Villa Miami, Cove) show almost no visible difference: at normal map
+    zoom a window bay is about two pixels, so the detail fades out, and these towers' look is set by slab and
+    balcony colour, not glass. **Held; not worth shipping as is.**
+  - Lesson for next round: at map distance what reads is overall colour and contrast, floor banding and shape.
+    Next step is the colours and contrast of the generated profiles (glass vs slab), then shape and facing checks
+    on the most-viewed towers, rather than more window detail.
+- **Research idea:** check whether current Mapbox GL JS offers procedural building facades for basemap buildings
+  (release notes not read yet), which would lift the grey neighbours too.
+- **Next:** contrast pass on generated profiles with before/after from the bay; Faena bridge glass.
