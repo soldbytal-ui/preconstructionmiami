@@ -153,3 +153,14 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - Checked at 1440 and 390 on ORA and Kempinski (link shown) and Bay Villas, Aman, Villa17 (no link): 200, no errors, no sideways scroll.
 - Idea: rerun the website check monthly, since domains lapse and get reused (two of ours already point to other countries' projects).
 - Next: image re-hosting (31 left), watch the 13:25 UTC window tomorrow.
+
+## 1 Dec 2026, 10:49 pm round
+- Database answering normally.
+- Shipped (map speed): tower model geometry is now built in a background web worker (`src/components/world/arch/towerWorker.ts`), up to three at a time, nearest first; the main thread only assembles finished meshes. Results for towers the view has moved away from stay hidden. Falls back to building one model per frame on the main thread if the worker cannot start or fails.
+- Measured in the software-rendered test browser, same dense Brickell view, old build vs new build:
+  - Desktop 1440: all 46 models (6 fine) in 36.5 s vs 70.7 s; main-thread long tasks 34 s vs 68 s in total.
+  - Phone 390: all 35 models in 11.8 s vs 20.1 s; long tasks 10.8 s vs 19.5 s.
+  - The longest single task is about the same (drawing frames, not geometry). Absolute times are inflated by software rendering; real graphics cards are far faster, but the share removed from the main thread is the same.
+  - Picking a model under the cursor still works; screenshots identical; no page errors.
+- Idea: with geometry off the main thread, the fine-model count near the camera (3 to 6 on desktop, 1 to 2 on phones) could be raised; test on a real phone first.
+- Next: image re-hosting (31 left); check the 13:25 UTC window in the 15:5x UTC round.

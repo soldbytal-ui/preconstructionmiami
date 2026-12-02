@@ -66,18 +66,39 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
   let selected: string | null = null;
   let renderer: THREE.WebGLRenderer | null = null, map: mapboxgl.Map | null = null;
   let wanted: { p: ArchProfile; detail: 1 | 2 }[] = [];   // models still to build, nearest first
+  let desired = new Map<string, 1 | 2>();                   // what the current view should show, by slug
+  // Geometry is built in a background worker when the browser allows it; otherwise one model per frame here
+  let worker: Worker | null = null, nextJob = 0;
+  const inFlight = new Map<number, { p: ArchProfile; detail: 1 | 2 }>();
+  try {
+    worker = new Worker(new URL('./arch/towerWorker.ts', import.meta.url));
+    worker.onmessage = (e: MessageEvent) => {
+      const job = inFlight.get(e.data.id); inFlight.delete(e.data.id);
+      if (!job || !map) return;
+      if (e.data.error) { console.warn('tower model', job.p.slug, e.data.error); active.delete(job.p.slug); return; }
+      place(job.p, job.detail, e.data.groups);
+      pump();
+    };
+    worker.onerror = () => { worker?.terminate(); worker = null; for (const j of inFlight.values()) wanted.unshift(j); inFlight.clear(); map?.triggerRepaint(); };
+  } catch { worker = null; }
   let shownKey = '';
 
-  function make(p: ArchProfile, detail: 1 | 2): THREE.Group {
-    const built = buildTower(p, { detail });
+  /** Turn built geometry into a placed group. `ready` comes from the worker with colours already linear; without it we build here. */
+  function make(p: ArchProfile, detail: 1 | 2, ready?: Record<string, { positions: Float32Array; normals: Float32Array; colors: Float32Array }>): THREE.Group {
+    let groups = ready;
+    if (!groups) {
+      groups = buildTower(p, { detail }).groups;
+      for (const g of Object.values(groups)) {   // profile colours are sRGB; lighting works in linear
+        const c = g.colors;
+        for (let i = 0; i < c.length; i++) c[i] = c[i] <= 0.04045 ? c[i] / 12.92 : Math.pow((c[i] + 0.055) / 1.055, 2.4);
+      }
+    }
     const group = new THREE.Group();
-    for (const [kind, g] of Object.entries(built.groups)) {
+    for (const [kind, g] of Object.entries(groups)) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(g.positions, 3));
       geo.setAttribute('normal', new THREE.BufferAttribute(g.normals, 3));
-      const c = g.colors;   // profile colours are sRGB; lighting works in linear
-      for (let i = 0; i < c.length; i++) c[i] = c[i] <= 0.04045 ? c[i] / 12.92 : Math.pow((c[i] + 0.055) / 1.055, 2.4);
-      geo.setAttribute('color', new THREE.BufferAttribute(c, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(g.colors, 3));
       geo.computeBoundingSphere();
       const mesh = new THREE.Mesh(geo, materials[kind] || materials.stone);
       mesh.userData = { slug: p.slug, kind }; mesh.frustumCulled = false;
@@ -105,7 +126,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     if (!map) return;
     const zoom = map.getZoom(), center = map.getCenter();
     for (const r of cache.values()) r.group.visible = false;
-    wanted = [];
+    wanted = []; desired = new Map();
     if (zoom >= 12.2) {
       const b = map.getBounds()!;
       const pad = 0.004;
@@ -117,6 +138,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
       const fine = zoom >= 15.6 ? (opts.mobile ? 2 : 6) : zoom >= 14.7 ? (opts.mobile ? 1 : 3) : 0;
       near.forEach(({ p }, i) => {
         const detail: 1 | 2 = p.slug === selected && zoom >= 14 ? 2 : i < fine ? 2 : 1;
+        desired.set(p.slug, detail);
         const r = cache.get(p.slug);
         if (r && r.detail === detail) r.group.visible = true;
         else { if (r) r.group.visible = true; wanted.push({ p, detail }); }   // keep showing the old level until the new one is ready
@@ -128,16 +150,25 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     map.triggerRepaint();
   }
   /** Build at most one model per frame, so the map never freezes while a neighbourhood fills in. */
-  function buildNext() {
-    const next = wanted.shift();
-    if (!next) return;
+  function place(p: ArchProfile, detail: 1 | 2, ready?: Parameters<typeof make>[2]) {
     try {
-      const group = make(next.p, next.detail);
-      drop(next.p.slug);
-      cache.set(next.p.slug, { group, detail: next.detail }); scene.add(group);
-    } catch (e) { console.warn('tower model', next.p.slug, e); active.delete(next.p.slug); }
+      const group = make(p, detail, ready);
+      drop(p.slug);
+      group.visible = desired.get(p.slug) !== undefined;   // the view may have moved on while it was being built
+      cache.set(p.slug, { group, detail }); scene.add(group);
+    } catch (e) { console.warn('tower model', p.slug, e); active.delete(p.slug); }
     report();
     map?.triggerRepaint();
+  }
+  /** Hand queued models to the worker (a few at a time, nearest first), or build one here when there is no worker. */
+  function pump() {
+    if (!worker) { const next = wanted.shift(); if (next) place(next.p, next.detail); return; }
+    while (inFlight.size < 3 && wanted.length) {
+      const job = wanted.shift()!;
+      if ([...inFlight.values()].some((j) => j.p.slug === job.p.slug && j.detail === job.detail)) continue;
+      const id = ++nextJob; inFlight.set(id, job);
+      worker.postMessage({ id, profile: job.p, detail: job.detail });
+    }
   }
 
   const layer: mapboxgl.CustomLayerInterface = {
@@ -153,7 +184,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     },
     render(_gl, matrix) {
       if (!renderer) return;
-      if (wanted.length) buildNext();
+      if (wanted.length) pump();
       full.fromArray(matrix as unknown as number[]).multiply(root);
       const e = new THREE.Vector4(0, 0, 1, 0).applyMatrix4(inv.copy(full).invert());
       uEye.value.set(e.x / e.w, e.y / e.w, e.z / e.w);
@@ -165,6 +196,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     },
     onRemove() {
       map?.off('moveend', update);
+      worker?.terminate(); worker = null; inFlight.clear();
       for (const slug of [...cache.keys()]) drop(slug);
       Object.values(materials).forEach((m) => m.dispose());
       scene.environment?.dispose();
@@ -198,7 +230,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     setSelected(slug: string | null) { selected = slug; update(); },
     setSun(sun: Sun, isNight: boolean) { setSun(sun, isNight); map?.triggerRepaint(); },
     /** For checks: which models are drawn, at what level, and how many are still queued. */
-    state: () => ({ shown: [...cache].filter(([, r]) => r.group.visible).map(([slug, r]) => `${slug}:${r.detail}`), queued: wanted.length, selected }),
+    state: () => ({ shown: [...cache].filter(([, r]) => r.group.visible).map(([slug, r]) => `${slug}:${r.detail}`), queued: wanted.length, building: inFlight.size, worker: !!worker, selected }),
   };
 }
 
