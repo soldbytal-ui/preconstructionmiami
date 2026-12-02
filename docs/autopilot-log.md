@@ -142,3 +142,14 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Skipped: Casa Cipriani Miami Beach. The Cipriani site found is Cipriani Residences Miami (Brickell), a different project; no official Casa Cipriani site found yet.
 - Idea: the projects table has a websiteUrl column that is almost always empty. Each round already confirms a project's official site; saving it would let project pages link "Developer's website" and give the next image or fact check a starting point.
 - 31 listings still have a missing or hotlinked main image. Next: 2 to 3 more (Melia Residences, La Baia North, The Berkeley), and watch tomorrow's 13:25 UTC window.
+
+## 1 Dec 2026, 7:48 pm round
+- Database answering; no errors since 15:35 UTC.
+- Correction to the 4:46 pm entry: websiteUrl is not "almost always empty"; 135 of 175 projects had one. Project pages simply never showed it.
+- Shipped: "Official project website (domain)" link under the developer name on project pages, opening in a new tab (noopener nofollow). Shown only for addresses in `data/verified-websites.json`, and only while the stored websiteUrl still equals the checked one.
+  - Check: one request to each stored site, 3 seconds apart (hallandaleoasis.com skipped); passed when the page loaded and its title named the project; then a manual review. 114 verified, including 4 official sites filled in this week from my own checks (Ocean House, E11EVEN Beyond, Kempinski, Viceroy Aventura via Related Group).
+  - Left out: brand or developer homepages (aman.com, nobuhotels.com, DAMAC, SHVO portfolio, alchemy-properties.com), pages behind bot checks (Okan, Miami Design Residences), sites that timed out (Waldorf Pompano, District 225, St. Regis Brickell, Viceroy Fort Lauderdale, Arbor), broker-looking sites (The William, St. Regis Sunny Isles, Standard Midtown, Legacy, Five Park), and ambiguous ones (The Avenue Coral Gables is a hotel site; La Baia Bay Harbor points to La Baia North; Smart Brickell III points to Smart Brickell Luxe; Opus redirects to an unrelated host).
+  - Data errors found, not changed (need a correct source): Origin Residences (Bay Harbor Islands) links to a project in Phuket; Bay Villas (Bay Harbor Islands, Regency) links to a Nakheel project in Dubai. Bay Villas by Regency may be La Mare's "Bay" collection, which ties into the open La Mare question.
+  - Checked at 1440 and 390 on ORA and Kempinski (link shown) and Bay Villas, Aman, Villa17 (no link): 200, no errors, no sideways scroll.
+- Idea: rerun the website check monthly, since domains lapse and get reused (two of ours already point to other countries' projects).
+- Next: image re-hosting (31 left), watch the 13:25 UTC window tomorrow.
