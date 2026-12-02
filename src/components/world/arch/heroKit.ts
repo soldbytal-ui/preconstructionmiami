@@ -166,6 +166,10 @@ export function facadeTexture(o: { floors?: number; bays?: number; top: string; 
         const a = even ? 0.55 + rnd() * 0.3 : 0.35 + rnd() * 0.45;
         g.fillStyle = warm; g.globalAlpha = a * 0.55; g.fillRect(x, y + fh * 0.16, bw, fh * 0.84); g.globalAlpha = 1;
         ge.fillStyle = warm; ge.globalAlpha = a; ge.fillRect(x, y + fh * 0.16, bw, fh * 0.84); ge.globalAlpha = 1;
+      } else if (even) {                           // a calm, evenly lit face: every bay a little warm, no dark gaps
+        const a = 0.14 + rnd() * 0.16;
+        g.fillStyle = warm; g.globalAlpha = a; g.fillRect(x, y + fh * 0.16, bw, fh * 0.84); g.globalAlpha = 1;
+        ge.fillStyle = warm; ge.globalAlpha = a * 0.6; ge.fillRect(x, y + fh * 0.16, bw, fh * 0.84); ge.globalAlpha = 1;
       } else if (r < lit + 0.14) {                 // blinds drawn
         g.fillStyle = '#c9d3df'; g.globalAlpha = 0.16 + rnd() * 0.14; g.fillRect(x, y + fh * 0.14, bw, fh * (0.4 + rnd() * 0.46)); g.globalAlpha = 1;
       } else {                                     // plain glass, a touch lighter or darker than its neighbour
