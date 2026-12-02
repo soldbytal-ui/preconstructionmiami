@@ -25,7 +25,7 @@ export function createFaenaModel({ night = false } = {}) {
   const M = {
     glass: std({ map: glassTex.map, emissiveMap: glassTex.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.0 : 0.25, metalness: 0.45, roughness: 0.18, envMapIntensity: 0.9, vertexColors: true }),
     warm: std({ map: warmTex.map, emissiveMap: warmTex.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.1 : 0.5, metalness: 0.3, roughness: 0.25, envMapIntensity: 0.6, vertexColors: true }),
-    lit: std({ map: litTex.map, emissiveMap: litTex.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.5 : 0.32, metalness: 0.3, roughness: 0.28 }),
+    lit: std({ map: litTex.map, emissiveMap: litTex.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.5 : 0.32, metalness: 0.05, roughness: 0.5 }),
     slab: std({ color: 0xc3ccdb, metalness: 0.25, roughness: 0.42 }),
     under: std({ color: 0x3d4656, metalness: 0.1, roughness: 0.8 }),
     rail: std({ color: 0xd4e6f3, metalness: 0.1, roughness: 0.06, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }),
@@ -58,7 +58,7 @@ export function createFaenaModel({ night = false } = {}) {
     // the two lit amenity levels: two floors of glowing glass with no balconies in front
     for (const y0 of [WAIST, CROWN]) {
       walls(B.lit, bandPlan, y0, y0 + FLOOR * 2, { ox, v0: y0, tileH: FLOOR * 8, tileW: 16 });
-      slab(B.slab, slabPlan, y0 - 0.2, 0.95, ox, B.under); slab(B.slab, slabPlan, y0 + FLOOR * 2 - 0.3, 0.95, ox, B.under);
+      slab(B.slab, slabPlan, y0 - 0.2, 0.7, ox, B.under); slab(B.slab, slabPlan, y0 + FLOOR - 0.1, 0.45, ox, B.under); slab(B.slab, slabPlan, y0 + FLOOR * 2 - 0.3, 0.7, ox, B.under);
     }
     // flat roof behind a tall glass screen
     slab(B.slab, slabPlan, H - 0.4, 1.0, ox, B.under);
@@ -74,10 +74,10 @@ export function createFaenaModel({ night = false } = {}) {
   // and the dark underside with its gold rim and oculus.
   const inL = CX - RIDGE - 0.6, inN = GAP / 2 + 0.4;
   const wedge: [number, number][] = [[-inN, NECK - 4], [inN, NECK - 4], [inL, FRONT - 1.6], [-inL, FRONT - 1.6]];
-  const br = { lit: newBuf(), slab: newBuf(), rail: newBuf(), deck: newBuf(), soffit: newBuf() };
+  const br = { lit: newBuf(), slab: newBuf(), under: newBuf(), rail: newBuf(), deck: newBuf(), soffit: newBuf() };
   walls(br.lit, wedge, BR0, BR1, { v0: BR0, tileH: (BR1 - BR0) * 8 / 3, tileW: 16, pick: (nx, nz) => Math.abs(nz) > 0.9 });
   const lip = offsetPlan(wedge, -0.9);
-  for (let i = 0; i <= 3; i++) slab(br.slab, lip, BR0 + (i * (BR1 - BR0)) / 3 - 0.35, 0.75);
+  for (let i = 0; i <= 3; i++) slab(br.slab, lip, BR0 + (i * (BR1 - BR0)) / 3 - 0.35, 0.75, 0, br.under);
   cap(br.deck, wedge, BR1 + 0.45, true);
   walls(br.rail, lip, BR1 + 0.4, BR1 + 1.8);
   cap(br.soffit, lip, BR0 - 0.4, false);
