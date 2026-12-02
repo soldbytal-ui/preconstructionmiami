@@ -164,3 +164,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - Picking a model under the cursor still works; screenshots identical; no page errors.
 - Idea: with geometry off the main thread, the fine-model count near the camera (3 to 6 on desktop, 1 to 2 on phones) could be raised; test on a real phone first.
 - Next: image re-hosting (31 left); check the 13:25 UTC window in the 15:5x UTC round.
+
+## 2 Dec 2026, 1:51 am round
+- Database answering normally.
+- Shipped (data): two more listings moved from broker-hotlinked screenshots (newconstructioncondomiami.com) to official renderings on our storage, each with its source URL; old links backed up at /home/claude/work/backup_images_20261202.json; live pages refreshed.
+  - La Baia North: 4 images from labaiabayharbor.com (the site names developer Continuum Company in its structured data). Building and marina as main, bayfront facade, living room, club room. Website set and added to the verified list.
+  - The Berkeley West Palm Beach: 6 images from theberkeleypalmbeach.com (names developer Al Adelson). Tower over the Intracoastal as main (official image only 744 px wide), pool deck, fitness, rooftop pool, spa, private dining. A video thumbnail with a play button was left out. Website set and added to the verified list.
+- Not found: an official site for Melia Residences Miami (search results were all brokers; guessed domains do not resolve).
+- Idea: official sites often carry schema.org structured data naming the developer (La Baia North and The Berkeley both do). Reading it would make the official-site check stronger than matching the page title, and could also confirm each listing's developer field.
+- 29 listings still have a missing or hotlinked main image.
