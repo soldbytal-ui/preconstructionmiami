@@ -22,6 +22,7 @@ import ProjectCard from '@/components/projects/ProjectCard';
 import { buildingsNear } from '@/lib/buildings';
 import SafeImage from '@/components/ui/SafeImage';
 import ImageGallery from '@/components/projects/ImageGallery';
+import verifiedSites from '../../../../data/verified-websites.json';
 import TowerModelViewer from '@/components/projects/TowerModelViewer';
 import FloorPlans from '@/components/projects/FloorPlans';
 import ArchitectLinks from '@/components/projects/ArchitectLinks';
@@ -101,6 +102,8 @@ export default async function PropertyDetailPage({ params }: Props) {
 
   // Finished condo buildings a short walk away: what a buyer can compare this project with today
   const nearby = await buildingsNear(project.latitude, project.longitude);
+  // Linked only when this exact address was checked to be the project's own or its developer's site (data/verified-websites.json)
+  const officialSite = project.websiteUrl && (verifiedSites.sites as Record<string, string>)[project.slug] === project.websiteUrl ? project.websiteUrl : null;
 
   // How this project sits among the others in its area, worked out from the listings themselves
   const { data: areaRows } = project.neighborhoodId
@@ -205,6 +208,13 @@ export default async function PropertyDetailPage({ params }: Props) {
               {project.developer && (
                 <p className="text-text-muted mt-1">
                   by <Link href={`/developers/${project.developer.slug}`} className="text-text-primary font-medium hover:text-accent-green transition-colors">{project.developer.name}</Link>
+                </p>
+              )}
+              {officialSite && (
+                <p className="text-sm mt-1">
+                  <a href={officialSite} target="_blank" rel="noopener nofollow" className="text-text-muted underline decoration-border underline-offset-4 hover:text-accent-green hover:decoration-accent-green transition-colors">
+                    Official project website ({new URL(officialSite).hostname.replace(/^www\./, '')})
+                  </a>
                 </p>
               )}
               <FollowButton projectId={project.id} projectName={project.name} className="mt-4" />
