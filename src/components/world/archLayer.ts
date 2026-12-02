@@ -31,12 +31,15 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     };
     return m;
   };
+  const plain = typeof location !== 'undefined' && /[?&]contrast=0/.test(location.search);
   const materials: Record<string, THREE.MeshStandardMaterial> = {
-    glass: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.42, roughness: 0.27 })),
+    // The profiles' glass colours are pale, which reads as washed out against the light map; the material colour
+    // multiplies them into a deeper, slightly bluer glass. ?contrast=0 on the map's address shows the plain colours.
+    glass: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, color: plain ? 0xffffff : new THREE.Color(0.52, 0.6, 0.74), metalness: 0.42, roughness: 0.22 })),
     stone: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.03, roughness: 0.78 })),
     metal: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.3 })),
     accent: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.45, roughness: 0.4 })),
-    railing: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: 0.48, depthWrite: false, side: THREE.DoubleSide })),
+    railing: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: plain ? 0.48 : 0.24, depthWrite: false, side: THREE.DoubleSide })),
     landscape: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1 })),
   };
   const hemi = new THREE.HemisphereLight(0xd8ecff, 0x9c9078, 1.15); hemi.position.set(0, 0, 1);

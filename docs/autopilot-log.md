@@ -208,3 +208,15 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Research idea:** check whether current Mapbox GL JS offers procedural building facades for basemap buildings
   (release notes not read yet), which would lift the grey neighbours too.
 - **Next:** contrast pass on generated profiles with before/after from the bay; Faena bridge glass.
+
+## 2 Dec 2026, 2:06 pm round
+
+- **Database:** answering normally (0.8 s).
+- **Live: contrast pass on every generated tower.** The glass material now multiplies the profiles' pale glass
+  colours into a deeper, slightly bluer glass, and balcony rails are half as opaque, so towers stand out against
+  the light map instead of looking washed out. One change in `archLayer.ts`; `?contrast=0` shows the old look.
+  Before/after over Brickell: a modest but visible gain; no errors at 1440 or 390 wide, load time unchanged.
+- **Not covered:** filed-drawing (detail) models use their own layer and are unchanged.
+- **Research idea carried over:** read Mapbox GL JS release notes for procedural facades on basemap buildings.
+- **Next:** shape and facing checks on the most-viewed generated towers against published designs (method in
+  `docs/hero-model-method.md` on branch `hero-faena`); Faena bridge glass.
