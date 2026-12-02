@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import mapboxgl from 'mapbox-gl';
 import { buildTower } from './arch/towerGeometry';
+import { HERO_MODELS } from './arch/heroModels';
 
 export type ArchProfile = { slug: string; id: string; latitude: number; longitude: number; rotation?: number; height: number; [k: string]: any };
 type Sun = { alt: number; az: number };
@@ -63,6 +64,8 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
   }
   setSun(opts.sun, opts.night);
 
+  // ?hero=0 on the map's address shows the generated models only, for before-and-after comparisons
+  const heroOn = typeof location === 'undefined' || !/[?&]hero=0/.test(location.search);
   const bySlug = new Map(profiles.map((p) => [p.slug, p]));
   const cache = new Map<string, Rec>();
   let active = new Set(profiles.map((p) => p.slug));
@@ -88,6 +91,21 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
 
   /** Turn built geometry into a placed group. `ready` comes from the worker with colours already linear; without it we build here. */
   function make(p: ArchProfile, detail: 1 | 2, ready?: Record<string, { positions: Float32Array; normals: Float32Array; colors: Float32Array }>): THREE.Group {
+    const hero = heroOn ? HERO_MODELS[p.slug] : undefined;
+    if (hero) {
+      // A hand-built model: y up and front toward +z; turn it to the same z-up, front-to-north frame as the generated ones
+      const inner = hero({ night });
+      inner.rotation.x = Math.PI / 2;
+      inner.traverse((o: any) => { if (o.isMesh) { o.userData = { slug: p.slug, kind: 'hero' }; o.frustumCulled = false; const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m: THREE.Material) => eyed(m)); } });
+      const group = new THREE.Group(); group.add(inner);
+      const m = mapboxgl.MercatorCoordinate.fromLngLat([p.longitude, p.latitude], 0);
+      const k = m.meterInMercatorCoordinateUnits() / scale;
+      group.position.set((m.x - origin.x) / scale, (m.y - origin.y) / scale, 0);
+      group.scale.set(k, -k, k);
+      group.rotation.z = -((p.rotation || 0) * Math.PI) / 180;
+      group.updateMatrixWorld(true);
+      return group;
+    }
     let groups = ready;
     if (!groups) {
       groups = buildTower(p, { detail }).groups;
@@ -168,6 +186,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     if (!worker) { const next = wanted.shift(); if (next) place(next.p, next.detail); return; }
     while (inFlight.size < 3 && wanted.length) {
       const job = wanted.shift()!;
+      if (heroOn && HERO_MODELS[job.p.slug]) { place(job.p, job.detail); continue; }   // hand-built: small, built here
       if ([...inFlight.values()].some((j) => j.p.slug === job.p.slug && j.detail === job.detail)) continue;
       const id = ++nextJob; inFlight.set(id, job);
       worker.postMessage({ id, profile: job.p, detail: job.detail });
@@ -221,7 +240,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     const ray = new THREE.Raycaster(a, b.sub(a).normalize());
     const meshes: THREE.Object3D[] = [];
     for (const r of cache.values()) if (r.group.visible) for (const m of r.group.children) if (m.userData.kind !== 'railing') meshes.push(m);
-    const hit = ray.intersectObjects(meshes, false)[0];
+    const hit = ray.intersectObjects(meshes, true).find((h) => h.object.userData.kind !== 'railing');   // hand-built models nest their meshes one level down
     const id = hit ? bySlug.get(hit.object.userData.slug)?.id || null : null;
     lastPick = { t: now, x, y, id };
     return id;
@@ -233,6 +252,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     setSelected(slug: string | null) { selected = slug; update(); },
     setSun(sun: Sun, isNight: boolean) { setSun(sun, isNight); map?.triggerRepaint(); },
     /** For checks: which models are drawn, at what level, and how many are still queued. */
+    debug: (slug: string) => { const r = cache.get(slug); if (!r) return null; const b = new THREE.Box3().setFromObject(r.group); let n = 0, mats: string[] = []; r.group.traverse((o: any) => { if (o.isMesh) { n++; mats.push(o.material.type + (o.material.visible ? '' : ':hidden')); } }); return { meshes: n, min: b.min.toArray().map(Math.round), max: b.max.toArray().map(Math.round), visible: r.group.visible, inScene: r.group.parent === scene, mats: mats.slice(0, 4) }; },
     state: () => ({ shown: [...cache].filter(([, r]) => r.group.visible).map(([slug, r]) => `${slug}:${r.detail}`), queued: wanted.length, building: inFlight.size, worker: !!worker, selected }),
   };
 }
