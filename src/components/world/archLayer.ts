@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import mapboxgl from 'mapbox-gl';
 import { buildTower } from './arch/towerGeometry';
-import { HERO_MODELS } from './arch/heroModels';
+import { HERO_MODELS, HERO_FACING } from './arch/heroModels';
 
 export type ArchProfile = { slug: string; id: string; latitude: number; longitude: number; rotation?: number; height: number; [k: string]: any };
 type Sun = { alt: number; az: number };
@@ -89,6 +89,20 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
   } catch { worker = null; }
   let shownKey = '';
 
+  /**
+   * Hand-built models are wound the usual three.js way (counter-clockwise from outside). The map's camera works in a
+   * mirrored world, which turns that inside out, so each triangle is reversed once here. Normals are left alone.
+   */
+  function flipWinding(g: THREE.BufferGeometry) {
+    if (g.userData.flipped) return; g.userData.flipped = true;
+    if (g.index) { const a = g.index.array as any; for (let i = 0; i + 2 < a.length; i += 3) { const t = a[i + 1]; a[i + 1] = a[i + 2]; a[i + 2] = t; } g.index.needsUpdate = true; return; }
+    for (const at of Object.values(g.attributes) as THREE.BufferAttribute[]) {
+      const a = at.array as any, n = at.itemSize;
+      for (let i = 0; i + 3 * n <= a.length; i += 3 * n) for (let k = 0; k < n; k++) { const t = a[i + n + k]; a[i + n + k] = a[i + 2 * n + k]; a[i + 2 * n + k] = t; }
+      at.needsUpdate = true;
+    }
+  }
+
   /** Turn built geometry into a placed group. `ready` comes from the worker with colours already linear; without it we build here. */
   function make(p: ArchProfile, detail: 1 | 2, ready?: Record<string, { positions: Float32Array; normals: Float32Array; colors: Float32Array }>): THREE.Group {
     const hero = heroOn ? HERO_MODELS[p.slug] : undefined;
@@ -96,13 +110,14 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
       // A hand-built model: y up and front toward +z; turn it to the same z-up, front-to-north frame as the generated ones
       const inner = hero({ night });
       inner.rotation.x = Math.PI / 2;
-      inner.traverse((o: any) => { if (o.isMesh) { o.userData = { slug: p.slug, kind: 'hero' }; o.frustumCulled = false; const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m: THREE.Material) => eyed(m)); } });
+      inner.traverse((o: any) => { if (o.isMesh) { o.userData = { slug: p.slug, kind: 'hero' }; o.frustumCulled = false; const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m: THREE.Material) => eyed(m)); flipWinding(o.geometry); } });
       const group = new THREE.Group(); group.add(inner);
       const m = mapboxgl.MercatorCoordinate.fromLngLat([p.longitude, p.latitude], 0);
       const k = m.meterInMercatorCoordinateUnits() / scale;
       group.position.set((m.x - origin.x) / scale, (m.y - origin.y) / scale, 0);
       group.scale.set(k, -k, k);
-      group.rotation.z = -((p.rotation || 0) * Math.PI) / 180;
+      // unturned, the front looks south; HERO_FACING is the compass bearing the front should look toward
+      group.rotation.z = (((HERO_FACING[p.slug] ?? 180) - 180) * Math.PI) / 180;
       group.updateMatrixWorld(true);
       return group;
     }

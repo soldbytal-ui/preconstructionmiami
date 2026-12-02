@@ -26,13 +26,15 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
           const json = await fetch('/tower-models.json').then((r) => (r.ok ? r.json() : null));
           const profile = json?.projects?.find((p: any) => p.slug === slug);
           if (!profile) { if (!cancelled) setState('none'); return; }
-          const [THREE, { OrbitControls }, { buildTower }] = await Promise.all([
+          const [THREE, { OrbitControls }, { buildTower }, { HERO_MODELS }] = await Promise.all([
             import('three'),
             import('three/examples/jsm/controls/OrbitControls.js'),
             import('@/components/world/arch/towerGeometry'),
+            import('@/components/world/arch/heroModels'),
           ]);
           if (cancelled) return;
-          const built = buildTower(profile, { detail: 2 });
+          const hero = HERO_MODELS[slug] ? HERO_MODELS[slug]() : null;      // a hand-built model, where one exists
+          const built = hero ? null : buildTower(profile, { detail: 2 });
           const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -47,7 +49,8 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
             railing: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: 0.48, depthWrite: false, side: THREE.DoubleSide }),
             landscape: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1 }),
           };
-          for (const [kind, g] of Object.entries(built.groups)) {
+          if (hero) { model.rotation.x = 0; model.add(hero); }
+          for (const [kind, g] of Object.entries(built ? built.groups : {}) as [string, any][]) {
             const geo = new THREE.BufferGeometry();
             geo.setAttribute('position', new THREE.BufferAttribute(g.positions, 3));
             geo.setAttribute('normal', new THREE.BufferAttribute(g.normals, 3));
@@ -57,7 +60,9 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
             model.add(new THREE.Mesh(geo, mats[kind] || mats.stone));
           }
           scene.add(model);
-          const h = built.bounds.max[2], w = Math.max(built.bounds.max[0] - built.bounds.min[0], built.bounds.max[1] - built.bounds.min[1]);
+          const hb = hero ? new THREE.Box3().setFromObject(hero) : null;
+          const h = hb ? hb.max.y : built!.bounds.max[2];
+          const w = hb ? Math.max(hb.max.x - hb.min.x, hb.max.z - hb.min.z) : Math.max(built!.bounds.max[0] - built!.bounds.min[0], built!.bounds.max[1] - built!.bounds.min[1]);
           const ground = new THREE.Mesh(new THREE.CircleGeometry(Math.max(w, h * 0.35) * 0.9, 64), new THREE.MeshStandardMaterial({ color: 0xe3ddd0, roughness: 1 }));
           ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
           scene.add(new THREE.HemisphereLight(0xd8ecff, 0x9c9078, 1.2));
@@ -68,7 +73,8 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
           const size = Math.max(h, w * 1.2);
           // Far enough back that the whole height fits with room above the roof
           const back = size * 1.72;
-          camera.position.set(back, h * 0.7, back);
+          if (hero) camera.position.set(back * 0.45, h * 0.3, back * 1.35);   // hand-built models face +z: start in front, a little below mid-height
+          else camera.position.set(back, h * 0.7, back);
           const controls = new OrbitControls(camera, renderer.domElement);
           controls.target.set(0, h * 0.47, 0);
           controls.enablePan = false; controls.enableDamping = true;
