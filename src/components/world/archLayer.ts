@@ -31,12 +31,50 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     };
     return m;
   };
+  const uLit = { value: 0.05 }, uGlow = { value: 0.25 };
+  /**
+   * Glazing for every generated model, drawn in the shader so it costs no extra geometry: deeper, more saturated
+   * glass that lightens with height, window bays with mullion lines, the odd drawn blind, and lit windows
+   * (a few by day, many at night). Fades out with distance so far towers do not shimmer.
+   */
+  const glazed = <T extends THREE.Material>(m: T): T => {
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uEye = uEye; sh.uniforms.uLit = uLit; sh.uniforms.uGlow = uGlow;
+      sh.vertexShader = 'uniform vec3 uEye;\nvarying vec3 vLp;\nvarying vec3 vLn;\n' + sh.vertexShader
+        .replace('vViewPosition = - mvPosition.xyz;', 'vViewPosition = uEye - (modelMatrix * vec4( transformed, 1.0 )).xyz;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLp = position; vLn = normal;');
+      sh.fragmentShader = 'uniform float uLit;\nuniform float uGlow;\nvarying vec3 vLp;\nvarying vec3 vLn;\n' + sh.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          float pcmLit = 0.0;
+          {
+            vec3 ln = normalize(vLn);
+            float luma = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
+            diffuseColor.rgb = mix(vec3(luma), diffuseColor.rgb, 1.5) * 0.5 * mix(0.84, 1.14, clamp(vLp.z / 220.0, 0.0, 1.0));
+            if (abs(ln.z) < 0.5) {
+              vec2 tg = normalize(vec2(-ln.y, ln.x));
+              float u = dot(vLp.xy, tg) / 1.75, v = vLp.z / 3.4;
+              float fade = clamp(1.0 - fwidth(u) * 1.6, 0.0, 1.0);
+              vec2 cell = floor(vec2(u, v));
+              float h1 = fract(sin(cell.x * 127.1) * 43758.5453), h2 = fract(sin(dot(cell, vec2(269.5, 183.3))) * 43758.5453);
+              diffuseColor.rgb *= mix(1.0, 0.93 + 0.14 * h1, fade);
+              if (h2 > 0.88) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.74, 0.77, 0.8), 0.2 * fade);
+              float fu = fract(u), lw = max(0.035, fwidth(u));
+              float line = smoothstep(0.0, lw, fu) * smoothstep(1.0, 1.0 - lw, fu);
+              diffuseColor.rgb *= mix(1.0, mix(0.5, 1.0, line), fade);
+              if (h2 < uLit) pcmLit = (0.45 + 0.55 * h1) * mix(0.35, 1.0, fade);
+            }
+          }`)
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.74, 0.45) * pcmLit * uGlow;');
+    };
+    return m;
+  };
   const materials: Record<string, THREE.MeshStandardMaterial> = {
-    glass: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.42, roughness: 0.27 })),
+    // ?glazing=0 on the map's address shows the plain glass, for before-and-after comparisons
+    glass: (typeof location !== 'undefined' && /[?&]glazing=0/.test(location.search) ? eyed : glazed)(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.42, roughness: 0.24 })),
     stone: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.03, roughness: 0.78 })),
     metal: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.3 })),
     accent: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.45, roughness: 0.4 })),
-    railing: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: 0.48, depthWrite: false, side: THREE.DoubleSide })),
+    railing: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: (typeof location !== 'undefined' && /[?&]glazing=0/.test(location.search)) ? 0.48 : 0.2, depthWrite: false, side: THREE.DoubleSide })),
     landscape: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1 })),
   };
   const hemi = new THREE.HemisphereLight(0xd8ecff, 0x9c9078, 1.15); hemi.position.set(0, 0, 1);
@@ -56,6 +94,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     fill.position.set(-d.x * 600, -d.y * 600, 500);
     hemi.intensity = night ? 0.3 : 1.15; sunLight.intensity = night ? 0.35 : 2.9; fill.intensity = night ? 0.5 : 0.45;
     sunLight.color.set(night ? 0x92b9e5 : sun.alt < 14 ? 0xffd2a0 : 0xffedd3);
+    uLit.value = night ? 0.3 : 0.05; uGlow.value = night ? 1.1 : 0.22;
     for (const [k, m] of Object.entries(materials)) { m.emissive.set(k === 'glass' && night ? 0x18384b : 0x000000); m.emissiveIntensity = night ? 0.22 : 0; }
   }
   setSun(opts.sun, opts.night);
