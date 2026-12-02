@@ -220,3 +220,16 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Research idea carried over:** read Mapbox GL JS release notes for procedural facades on basemap buildings.
 - **Next:** shape and facing checks on the most-viewed generated towers against published designs (method in
   `docs/hero-model-method.md` on branch `hero-faena`); Faena bridge glass.
+
+## 2 Dec 2026, 5:09 pm round
+
+- **Database:** answering normally (0.5 s).
+- **Faena (branch `hero-faena`, not live):** re-rendered from river level after the last material change. The
+  bridge glass is no longer washed out; it now reads amber with floor lines, under the gold-rimmed oculus. No new
+  code this round. Still open: the overlap with the neighbouring basemap tower (needs a site boundary from Tal).
+- **Research (new lead):** Mapbox GL JS release notes (latest v3.34.1) mention a `building` layer type with
+  "procedural building geometry", separate from `fill-extrusion`. If our version supports it, the grey basemap
+  neighbours could get procedural detail with no modelling work. Next round: check our mapbox-gl version, try a
+  `building` layer on a branch, compare speed and look.
+- **Nothing went live this round.**
+- **Next:** the `building` layer trial; then shape and facing checks on the most-viewed generated towers.
