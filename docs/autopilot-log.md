@@ -181,3 +181,10 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Checked at 1440 and 390: "bentl" finds Bentley Residences plus two finished buildings, "flatiron" finds Brickell Flatiron, "edgew" leads with the Edgewater area, nonsense shows a no-match line; Enter and arrow-key selection open the right card and clear the box; no errors, no sideways scroll.
 - Idea: add the search box to the site header so any page can jump straight to a building or project (the same ranking, results linking to the profile pages).
 - Next: image re-hosting (29 left); the 10:5x am round checks this morning's 13:25 UTC window.
+
+## 2 Dec 2026, 7:55 am round
+- Database answering normally (checked just before the 13:25 UTC window; the 10:5x am round reports on it).
+- Shipped (data): Ziggurat (Coconut Grove) moved from 9 broker-hotlinked images (newconstructioncondomiami.com) to 6 renderings from the official site zigguratcoconutgrove.com (names architect Oppenheim and leasing by Cushman & Wakefield), on our storage with source URLs. Street view of the residential building as main; planted terraces, building above the trees, garden pavilion, courtyard, lounge. A Sotheby's logo was left out. Website set and added to the verified list. Old links backed up at /home/claude/work/backup_images_20261202b.json. Live page checked at 1440 and 390: no broker images, none broken, no errors.
+- Not found: official sites for Sereno Fort Lauderdale (domain fails with a certificate error, not bypassed) and Ombelle (ombelleresidences.com is a parked page; ombelle.com is an unrelated Japanese site). Note: Ombelle is in downtown Fort Lauderdale, not Miami.
+- Idea: for listings with no reachable official site, the architect's own portfolio page often publishes the renderings with credit (Oppenheim for Ziggurat, ODA for Ombelle); a second permitted source where the developer site is gone.
+- 28 listings still have a missing or hotlinked main image.
