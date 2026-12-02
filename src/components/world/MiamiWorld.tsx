@@ -489,18 +489,49 @@ export default function MiamiWorld() {
   }, [selected, selB]);
 
   // Search: an area name jumps there, a project name selects that tower
-  const names = useMemo(() => (data ? Object.values(data.projects).map((p) => p.name).sort() : []), [data]);
-  const search = (text: string) => {
-    setQ(text);
-    const t = text.trim().toLowerCase();
-    if (t.length < 3) return;
-    const ai = AREAS.findIndex((a) => a.name.toLowerCase() === t);
-    if (ai >= 0) { goArea(ai); setQ(''); return; }
-    const p = data && Object.values(data.projects).find((x) => x.name.toLowerCase() === t);
-    if (p && p.latitude && p.longitude) {
-      setView(null); setSelB(null); setSelected(p); setStage('all'); setQ(''); setMore(false);
-      mapRef.current?.getMap().flyTo({ center: [p.longitude, p.latitude], zoom: 16, pitch: 62, duration: 1800 });
+  // Search: partial matches across areas, new projects and finished buildings, best matches first
+  type Hit = { kind: 'area' | 'project' | 'building'; key: string; name: string; note: string; score: number; i?: number; p?: MapProject; f?: GeoJSON.Feature };
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchAt, setSearchAt] = useState(0);
+  const fold = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+  const hits = useMemo<Hit[]>(() => {
+    const t = fold(q);
+    if (t.length < 2) return [];
+    const rank = (name: string) => { const n = fold(name); if (n === t) return 4; if (n.startsWith(t)) return 3; if ((' ' + n).includes(' ' + t)) return 2; return n.includes(t) ? 1 : 0; };
+    const out: Hit[] = [];
+    AREAS.forEach((a, i) => { const r = rank(a.name); if (r) out.push({ kind: 'area', key: 'a' + i, name: a.name, note: 'Area', score: r + 0.3, i }); });
+    if (data) for (const p of Object.values(data.projects)) {
+      const r = rank(p.name); if (!r || !p.latitude || !p.longitude) continue;
+      out.push({ kind: 'project', key: 'p' + p.id, name: p.name, note: [p.status === 'COMPLETED' ? 'Completed project' : 'New project', p.neighborhood?.name].filter(Boolean).join(', '), score: r + 0.2, p });
     }
+    if (existing) for (const f of existing.features) {
+      const pr = f.properties as any; const r = rank(pr?.name || ''); if (!r) continue;
+      out.push({ kind: 'building', key: 'b' + pr.slug, name: pr.name, note: 'Finished building', score: r, f });
+    }
+    return out.sort((x, y) => y.score - x.score || x.name.length - y.name.length).slice(0, 8);
+  }, [q, data, existing]);
+  useEffect(() => { setSearchAt(0); }, [q]);
+  const choose = (h: Hit | undefined) => {
+    if (!h) return;
+    setQ(''); setSearchOpen(false); setMore(false);
+    const map = mapRef.current?.getMap();
+    if (h.kind === 'area' && h.i !== undefined) { goArea(h.i); return; }
+    if (h.kind === 'project' && h.p) {
+      setView(null); setSelB(null); setSelected(h.p); setStage('all');
+      map?.flyTo({ center: [h.p.longitude!, h.p.latitude!], zoom: 16, pitch: 62, duration: 1800 });
+      return;
+    }
+    if (h.kind === 'building' && h.f) {
+      setView(null); setSelected(null); setSelB(h.f.properties as any); if (stage !== 'all' && stage !== 'done') setStage('all');
+      const ht = Number((h.f.properties as any).heightM) || 0;
+      map?.flyTo({ center: (h.f.geometry as any).coordinates, zoom: ht > 150 ? 16 : 16.6, pitch: 62, bearing: -20, duration: 1800 });
+    }
+  };
+  const onSearchKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); setSearchOpen(true); setSearchAt((i) => (i + 1) % hits.length); }
+    else if (e.key === 'ArrowUp' && hits.length) { e.preventDefault(); setSearchAt((i) => (i - 1 + hits.length) % hits.length); }
+    else if (e.key === 'Enter') { e.preventDefault(); choose(hits[searchAt] || hits[0]); }
+    else if (e.key === 'Escape') { setSearchOpen(false); }
   };
 
   const active = selected?.id || hovered;
@@ -816,16 +847,28 @@ export default function MiamiWorld() {
       {/* Controls: search, ground, status. Sun study and the legend open on request. On a phone it is one line. */}
       {!view && (
         <div className="absolute top-3 left-3 z-10 w-[calc(100%-1.5rem)] sm:w-[236px] rounded-2xl bg-white/95 backdrop-blur shadow-lg border border-black/5 p-2.5 sm:p-3.5">
-          <div className="flex items-center gap-2">
+          <div className="relative flex items-center gap-2">
             <input
-              type="search" list="w-search" value={q} onChange={(e) => search(e.target.value)}
-              placeholder="Search a project or area" aria-label="Search a project or area"
+              type="search" value={q} onChange={(e) => { setQ(e.target.value); setSearchOpen(true); }} onKeyDown={onSearchKey}
+              onFocus={() => setSearchOpen(true)} onBlur={() => setTimeout(() => setSearchOpen(false), 150)}
+              placeholder="Search a building or area" aria-label="Search a building or area"
+              role="combobox" aria-autocomplete="list" aria-expanded={searchOpen && hits.length > 0} aria-controls="w-search-list"
+              aria-activedescendant={searchOpen && hits[searchAt] ? `w-hit-${searchAt}` : undefined}
               className="min-w-0 flex-1 rounded-lg border border-black/10 bg-white px-2.5 py-2 text-sm text-[#1c2530] placeholder:text-[#8a96a0]"
             />
-            <datalist id="w-search">
-              {AREAS.map((a) => <option key={a.name} value={a.name} />)}
-              {names.map((n) => <option key={n} value={n} />)}
-            </datalist>
+            {searchOpen && q.trim().length >= 2 && (
+              <ul id="w-search-list" role="listbox" aria-label="Search results" className="absolute left-0 top-full z-20 mt-1 w-full sm:w-[300px] max-h-[60vh] overflow-y-auto rounded-xl border border-black/10 bg-white py-1 shadow-xl">
+                {hits.length === 0 && <li className="px-3 py-2 text-sm text-[#5b6770]">No building or area matches &ldquo;{q.trim()}&rdquo;.</li>}
+                {hits.map((h, i) => (
+                  <li key={h.key} id={`w-hit-${i}`} role="option" aria-selected={i === searchAt}
+                    onMouseDown={(e) => { e.preventDefault(); choose(h); }} onMouseEnter={() => setSearchAt(i)}
+                    className={`cursor-pointer px-3 py-2 ${i === searchAt ? 'bg-[#eef3f6]' : ''}`}>
+                    <div className="text-sm font-medium text-[#1c2530] leading-snug">{h.name}</div>
+                    <div className="text-xs text-[#5b6770]">{h.note}</div>
+                  </li>
+                ))}
+              </ul>
+            )}
             <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} aria-label="Map options" className="sm:hidden shrink-0 rounded-lg border border-black/10 px-3 py-2 text-xs font-medium text-[#1c2530]">{more ? 'Close' : 'Options'}</button>
           </div>
           <div className={`${more ? 'block' : 'hidden'} sm:block`}>

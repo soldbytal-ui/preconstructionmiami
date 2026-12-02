@@ -173,3 +173,11 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Not found: an official site for Melia Residences Miami (search results were all brokers; guessed domains do not resolve).
 - Idea: official sites often carry schema.org structured data naming the developer (La Baia North and The Berkeley both do). Reading it would make the official-site check stronger than matching the page title, and could also confirm each listing's developer field.
 - 29 listings still have a missing or hotlinked main image.
+
+## 2 Dec 2026, 4:53 am round
+- Database answering normally.
+- Checked first: the 8 listings with no photo already lead with the 3D skyline tile on their pages (ListingHero), and all 8 have tower models, so nothing to fix there.
+- Shipped (map usability): the 3D map's search box. Before, it used the browser's basic suggestion list and only acted on an exact full project or area name; finished buildings (the grey towers) could not be found at all. Now a ranked dropdown of up to 8 results across areas, new projects and finished buildings, each labelled (Area / New project, neighbourhood / Finished building). Partial and accent-insensitive matches, whole name first, then name start, then word start, then anywhere. Arrow keys, Enter (takes the first result when none is highlighted), Escape; click or tap. Choosing a building opens its card and flies to it, the same as its deep link. Placeholder now reads "Search a building or area".
+- Checked at 1440 and 390: "bentl" finds Bentley Residences plus two finished buildings, "flatiron" finds Brickell Flatiron, "edgew" leads with the Edgewater area, nonsense shows a no-match line; Enter and arrow-key selection open the right card and clear the box; no errors, no sideways scroll.
+- Idea: add the search box to the site header so any page can jump straight to a building or project (the same ranking, results linking to the profile pages).
+- Next: image re-hosting (29 left); the 10:5x am round checks this morning's 13:25 UTC window.
