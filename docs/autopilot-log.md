@@ -249,3 +249,21 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Nothing went live this round.**
 - **Next:** mapbox-gl upgrade trial on a branch with before/after load times; then shape and facing checks on the
   most-viewed generated towers.
+
+## 2 Dec 2026, 11:13 pm round
+
+- **Database:** answering normally (0.6 s).
+- **Trial, held on branch `mapbox-upgrade`: mapbox-gl 3.20.0 to 3.36.0.** Three runs each on the 3D map in the
+  test browser (software rendering, so treat as rough):
+  - map loaded, median: desktop 7.3 s to 6.2 s; phone width 3.4 s to 2.8 s (about 15% faster);
+  - towers shown, median: desktop 21.7 s to 19.5 s; phone 8.4 s to 8.1 s;
+  - frame rate while turning: unchanged; memory in use: higher on the new version in these runs (phone 97 MB to
+    as much as 177 MB), which needs a proper look;
+  - no page errors on either version.
+  **Not shipped:** the new version changes the map's types, leaving 79 type errors across the map files (the
+  speed runs were built with type checks off, on the branch only). Worth doing as its own round: fix the types,
+  re-measure memory, then ship.
+- **Research:** covered by the trial above.
+- **Nothing went live this round.**
+- **Next:** shape and facing checks on the most-viewed generated towers; mapbox upgrade type fixes as a later
+  speed round.
