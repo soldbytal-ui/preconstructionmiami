@@ -360,3 +360,21 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   massing, and for how they present a pipeline in 3D.
 - **Next:** shape and facing checks by project against published designs, starting with the most prominent
   towers; Edition's podium.
+
+## 3 Dec 2026, 11:20 am round
+
+- **Database:** answering normally.
+- **Shape checks, first batch: the 12 tallest generated towers against each project's own main image.**
+  New pairing tool (`/home/claude/work/i2t/cmp/`, sheets `sheet0.jpg`, `sheet1.jpg`).
+  - Agree in overall form: 888 Brickell (slender dark shaft), Waldorf Astoria (stacked offset cubes), Delano
+    (twin-peaked sail), Okan (tulip top), Mercedes-Benz Places (shifted blocks), Bentley (cylinder with diagrid).
+  - **Corrected, live:** The Residences at 1428 Brickell was drawn as a waving, balconied tower; its main image
+    and its own design note ("one straight rounded-rectangle shaft") show a straight glass shaft with vertical
+    lines. Now straight, flush glass, vertical fins. Midtown Park Residences had the same stray wave setting
+    against a note saying "one broad bar"; now straight. Both were the only profiles with wave 0.105, which
+    looks like a leftover default.
+  - Could not check from the main image (it shows a lobby, pool, interior or skyline, not the building): ORA,
+    Cipriani, 619 Brickell by Nobu, Mandarin Oriental, Baccarat. These need a full-building rendering from the
+    official site.
+- **Research:** carried over (Miami DDA 3D pipeline map, not opened yet).
+- **Next:** next 12 by height; for the five uncheckable ones, find an official full-building image first.
