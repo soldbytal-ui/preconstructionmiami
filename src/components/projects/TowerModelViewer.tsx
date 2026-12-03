@@ -47,6 +47,8 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
             metal: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.3 }),
             accent: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.45, roughness: 0.4 }),
             railing: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: 0.48, depthWrite: false, side: THREE.DoubleSide }),
+            lit: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.3, emissive: 0xffb469, emissiveIntensity: 0.22 }),
+            pool: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.1, roughness: 0.1, emissive: 0x1d8fb5, emissiveIntensity: 0.22 }),
             landscape: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1 }),
           };
           if (hero) { model.rotation.x = 0; model.add(hero); }

@@ -330,3 +330,16 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   lowest filed volume. Finished buildings' filed models (`b:` entries) are unchanged.
 - **Research:** none this round beyond the test tooling; skipped to finish the item.
 - **Next:** podium, roof and lit-level treatment in the shared builder; then shape and facing checks by project.
+
+## 3 Dec 2026, 5:16 am round
+
+- **Database:** answering normally (0.7 s).
+- **Live: new bases for every generated tower** (`podium()` in `towerGeometry.js`). Was: an identical glass grid
+  box on every tower. Now: a tall warm-lit lobby with columns under a canopy, screened parking levels above, a
+  lit amenity level under the deck where the podium is tall enough, a paved deck, and a pool with palms on the
+  side of the tower that has room. New material groups `lit` (glows, stronger at night) and `pool`, added to the
+  map layer and the project-page viewer. Checked in the standalone renderer and on the map over Brickell and
+  Downtown; no page errors at 1440 or 390, load time not worse.
+- **Research:** skipped again to finish the item; owed next round.
+- **Next:** roofs and crowns (blank boxes on most towers), then a lit level or two in the tower body; then shape
+  and facing checks by project.

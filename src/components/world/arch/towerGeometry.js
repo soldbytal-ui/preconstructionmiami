@@ -269,18 +269,43 @@ function garden(b,x,y,z,w,d,seed){
   for(let k=0;k<8;k++){const xx=x+(rand(seed+k*93)-.5)*w*.85,yy=y+(rand(seed+k*97)-.5)*d*.85,rr=.7+rand(seed+k*111)*.7;b.box('stone',xx,yy,z,rr*2.2,rr*2.2,.6,hex('#b7b7a5'));const pts=outline('ellipse',rr*2,rr*2,.1,0);b.loft('landscape',pts.map(p=>[p[0]+xx,p[1]+yy,z+.6]),pts.map(p=>[p[0]*.45+xx,p[1]*.45+yy,z+2.2]),hex('#456c52'))}
 }
 
+// The base of a tower: a tall lit lobby at the street, screened parking levels above it, a lit amenity level under
+// the deck where there is room, and a pool deck with planting on top. Drawn from the same plan as before.
 function podium(b,p,detail){
   if(!(p.podiumFloors>0))return;const z=Math.min(p.height*.24,p.podiumFloors*p.height/Math.max(2,p.floors||Math.round(p.height/3.5))),w=p.podiumWidthM||p.widthM*(p.podiumWidthFactor||1.35),d=p.podiumDepthM||p.depthM*(p.podiumDepthFactor||1.3);
-  const ring0=ring({...p,shape:p.podiumShape||(p.shape==='ushape'?'ushape':'rounded')},0,w,d,{detail}).map(v=>[v[0]+(p.podiumX||0),v[1]+(p.podiumY||0),v[2]||0]),slab=hex(p.slab),glass=hex(p.glass),accent=hex(p.accent);
-  b.loft('stone',ring0,ring0.map(v=>[v[0],v[1],z]),tint(slab,.85));b.proxyPart(ring0,0,z,p.slab);
-  const floorH=z/p.podiumFloors;
-  for(let i=0;i<p.podiumFloors;i++){
-    const low=ring0.map(v=>[v[0]*1.001,v[1]*1.001,i*floorH+.45]),top=ring0.map(v=>[v[0]*1.001,v[1]*1.001,(i+1)*floorH-.35]);b.loft('glass',low,top,tint(glass,i===0?.65:.8),false);
-    b.loft('stone',ring0.map(v=>[v[0]*1.01,v[1]*1.01,(i+1)*floorH-.3]),ring0.map(v=>[v[0]*1.01,v[1]*1.01,(i+1)*floorH]),slab);
-    if(detail>1)for(let k=0;k<ring0.length;k+=2)b.beam('stone',[ring0[k][0]*1.006,ring0[k][1]*1.006,i*floorH],[ring0[k][0]*1.006,ring0[k][1]*1.006,(i+1)*floorH],.35,slab);
+  const cx=p.podiumX||0,cy=p.podiumY||0;
+  const ring0=ring({...p,shape:p.podiumShape||(p.shape==='ushape'?'ushape':'rounded')},0,w,d,{detail}).map(v=>[v[0]+cx,v[1]+cy,v[2]||0]),slab=hex(p.slab),glass=hex(p.glass);
+  const grow=(f,zz)=>ring0.map(v=>[cx+(v[0]-cx)*f,cy+(v[1]-cy)*f,zz]);       // the plan, scaled about its own centre, at a height
+  b.loft('stone',ring0,grow(1,z),tint(slab,.85));b.proxyPart(ring0,0,z,p.slab);
+  const n=p.podiumFloors,floorH=z/n,warm=hex('#c79a68'),screen=tint(slab,.8);
+  const lobby=Math.min(n,Math.max(1,Math.round(6.4/floorH))),amenity=n-lobby>=3?n-1:-1;
+  // lobby: one tall band of warm glass under a projecting canopy
+  b.loft('lit',grow(1.002,.4),grow(1.002,lobby*floorH-.4),warm,false);
+  b.loft('stone',grow(1.03,lobby*floorH-.4),grow(1.03,lobby*floorH),slab);
+  if(detail>1)for(let k=0;k<ring0.length;k+=2){const q=grow(1.006,0)[k];b.beam('stone',q,[q[0],q[1],lobby*floorH-.4],.34,tint(slab,.7))}
+  for(let i=lobby;i<n;i++){
+    const z0=i*floorH,z1=(i+1)*floorH;
+    if(i===amenity)b.loft('lit',grow(1.002,z0+.45),grow(1.002,z1-.35),tint(warm,.9),false);
+    else{                                                                   // parking: a solid screen with a shadow line, no glass
+      b.loft('stone',grow(1.004,z0+.25),grow(1.004,z1-.55),screen,false);
+      b.loft('stone',grow(.992,z1-.55),grow(.992,z1-.3),tint(slab,.5),false);
+    }
+    b.loft('stone',grow(1.012,z1-.3),grow(1.012,z1),slab);
+    if(detail>1&&i!==amenity)for(let k=0;k<ring0.length;k+=2){const q=grow(1.009,z0)[k];b.beam('stone',q,[q[0],q[1],z1],.3,tint(slab,.92))}
   }
-  b.loft('stone',ring0.map(v=>[v[0]*1.015,v[1]*1.015,z]),ring0.map(v=>[v[0]*1.015,v[1]*1.015,z+.3]),slab);
-  if(p.terraceGarden&&detail>1)garden(b,w*.28,d*.27,z+.3,w*.23,d*.22,hash(p.slug));
+  b.loft('stone',grow(1.018,z),grow(1.018,z+.3),slab);
+  // deck: paving, then a pool and planting on whichever side of the tower has most room
+  b.cap('landscape',grow(.985,z+.32),hex('#d9cdb6'));
+  const tw=p.widthM/2,td=p.depthM/2;
+  const room=[{m:(cx+w/2)-tw,ax:'x',sg:1},{m:-tw-(cx-w/2),ax:'x',sg:-1},{m:(cy+d/2)-td,ax:'y',sg:1},{m:-td-(cy-d/2),ax:'y',sg:-1}].sort((a,c)=>c.m-a.m)[0];
+  if(room.m>=9){
+    const across=Math.min(room.m*.42,9),along=Math.min((room.ax==='x'?d:w)*.5,28),off=(room.ax==='x'?tw:td)+room.m*.5;
+    const px=room.ax==='x'?room.sg*off:cx,py=room.ax==='y'?room.sg*off:cy,pw=room.ax==='x'?across:along,pd=room.ax==='x'?along:across;
+    b.box('pool',px,py,z+.3,pw,pd,.22,hex('#43b4d6'));
+    if(detail>1){const seed=hash(p.slug);for(let k=0;k<6;k++){const t=(k+.5)/6-.5,e=(k%2?1:-1)*(across*.5+1.6);const xx=room.ax==='x'?px+e:px+t*along,yy=room.ax==='x'?py+t*along:py+e,hh=3.2+rand(seed+k*31)*1.6;
+      b.beam('stone',[xx,yy,z+.3],[xx,yy,z+.3+hh],.28,hex('#8a7558'));const pts=outline('ellipse',3.6,3.6,.1,0);b.loft('landscape',pts.map(q=>[q[0]+xx,q[1]+yy,z+.3+hh+.7]),pts.map(q=>[q[0]*.15+xx,q[1]*.15+yy,z+.3+hh-.2]),hex('#4c7d4f'))}}
+  }
+  if(p.terraceGarden&&detail>1)garden(b,cx+w*.28,cy+d*.27,z+.3,w*.23,d*.22,hash(p.slug));
 }
 
 function cubes(b,p,detail){

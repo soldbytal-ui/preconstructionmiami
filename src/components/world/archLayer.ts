@@ -41,6 +41,9 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     metal: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.3 })),
     accent: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.45, roughness: 0.4 })),
     railing: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: plain ? 0.48 : 0.24, depthWrite: false, side: THREE.DoubleSide })),
+    // warm glass with the lights on: lobbies and amenity levels
+    lit: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.3, emissive: 0xffb469, emissiveIntensity: 0.22 })),
+    pool: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.1, roughness: 0.1, emissive: 0x1d8fb5, emissiveIntensity: 0.22 })),
     landscape: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1 })),
   };
   const hemi = new THREE.HemisphereLight(0xd8ecff, 0x9c9078, 1.15); hemi.position.set(0, 0, 1);
@@ -60,7 +63,11 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     fill.position.set(-d.x * 600, -d.y * 600, 500);
     hemi.intensity = night ? 0.3 : 1.15; sunLight.intensity = night ? 0.35 : 2.9; fill.intensity = night ? 0.5 : 0.45;
     sunLight.color.set(night ? 0x92b9e5 : sun.alt < 14 ? 0xffd2a0 : 0xffedd3);
-    for (const [k, m] of Object.entries(materials)) { m.emissive.set(k === 'glass' && night ? 0x18384b : 0x000000); m.emissiveIntensity = night ? 0.22 : 0; }
+    for (const [k, m] of Object.entries(materials)) {
+      if (k === 'lit') { m.emissive.set(0xffb469); m.emissiveIntensity = night ? 1.1 : 0.22; }         // lobbies and amenity levels glow, more at night
+      else if (k === 'pool') { m.emissive.set(0x1d8fb5); m.emissiveIntensity = night ? 0.7 : 0.22; }
+      else { m.emissive.set(k === 'glass' && night ? 0x18384b : 0x000000); m.emissiveIntensity = night ? 0.22 : 0; }
+    }
   }
   setSun(opts.sun, opts.night);
 
