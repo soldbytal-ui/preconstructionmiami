@@ -291,3 +291,24 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   about 12 degrees a second and stops on any click, drag or scroll on the map, on "Stop circling", or when the
   selection changes. Replaces the two turn buttons added an hour earlier, which the project card could cover.
 - Checked at 1440 and 390 wide: building stays fixed on screen through turns and circling, no page errors.
+
+## 3 Dec 2026, 2:40 am (Tal: "now work on all the other 3d models to make them better")
+
+- **Live: every generated tower was being drawn inside out on the map, now fixed.** Found by rendering the
+  generated models on their own (crisp blue glass, white floor bands) and comparing with the map (khaki,
+  see-through ghosts). Same cause as the hand-built Faena trial: the map's mirrored camera reverses which side of
+  each triangle is the front, so we were looking through the near walls at the insides of the far ones. All
+  generated geometry now has its winding reversed on load (`flipWinding` in `archLayer.ts`). This affects all
+  ~154 generated towers and has been wrong since they went in on 29 Nov. Glass tint eased now the glass is
+  actually visible. Before/after in three neighbourhoods: towers read as solid, banded, individually shaped
+  buildings. No page errors at 1440 or 390.
+- **Found, not yet changed:** 21 flagship projects (Cipriani, Waldorf Astoria, Villa Miami, Edition, Nobu,
+  E11EVEN, Legacy and others) have filed-drawing models, so they are excluded from the generated models and
+  show as plain blocks unless they are the nearest or selected tower, and then as a plain glass box with the
+  right dimensions but none of the design. Villa Miami, for instance, loses its bronze frame. Proposal for next
+  round: keep the filed dimensions and position but draw them with the generated treatment (a hybrid), which
+  keeps Tal's "filed drawings win" rule for shape.
+- **Test tools:** `/home/claude/work/i2t/site/gallery.html` renders any generated tower alone under the map's
+  lighting; `sheet.js` + `mk.py` make contact sheets.
+- **Next:** the hybrid for the 21; then podium, roof and lit-level treatment in the builder (visible in the
+  contact sheets as the weakest parts), then shape and facing checks by project.

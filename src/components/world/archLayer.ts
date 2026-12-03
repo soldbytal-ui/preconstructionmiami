@@ -36,7 +36,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
   const materials: Record<string, THREE.MeshStandardMaterial> = {
     // The profiles' glass colours are pale, which reads as washed out against the light map; the material colour
     // multiplies them into a deeper, slightly bluer glass. ?contrast=0 on the map's address shows the plain colours.
-    glass: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, color: plain ? 0xffffff : new THREE.Color(0.52, 0.6, 0.74), metalness: 0.42, roughness: 0.22 })),
+    glass: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, color: plain ? 0xffffff : new THREE.Color(0.68, 0.74, 0.85), metalness: 0.42, roughness: 0.22 })),
     stone: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.03, roughness: 0.78 })),
     metal: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.3 })),
     accent: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.45, roughness: 0.4 })),
@@ -135,6 +135,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
       geo.setAttribute('position', new THREE.BufferAttribute(g.positions, 3));
       geo.setAttribute('normal', new THREE.BufferAttribute(g.normals, 3));
       geo.setAttribute('color', new THREE.BufferAttribute(g.colors, 3));
+      flipWinding(geo);                                          // the map's mirrored camera would otherwise show every model inside out
       geo.computeBoundingSphere();
       const mesh = new THREE.Mesh(geo, materials[kind] || materials.stone);
       mesh.userData = { slug: p.slug, kind }; mesh.frustumCulled = false;
