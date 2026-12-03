@@ -200,10 +200,7 @@ function architecturalDetails(b,p,t,c,detail){
   }
  }
  if(p.slug==='hub-miami'){const x=w*.515;beam(x,-d*.47,podiumH,x,d*.47,h*.55,1.5);beam(x,d*.47,h*.55,x,-d*.47,h*.92,1.5)}
- if(p.slug==='lofty-brickell'){
-  const cy=-d*.51,cz=h*.82,rx=w*.34,rz=h*.045,center=xyz(0,cy,cz),n=40;
-  for(let i=0;i<n;i++){const a=TAU*i/n,c=TAU*(i+1)/n,v=xyz(rx*Math.cos(a),cy,cz+rz*Math.sin(a)),u=xyz(rx*Math.cos(c),cy,cz+rz*Math.sin(c));b.tri('glass',center,u,v,hex('#263f47'));b.beam('stone',v,u,.65,slab)}
- }
+ // (Lofty Brickell's facade oval removed 3 Dec 2026: neither its design note nor the published descriptions mention one; its rooftop halo is the open crown)
  if(p.slug==='villa-miami'){
   for(const side of [-1,1]){beam(-w*.48,side*d*.48,podiumH,-w*.3,side*d*.3,h*.18,1,accent,'accent');beam(w*.48,side*d*.48,podiumH,w*.3,side*d*.3,h*.18,1,accent,'accent')}
   const rr=ring(p,h-.7,w*1.04,d*1.04,{...origin,rotation:rot,detail});for(let i=0;i<rr.length;i++)b.beam('accent',rr[i],rr[(i+1)%rr.length],1.8,accent);

@@ -396,3 +396,20 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   1440 or 390; load time not worse.
 - **Research:** still owed (Miami DDA 3D pipeline map).
 - **Next:** towers 25 to 36; official full-building images for the ten uncheckable ones so far.
+
+## 3 Dec 2026, 5:23 pm round
+
+- **Database:** answering normally.
+- **Shape checks, third batch: towers 25 to 36 by height** (`cmp/sheet-24-0.jpg`, `sheet-24-1.jpg`).
+  - Agree in overall form: Jean-Georges Tropic (two bands under an arching frame), St. Regis Brickell (stepped
+    cream top), Una (curved shaft), Viceroy Fort Lauderdale (two towers with roof frames on a shared podium),
+    The Standard Brickell, Natiivo Fort Lauderdale.
+  - **Corrected, live:** Lofty Brickell carried a large oval on its facade at about four-fifths height, showing
+    on the map as a floating ring. Its own design note mentions only a rooftop halo (drawn, as the open crown),
+    and Florida YIMBY's description of the released renderings mentions no facade oval
+    (https://floridayimby.com/2022/03/new-renderings-released-for-lofty-brickell-at-99-southwest-7th-street-in-brickell-miami.html).
+    Removed.
+  - Could not check from the main image: Andare, Five Park, Viceroy Brickell, 501 First, 38 West Eleventh.
+- **New check:** `/home/claude/work/i2t/buildall.mjs` builds every profile at both detail levels (350 of 350 pass).
+- **Research:** still owed (Miami DDA 3D pipeline map).
+- **Next:** towers 37 to 48 (`python3 cmp/run.py 36 12`).
