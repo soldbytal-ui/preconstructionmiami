@@ -282,3 +282,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Live: turn-left and turn-right buttons on the 3D map**, above the zoom buttons. Each click turns the view 45
   degrees; quick clicks add up. Works at 1440 and 390 wide, no page errors. (Read his request as wanting an easy
   way to turn the view; confirm with him if he meant something else, such as a model facing the wrong way.)
+
+## 3 Dec 2026, 1:45 am (Tal: "be able to rotate around the building itself on the map")
+
+- **Live: circle a building on the 3D map.** A small control (bottom centre on a computer, under the search bar
+  on a phone) with turn-left, turn-right and, when a project or finished building is selected, "Circle the
+  building". Turns and circling pivot on the selected building, which stays put on screen; circling runs at
+  about 12 degrees a second and stops on any click, drag or scroll on the map, on "Stop circling", or when the
+  selection changes. Replaces the two turn buttons added an hour earlier, which the project card could cover.
+- Checked at 1440 and 390 wide: building stays fixed on screen through turns and circling, no page errors.

@@ -311,6 +311,38 @@ export default function MiamiWorld() {
     return () => { cancelled = true; map.off('idle', find); };
   }, [selB, existing]);
 
+  // The point the view turns around: the selected project or finished building, if there is one
+  const pivot = useMemo<[number, number] | null>(() => {
+    if (view) return null;
+    if (selected?.longitude && selected?.latitude) return [selected.longitude, selected.latitude];
+    const f = selB && existing?.features.find((x) => (x.properties as any).slug === selB.slug);
+    return f ? ((f.geometry as any).coordinates as [number, number]) : null;
+  }, [selected, selB, existing, view]);
+  const [orbiting, setOrbiting] = useState(false);
+  useEffect(() => { setOrbiting(false); }, [pivot]);
+  // Circling: turn a little every frame and slide the map so the building stays where it is on screen.
+  // Any touch, drag or scroll on the map stops it.
+  useEffect(() => {
+    const map = mapRef.current?.getMap();
+    if (!orbiting || !pivot || !map) return;
+    map.stop();
+    const hold = map.project(pivot);
+    let raf = 0, last = performance.now();
+    const step = (t: number) => {
+      const dt = Math.min(64, t - last); last = t;
+      map.setBearing(map.getBearing() + dt * 0.012);              // about 12 degrees a second, a full circle in 30 s
+      const now = map.project(pivot);
+      map.panBy([now.x - hold.x, now.y - hold.y], { duration: 0 });
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    const stop = () => setOrbiting(false);
+    const el = map.getCanvasContainer();
+    const evs = ['mousedown', 'touchstart', 'wheel'] as const;
+    evs.forEach((e) => el.addEventListener(e, stop, { passive: true }));
+    return () => { cancelAnimationFrame(raf); evs.forEach((e) => el.removeEventListener(e, stop)); };
+  }, [orbiting, pivot]);
+
   const pick = useCallback((e: MapMouseEvent) => {
     let id = (e.features?.[0]?.properties as any)?.id;
     // The detailed tower is drawn by its own layer, so it is hit-tested against its real shape
@@ -764,14 +796,34 @@ export default function MiamiWorld() {
       >
         {!view && <NavigationControl position="bottom-right" visualizePitch />}
         {!view && (
-          <div className="mapboxgl-ctrl mapboxgl-ctrl-group" style={{ position: 'absolute', right: 10, bottom: 204, zIndex: 2, pointerEvents: 'auto' }}>
-            {([['Turn the map left', -45, 'M14 6a7 7 0 1 1-6.3 4M7 5.5v5h5'], ['Turn the map right', 45, 'M10 6a7 7 0 1 0 6.3 4M17 5.5v5h-5']] as const).map(([label, by, d]) => (
-              <button key={label} type="button" aria-label={label} title={label}
-                onClick={() => { const m = mapRef.current?.getMap(); if (!m) return; const now = Date.now(); /* quick clicks add up instead of restarting from mid-turn */ const from = now - turnRef.current.at < 700 ? turnRef.current.to : m.getBearing(); turnRef.current = { to: from + by, at: now }; m.easeTo({ bearing: from + by, duration: 600 }); }}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f2937" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
-              </button>
-            ))}
+          // Turning controls sit clear of the project card: bottom centre on a computer, under the search bar on a phone
+          <div className="absolute left-1/2 -translate-x-1/2 top-[84px] sm:top-auto sm:bottom-5 z-10 flex items-center gap-0.5 rounded-full bg-white/95 shadow-lg border border-black/10 p-1 text-[#1c2530]" style={{ pointerEvents: 'auto' }}>
+            {(['left', 'right'] as const).map((dir) => {
+              const label = pivot ? `Turn ${dir} around the building` : `Turn the map ${dir}`;
+              const btn = (
+                <button key={dir} type="button" aria-label={label} title={label} data-turn={dir}
+                  onClick={() => {
+                    const m = mapRef.current?.getMap(); if (!m) return;
+                    setOrbiting(false);
+                    const by = dir === 'left' ? -45 : 45, now = Date.now();   // quick clicks add up instead of restarting from mid-turn
+                    const from = now - turnRef.current.at < 700 ? turnRef.current.to : m.getBearing();
+                    turnRef.current = { to: from + by, at: now };
+                    // with a building selected the view swings round it; otherwise it turns about the middle of the map
+                    m.easeTo({ bearing: from + by, duration: 700, ...(pivot ? { around: pivot } : {}) } as any);
+                  }}
+                  className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1c2530]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={dir === 'left' ? 'M14 6a7 7 0 1 1-6.3 4M7 5.5v5h5' : 'M10 6a7 7 0 1 0 6.3 4M17 5.5v5h-5'} /></svg>
+                </button>
+              );
+              if (dir === 'right' && pivot) return [
+                <button key="circle" type="button" aria-pressed={orbiting} onClick={() => setOrbiting((v) => !v)}
+                  className={`h-10 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1c2530] ${orbiting ? 'bg-[#1c2530] text-white' : 'hover:bg-black/5'}`}>
+                  {orbiting ? 'Stop circling' : 'Circle the building'}
+                </button>,
+                btn,
+              ];
+              return btn;
+            })}
           </div>
         )}
 
