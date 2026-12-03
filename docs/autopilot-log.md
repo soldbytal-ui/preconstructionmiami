@@ -233,3 +233,19 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   `building` layer on a branch, compare speed and look.
 - **Nothing went live this round.**
 - **Next:** the `building` layer trial; then shape and facing checks on the most-viewed generated towers.
+
+## 2 Dec 2026, 8:11 pm round
+
+- **Database:** answering normally (0.6 s).
+- **Trial, not kept: Mapbox `building` layer for the grey base-map buildings.** Our installed mapbox-gl (3.20.0)
+  already has the layer, with facade and window settings, though every one is marked private in the style spec.
+  Swapped it in behind a switch on a throwaway branch: it draws without errors, but with our building tiles no
+  facades or windows appear and the buildings look the same as the plain extrusions. Private settings and no
+  visible gain, so the trial was discarded; nothing merged.
+- **Lesson:** detail on the grey neighbours would have to come from us (for example the same contrast and banding
+  approach as our own towers), not from a Mapbox switch.
+- **Research:** npm shows mapbox-gl 3.36.0 against our 3.20.0; the release notes mention lower memory use and
+  faster load for 3D layers (v3.33). An upgrade trial with load-time numbers is a candidate for a speed round.
+- **Nothing went live this round.**
+- **Next:** mapbox-gl upgrade trial on a branch with before/after load times; then shape and facing checks on the
+  most-viewed generated towers.
