@@ -343,3 +343,20 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Research:** skipped again to finish the item; owed next round.
 - **Next:** roofs and crowns (blank boxes on most towers), then a lit level or two in the tower body; then shape
   and facing checks by project.
+
+## 3 Dec 2026, 8:18 am round
+
+- **Database:** answering normally (0.5 s).
+- **Live: new tops for generated towers.** Where the top was a blank box (flat, garden, sloped and the last step
+  of stepped roofs; lanterns and special crowns untouched), it is now a warm-lit penthouse band with columns
+  under a thin projecting roof plate, a glass screen round the terrace below, and on the roof a plant enclosure
+  and, where there is room, a small pool on a paved deck. Checked in the standalone renderer and on the map over
+  Brickell and Edgewater; no page errors at 1440 or 390, load time not worse.
+- **Noticed:** Edition's filed podium (about 77 by 37 m) is not picked up by the fit and it stands without a base;
+  worth a look when revisiting `fitFiled.ts`.
+- **Research:** the Miami Downtown Development Authority publishes "Discover Downtown Miami in 3D", an
+  interactive development-pipeline map (https://www.miamidda.com/Urban-Planning/Planning/Discover-Downtown-Miami-in-3D-Interactive-3D-Development-Pipeline-Map).
+  Not opened yet. Worth checking as a public cross-reference for which downtown projects exist, their status and
+  massing, and for how they present a pipeline in 3D.
+- **Next:** shape and facing checks by project against published designs, starting with the most prominent
+  towers; Edition's podium.

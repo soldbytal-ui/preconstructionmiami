@@ -119,7 +119,25 @@ function regularTower(b,p,tower,detail){
       const r0=ring(p,roofZ,q.w*.7,q.d*.7,{...origin,rotation:rot,detail}),r1=ring(p,roofZ+crownH*.58,q.w*.45,q.d*.45,{...origin,rotation:rot,detail});b.loft('glass',r0,r1,glass);b.beam('metal',[origin.x,origin.y,roofZ+crownH*.5],[origin.x,origin.y,h],.5,frame);
     }else{
       const steps=p.roof==='stepped'?3:1;
-      for(let k=0;k<steps;k++){const a=1-(k+1)*.15,low=roofZ+crownH*k/steps,high=roofZ+crownH*(k+1)/steps;const r=ring(p,low,q.w*a,q.d*a,{x:origin.x+q.x,y:origin.y+q.y,rotation:rot+q.rotation,detail});b.loft(p.roof==='lantern'?'glass':'stone',r,r.map(v=>[v[0],v[1],high]),p.roof==='lantern'?tint(glass,1.25):slab);if(p.roof==='lantern'&&detail>1)for(let k=0;k<r.length;k+=2)b.beam('accent',r[k],[r[k][0],r[k][1],high],.15,accent)}
+      for(let k=0;k<steps;k++){const a=1-(k+1)*.15,low=roofZ+crownH*k/steps,high=roofZ+crownH*(k+1)/steps;const r=ring(p,low,q.w*a,q.d*a,{x:origin.x+q.x,y:origin.y+q.y,rotation:rot+q.rotation,detail});
+        const plain=p.roof!=='lantern'&&(steps===1||k===steps-1)&&high-low>2.2;
+        if(plain){
+          // The top of the tower: a lit penthouse band under a thin projecting roof, a glass screen round the terrace
+          // below it, and plant and a pool on the roof itself, instead of a blank box.
+          const cxr=origin.x+q.x,cyr=origin.y+q.y,sc=(f,zz)=>r.map(v=>[cxr+(v[0]-cxr)*f,cyr+(v[1]-cyr)*f,zz]);
+          b.loft('stone',sc(.97,low),sc(.97,high-.5),tint(slab,.8));
+          b.loft('lit',sc(1,low+.35),sc(1,high-.5),hex('#c79a68'),false);
+          b.loft('stone',sc(1.05,high-.5),sc(1.05,high),slab);
+          if(detail>1){
+            for(let m=0;m<r.length;m+=2){const v=sc(1.004,low)[m];b.beam('stone',v,[v[0],v[1],high-.5],.3,tint(slab,.72))}
+            if(k===0&&steps===1)b.loft('railing',topRing.map(v=>[v[0],v[1],roofZ+.35]),topRing.map(v=>[v[0],v[1],roofZ+1.55]),tint(glass,1.18),false);
+            const rw=q.w*a,rd=q.d*a,cs=Math.cos(rot+q.rotation),sn=Math.sin(rot+q.rotation),at=(x,y)=>[cxr+x*cs-y*sn,cyr+x*sn+y*cs],long=rw>=rd;
+            const [mx,my]=at(long?-rw*.2:0,long?0:-rd*.2);if(p.slug!=='villa-miami')b.box('stone',mx,my,high,long?rw*.26:rw*.42,long?rd*.42:rd*.26,1.9,tint(slab,.8),rot+q.rotation);
+            if(Math.min(rw,rd)>12&&p.slug!=='villa-miami'){const [px,py]=at(long?rw*.22:0,long?0:rd*.22);b.box('landscape',px,py,high+.02,long?rw*.3:rw*.5,long?rd*.5:rd*.3,.12,hex('#d9cdb6'),rot+q.rotation);b.box('pool',px,py,high+.14,long?rw*.16:rw*.3,long?rd*.3:rd*.16,.14,hex('#58b6d2'),rot+q.rotation)}
+          }
+          continue;
+        }
+        b.loft(p.roof==='lantern'?'glass':'stone',r,r.map(v=>[v[0],v[1],high]),p.roof==='lantern'?tint(glass,1.25):slab);if(p.roof==='lantern'&&detail>1)for(let k=0;k<r.length;k+=2)b.beam('accent',r[k],[r[k][0],r[k][1],high],.15,accent)}
     }
   }
   if((p.roof==='garden'||p.openCrown)&&detail>1)garden(b,origin.x,origin.y-(p.shape==='ushape'?q.d*.3:0),roofZ+.4,q.w*.68,q.d*(p.shape==='ushape'?.2:.65),seed);
