@@ -20,7 +20,7 @@
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "jsonwebtoken": "^9.0.3",
-    "mapbox-gl": "^3.20.0",
+    "mapbox-gl": "^3.36.0",
     "next": "^14.2.35",
     "postcss": "^8.5.33",
     "react": "^18.3.1",
@@ -37,6 +37,7 @@
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.82.0",
+    "@types/geojson": "^7946.0.16",
     "@types/jsonwebtoken": "^9.0.10",
     "cheerio": "^1.2.0",
     "tsx": "^4.21.0"
