@@ -289,3 +289,5 @@ function skyEnvironment(): THREE.DataTexture {
   tex.mapping = THREE.EquirectangularReflectionMapping; tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true;
   return tex;
 }
+
+export { fitToFiled } from './arch/fitFiled';

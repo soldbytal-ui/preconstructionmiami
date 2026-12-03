@@ -312,3 +312,21 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   lighting; `sheet.js` + `mk.py` make contact sheets.
 - **Next:** the hybrid for the 21; then podium, roof and lit-level treatment in the builder (visible in the
   contact sheets as the weakest parts), then shape and facing checks by project.
+
+## 3 Dec 2026, 2:15 am round (finished about 3:10 am)
+
+- **Database:** answering normally (1.0 s).
+- **Live: the 21 filed-drawing projects now get the full design treatment at their filed size and position.**
+  New `arch/fitFiled.ts` fits each illustrative profile to the filed city-drawing volumes: tower footprint
+  (in the profile's own orientation, which already matched the drawings), separate towers where the drawings
+  show several (Midtown Park's six, Lofty's two, One W12, 600 Miami Worldcenter, Frida Kahlo), podium footprint,
+  offset and height. The builder gained offset podiums (`podiumX`, `podiumY`). These projects were previously
+  left out of the generated models and drawn as plain blocks, or a plain glass volume when nearest or selected.
+  All 21 confirmed drawing; Villa Miami has its bronze frame, Cipriani its setbacks. `?filed=plain` on the map
+  shows the earlier look. No page errors at 1440 or 390; load time unchanged.
+- **Limits:** footprints are fitted as rectangles, so curved or notched filed plans (Cipriani, Edge House, Four
+  Seasons Coconut Grove) lose their exact outline; ground-level buildings standing apart from the tower (Villa
+  Miami's separate garage) are not drawn; Waldorf and Alchemy keep the builder's own stacking, sized from the
+  lowest filed volume. Finished buildings' filed models (`b:` entries) are unchanged.
+- **Research:** none this round beyond the test tooling; skipped to finish the item.
+- **Next:** podium, roof and lit-level treatment in the shared builder; then shape and facing checks by project.

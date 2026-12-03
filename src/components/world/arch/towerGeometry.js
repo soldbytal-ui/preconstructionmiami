@@ -271,7 +271,7 @@ function garden(b,x,y,z,w,d,seed){
 
 function podium(b,p,detail){
   if(!(p.podiumFloors>0))return;const z=Math.min(p.height*.24,p.podiumFloors*p.height/Math.max(2,p.floors||Math.round(p.height/3.5))),w=p.podiumWidthM||p.widthM*(p.podiumWidthFactor||1.35),d=p.podiumDepthM||p.depthM*(p.podiumDepthFactor||1.3);
-  const ring0=ring({...p,shape:p.podiumShape||(p.shape==='ushape'?'ushape':'rounded')},0,w,d,{detail}),slab=hex(p.slab),glass=hex(p.glass),accent=hex(p.accent);
+  const ring0=ring({...p,shape:p.podiumShape||(p.shape==='ushape'?'ushape':'rounded')},0,w,d,{detail}).map(v=>[v[0]+(p.podiumX||0),v[1]+(p.podiumY||0),v[2]||0]),slab=hex(p.slab),glass=hex(p.glass),accent=hex(p.accent);
   b.loft('stone',ring0,ring0.map(v=>[v[0],v[1],z]),tint(slab,.85));b.proxyPart(ring0,0,z,p.slab);
   const floorH=z/p.podiumFloors;
   for(let i=0;i<p.podiumFloors;i++){

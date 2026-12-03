@@ -151,6 +151,8 @@ export default function MiamiWorld() {
   const [hlId, setHlId] = useState<number | string | null>(null);
   // Towers with a detailed glass model, and the one currently shown that way (selected, or the nearest when zoomed in)
   const [detail, setDetail] = useState<Record<string, any>>({});
+  // New projects with a model read from filed city drawings: their size and position are fitted onto the illustrated model
+  const [filed, setFiled] = useState<Record<string, any>>({});
   const [nearDetail, setNearDetail] = useState<string | null>(null);
   const [detailBase, setDetailBase] = useState<number[]>([]);
   const [builtOver, setBuiltOver] = useState<number[]>([]);       // base-map blocks standing where a project tower is drawn   // base-map shapes the shown model stands in for
@@ -171,7 +173,9 @@ export default function MiamiWorld() {
       // Finished towers with a hand-built model are keyed "b:<slug>" beside the new projects
       const built = Object.fromEntries(Object.entries(EXISTING_DETAIL).map(([slug, d]) => [`b:${slug}`, { id: `b:${slug}`, slug, ...d }]));
       setDetail(built);
-      fetch('/api/tower-detail').then((r) => r.json()).then((d) => { if (alive && d && typeof d === 'object') setDetail({ ...d, ...built }); }).catch(() => {});
+      // ?filed=plain on the map's address draws those projects the earlier way, as plain glass volumes, for comparison
+      const plain = new URLSearchParams(window.location.search).get('filed') === 'plain';
+      fetch('/api/tower-detail').then((r) => r.json()).then((d) => { if (!alive || !d || typeof d !== 'object') return; if (plain) setDetail({ ...d, ...built }); else setFiled(d); }).catch(() => {});
     }
     fetch('/api/existing-buildings').then((r) => r.json()).then((d) => { if (alive) setExisting(d); }).catch(() => {});
     return () => { alive = false; };
@@ -660,8 +664,13 @@ export default function MiamiWorld() {
         const metres = Math.hypot((lng - pr.longitude) * 100200, (lat - pr.latitude) * 110900);
         return metres < 150 ? { latitude: lat, longitude: lng } : { latitude: pr.latitude, longitude: pr.longitude };
       };
+      const selfStacking = ['waldorf-astoria-residences-miami', 'alchemy-wynwood-residences'];     // the builder stacks and shifts these itself
       const profiles = (json.projects as any[]).filter((m) => bySlug[m.slug] && !detail[bySlug[m.slug].id])
-        .map((m) => ({ ...m, id: bySlug[m.slug].id, ...seat(bySlug[m.slug]) }));
+        .map((m) => {
+          const id = bySlug[m.slug].id;
+          if (filed[id]) return { ...mod.fitToFiled(m, filed[id], { baseOnly: selfStacking.includes(m.slug) }), id };
+          return { ...m, id, ...seat(bySlug[m.slug]) };
+        });
       if (map.getLayer('w-arch')) map.removeLayer('w-arch');
       const made = mod.createArchLayer('w-arch', profiles, { night, sun, mobile: isTouch || narrow, onShown: setArchShown });
       map.addLayer(made.layer, map.getLayer('w-ex-pad') ? 'w-ex-pad' : undefined);
@@ -672,7 +681,7 @@ export default function MiamiWorld() {
     }).catch((e) => { console.warn('tower models', e); });
     return () => { cancelled = true; if (map.getLayer('w-arch')) map.removeLayer('w-arch'); archRef.current = null; setArchOn(false); setArchShown([]); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loaded, fxReady, data, detail]);
+  }, [loaded, fxReady, data, detail, filed]);
   useEffect(() => { archRef.current?.setSun(sun, night); }, [sun, night, archOn]);
   // Which models are drawn follows the stage filter; in the window view the tower you are standing in is left out
   useEffect(() => {
