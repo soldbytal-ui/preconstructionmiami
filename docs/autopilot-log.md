@@ -276,3 +276,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Known and unchanged: the model overlaps the neighbouring basemap tower (the old model did too); needs a site
   boundary. The project page lists Faena's neighbourhood as Miami Beach, which looks wrong for a Miami River
   site; not changed (listing data needs Tal's confirmation).
+
+## 3 Dec 2026, 1:10 am (Tal: "fix one thing on the map which is to turn things sideways")
+
+- **Live: turn-left and turn-right buttons on the 3D map**, above the zoom buttons. Each click turns the view 45
+  degrees; quick clicks add up. Works at 1440 and 390 wide, no page errors. (Read his request as wanting an easy
+  way to turn the view; confirm with him if he meant something else, such as a model facing the wrong way.)

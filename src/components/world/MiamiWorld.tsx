@@ -119,6 +119,7 @@ function paintScene(map: any) {
 
 export default function MiamiWorld() {
   const mapRef = useRef<MapRef>(null);
+  const turnRef = useRef({ to: 0, at: 0 });
   const [data, setData] = useState<BuildingsData | null>(null);
   const [selected, setSelected] = useState<MapProject | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -762,6 +763,17 @@ export default function MiamiWorld() {
         dragRotate={!view}
       >
         {!view && <NavigationControl position="bottom-right" visualizePitch />}
+        {!view && (
+          <div className="mapboxgl-ctrl mapboxgl-ctrl-group" style={{ position: 'absolute', right: 10, bottom: 204, zIndex: 2, pointerEvents: 'auto' }}>
+            {([['Turn the map left', -45, 'M14 6a7 7 0 1 1-6.3 4M7 5.5v5h5'], ['Turn the map right', 45, 'M10 6a7 7 0 1 0 6.3 4M17 5.5v5h-5']] as const).map(([label, by, d]) => (
+              <button key={label} type="button" aria-label={label} title={label}
+                onClick={() => { const m = mapRef.current?.getMap(); if (!m) return; const now = Date.now(); /* quick clicks add up instead of restarting from mid-turn */ const from = now - turnRef.current.at < 700 ? turnRef.current.to : m.getBearing(); turnRef.current = { to: from + by, at: now }; m.easeTo({ bearing: from + by, duration: 600 }); }}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f2937" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+              </button>
+            ))}
+          </div>
+        )}
 
         {lots && (
           <Source id="w-lots" type="geojson" data={lots}>
