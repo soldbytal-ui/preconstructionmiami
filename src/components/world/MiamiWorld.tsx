@@ -988,7 +988,7 @@ export default function MiamiWorld() {
             <ul className="mt-2.5 space-y-1 text-[11px] text-[#3d4852]">
               <li className="flex items-center gap-2"><span className="w-3 h-3 shrink-0 rounded-sm" style={{ background: 'linear-gradient(135deg,#8aa3b3,#cfc6b8)', outline: `2px dashed ${OFFPLAN_LINE}`, outlineOffset: 1 }} /> New project, click for details</li>
               <li className="flex items-center gap-2"><span className="w-3 h-3 shrink-0 rounded-full border-[1.5px] border-[#4A515B] bg-[#6F7782]/25" /> Finished tower with a profile</li>
-              {archOn && <li className="text-text-muted leading-snug">Tower shapes are illustrations based on each project&rsquo;s rendering, not measured drawings.</li>}
+              {archOn && <li className="text-text-muted leading-snug">Tower models are our own computer-made illustrations. We try to match each published design, but they are not accurate and should not be relied on.</li>}
             </ul>
           </div>
         </div>
@@ -1031,6 +1031,7 @@ export default function MiamiWorld() {
                 {selected.developer ? `by ${selected.developer.name} · ` : ''}{selected.neighborhood?.name || 'South Florida'}
               </p>
               {archNote[selected.id] && <p className="hidden sm:block text-xs text-[#5b6770] mt-1.5 leading-snug">As drawn: {archNote[selected.id]}</p>}
+              {archShown.includes(selected.id) && <p className="text-[11px] text-[#7a858d] mt-1.5 leading-snug">3D model: our illustration, not accurate, not to be relied on.</p>}
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
               {[[completionInfo(selected.estCompletion, selected.status).overdue ? 'Was due' : 'Completion', completionInfo(selected.estCompletion, selected.status).value], ['Floors', selected.floors ? String(selected.floors) : 'TBD'], ['Height', selHeight ? `~${Math.round(selHeight)} m` : 'TBD']].map(([k, v]) => (

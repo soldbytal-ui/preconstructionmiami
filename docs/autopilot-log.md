@@ -430,3 +430,13 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Thin spot:** the 6-month group is small because only one source publishes that rule per building; more can be
   added from the same building profiles a few at a time.
 - **For the MLS step:** rows carry our page slugs, so units for sale and rent can be attached per building.
+
+## 3 Dec 2026, 7:00 pm (Tal: say the 3D models are our attempt to match, not accurate, not to be relied on)
+
+- **Live: plainer notice wherever a 3D model appears.** Project pages: "This model is our own illustration, not
+  the developer's. We build it by computer to resemble the published design as closely as we can, but it is not
+  accurate and should not be relied on for size, shape, layout, views or finishes. Use the developer's plans and
+  documents for those." Map legend: the same in two sentences. Map project card: a one-line version when that
+  project is drawn as a model. Checked at 1440 and 390, no page errors.
+- **Not done, needs Tal:** the Terms of Service say nothing about the 3D models; a matching clause there would be
+  his call (legal text).

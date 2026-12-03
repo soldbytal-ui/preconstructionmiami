@@ -119,12 +119,14 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
   return (
     <div className="mb-12">
       <h2 className="text-2xl font-semibold text-text-primary mb-2">{name} in 3D</h2>
-      <p className="text-sm text-text-muted mb-4 max-w-2xl">
-        Drag to turn the model. The shape is an illustration based on the project&rsquo;s rendering, not a measured drawing.
-      </p>
+      <p className="text-sm text-text-muted mb-4 max-w-2xl">Drag to turn the model.</p>
       <div ref={box} className="relative h-[380px] sm:h-[460px] rounded-2xl overflow-hidden border border-border bg-gradient-to-b from-[#dfeaf1] to-[#f3f1ea]">
         {state !== 'ready' && <div className="absolute inset-0 flex items-center justify-center text-sm text-text-muted">{state === 'loading' ? 'Building the model…' : ''}</div>}
       </div>
+      <p className="mt-3 text-sm text-text-muted max-w-3xl leading-relaxed">
+        <strong className="font-medium text-text-primary">This model is our own illustration, not the developer&rsquo;s.</strong>{' '}
+        We build it by computer to resemble the published design as closely as we can, but it is not accurate and should not be relied on for size, shape, layout, views or finishes. Use the developer&rsquo;s plans and documents for those.
+      </p>
       <Link href={`/miami-3d?project=${slug}`} className="inline-block mt-3 text-sm font-medium text-accent-green hover:underline">See it among its neighbours on the 3D map</Link>
     </div>
   );
