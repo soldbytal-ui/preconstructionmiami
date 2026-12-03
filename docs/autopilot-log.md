@@ -378,3 +378,21 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
     official site.
 - **Research:** carried over (Miami DDA 3D pipeline map, not opened yet).
 - **Next:** next 12 by height; for the five uncheckable ones, find an official full-building image first.
+
+## 3 Dec 2026, 2:22 pm round
+
+- **Database:** answering normally (0.5 s).
+- **Shape checks, second batch: towers 13 to 24 by height** against each project's own main image
+  (`/home/claude/work/i2t/cmp/sheet-12-0.jpg`, `sheet-12-1.jpg`; script `cmp/run.py <offset> <count>`).
+  - Agree in overall form: E11EVEN Hotel & Residences (the kink near the base is deliberate: its design note
+    records a chamfered cutaway under the lower tower), E11EVEN Residences Beyond, Aria Reserve North, Villa
+    Miami, Edition Residences, Casa Bella, Anantara (sloping lattice screen at the podium).
+  - Could not check from the main image: JEM, St. Regis Sunny Isles, Legacy, Lilli, Edge House.
+  - No corrections needed in this batch.
+- **Live: detached buildings from the filed drawings are back.** `fitFiled.ts` now passes ground-level volumes
+  that stand apart from the tower to the builder as low blocks (`annexes`), drawn with the same base treatment:
+  Edition's 77 by 37 m block beside the tower (this was the "missing podium"; the drawings show it 16 m from the
+  tower, not under it), Villa Miami's separate garage, and a small one at 38 West Eleventh. No page errors at
+  1440 or 390; load time not worse.
+- **Research:** still owed (Miami DDA 3D pipeline map).
+- **Next:** towers 25 to 36; official full-building images for the ten uncheckable ones so far.

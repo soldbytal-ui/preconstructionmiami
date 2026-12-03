@@ -349,6 +349,8 @@ export function buildTower(profile,{detail=2}={}){
   else if(['42-pine','alchemy-wynwood-residences'].includes(p.slug))offsetBlocks(b,p,detail);
   else{
     podium(b,p,detail);
+    // low buildings the filed drawings show standing apart from the tower (a detached garage, say)
+    for(const a of p.annexes||[])podium(b,{...p,widthM:0,depthM:0,terraceGarden:false,podiumShape:'rounded',podiumFloors:Math.max(1,Math.round(a.h/(p.height/Math.max(2,p.floors||Math.round(p.height/3.5))))),podiumWidthM:a.w,podiumDepthM:a.d,podiumX:a.x,podiumY:a.y},detail);
     let towers=p.towers?.length?p.towers:[{x:0,y:0,widthM:p.widthM,depthM:p.depthM,heightRatio:1}];
     if(p.form==='pinwheel'&&towers.length===1)towers=[{x:-p.widthM*.35,y:-p.depthM*.25,widthM:p.widthM*.58,depthM:p.depthM*.6,heightRatio:.82,rotation:-25},{x:p.widthM*.28,y:-p.depthM*.1,widthM:p.widthM*.6,depthM:p.depthM*.6,heightRatio:1,rotation:25},{x:0,y:p.depthM*.36,widthM:p.widthM*.58,depthM:p.depthM*.6,heightRatio:.9,rotation:-25}];
     for(let i=0;i<towers.length;i++){const t=towers[i],override=t.profile||{};if(p.slug==='woma-wynwood'){override.slab=['#b8543e','#243b49','#bb8a36'][i];override.frame=override.slab;override.masonry=true;override.grid=4;override.form='straight';}regularTower(b,{...p,...override},t,detail);}

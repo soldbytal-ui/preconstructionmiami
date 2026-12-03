@@ -38,7 +38,11 @@ export function fitToFiled<T extends Record<string, any>>(profile: T, filed: { c
   } else delete out.towers;
 
   // Podium: the ground-level volumes under or against the towers; anything standing apart is a separate building
-  const pods = filed.volumes.filter((v) => v.kind === 'podium' && v.baseM < 1 && v.topM >= 5).map(box).filter((p) => overlap(p, all, 6));
+  const ground = filed.volumes.filter((v) => v.kind === 'podium' && v.baseM < 1 && v.topM >= 5).map(box);
+  const pods = ground.filter((p) => overlap(p, all, 6));
+  // ground-level buildings standing apart from the towers are kept as low blocks of their own
+  const apart = ground.filter((p) => !overlap(p, all, 6));
+  if (apart.length) out.annexes = apart.map((p) => { const [mx, my] = mid(p); return { x: +(mx - ox).toFixed(1), y: +(my - oy).toFixed(1), w: +(p.x1 - p.x0).toFixed(1), d: +(p.y1 - p.y0).toFixed(1), h: +p.top.toFixed(1) }; });
   if (pods.length) {
     const tall = pods.reduce((p, q) => ((q.x1 - q.x0) * (q.y1 - q.y0) * q.top > (p.x1 - p.x0) * (p.y1 - p.y0) * p.top ? q : p));
     const pb = pods.filter((p) => p.top >= tall.top * 0.6).reduce(join, all.base < 1 ? all : tall);
