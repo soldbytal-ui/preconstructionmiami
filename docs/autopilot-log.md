@@ -267,3 +267,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Nothing went live this round.**
 - **Next:** shape and facing checks on the most-viewed generated towers; mapbox upgrade type fixes as a later
   speed round.
+
+## 3 Dec 2026, 12:55 am (Tal looked for the new Faena on the live map and saw only the old model)
+
+- **Live: hand-built Faena Residences model**, brought over from `hero-faena` (the three "Trial" commits now on
+  main): on the 3D map (facing the river) and in the 3D viewer on its project page. Checked at 1440 and 390 wide,
+  no page errors. `?hero=0` on the map shows the generated model for comparison.
+- Known and unchanged: the model overlaps the neighbouring basemap tower (the old model did too); needs a site
+  boundary. The project page lists Faena's neighbourhood as Miami Beach, which looks wrong for a Miami River
+  site; not changed (listing data needs Tal's confirmation).
