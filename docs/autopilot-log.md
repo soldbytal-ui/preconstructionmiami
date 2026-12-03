@@ -413,3 +413,20 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **New check:** `/home/claude/work/i2t/buildall.mjs` builds every profile at both detail levels (350 of 350 pass).
 - **Research:** still owed (Miami DDA 3D pipeline map).
 - **Next:** towers 37 to 48 (`python3 cmp/run.py 36 12`).
+
+## 3 Dec 2026, 6:00 pm (Tal: a page of Airbnb buildings, with month-to-month and 6-month sections)
+
+- **Live: `/miami-condos-that-allow-airbnb`.** 221 Miami-Dade condo buildings grouped by the shortest lease they
+  allow: 103 nightly, 63 with a 30-day minimum, 13 with a 6-month minimum, plus 29 at three to four months and
+  13 where published sources disagree (listed with each claim, not placed in a group). 12-month buildings are
+  left out, as Tal asked. Filter by area, new or finished, and name; 121 rows link to our own project or building
+  pages; every row names its sources. FAQ and list schema; in the sitemap, footer and phone menu.
+- **Sources:** Condo Black Book (July 2026), RE Hub Miami (Oct 2026), Miami Realty Solution, Bensimon Luxury (read
+  from MLS lease fields, Sept 2026), Thine Agency building profiles (for the 6-month group). 173 of 221 buildings
+  have two or more sources. None of it is from association documents; the page says so and tells buyers to
+  confirm with the association and the city.
+- **Data and method:** `data/rental-policies.json`, compiled by `data/rental-policies-research/compile.py` from
+  the lists beside it.
+- **Thin spot:** the 6-month group is small because only one source publishes that rule per building; more can be
+  added from the same building profiles a few at a time.
+- **For the MLS step:** rows carry our page slugs, so units for sale and rent can be attached per building.

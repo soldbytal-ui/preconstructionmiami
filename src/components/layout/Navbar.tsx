@@ -115,6 +115,7 @@ export default function Navbar() {
             <Link href="/miami-3d" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Miami 3D</Link>
             <Link href="/preconstruction-3d" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Pre-construction 3D</Link>
             <Link href="/tallest-buildings" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Tallest buildings</Link>
+            <Link href="/miami-condos-that-allow-airbnb" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Condos that allow Airbnb</Link>
             <Link href="/developers" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Developers</Link>
             <Link href="/blog" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Blog</Link>
             <Link href="/about" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">About</Link>
