@@ -578,3 +578,18 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - No corrections. Running total: 96 checked, 3 corrected, 49 need a full-building image, 4 flagged.
 - **Research:** none this round (time went on the push problem).
 - **Next:** `python3 cmp/run.py 96 12`; 72 Carlyle's main image; retry the push.
+
+## 4 Dec 2026, 5:30 pm round (Miami time)
+
+- **Database:** answering normally (0.4 s).
+- **Push still refused (403).** Seventh attempt. Three log-only commits now wait locally on `main`.
+- **Site health: main-image scan of all 175 listings** (HEAD request to our own storage for each).
+  - Blank placeholder files as the main image: 72 Carlyle Miami Beach (1.4 KB, 1200x630, blank) and Smart
+    Brickell II (0.4 KB). These show as an empty picture on cards and on the listing.
+  - No main image at all: Silver Sands Residences, Alchemy Wynwood Residences, 1250 West Avenue Miami Beach,
+    9301 East Bay Harbor Drive, 130 Biscayne Boulevard, Armani/Casa Residences Pompano Beach, Miami Beach Club,
+    The St. Regis Resort & Residences Bahia Mar.
+  - Not changed: fixing these means writing listing data, which waits for Tal. Proposed: official developer
+    images for the ten, stored on our storage, with the source recorded for each.
+- **Not done this round:** shape checks 97 to 108; research.
+- **Next:** `python3 cmp/run.py 96 12`; retry the push.
