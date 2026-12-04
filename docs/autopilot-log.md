@@ -560,3 +560,21 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   listing data.
 - **Nothing went live this round.**
 - **Next:** `python3 cmp/run.py 84 12`; lead-image swap list; Brightline and Tri-Rail stations.
+
+## 4 Dec 2026, 2:30 pm round (Miami time)
+
+- **Database:** answering normally (0.5 s).
+- **Pushing to GitHub is refused (403) since the 11:30 am round.** Fetch works; five push attempts over two
+  rounds failed, including after re-attaching the repository to the session. Commits are being kept locally on
+  `main` and will go up when pushing works again. Nothing that changes the site is waiting, only log entries.
+- **Shape checks, eighth batch: towers 85 to 96 by height** (`cmp/sheet-84-0.jpg`, `sheet-84-1.jpg`).
+  - Agree in overall form: Riva Residenze (long tower, seen end-on in the rendering), Aman Residences Miami
+    Beach (sculpted tower beside the lower Art Deco building), The Perigon (merged rotated volumes), Raleigh at
+    Rosewood (slim slab behind low hotel volumes), Ritz-Carlton Residences South Beach (stone piers, slab
+    edges), The Standard Residences Midtown (long low slab; the rendering's brick lower floors are not in ours).
+  - Could not check from the main image: Gaia Residences Hollywood, Avenia Aventura, Shore Club Private
+    Collection, Palma Miami Beach, NoBe PARC (tiny in a distant aerial).
+  - 72 Carlyle: no main image came through on the sheet; look at its image address next round.
+  - No corrections. Running total: 96 checked, 3 corrected, 49 need a full-building image, 4 flagged.
+- **Research:** none this round (time went on the push problem).
+- **Next:** `python3 cmp/run.py 96 12`; 72 Carlyle's main image; retry the push.
