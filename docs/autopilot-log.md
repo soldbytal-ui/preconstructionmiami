@@ -524,3 +524,18 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Nothing went live this round.**
 - **Next:** towers 73 to 84 (`python3 cmp/run.py 72 12`); "nearest rail station" line on project pages from
   `public/transit.json`; second official images for the three flagged towers.
+
+## 4 Dec 2026, 8:30 am round (Miami time)
+
+- **Database:** answering normally (0.6 s).
+- **Live: "Rail nearby" on project pages.** Projects within 0.75 miles of a Metrorail or Metromover station now
+  show the nearest station of each system with its distance (for example Cipriani: Financial District
+  Metromover about 400 feet, Brickell Metrorail 0.3 miles), a note that the distance is straight-line and the
+  walk is longer, the county as the source, and a link that opens the 3D map on that project with the rail
+  lines on. Projects with no station that close show nothing (checked on Ritz-Carlton Pompano Beach).
+  Code: `src/lib/transit.ts`, panel in `src/app/properties/[slug]/page.tsx`. Same data file as the map layer.
+- **Checked** at 1440 and 390 on three project pages: no page errors, no sideways scroll, pages answer 200.
+- **Research note:** Brightline and Tri-Rail stations are still missing from the rail data. The state transport
+  department's open data is the likely public source; look there next rail round.
+- **Not done this round:** shape checks 73 to 84.
+- **Next:** `python3 cmp/run.py 72 12`; Brightline and Tri-Rail stations.

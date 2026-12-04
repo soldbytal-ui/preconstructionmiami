@@ -24,6 +24,7 @@ import SafeImage from '@/components/ui/SafeImage';
 import ImageGallery from '@/components/projects/ImageGallery';
 import verifiedSites from '../../../../data/verified-websites.json';
 import TowerModelViewer from '@/components/projects/TowerModelViewer';
+import { stationsNear, distanceText } from '@/lib/transit';
 import FloorPlans from '@/components/projects/FloorPlans';
 import ArchitectLinks from '@/components/projects/ArchitectLinks';
 import { architectProfileSlugs } from '@/lib/architects';
@@ -320,6 +321,26 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <div className="text-text-primary font-medium"><ArchitectLinks field={project.architect} profiles={architectProfiles} /></div>
               </div>
             )}
+
+            {/* Rail stations close by (county open data, straight-line distance) */}
+            {(() => {
+              const near = stationsNear(Number(project.latitude), Number(project.longitude));
+              if (!near.length) return null;
+              return (
+                <div className="glass-panel rounded-xl p-4">
+                  <div className="text-xs text-text-muted uppercase tracking-wider mb-1">Rail nearby</div>
+                  <ul className="text-text-primary font-medium space-y-0.5">
+                    {near.map((s) => (
+                      <li key={s.system}>{s.name} station ({s.system}), {distanceText(s.miles)} away</li>
+                    ))}
+                  </ul>
+                  <p className="mt-1.5 text-xs text-text-muted">
+                    Straight-line distance from the project&rsquo;s map position; the walk is longer. Station data: Miami-Dade County.{' '}
+                    <Link href={`/miami-3d?project=${project.slug}&transit=1`} className="text-accent-green hover:underline">See the lines on the 3D map</Link>
+                  </p>
+                </div>
+              );
+            })()}
 
             {/* FAQ Section */}
             {project.faqJson && Array.isArray(project.faqJson) && project.faqJson.length > 0 && (
