@@ -484,3 +484,19 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   Source: https://www.miamidda.com/Urban-Planning/Planning/Discover-Downtown-Miami-in-3D-Interactive-3D-Development-Pipeline-Map
 - **Next:** towers 61 to 72 (`python3 cmp/run.py 60 12`) after the framing fix; a transit layer on the 3D map;
   official full-building images for the uncheckable towers.
+
+## 4 Dec 2026, 2:30 am round (Miami time)
+
+- **Database:** answering normally (1.0 s).
+- **Live: rail lines and stations on the 3D map.** A "Rail lines and stations" switch in the map panel (off by
+  default; `/miami-3d?transit=1` opens with it on) draws Metrorail, Metromover and Tri-Rail lines, with the 23
+  Metrorail and 21 Metromover stations named from zoom 13.6. Nothing is downloaded until the switch is used
+  (`public/transit.json`, 25 KB).
+- **Source:** Miami-Dade County Open Data map services (MetroRail, MetroRailStations, MetroMover,
+  MetroMoverStations, TriRail), fetched 4 Dec 2026; raw files in `/home/claude/work/transit`. Not included:
+  Brightline and Tri-Rail stations (no county layer found for them yet).
+- **Checked** at 1440 and 390: no page errors, layers present, lines and stations drawn; phone load 4.8 s.
+- **Idea came from** last round's look at the Miami DDA 3D pipeline map. Next step for it: "X minutes' walk to
+  <station>" on project pages, computed from the same file.
+- **Not done this round:** shape checks 61 to 72 and the sheet framing fix for multi-tower projects.
+- **Next:** `cmp/run.py` framing fix, then `python3 cmp/run.py 60 12`.

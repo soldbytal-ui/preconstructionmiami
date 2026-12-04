@@ -39,6 +39,9 @@ function lum(hex: string): number {
   return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
 }
 
+// Line colours for the rail layer: Metrorail, Metromover, Tri-Rail (stations take their line's colour)
+const TRANSIT_COLOR = ['match', ['get', 'kind'], 'metrorail', '#1f8a4c', 'metrorail-station', '#1f8a4c', 'metromover', '#2a6fdb', 'metromover-station', '#2a6fdb', '#8a5cc4'];
+
 function heightOf(data: BuildingsData, id: string): number {
   let top = 0;
   for (const f of data.features) if ((f.properties as any).id === id) top = Math.max(top, (f.properties as any).height);
@@ -141,6 +144,14 @@ export default function MiamiWorld() {
   const [night, setNight] = useState(false);
   // Aerial imagery in place of the drawn base map. Same map, same camera: only the ground changes
   const [sat, setSat] = useState(false);
+  // Rail lines and stations (county open data), drawn only when asked for; ?transit=1 opens the map with them on
+  const [transit, setTransit] = useState(false);
+  const [transitData, setTransitData] = useState<GeoJSON.FeatureCollection | null>(null);
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('transit') === '1') setTransit(true); }, []);
+  useEffect(() => {
+    if (!transit || transitData) return;
+    fetch('/transit.json').then((r) => (r.ok ? r.json() : null)).then((d) => d && setTransitData(d)).catch(() => {});
+  }, [transit, transitData]);
   const [fx, setFx] = useState(false);   // cast shadows, once the first view has been drawn
   const satHidden = useRef<string[]>([]);
   // Finished towers that have a profile page, and which stage of building the map is showing
@@ -915,6 +926,29 @@ export default function MiamiWorld() {
             />
           </Source>
         )}
+
+        {/* Rail: Metrorail, Metromover and Tri-Rail lines with their stations */}
+        {transit && transitData && !view && (
+          <Source id="w-transit" type="geojson" data={transitData}>
+            <Layer id="w-transit-case" type="line" filter={['in', ['get', 'kind'], ['literal', ['metrorail', 'metromover', 'trirail']]] as any}
+              layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+              paint={{ 'line-color': night ? '#10141f' : '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 3.5, 16, 8], 'line-opacity': 0.9 }} />
+            <Layer id="w-transit-line" type="line" filter={['in', ['get', 'kind'], ['literal', ['metrorail', 'metromover', 'trirail']]] as any}
+              layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+              paint={{ 'line-color': TRANSIT_COLOR as any, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.8, 16, 4.5] }} />
+            <Layer id="w-transit-stop" type="circle" minzoom={11.5} filter={['in', ['get', 'kind'], ['literal', ['metrorail-station', 'metromover-station']]] as any}
+              paint={{
+                'circle-pitch-alignment': 'map',
+                'circle-radius': ['interpolate', ['linear'], ['zoom'], 11.5, 2.5, 16, 7],
+                'circle-color': '#ffffff',
+                'circle-stroke-color': TRANSIT_COLOR as any,
+                'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 11.5, 1.5, 16, 3],
+              }} />
+            <Layer id="w-transit-name" type="symbol" minzoom={13.6} filter={['in', ['get', 'kind'], ['literal', ['metrorail-station', 'metromover-station']]] as any}
+              layout={{ 'text-field': ['get', 'name'], 'text-size': 11, 'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'], 'text-offset': [0, 0.9], 'text-anchor': 'top', 'text-max-width': 7 }}
+              paint={{ 'text-color': night ? '#E6E9EF' : '#22303c', 'text-halo-color': night ? '#1D2233' : '#ffffff', 'text-halo-width': 1.4 }} />
+          </Source>
+        )}
       </Map>
 
       {/* Controls: search, ground, status. Sun study and the legend open on request. On a phone it is one line. */}
@@ -985,7 +1019,18 @@ export default function MiamiWorld() {
                 </div>
               </div>
             )}
+            <button type="button" onClick={() => setTransit((v) => !v)} aria-pressed={transit} className={`mt-2 flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-medium ${transit ? 'border-[#1c2530] bg-[#1c2530] text-white' : 'border-black/10 text-[#1c2530]'}`}>
+              <span>Rail lines and stations</span>
+              <span className={`font-normal ${transit ? 'text-white/80' : 'text-[#5b6770]'}`}>{transit ? 'On' : 'Off'}</span>
+            </button>
             <ul className="mt-2.5 space-y-1 text-[11px] text-[#3d4852]">
+              {transit && (
+                <li className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  {([['Metrorail', '#1f8a4c'], ['Metromover', '#2a6fdb'], ['Tri-Rail', '#8a5cc4']] as const).map(([n, col]) => (
+                    <span key={n} className="flex items-center gap-1.5"><span className="h-[3px] w-4 rounded" style={{ background: col }} />{n}</span>
+                  ))}
+                </li>
+              )}
               <li className="flex items-center gap-2"><span className="w-3 h-3 shrink-0 rounded-sm" style={{ background: 'linear-gradient(135deg,#8aa3b3,#cfc6b8)', outline: `2px dashed ${OFFPLAN_LINE}`, outlineOffset: 1 }} /> New project, click for details</li>
               <li className="flex items-center gap-2"><span className="w-3 h-3 shrink-0 rounded-full border-[1.5px] border-[#4A515B] bg-[#6F7782]/25" /> Finished tower with a profile</li>
               {archOn && <li className="text-text-muted leading-snug">Tower models are our own computer-made illustrations. We try to match each published design, but they are not accurate and should not be relied on.</li>}
