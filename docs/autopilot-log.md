@@ -500,3 +500,27 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   <station>" on project pages, computed from the same file.
 - **Not done this round:** shape checks 61 to 72 and the sheet framing fix for multi-tower projects.
 - **Next:** `cmp/run.py` framing fix, then `python3 cmp/run.py 60 12`.
+
+## 4 Dec 2026, 5:30 am round (Miami time)
+
+- **Database:** answering normally (1.0 s). Last round's rail layer file answers on the live site (200).
+- **Sheet tool fixed:** `site/gallery.html` now aims the camera at the middle of the whole model, so second
+  towers and detached blocks no longer fall off the check sheets.
+- **Shape checks, sixth batch: towers 61 to 72 by height** (`cmp/sheet-60-0.jpg`, `sheet-60-1.jpg`).
+  - Agree in overall form: The William Residences (bronze grid over a wider base), South Flagler House (paired
+    stone-grid towers with setbacks), Fouquet's Hotel & Residences (tall block plus lower wing), The Berkeley
+    (broad shallow slab, wavy balcony ribbons, roof trellis), Viceroy Residences Aventura (offset planes, stepped
+    top).
+  - Form agrees, colour reads off: Shorecrest (the rendering is a white-framed slab; ours reads as dark glass)
+    and Viceroy Aventura (charcoal frame in the rendering; ours is blue glass). Olara's rendering shows two
+    joined towers more clearly split than ours. Left as they are: one sunset or distant rendering each is not
+    enough to change a profile; revisit with a second official image.
+  - Could not check from the main image: Ritz-Carlton West Palm Beach, Midtown Park, ELLE Residences, Smart
+    Brickell III, Banyan Tree West Palm Beach.
+  - No corrections. Running total: 72 checked, 3 corrected, 38 need a full-building image, 3 flagged for a
+    second look (Shorecrest, Viceroy Aventura, Olara).
+- **Research (light):** Mapbox has published a "modular rendering" change said to cut the GL JS bundle by up to
+  27% (headline only, article not yet read). Worth reading before the held `mapbox-upgrade` branch is picked up.
+- **Nothing went live this round.**
+- **Next:** towers 73 to 84 (`python3 cmp/run.py 72 12`); "nearest rail station" line on project pages from
+  `public/transit.json`; second official images for the three flagged towers.
