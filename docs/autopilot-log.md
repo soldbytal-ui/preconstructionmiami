@@ -458,3 +458,29 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Research:** still owed (Miami DDA 3D pipeline map).
 - **Next:** towers 49 to 60 (`python3 cmp/run.py 48 12`); start collecting official full-building images for the
   27 uncheckable towers (many only need a better main image, which also improves their pages).
+
+## 4 Dec 2026, 11:30 pm round (3 Dec Miami time)
+
+- **Database:** answering normally (0.5 s).
+- **YouTube batch finished (outside the rounds):** eight videos delivered to Tal in the chat (Faena, Cipriani, Villa
+  Miami, Okan Tower; a Short and a widescreen cut of each), with titles, descriptions and tags. Filming server
+  stopped. Facts for 888 Brickell, 1428 Brickell and Baccarat are ready in `/home/claude/work/yt/projects.json`.
+- **Shape checks, fifth batch: towers 49 to 60 by height** (`cmp/sheet-48-0.jpg`, `sheet-48-1.jpg`).
+  - Agree in overall form: 14ROC Miami (pale vertical frames, open crown), Mandarin Oriental Residences West Palm
+    Beach (two rounded lobes with a pinched middle), Waldorf Astoria Pompano Beach (slim rounded tower, thin
+    terrace rings), The Ritz-Carlton Residences Pompano Beach (taller ocean tower plus shorter, wider marina
+    block; the sheet crops the second block, the model has it).
+  - Too distant to judge more than "single slim tower": Mandarin Oriental North Tower, Pagani Residences.
+  - Could not check from the main image (interiors, pool decks, close-ups): Continuum Club, 600 Miami Worldcenter,
+    Sage Intracoastal, Four Seasons Coconut Grove, Edgeworth, Mr. C West Palm Beach.
+  - No corrections. Running total: 60 checked, 3 corrected, 33 need a full-building image.
+- **Sheet tool gap:** multi-tower projects are framed on the first tower only, so the second can fall off the
+  sheet. Fix in `cmp/run.py` before the next batch.
+- **Research (the owed one): Miami DDA's 3D pipeline map** (opened March 2025, updated quarterly, built on
+  Nextspace). It has switchable layers for building status (existing, under construction, planned), transit,
+  public amenities and zoning boundaries. Ours already shows status by colour; what it has and we lack is
+  transit lines and stations as a layer (Metromover, Metrorail, Brightline), which buyers ask about. Candidate
+  for a coming round from public county data.
+  Source: https://www.miamidda.com/Urban-Planning/Planning/Discover-Downtown-Miami-in-3D-Interactive-3D-Development-Pipeline-Map
+- **Next:** towers 61 to 72 (`python3 cmp/run.py 60 12`) after the framing fix; a transit layer on the 3D map;
+  official full-building images for the uncheckable towers.
