@@ -539,3 +539,24 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   department's open data is the likely public source; look there next rail round.
 - **Not done this round:** shape checks 73 to 84.
 - **Next:** `python3 cmp/run.py 72 12`; Brightline and Tri-Rail stations.
+
+## 4 Dec 2026, 11:30 am round (Miami time)
+
+- **Database:** answering (2.5 s, slower than usual but fine). "Rail nearby" confirmed on the live Okan Tower page.
+- **Shape checks, seventh batch: towers 73 to 84 by height** (`cmp/sheet-72-0.jpg`, `sheet-72-1.jpg`).
+  - Agree in overall form: Oasis Hallandale (two slabs, white ribbons), W Pompano Beach (curved slab with a
+    sloping roofline), Oasis Hallandale East Tower (distant aerial), Kempinski Residences (two rounded towers
+    either side of an open axis), Ocean Terrace Residences (tower beside low older buildings).
+  - Form agrees, colour reads off: Shoma Bay (warm bronze frames in the rendering, blue-grey in ours; a dusk
+    rendering, so flagged rather than changed).
+  - Could not check from the main image: ONE W12, Rivage Bal Harbour, Four Seasons Fort Lauderdale, Season One
+    Brickell, Tula Residences, The Residences at Shell Bay.
+  - No corrections. Running total: 84 checked, 3 corrected, 44 need a full-building image, 4 flagged for a
+    second look (Shorecrest, Viceroy Aventura, Olara, Shoma Bay).
+- **Idea from the checks (this round's research):** about half the listings checked so far lead with an
+  interior, pool or close-up as their main image. A full exterior as the lead image would help listing cards,
+  search previews and these checks alike. Candidate item: for each such listing, pick the full exterior already
+  in its own gallery (no new images, no new sources) and propose the swap list to Tal, since it changes
+  listing data.
+- **Nothing went live this round.**
+- **Next:** `python3 cmp/run.py 84 12`; lead-image swap list; Brightline and Tri-Rail stations.
