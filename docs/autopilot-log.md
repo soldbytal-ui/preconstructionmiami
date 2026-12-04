@@ -440,3 +440,21 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   project is drawn as a model. Checked at 1440 and 390, no page errors.
 - **Not done, needs Tal:** the Terms of Service say nothing about the 3D models; a matching clause there would be
   his call (legal text).
+
+## 3 Dec 2026, 8:25 pm round
+
+- **Database:** answering normally (0.8 s).
+- **Shape checks, fourth batch: towers 37 to 48 by height** (`cmp/sheet-36-0.jpg`, `sheet-36-1.jpg`).
+  - Agree in overall form: Domus Brickell Center (slender white gridded tower), House of Wellness (arched frame
+    at the crown), HQ Residences (diagonal bracing), Hyde Resort & Residences (slab under a frame; its image is a
+    golden-hour rendering, so colour was not judged).
+  - Could not check from the main image: HUB Miami, One Twenty Brickell (both towers), Cove, Icon Beach, Palm
+    Tree Residences, District 225, The Crosby.
+  - No corrections in this batch. Running total: 48 checked, 3 corrected, 27 need a full-building image.
+- **Kept light on purpose:** a batch of YouTube videos was filming from the local server, so no site build or
+  server restart this round.
+- **Earlier this evening (outside the rounds):** new page `/miami-condos-that-allow-airbnb`; plainer "not accurate,
+  do not rely on" notice on every 3D model; YouTube filming kit in `/home/claude/work/yt`.
+- **Research:** still owed (Miami DDA 3D pipeline map).
+- **Next:** towers 49 to 60 (`python3 cmp/run.py 48 12`); start collecting official full-building images for the
+  27 uncheckable towers (many only need a better main image, which also improves their pages).
