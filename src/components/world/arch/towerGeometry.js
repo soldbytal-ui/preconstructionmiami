@@ -72,10 +72,11 @@ function regularTower(b,p,tower,detail){
   const bodyFloors=Math.max(2,floors-(p.podiumFloors||0)),fh=bodyH/bodyFloors;
   const origin={x:tower.x||0,y:tower.y||0},rot=(tower.rotation||0)*PI/180;
   const glass=hex(p.glass),slab=hex(p.slab),frame=hex(p.frame),accent=hex(p.accent);const seed=hash(p.slug);
-  const level=(i,inset=0)=>{
+  // zi: the floor whose height the ring sits at, when it differs from the floor whose plan it takes (stepped forms)
+  const level=(i,inset=0,zi=i)=>{
     const t=clamp(i/bodyFloors,0,1),q=floorTransform(p,t,w,d);
     if(p.slug==='ombelle-residences')q.x+=Math.sign(origin.x)*w*.15*t*t;
-    const local=ring(p,podiumH+i*fh,Math.max(2,q.w-inset*2),Math.max(2,q.d-inset*2),{detail});
+    const local=ring(p,podiumH+zi*fh,Math.max(2,q.w-inset*2),Math.max(2,q.d-inset*2),{detail});
     return local.map(([xx,yy,zz])=>{
       let a=xx,bv=yy;
       if(inset===0&&p.form==='wave'){const amp=(p.waveAmplitude||.035)*d,fac=p.slug==='the-residences-at-1428-brickell'?.5+t*1.3:1;bv+=amp*fac*Math.sin(xx/w*PI*3.5+t*PI*2.3)*Math.min(1,Math.abs(yy)/(d*.28));}
@@ -88,7 +89,10 @@ function regularTower(b,p,tower,detail){
   // All floor plates follow the specific massing. Fine façades are built only at close range.
   const stride=detail>1?1:Math.max(1,Math.ceil(bodyFloors/35));
   for(let i=0;i<bodyFloors;i+=stride){
-    const j=Math.min(bodyFloors,i+stride),outerA=level(i),outerB=level(j),innerA=level(i,balcony),innerB=level(j,balcony);
+    // Stepped forms keep each storey's walls upright: the top of a storey takes that storey's own plan, so a step
+    // shows as a ledge and not as a leaning wall.
+    const stepped=p.form==='setbacks'||p.form==='terraced';
+    const j=Math.min(bodyFloors,i+stride),outerA=level(i),outerB=stepped?level(i,0,j):level(j),innerA=level(i,balcony),innerB=stepped?level(i,balcony,j):level(j,balcony);
     const slabT=Math.min(.28,fh*.08);innerA.forEach(v=>v[2]+=slabT);innerB.forEach(v=>v[2]-=.07);
     const skyBand=(p.skyBands||[]).some(t=>Math.abs(i/bodyFloors-t)<.6/bodyFloors);if(!skyBand)b.loft('glass',innerA,innerB,glass,i===0||j===bodyFloors,seed+i*11);else{for(let k=0;k<innerA.length;k+=Math.max(1,Math.round(innerA.length/10)))b.beam('stone',innerA[k],innerB[k],.45,slab);if(detail>1)garden(b,origin.x,origin.y,podiumH+i*fh+.3,w*.45,d*.35,seed+i)}
     if(i%slabEvery===0){b.loft('stone',outerA,outerA.map(v=>[v[0],v[1],v[2]+slabT]),slab);}
@@ -174,7 +178,7 @@ function architecturalDetails(b,p,t,c,detail){
  if(p.grid||p.masonry){
   const step=p.grid||5.5,thick=p.masonry?Math.min(1.7,step*.26):.6,z0=podiumH;
   if(['setbacks','terraced'].includes(p.form)){
-   for(let f=0;f<bodyFloors;f++){const a=level(f,.1),z=level(f+1,.1),skip=Math.max(1,Math.round(a.length/Math.max(8,(w+d)/step*2)));
+   for(let f=0;f<bodyFloors;f++){const a=level(f,.1),z=level(f,.1,f+1),skip=Math.max(1,Math.round(a.length/Math.max(8,(w+d)/step*2)));
     for(let k=0;k<a.length;k+=skip)b.beam('stone',a[k],z[k],thick,slab);
     for(let k=0;k<a.length;k++)b.beam('stone',a[k],a[(k+1)%a.length],p.masonry?.75:.32,slab);
    }

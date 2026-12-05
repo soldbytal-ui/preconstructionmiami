@@ -629,3 +629,27 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - Running total: 120 checked, 4 corrected, 57 need a full-building image, 4 flagged.
 - **Research:** none this round.
 - **Next:** `python3 cmp/run.py 120 12`; retry the push.
+
+## 5 Dec 2026, 2:35 am round (Miami time)
+
+- **Database:** answering normally (1.0 s).
+- **Push still refused (403)**, about fifteen hours. Everything below is committed locally and NOT live.
+- **Builder fix: stepped buildings no longer have leaning walls.** In `towerGeometry.js` each storey's wall ran
+  from its own plan to the plan of the storey above, so wherever a building stepped back, that storey's wall
+  leaned inward. On low buildings with three steps in seven or eight storeys this read as a mansard roof
+  (Parkside Brickell, Alhambra Parc, Seventeen Gables, Ponce Park, Residences at The Boca Raton, Glass House
+  Boca Raton, Six Fisher Island, Arte Surfside). Now, for the `setbacks` and `terraced` forms, the top of each
+  storey takes that storey's own plan, for walls and for the frame grid, so a step shows as a ledge. This
+  affects every profile with those two forms (count printed in this commit's notes), tall and low.
+  Before and after: `cmp/sheet-120-0.jpg`, `cmp/sheet-108-0.jpg`, `cmp/sheet-96-1.jpg` (re-rendered).
+- **Checked:** site builds; 3D map opened on Parkside Brickell at 1440 and 390 with no page errors, models shown.
+- **Shape checks, eleventh batch: towers 121 to 132 by height** (`cmp/sheet-120-0.jpg`, `sheet-120-1.jpg`).
+  - Agree in overall form (after the fix above): Parkside Brickell, Seventeen Gables, La Baia Bay Harbor (two
+    wings, central slot), Alana Bay Harbor Islands (squat, rounded balcony corners), Sixth & Rio (long curving
+    bar; distant aerial).
+  - Could not check from the main image: Alhambra Parc, Millux Place Miami (street-level close-up), THE WELL
+    Coconut Grove, The Lincoln Coconut Grove (aerial of the district), Bay Harbor Towers, Twenty Sixth & 2nd
+    Wynwood, 42 Pine.
+  - Running total: 132 checked, 4 corrected plus this builder fix, 64 need a full-building image, 4 flagged.
+- **Research:** none this round.
+- **Next:** `python3 cmp/run.py 132 12`; retry the push.
