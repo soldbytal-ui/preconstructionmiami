@@ -593,3 +593,19 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
     images for the ten, stored on our storage, with the source recorded for each.
 - **Not done this round:** shape checks 97 to 108; research.
 - **Next:** `python3 cmp/run.py 96 12`; retry the push.
+
+## 4 Dec 2026, 8:30 pm round (Miami time)
+
+- **Database:** answering normally (1.1 s).
+- **Push still refused (403).** Ninth attempt, about nine hours. Commits wait locally on `main`.
+- **Shape checks, ninth batch: towers 97 to 108 by height** (`cmp/sheet-96-0.jpg`, `sheet-96-1.jpg`).
+  - Agree in overall form: Ritz-Carlton Residences Fort Lauderdale Beach (two equal rounded towers around a pool
+    court), Ocean House Surfside, The Rider Residences (dark block), 7200 Collins (rounded-end main volume with a
+    lower wing), The Delmore Surfside (two curving wings, central canyon, bridge), Arte Surfside (terraces
+    stepping in toward the top), Nora House (U around a courtyard), NoMad Wynwood (long block, rounded corner;
+    ours repeats the corner's arched frame along the whole street face, the rendering has it at the corner
+    only), Surf House at The Surf Club (pale, arched top level).
+  - Could not check from the main image: Bungalow East Residences, Cora Merrick Park, Cassia Residences.
+  - No corrections. Running total: 108 checked, 3 corrected, 52 need a full-building image, 4 flagged.
+- **Research:** none this round.
+- **Next:** `python3 cmp/run.py 108 12`; retry the push.
