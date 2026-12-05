@@ -733,3 +733,23 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   HUB), 1 flagged; 13 still need an official image.
 - **Research:** none this round.
 - **Next:** listings 25 to 36 of the 63 (from Sage Intracoastal).
+
+## 5 Dec 2026, 5:40 pm round (Miami time)
+
+- **Database:** answering normally (0.6 s).
+- **Second pass, listings 25 to 36 of the 63** (gallery sheets `p2/p2-4.jpg`, `p2-5.jpg`; comparison
+  `cmp/pass2-e-0.jpg`).
+  - Building image found in the gallery for 4: Smart Brickell III (#2, #3), Banyan Tree West Palm Beach (#1),
+    Edgeworth (#2, looking up), Mr. C West Palm Beach (#2, top only).
+  - All four agree in overall form: Smart Brickell III (single tower on a base, tallest of three), Banyan Tree
+    (two joined wings, one taller: a close match), Edgeworth (two matching rounded towers), Mr. C (rectangular
+    tower with the open roof frame).
+  - No building image in the gallery: Sage Intracoastal, Four Seasons Coconut Grove, Ritz-Carlton West Palm
+    Beach, Midtown Park, ELLE Residences, ONE W12, Rivage Bal Harbour, Four Seasons Fort Lauderdale.
+  - Side note: Sage Intracoastal and Rivage Bal Harbour galleries also carry stock lifestyle pictures (boats, a
+    beach walk, palm trees).
+- **Second-pass totals so far:** 36 of 63 looked at; 15 checked against a gallery image; 2 corrected, 1
+  flagged; 21 still need an official image.
+- **Nothing changed on the site this round.**
+- **Research:** none this round.
+- **Next:** listings 37 to 48 of the 63 (from Season One Brickell).
