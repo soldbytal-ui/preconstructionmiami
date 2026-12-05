@@ -673,3 +673,16 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
     7 flagged.
 - **Research:** none this round.
 - **Next:** `python3 cmp/run.py 144 12`, then the last batch from 156; retry the push.
+
+## 5 Dec 2026, 8:35 am round (Miami time)
+
+- **Database:** answering normally (1.0 s).
+- **Push still refused (403)**, about twenty-one hours. Everything since 4 Dec 11:30 am is local only.
+- **Shape checks, last batch:** only two projects remained (The Village at Coral Gables, Bay Villas); neither
+  main image shows the buildings. **The first full pass is complete: 146 projects compared.**
+- **New: `docs/model-shape-checks.md`**, one page with every correction, the eight flagged models and the 63
+  listings whose main image is not a view of the building. (The running count in earlier entries drifted to 68;
+  the list itself has 63.)
+- **Research:** none this round.
+- **Next (tower realism, second pass):** for the 63, find an official full-building image and compare; the eight
+  flagged models; then facing checks on the map. Also: Brightline and Tri-Rail stations; retry the push.
