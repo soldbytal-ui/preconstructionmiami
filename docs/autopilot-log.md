@@ -609,3 +609,23 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - No corrections. Running total: 108 checked, 3 corrected, 52 need a full-building image, 4 flagged.
 - **Research:** none this round.
 - **Next:** `python3 cmp/run.py 108 12`; retry the push.
+
+## 4 Dec 2026, 11:35 pm round (Miami time)
+
+- **Database:** answering normally (1.3 s).
+- **Push still refused (403).** About twelve hours now. This round's model correction is committed locally and
+  is NOT live until pushing works.
+- **Shape checks, tenth batch: towers 109 to 120 by height** (`cmp/sheet-108-0.jpg`, `sheet-108-1.jpg`).
+  - **Corrected: Glass House Boca Raton.** Ours drew a punched frame grid; the rendering, and the profile's own
+    design summary, show flat white wraparound slab bands over dark glass. Removed the profile's `grid` value in
+    `public/tower-models.json`; re-rendered (`cmp/sheet-110-0.jpg`) and it now reads as slab bands.
+  - Agree in overall form: Ponce Park (classical mid-rise; the rendering's central tower is taller than our roof
+    box), The Residences at Six Fisher Island (long stepped slab), Alina Residences (three buildings), Seven Park
+    (U around a pool court), La Baia North (broad low-rise, white shelves), Raffles Coconut Grove (arched
+    frames; only an upper corner is published).
+  - Could not check from the main image: The Avenue Coral Gables, Rosewood Residences Hillsboro Beach, THE WELL
+    Bay Harbor Islands, Residences at The Boca Raton, Ella Miami Beach (the main image is an illustrated
+    poster, not the building).
+  - Running total: 120 checked, 4 corrected, 57 need a full-building image, 4 flagged.
+- **Research:** none this round.
+- **Next:** `python3 cmp/run.py 120 12`; retry the push.
