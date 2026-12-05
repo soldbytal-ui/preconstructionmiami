@@ -151,6 +151,13 @@ function regularTower(b,p,tower,detail){
     const count=12,steps=8;
     for(let j=0;j<steps;j++)for(let k=0;k<count;k++){const a=TAU*k/count,aa=a+PI/count;const z0=podiumH+bodyH*j/steps,z1=podiumH+bodyH*(j+.5)/steps,z2=podiumH+bodyH*(j+1)/steps;const v=(t,z)=>{const q=floorTransform(p,(z-podiumH)/bodyH,w,d);return [origin.x+Math.cos(t)*q.w*.51,origin.y+Math.sin(t)*q.d*.51]};for(const sign of [-1,1]){const mid=a+sign*PI/count;b.beam('metal',[...v(a,z0),z0],[...v(mid,z1),z1],.36,frame);b.beam('metal',[...v(mid,z1),z1],[...v(a+sign*TAU/count,z2),z2],.36,frame)}}
   }
+  if(p.slug==='hub-miami'){
+    // Official exterior: a white frame around each narrow end with a zigzag brace across it
+    const zt=roofZ+crownH*.5,zm=podiumH+bodyH*.45,white=hex('#eef0ea');
+    for(const sx of [-1,1]){const x=origin.x+sx*w*.512,y0=origin.y-d*.5,y1=origin.y+d*.5;
+      b.beam('stone',[x,y0,podiumH],[x,y0,zt],.9,white);b.beam('stone',[x,y1,podiumH],[x,y1,zt],.9,white);
+      b.beam('stone',[x,y0,podiumH],[x,y1,zm],.8,white);b.beam('stone',[x,y1,zm],[x,y0,zt],.8,white)}
+  }
   if(p.slug==='villa-miami'){
     for(let k=0;k<6;k++){const a=k*TAU/6;const r=level(0),top=level(bodyFloors);b.beam('accent',[origin.x+Math.cos(a)*w*.51,origin.y+Math.sin(a)*d*.51,podiumH],[origin.x+Math.cos(a)*q.w*.51,origin.y+Math.sin(a)*q.d*.51,roofZ+crownH],.5,accent)}
     const helipad=outline('ellipse',w*.72,w*.72,.1,2).map(([x,y])=>[x+origin.x,y+origin.y]);b.prism('metal',helipad,h-.4,h,hex('#a1adae'));

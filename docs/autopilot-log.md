@@ -710,3 +710,26 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   gallery, so a swap needs no new image, only Tal's approval to change listing data.
 - **Research:** none beyond the above.
 - **Next:** second pass, next 12 of the 63 (`docs/model-shape-checks.md` order, from Viceroy Brickell).
+
+## 5 Dec 2026, 2:40 pm round (Miami time)
+
+- **Database:** answering normally (0.7 s).
+- **Second pass, listings 13 to 24 of the 63** (gallery sheets `p2/p2-2.jpg`, `p2-3.jpg`; comparisons
+  `cmp/pass2-c-0.jpg`, `pass2-d-0.jpg`).
+  - Full-building image found in the gallery for 4: 501 First (#4), 38 West Eleventh (#1), HUB Miami (#4),
+    600 Miami Worldcenter (#2). None for Viceroy Brickell, One Twenty Brickell, Cove, Icon Beach, Palm Tree,
+    District 225, The Crosby, Continuum Club.
+  - **Corrected: HUB Miami.** The official exterior has a white frame around each narrow end with a zigzag
+    brace across it (the profile's own summary calls it "very conspicuous"); ours had none. Added in
+    `towerGeometry.js`.
+  - Agree in overall form: 501 First Residences (the rendering is charcoal, ours reads bluer), 600 Miami
+    Worldcenter (L plan; hidden from the check angle).
+  - Flagged: 38 West Eleventh (the rendering's narrow face is stacked white balconies inside a pale frame; ours
+    is flush glass on every face, and our base is wider than the rendering's).
+  - Side note: Viceroy Brickell's gallery is mostly lifestyle stock photographs (shopping bags, a beach, a
+    swimmer), not the project.
+- **Checked:** site builds; 3D map opened on HUB Miami at 1440 and 390, no page errors, models shown.
+- **Second-pass totals so far:** 24 of 63 looked at; 11 had a gallery image to check against; 2 corrected (JEM,
+  HUB), 1 flagged; 13 still need an official image.
+- **Research:** none this round.
+- **Next:** listings 25 to 36 of the 63 (from Sage Intracoastal).
