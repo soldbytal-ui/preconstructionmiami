@@ -653,3 +653,23 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - Running total: 132 checked, 4 corrected plus this builder fix, 64 need a full-building image, 4 flagged.
 - **Research:** none this round.
 - **Next:** `python3 cmp/run.py 132 12`; retry the push.
+
+## 5 Dec 2026, 5:35 am round (Miami time)
+
+- **Database:** answering normally (0.8 s).
+- **Push still refused (403)**, about eighteen hours. Everything below is committed locally and NOT live.
+- **Shape checks, twelfth batch: towers 133 to 144 by height** (`cmp/sheet-132-0.jpg`, `sheet-132-1.jpg`).
+  - **Corrected: Arbor Coconut Grove.** Ours drew three arched portals; the rendering shows three square-headed
+    framed bays. Added a `portalFlat` option to the builder (posts and a straight lintel) and set it on Arbor
+    (`cmp/sheet-142-0.jpg`). The other five profiles with portals keep their arches.
+  - Agree in overall form: 2200 Brickell (wide low building, pale bay frames), 9900 West (three bays), OPUS
+    Coconut Grove, WOMA Wynwood (red, blue and ochre blocks), Onix Delray Beach, Origin Residences (straight
+    block; our angled balcony edges read wavier than the rendering).
+  - Flagged: Vita at Grove Isle (the aerial shows one continuous crescent of even height; ours is three stepped
+    pieces), Ziggurat (rendering shows a taller planted stepped block than our two low bars), Surf Row
+    Residences (rendering looks lower than ours).
+  - Could not check from the main image: Botanic Residences, DUOS Wynwood.
+  - Running total: 144 checked, 5 corrected plus the stepped-wall builder fix, 66 need a full-building image,
+    7 flagged.
+- **Research:** none this round.
+- **Next:** `python3 cmp/run.py 144 12`, then the last batch from 156; retry the push.

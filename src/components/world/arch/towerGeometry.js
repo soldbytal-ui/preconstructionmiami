@@ -192,6 +192,8 @@ function architecturalDetails(b,p,t,c,detail){
  if(p.facadePortals){
   const n=p.facadePortals,bay=w/n,z0=p.portalBase??podiumH,top=p.portalTop??roofZ;
   for(let i=0;i<n;i++){const x=-w/2+bay*(i+.5),ww=bay*.85,r=ww*.2;for(const side of [-1,1]){
+   // portalFlat: square-headed frames (posts and a straight lintel) where the design has no arches
+   if(p.portalFlat){beam(x-ww/2,side*d*.51,z0,x-ww/2,side*d*.51,top,.8);beam(x+ww/2,side*d*.51,z0,x+ww/2,side*d*.51,top,.8);beam(x-ww/2,side*d*.51,top,x+ww/2,side*d*.51,top,.8);continue}
    beam(x-ww/2,side*d*.51,z0,x-ww/2,side*d*.51,top-r,.8);beam(x+ww/2,side*d*.51,z0,x+ww/2,side*d*.51,top-r,.8);
    for(let j=0;j<20;j++){const a=PI*j/20,aa=PI*(j+1)/20;beam(x+ww/2*Math.cos(a),side*d*.51,top-r+r*Math.sin(a),x+ww/2*Math.cos(aa),side*d*.51,top-r+r*Math.sin(aa),.8)}
   }}
