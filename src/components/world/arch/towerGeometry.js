@@ -57,7 +57,7 @@ function floorTransform(p,t,w,d){
   if(p.slug==='una-residences'){sx=.85+.27*Math.sin(t*PI*.63);sy=.9+.1*t;x=w*.06*t*t}
   if(p.slug==='okan-tower'){sx=.94+.06*Math.sin(t*PI);sy=1;x=0}
   if(p.slug==='st-regis-residences-brickell'){sx=.89+.12*Math.sin(t*PI*.8);y=d*.08*Math.sin(t*PI)}
-  if(p.slug==='jem-private-residences'){const k=clamp((t-.53)/.1,0,1);sx=1-k*.4;x=-w*k*.16;sy=1-k*.12}
+  if(p.slug==='jem-private-residences'){const k=clamp((t-.6)/.06,0,1);sx=1-k*.28;x=-w*k*.11;sy=1-k*.1} // official hero: the lower mass stops about three-fifths up; the upper mass is a little over two-thirds as wide
   if(p.slug==='miami-beach-club'){const k=Math.floor(clamp((t-.78)/.22,0,1)*7);sx=1-k*.065;sy=1-k*.065}
   if(p.slug==='e11even-hotel-and-residences'&&t<.22){const k=1-t/.22;sx=1-k*.26;x=w*k*.13}
   if(p.slug==='the-st-regis-residences-sunny-isles'){const k=clamp((t-.78)/.22,0,1);sx=.87+.13*Math.sin(t*PI*.8)-k*.35;sy=1-k*.3;x=0}

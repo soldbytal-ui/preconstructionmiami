@@ -686,3 +686,27 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Research:** none this round.
 - **Next (tower realism, second pass):** for the 63, find an official full-building image and compare; the eight
   flagged models; then facing checks on the map. Also: Brightline and Tri-Rail stations; retry the push.
+
+## 5 Dec 2026, 11:40 am round (Miami time)
+
+- **Database:** answering normally (0.8 s).
+- **Pushing works again** (Tal reconnected access at 10:45 am). The eight waiting commits went up then; the
+  Glass House and Arbor corrections were confirmed in the live model data. A test branch `autopilot-pending`
+  (a copy of main) was left on GitHub; its deletion was refused. Harmless; Tal can delete it.
+- **Second pass started: checks against each listing's own gallery.** The galleries already on our storage often
+  hold a full-building rendering even when the main image is an interior. New tool: `cmp/run2.py <tag>
+  slug=imagefile ...`; gallery contact sheets in `/home/claude/work/i2t/p2/p2-0.jpg`, `p2-1.jpg`.
+  - First 12 of the 63: a full-building image exists in the gallery for 7 (ORA #3, Mandarin Oriental #1, JEM
+    #6 and #7, St. Regis Sunny Isles #1, Lilli #1, Edge House #1, Andare #1). None for Cipriani, 619 Brickell by
+    Nobu, Baccarat, Legacy, Five Park: these need an image from the official site.
+  - Agree in overall form: ORA by Casa Tua (framed slab, open crown), The Residences at Mandarin Oriental
+    (slender rounded tower; the rendering's flared crown is plainer in ours), St. Regis Sunny Isles (curved
+    crowns), Lilli, Edge House (tall bronze base, arch outline on the facade), Andare (wavy ribbons, sloped top).
+  - **Corrected: JEM Private Residences.** Two official renderings show the lower mass stopping about
+    three-fifths of the way up, with the upper mass a little over two-thirds as wide. Ours stepped at about half
+    height and narrowed to 60%. Adjusted in `towerGeometry.js` (`cmp/pass2-b-0.jpg`).
+- **Checked:** site builds; 3D map opened on JEM at 1440 and 390, no page errors, models shown.
+- **Finding for the lead-image idea:** for 7 of these 12, the better lead image is already in the listing's own
+  gallery, so a swap needs no new image, only Tal's approval to change listing data.
+- **Research:** none beyond the above.
+- **Next:** second pass, next 12 of the 63 (`docs/model-shape-checks.md` order, from Viceroy Brickell).
