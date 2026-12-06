@@ -156,7 +156,7 @@ export default function MiamiWorld() {
   const satHidden = useRef<string[]>([]);
   // Finished towers that have a profile page, and which stage of building the map is showing
   const [existing, setExisting] = useState<GeoJSON.FeatureCollection | null>(null);
-  const [selB, setSelB] = useState<{ name: string; slug: string; floors?: number; yearBuilt?: number; heightM?: number; developer?: string } | null>(null);
+  const [selB, setSelB] = useState<{ name: string; slug: string; floors?: number; yearBuilt?: number; heightM?: number; developer?: string; units?: number } | null>(null);
   const [stage, setStage] = useState<'all' | 'planned' | 'building' | 'done'>('all');
   // The base-map building under the selected existing tower, painted in the accent colour so it can be told apart
   const [hlId, setHlId] = useState<number | string | null>(null);
@@ -1046,14 +1046,15 @@ export default function MiamiWorld() {
           <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#EEF0F2] text-[#4A515B]">Completed</span>
           <h2 className="text-lg font-semibold mt-1.5 leading-tight pr-8">{selB.name}</h2>
           {selB.developer && <p className="text-xs text-[#5b6770] mt-0.5">by {selB.developer}</p>}
-          <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-            {[['Built', selB.yearBuilt ? String(selB.yearBuilt) : ''], ['Floors', selB.floors ? String(selB.floors) : ''], ['Height', selB.heightM ? `${Math.round(Number(selB.heightM))} m` : '']].filter(([, v]) => v).map(([k, v]) => (
+          {(() => { const stats = [['Built', selB.yearBuilt ? String(selB.yearBuilt) : ''], ['Floors', selB.floors ? String(selB.floors) : ''], ['Height', selB.heightM ? `${Math.round(Number(selB.heightM))} m` : ''], ['Residences', selB.units ? Number(selB.units).toLocaleString() : '']].filter(([, v]) => v); return stats.length > 0 && (
+          <div className="mt-3 grid gap-2 text-center" style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
+            {stats.map(([k, v]) => (
               <div key={k} className="rounded-lg bg-[#f4f6f8] py-2">
                 <div className="text-[10px] uppercase tracking-wide text-[#7a8791]">{k}</div>
                 <div className="text-sm font-semibold">{v}</div>
               </div>
             ))}
-          </div>
+          </div>); })()}
           <Link href={`/buildings/${selB.slug}`} className="mt-3 block text-center rounded-xl py-2.5 text-sm font-semibold text-white bg-[#1c2530]">Open building profile</Link>
         </div>
       )}

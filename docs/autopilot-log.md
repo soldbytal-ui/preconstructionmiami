@@ -899,3 +899,16 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   each condominium's parcel; worth trying next for Miami-Dade, where the parcel service is already known.
 - **Nothing changed in the site's code this round.**
 - **Still waiting on Tal:** delete the 29 parked duplicate profiles.
+
+## 6 Dec 2026, 2:50 pm round (Miami time)
+
+- **Database:** answering (3.0 s, slower than usual). Live site health check: home, `/buildings`, `/miami-3d`,
+  building search, map feed (1.2 MB) and sitemap all answer 200 in under 1.6 s.
+- **Live: residences on the map card.** Clicking any existing condo on the 3D map now shows its number of
+  residences (from the state register or our research) beside built year, floors and height where known; the
+  stat boxes size themselves to the facts a building has, so most register condos, which have only residences,
+  no longer show a card with no facts. The map feed carries `units`.
+- **Checked:** map opened on Camelot Two, Oceania III and Brickell Place at 1440 and 390, no page errors, cards
+  correct; map load 3.6 s on the phone check (was 5.0 s).
+- **Research:** none beyond the health check this round.
+- **Still waiting on Tal:** delete the 29 parked duplicate profiles.

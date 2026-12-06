@@ -8,7 +8,7 @@ export const revalidate = 21600;
 
 export async function GET() {
   const rows = await allRows<any>((from, to) =>
-    supabase.from('buildings').select('name, slug, floors, yearBuilt, heightM, latitude, longitude, developer:developers(name)')
+    supabase.from('buildings').select('name, slug, floors, yearBuilt, heightM, totalUnits, latitude, longitude, developer:developers(name)')
       .not('latitude', 'is', null).order('id').range(from, to));
   return NextResponse.json({
     type: 'FeatureCollection',
@@ -17,6 +17,7 @@ export async function GET() {
       if (b.floors) p.floors = b.floors;
       if (b.yearBuilt) p.yearBuilt = b.yearBuilt;
       if (b.heightM) p.heightM = b.heightM;
+      if (b.totalUnits) p.units = b.totalUnits;
       if (b.developer?.name) p.developer = b.developer.name;
       return { type: 'Feature', geometry: { type: 'Point', coordinates: [b.longitude, b.latitude] }, properties: p };
     }),
