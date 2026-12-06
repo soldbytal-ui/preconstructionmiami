@@ -1,3 +1,4 @@
+import { allRows } from '@/lib/buildings';
 import { supabase, supabaseAdmin, hasServiceRole } from '@/lib/supabase';
 import { fetchChanged, idxConfigured } from './bridge';
 import { makeMatcher, type BuildingRef } from './match';
@@ -23,8 +24,9 @@ export function plan(listings: Listing[], buildings: BuildingRef[]) {
 export async function runSync(): Promise<{ ok: boolean; reason?: string; fetched?: number; matched?: number; removed?: number }> {
   if (!idxConfigured()) return { ok: false, reason: 'The MLS feed is not connected yet.' };
   if (!hasServiceRole) return { ok: false, reason: 'The server key that allows saving listings is not set.' };
-  const { data: bs, error } = await supabase.from('buildings').select('id, slug, name, address, addressAliases, zip, latitude, longitude');
-  if (error || !bs) return { ok: false, reason: 'The listings tables are not in the database yet.' };
+  const { error } = await supabase.from('buildings').select('zip').limit(1);
+  if (error) return { ok: false, reason: 'The listings tables are not in the database yet.' };
+  const bs = await allRows<BuildingRef>((from, to) => supabase.from('buildings').select('id, slug, name, address, addressAliases, zip, latitude, longitude').order('id').range(from, to));
   const zips = [...new Set((bs as any[]).map((b) => b.zip).filter(Boolean))] as string[];
   if (!zips.length) return { ok: false, reason: 'No building has a ZIP code to ask the feed about.' };
   const { data: last } = await supabaseAdmin.from('idx_sync_runs').select('startedAt').is('error', null).order('id', { ascending: false }).limit(1);

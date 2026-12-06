@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { feet, type Building } from '@/lib/buildings';
+import { feet, cityOf, type Building } from '@/lib/buildings';
 
 /** Finished buildings as one comparable table. */
 export default function BuildingsTable({ buildings, caption, showDeveloper = false }: { buildings: Building[]; caption: string; showDeveloper?: boolean }) {
@@ -27,7 +27,7 @@ export default function BuildingsTable({ buildings, caption, showDeveloper = fal
                 {b.tenure === 'rental' && <span className="ml-2 text-xs font-normal text-text-muted">rental</span>}
               </th>
               {showDeveloper && <td className="px-4 py-3 text-text-muted">{b.developer ? <Link href={`/developers/${b.developer.slug}`} className="hover:text-accent-green">{b.developer.name}</Link> : ''}</td>}
-              <td className="px-4 py-3 text-text-muted">{b.neighborhood?.name || ''}</td>
+              <td className="px-4 py-3 text-text-muted">{b.neighborhood?.name || cityOf(b.address) || ''}</td>
               <td className="px-4 py-3 text-right tabular-nums text-text-primary">{b.yearBuilt || ''}</td>
               <td className="px-4 py-3 text-right tabular-nums text-text-primary">{b.floors || ''}</td>
               <td className="px-4 py-3 text-right tabular-nums text-text-primary">{b.heightM ? `${feet(b.heightM)?.toLocaleString()} ft` : ''}</td>

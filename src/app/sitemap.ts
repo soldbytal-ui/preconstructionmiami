@@ -3,6 +3,7 @@ export const revalidate = 3600;
 
 import { MetadataRoute } from 'next';
 import { supabase } from '@/lib/supabase';
+import { allRows, isRegisterOnly } from '@/lib/buildings';
 
 // Normalize Supabase timestamps to valid W3C Datetime (YYYY-MM-DD)
 function toW3CDate(dateStr: string | null | undefined): string {
@@ -21,7 +22,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     supabase.from('blog_posts').select('slug, updatedAt').not('publishedAt', 'is', null),
     supabase.from('developers').select('slug, updatedAt, projects(count), buildings(count)'),
   ]);
-  const { data: buildings } = await supabase.from('buildings').select('slug, updatedAt');
+  // Building profiles made only from the state register stay out until they carry listings or a confirmed fact
+  const allBuildings = await allRows<any>((from, to) => supabase.from('buildings').select('id, slug, updatedAt, sources, floors, heightM, yearBuilt, mainImageUrl, developerId').order('id').range(from, to));
+  const listed = new Set((await allRows<any>((from, to) => supabase.from('idx_listings').select('buildingId').range(from, to), 20000)).map((r) => r.buildingId));
+  const buildings = allBuildings.filter((b) => !isRegisterOnly(b) || listed.has(b.id));
 
   return [
     { url: baseUrl, lastModified: today, changeFrequency: 'daily', priority: 1 },

@@ -12,6 +12,34 @@ export type Building = {
 export const BUILDING_COLUMNS =
   'id, name, slug, address, architect, floors, totalUnits, yearBuilt, heightM, latitude, longitude, tenure, note, sources, mainImageUrl, images, developerId, neighborhoodId, developer:developers(name, slug), neighborhood:neighborhoods(name, slug)';
 
+/** Source marker for profiles built from the state condominium register alone (name, address, residences, position). */
+export const REGISTER_SOURCE = 'https://geocoding.geo.census.gov/geocoder/';
+
+/** A profile with nothing beyond the register's facts. Such pages stay out of search results and the sitemap until
+ *  they carry live listings or a confirmed fact (storeys, height, year built, photo or developer). */
+export function isRegisterOnly(b: { sources?: unknown; floors?: number | null; heightM?: number | null; yearBuilt?: number | null; mainImageUrl?: string | null; developerId?: string | null }): boolean {
+  const src = Array.isArray(b.sources) ? (b.sources as string[]) : [];
+  return src.includes(REGISTER_SOURCE) && !b.floors && !b.heightM && !b.yearBuilt && !b.mainImageUrl && !b.developerId;
+}
+
+/** The town in a profile address ("123 Main St, Hollywood, FL" gives "Hollywood"). */
+export function cityOf(address: string | null | undefined): string | null {
+  const parts = (address || '').split(',').map((x) => x.trim());
+  return parts.length >= 3 ? parts[parts.length - 2] : null;
+}
+
+/** Every row of a query, read 1,000 at a time (the database returns at most 1,000 per request). */
+export async function allRows<T>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>, max = 50000): Promise<T[]> {
+  const out: T[] = [];
+  for (let from = 0; from < max; from += 1000) {
+    const { data, error } = await page(from, from + 999);
+    if (error || !Array.isArray(data)) break;
+    out.push(...(data as T[]));
+    if (data.length < 1000) break;
+  }
+  return out;
+}
+
 export const feet = (m: number | null | undefined) => (m ? Math.round(m * 3.28084) : null);
 
 export async function buildingsByDeveloper(ids: string[]): Promise<Building[]> {

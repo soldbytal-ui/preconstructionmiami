@@ -1,21 +1,24 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { allRows } from '@/lib/buildings';
 
-// Finished towers with a profile, as points for the 3D maps
+// Finished condo buildings with a profile, as points for the 3D maps. Several thousand rows, so read in pages and
+// sent without empty fields.
 export const revalidate = 21600;
 
 export async function GET() {
-  const { data, error } = await supabase
-    .from('buildings')
-    .select('name, slug, floors, yearBuilt, heightM, latitude, longitude, developer:developers(name)')
-    .not('latitude', 'is', null);
-  if (error) return NextResponse.json({ type: 'FeatureCollection', features: [] });
+  const rows = await allRows<any>((from, to) =>
+    supabase.from('buildings').select('name, slug, floors, yearBuilt, heightM, latitude, longitude, developer:developers(name)')
+      .not('latitude', 'is', null).order('id').range(from, to));
   return NextResponse.json({
     type: 'FeatureCollection',
-    features: (data || []).map((b: any) => ({
-      type: 'Feature',
-      geometry: { type: 'Point', coordinates: [b.longitude, b.latitude] },
-      properties: { name: b.name, slug: b.slug, floors: b.floors, yearBuilt: b.yearBuilt, heightM: b.heightM, developer: b.developer?.name || null },
-    })),
+    features: rows.map((b: any) => {
+      const p: Record<string, unknown> = { name: b.name, slug: b.slug };
+      if (b.floors) p.floors = b.floors;
+      if (b.yearBuilt) p.yearBuilt = b.yearBuilt;
+      if (b.heightM) p.heightM = b.heightM;
+      if (b.developer?.name) p.developer = b.developer.name;
+      return { type: 'Feature', geometry: { type: 'Point', coordinates: [b.longitude, b.latitude] }, properties: p };
+    }),
   });
 }
