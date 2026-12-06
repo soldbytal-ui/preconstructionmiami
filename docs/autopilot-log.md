@@ -868,3 +868,20 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   and HOA fees per building. We now show rental rules; pet rules and fees need a public source per building.
 - **Next:** finish `fix.py`; second addresses for towers listed under two street numbers; floors and year built
   from county records.
+
+## 6 Dec 2026, 8:45 am round (Miami time)
+
+- **Database:** answering normally (0.9 s).
+- **Address fix finished:** all 529 addresses rewritten with their town; the second Census lookup placed only 16
+  more of 827.
+- **Map positions from Miami-Dade's address records** (`scripts/condo-register/county_geo.py`, one request every
+  3 seconds): 113 of the 329 unplaced Miami-Dade profiles found and saved, all inside county bounds. About 700
+  profiles remain without a position (Miami-Dade 216, Broward 264, Palm Beach 218); they keep address and ZIP.
+- **Research:** Broward County publishes its address points openly (`OpenDataAddressPoints`, with situs number,
+  street, ZIP, latitude and longitude, and the parcel folio); West Palm Beach has a city layer. Next round can
+  place the 264 Broward profiles the same way.
+  Sources: https://services.arcgis.com/JMAJrTsHNLrSsWf5/ArcGIS/rest/services/OpenDataAddressPoints/FeatureServer ,
+  https://data.pompanobeachfl.gov/dataset/broward-county-gis-address-points
+- **Nothing changed in the site's code this round** (data only; the map feed picks up the new positions within
+  six hours).
+- **Still waiting on Tal:** delete the 29 parked duplicate profiles.
