@@ -13,6 +13,8 @@ and compared for overall form, by height, in batches of 12 (`/home/claude/work/i
 | Lofty Brickell | Large oval floating on the facade | Removed |
 | Glass House Boca Raton | Punched frame grid; design has white wraparound slab bands | `grid` removed |
 | Arbor Coconut Grove | Arched portals; design has square-headed bays | `portalFlat` |
+| JEM Private Residences (second pass) | Stepped at half height, upper mass too narrow | Step at three-fifths, upper mass about 72% wide |
+| HUB Miami (second pass) | No end frames | White frame with zigzag brace on each narrow end |
 | 36 profiles with `setbacks` or `terraced` form | Walls leaned inward at every step (read as a mansard on low buildings) | Builder: each storey keeps its own plan, steps show as ledges |
 
 ## Flagged for a second look (one image was not enough to change the model)
@@ -22,6 +24,9 @@ and compared for overall form, by height, in batches of 12 (`/home/claude/work/i
 - Form: Olara (two joined towers more clearly split in the rendering), Vita at Grove Isle (one even crescent vs
   three stepped pieces), Ziggurat (taller planted stepped block vs two low bars), Surf Row Residences (lower in
   the rendering), NoMad Wynwood (arched frame at the corner only, ours repeats it along the street).
+- From the second pass: 38 West Eleventh (stacked white balconies on the narrow face, ours flush glass),
+  Millux Place Miami (rendering is a narrow, tall tower with a planted wall; ours is a squat 8-storey box;
+  the listing's floor count may also be low).
 
 ## Could not be checked: the main image is not a view of the whole building (63)
 
@@ -38,6 +43,32 @@ Residences, Cora Merrick Park, Cassia Residences, The Avenue Coral Gables, Rosew
 THE WELL Bay Harbor Islands, Residences at The Boca Raton, Ella Miami Beach, Alhambra Parc, Millux Place Miami,
 THE WELL Coconut Grove, The Lincoln Coconut Grove, Bay Harbor Towers, Twenty Sixth & 2nd Wynwood, 42 Pine,
 Botanic Residences, DUOS Wynwood, The Village at Coral Gables, Bay Villas.
+
+## Second pass (5 Dec): the 63 checked against their own galleries
+
+Each listing's gallery (already on our storage) was searched for a full-building view. 26 of the 63 had one:
+22 agree, 2 corrected (JEM, HUB Miami), 2 flagged (38 West Eleventh, Millux Place). Sheets:
+`cmp/pass2-*.jpg`, gallery contact sheets `p2/p2-*.jpg`.
+
+Still no building view anywhere in the listing (37): Cipriani, 619 Brickell by Nobu, Baccarat, Legacy, Five
+Park, Viceroy Brickell, One Twenty Brickell, Cove, Icon Beach, Palm Tree Residences, District 225, The Crosby,
+Continuum Club, Sage Intracoastal, Four Seasons Coconut Grove, Ritz-Carlton West Palm Beach, Midtown Park, ELLE
+Residences, ONE W12, Rivage Bal Harbour, Four Seasons Fort Lauderdale, Season One Brickell, Tula Residences,
+Gaia Residences Hollywood, Avenia Aventura, NoBe PARC, Bungalow East, Cassia Residences, The Avenue Coral
+Gables, THE WELL Bay Harbor Islands, Ella Miami Beach, Alhambra Parc, THE WELL Coconut Grove, The Lincoln
+Coconut Grove, Botanic Residences, DUOS Wynwood, Bay Villas.
+
+Galleries that carry stock lifestyle pictures rather than the project: Viceroy Brickell, Sage Intracoastal,
+Rivage Bal Harbour, THE WELL Bay Harbor Islands, THE WELL Coconut Grove. Ella Miami Beach has illustrations only.
+
+## Lead-image swaps already possible from the gallery (needs Tal's approval: listing data)
+
+ORA by Casa Tua (#3), The Residences at Mandarin Oriental (#1), JEM (#6), St. Regis Sunny Isles (#1), Lilli
+(#1), Edge House (#1), Andare (#1), 501 First (#4), 38 West Eleventh (#1), HUB Miami (#4), 600 Miami
+Worldcenter (#2), Smart Brickell III (#2), Banyan Tree West Palm Beach (#1), Shore Club Private Collection (#1),
+Palma Miami Beach (#2), Cora Merrick Park (#1), Rosewood Residences Hillsboro Beach (#0), Residences at The Boca
+Raton (#0), Millux Place (#0), Bay Harbor Towers (#3), Twenty Sixth & 2nd (#3), 42 Pine (#1), The Village at
+Coral Gables (#1). Numbers are the image's position in the listing's gallery.
 
 ## Not in this pass
 

@@ -800,3 +800,18 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Nothing changed on the site this round.**
 - **Next:** update `docs/model-shape-checks.md` with the second-pass results; the ten flagged models; Tri-Rail
   GTFS.
+
+## 6 Dec 2026, 2:45 am round (Miami time)
+
+- **Database:** answering normally (0.5 s).
+- **`docs/model-shape-checks.md` updated** with the second pass: JEM and HUB in the corrections table, the two
+  new flags, the 37 listings with no building view anywhere, the galleries holding stock lifestyle pictures, and
+  a ready list of 23 lead-image swaps from each listing's own gallery (awaiting Tal's approval, as they change
+  listing data).
+- **Research: Tri-Rail station feed.** MobilityData's catalogue lists Tri-Rail's official GTFS feed at
+  tri-rail.com/GTDF/Current/google_transit.zip, but that address now answers 404; Brightline's feed host does
+  not resolve. Parked: no current official station list found.
+  Source: https://mobilitydatabase.org/feeds/gtfs/mdb-333
+- **Nothing changed on the site this round.**
+- **Next:** pick a non-model item for variety (map speed, or rental-policy 6-month group), then the ten flagged
+  models when official images can be found.
