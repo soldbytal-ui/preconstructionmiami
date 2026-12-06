@@ -753,3 +753,22 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Nothing changed on the site this round.**
 - **Research:** none this round.
 - **Next:** listings 37 to 48 of the 63 (from Season One Brickell).
+
+## 5 Dec 2026, 8:40 pm round (Miami time)
+
+- **Database:** answering normally (0.8 s).
+- **Second pass, listings 37 to 48 of the 63** (gallery sheets `p2/p2-6.jpg`, `p2-7.jpg`; comparison
+  `cmp/pass2-f-0.jpg`). Cora Merrick Park was missed by the name match and moves to the last batch.
+  - Building image found in the gallery for 3: Shore Club Private Collection (#1), Palma Miami Beach (#1, #2),
+    The Residences at Shell Bay (#1, distant aerial).
+  - All three agree in overall form. Shore Club's very wide base in ours stands for the low hotel wings beside
+    the tower in the rendering; left as is.
+  - No building image in the gallery: Season One Brickell (base only), Tula Residences, Gaia Residences
+    Hollywood, Avenia Aventura, NoBe PARC, Bungalow East, Cassia Residences, The Avenue Coral Gables.
+- **Second-pass totals so far:** 47 of 63 looked at; 18 checked against a gallery image; 2 corrected, 1
+  flagged; 29 still need an official image.
+- **Rail data:** looked again for Tri-Rail and Brightline stations in the county's open data; there is no such
+  layer (only the Tri-Rail line). Needs another public source (the state transport department or the
+  operators' own published station lists).
+- **Nothing changed on the site this round.**
+- **Next:** the last 16 of the 63 (from Cora Merrick Park), then the eight flagged models.
