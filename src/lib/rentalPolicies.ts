@@ -38,3 +38,16 @@ export function ruleSummary(b: RentalBuilding): string {
   const times = (n: number) => (n === 1 ? 'one lease a year' : `up to ${n} leases a year`);
   return counts.length === 1 ? `${min}, ${times(counts[0])}` : `${min}; sources give ${counts[0]} to ${counts[counts.length - 1]} leases a year`;
 }
+
+/** The rental rule published for the building at this page path (for example "/buildings/the-decoplage"), if any. */
+export function rentalForPath(path: string): RentalBuilding | null {
+  return rentalBuildings.find((b) => b.href === path) || null;
+}
+
+export const RENTAL_GROUP_LABEL: Record<RentalCategory, string> = {
+  'short-term': 'Short stays allowed',
+  monthly: 'Monthly rentals allowed',
+  'three-month': 'Three-month minimum',
+  'six-month': 'Six-month minimum',
+  disputed: 'Published sources disagree',
+};

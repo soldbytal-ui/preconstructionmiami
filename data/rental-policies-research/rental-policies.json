@@ -1,0 +1,4932 @@
+{
+ "sources": {
+  "cbb": {
+   "name": "Condo Black Book",
+   "url": "https://www.condoblackbook.com/blog/miami-condos-that-allow-airbnb",
+   "date": "July 2026"
+  },
+  "rehub": {
+   "name": "RE Hub Miami",
+   "url": "https://www.rehubmiami.com/blog/miami-condos-that-allow-short-term-rentals",
+   "date": "October 2026"
+  },
+  "mrs": {
+   "name": "Miami Realty Solution",
+   "url": "https://miamirealtysolution.com/blog/miami-short-term-rental-condos-info",
+   "date": "undated"
+  },
+  "mls": {
+   "name": "Bensimon Luxury (read from MLS lease fields)",
+   "url": "https://bensimonluxury.com/the-edit/miami-condo-buildings-short-term-rentals-2026/",
+   "date": "September 2026"
+  },
+  "thine": {
+   "name": "Thine Agency building profile",
+   "url": "https://www.thineagency.com/",
+   "date": "read December 2026"
+  }
+ },
+ "checked": "2026-12-03",
+ "buildings": [
+  {
+   "name": "14 ROC",
+   "area": "Arts & Entertainment District",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/14roc-miami"
+  },
+  {
+   "name": "Canvas",
+   "area": "Arts & Entertainment District",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/canvas"
+  },
+  {
+   "name": "The Grand",
+   "area": "Arts & Entertainment District",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 3,
+   "href": "/buildings/the-grand"
+  },
+  {
+   "name": "Hamptons West",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 2
+  },
+  {
+   "name": "One Bal Harbour",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/buildings/residences-at-one-bal-harbour"
+  },
+  {
+   "name": "The Residences at Beach Haus Bal Harbour",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "St. Regis Bal Harbour Center",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 364 leases a year",
+     "category": "monthly",
+     "perYear": 364
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2
+  },
+  {
+   "name": "St. Regis Bal Harbour North",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "6 months minimum, up to 2 times per year",
+     "category": "six-month",
+     "perYear": 2
+    },
+    {
+     "source": "rehub",
+     "rule": "6-month minimum",
+     "category": "six-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "six-month",
+   "sources": 2
+  },
+  {
+   "name": "St. Regis Bal Harbour South",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "6 months minimum, up to 2 times per year",
+     "category": "six-month",
+     "perYear": 2
+    },
+    {
+     "source": "rehub",
+     "rule": "6-month minimum",
+     "category": "six-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "six-month",
+   "sources": 2
+  },
+  {
+   "name": "Alana Bay Harbor Islands",
+   "area": "Bay Harbor Islands",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/properties/alana-bay-harbor-islands"
+  },
+  {
+   "name": "The Altair Bay Harbor",
+   "area": "Bay Harbor Islands",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "Bay Harbor Towers",
+   "area": "Bay Harbor Islands",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/bay-harbor-towers"
+  },
+  {
+   "name": "The Ivory",
+   "area": "Bay Harbor Islands",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "3 days minimum, unlimited times per year",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "3-night minimum",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "1010 Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "3 months minimum, up to 2 times per year",
+     "category": "three-month",
+     "perYear": 2
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/1010-brickell"
+  },
+  {
+   "name": "500 Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/500-brickell-east"
+    }
+   ],
+   "kind": "existing",
+   "address": "500 Brickell Ave",
+   "category": "disputed",
+   "sources": 3,
+   "href": "/buildings/500-brickell"
+  },
+  {
+   "name": "Avenue 1060 Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 3 times per year",
+     "category": "monthly",
+     "perYear": 3
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/avenue-on-brickell-1060-brickell"
+  },
+  {
+   "name": "Axis on Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum, 12 times a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3,
+   "href": "/buildings/axis-at-brickell-village"
+  },
+  {
+   "name": "The Bond on Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/the-bond-on-brickell"
+  },
+  {
+   "name": "Brickell Arch",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Brickell Flatiron",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/brickell-flatiron"
+  },
+  {
+   "name": "Brickell Heights East",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/brickell-heights-east-tower"
+  },
+  {
+   "name": "Brickell Heights West",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/brickell-heights-west-tower"
+  },
+  {
+   "name": "Brickell House",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3,
+   "href": "/buildings/brickell-house"
+  },
+  {
+   "name": "Brickell on the River South",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2
+  },
+  {
+   "name": "Brickell Ten",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/brickell-ten"
+  },
+  {
+   "name": "The Club at Brickell Bay",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4
+  },
+  {
+   "name": "Domus Brickell Center",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/domus-brickell-center"
+  },
+  {
+   "name": "Domus Brickell Park",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/properties/domus-brickell-park"
+  },
+  {
+   "name": "Dua Miami (SLS Brickell)",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "3 months minimum, up to 3 times per year",
+     "category": "three-month",
+     "perYear": 3
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/sls-brickell"
+  },
+  {
+   "name": "Emerald at Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/the-emerald-brickell"
+    }
+   ],
+   "address": "218 SE 14th St",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/emerald-at-brickell"
+  },
+  {
+   "name": "Fortune House",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 3,
+   "href": "/buildings/fortune-house"
+  },
+  {
+   "name": "Four Seasons Residences Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily via hotel program",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 3,
+   "href": "/buildings/four-seasons-hotel-residences-miami"
+  },
+  {
+   "name": "House of Wellness Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 24 leases a year",
+     "category": "monthly",
+     "perYear": 24
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/house-of-wellness"
+  },
+  {
+   "name": "Icon Brickell I",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/icon-brickell-miami"
+    }
+   ],
+   "address": "475 Brickell Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Icon Brickell II",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/icon-brickell-2-miami"
+    }
+   ],
+   "address": "495 Brickell Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Icon Brickell III (W Miami)",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4,
+   "href": "/buildings/w-miami-icon-brickell-tower-3"
+  },
+  {
+   "name": "Infinity at Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/infinity-at-brickell"
+    }
+   ],
+   "kind": "existing",
+   "address": "60 SW 13th St",
+   "category": "disputed",
+   "sources": 3,
+   "href": "/buildings/infinity-at-brickell"
+  },
+  {
+   "name": "Jade at Brickell Bay",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "3 months minimum, 4 times a year",
+     "category": "three-month",
+     "perYear": 4,
+     "url": "https://www.thineagency.com/jade-brickell"
+    }
+   ],
+   "kind": "existing",
+   "address": "1331 Brickell Bay Dr",
+   "category": "three-month",
+   "sources": 3,
+   "href": "/buildings/jade-at-brickell-bay"
+  },
+  {
+   "name": "Latitude on the River",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/latitude-on-the-river"
+  },
+  {
+   "name": "Le Parc at Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/le-parc-at-brickell"
+  },
+  {
+   "name": "Lofty Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/lofty-brickell"
+  },
+  {
+   "name": "The Mark on Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/the-mark-on-brickell"
+  },
+  {
+   "name": "Mayfield AKA Hotel (Conrad)",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "Melia Residences Miami",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/melia-residences-miami"
+  },
+  {
+   "name": "Millux Place",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/millux-place-miami"
+  },
+  {
+   "name": "MyBrickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/mybrickell"
+  },
+  {
+   "name": "Nine at Mary Brickell Village",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/nine-at-mary-brickell-village"
+  },
+  {
+   "name": "One Twenty Brickell Residences",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/one-twenty-brickell-residences"
+  },
+  {
+   "name": "ORA by Casa Tua",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/ora-by-casa-tua"
+  },
+  {
+   "name": "Parkside Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/parkside-brickell"
+  },
+  {
+   "name": "The Plaza on Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2
+  },
+  {
+   "name": "The Sail on Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/the-sail"
+  },
+  {
+   "name": "SLS Lux Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 3 times per year",
+     "category": "monthly",
+     "perYear": 3
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/sls-lux"
+  },
+  {
+   "name": "Smart Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 2,
+   "kind": "existing"
+  },
+  {
+   "name": "Smart Brickell II",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily, up to 24 times per year",
+     "category": "short-term",
+     "perYear": 24
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/smart-brickell-ii"
+  },
+  {
+   "name": "Smart Brickell III",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/smart-brickell-iii"
+  },
+  {
+   "name": "Smart Brickell Luxe",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 1
+  },
+  {
+   "name": "Sonder Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 1
+  },
+  {
+   "name": "The Standard Residences Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/the-standard-residences-brickell"
+  },
+  {
+   "name": "Arya Hotel Coconut Grove",
+   "area": "Coconut Grove",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 1
+  },
+  {
+   "name": "The Mutiny",
+   "area": "Coconut Grove",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/buildings/the-mutiny"
+  },
+  {
+   "name": "Mutiny Park",
+   "area": "Coconut Grove",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/mutiny-park"
+  },
+  {
+   "name": "Opus Coconut Grove",
+   "area": "Coconut Grove",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/opus-coconut-grove"
+  },
+  {
+   "name": "Ritz-Carlton Coconut Grove",
+   "area": "Coconut Grove",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 2
+  },
+  {
+   "name": "Roble One",
+   "area": "Coconut Grove",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "299 Minorca",
+   "area": "Coral Gables",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "The Avenue Coral Gables",
+   "area": "Coral Gables",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/the-avenue-coral-gables"
+  },
+  {
+   "name": "Cassia Residences",
+   "area": "Coral Gables",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/cassia-residences"
+  },
+  {
+   "name": "David William",
+   "area": "Coral Gables",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 2
+  },
+  {
+   "name": "Atelier Residences Miami",
+   "area": "Coral Way",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/atelier-residences-miami"
+  },
+  {
+   "name": "Marbella Coral Way",
+   "area": "Coral Way",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Quadro",
+   "area": "Design District",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/buildings/quadro"
+  },
+  {
+   "name": "38 West Eleventh Residences",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/38-west-eleventh-residences"
+  },
+  {
+   "name": "50 Biscayne",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 2,
+   "href": "/buildings/50-biscayne"
+  },
+  {
+   "name": "501 First Residences",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/properties/501-first-residences"
+  },
+  {
+   "name": "600 Miami Worldcenter",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/600-miami-worldcenter"
+  },
+  {
+   "name": "900 Biscayne Bay",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "30 days minimum, no limit on leases",
+     "category": "monthly",
+     "perYear": null,
+     "url": "https://www.thineagency.com/900-biscayne"
+    }
+   ],
+   "address": "900 Biscayne Blvd",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/900-biscayne-bay"
+  },
+  {
+   "name": "Aston Martin Residences",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Centralis Residences",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Centro",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3,
+   "href": "/buildings/centro"
+  },
+  {
+   "name": "The Crosby",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/properties/the-crosby-miami-worldcenter"
+  },
+  {
+   "name": "District 225",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/properties/district-225"
+  },
+  {
+   "name": "E11EVEN Hotel & Residences",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/properties/e11even-hotel-and-residences"
+  },
+  {
+   "name": "E11EVEN Residences Beyond",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/e11even-residences-beyond"
+  },
+  {
+   "name": "The Elser Hotel & Residences",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4
+  },
+  {
+   "name": "Gale Miami Hotel & Residences (Natiivo)",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4
+  },
+  {
+   "name": "HUB Miami Residences",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/hub-miami"
+  },
+  {
+   "name": "Legacy Hotel & Residences",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/legacy-at-miami-worldcenter"
+  },
+  {
+   "name": "Loft Downtown I",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3
+  },
+  {
+   "name": "Loft Downtown II",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3,
+   "href": "/buildings/the-loft-downtown-ii"
+  },
+  {
+   "name": "Marina Blue",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/marina-blue-miami"
+    }
+   ],
+   "address": "888 Biscayne Blvd",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Met 1",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/met-1"
+  },
+  {
+   "name": "Okan Tower",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/okan-tower"
+  },
+  {
+   "name": "One Miami",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2
+  },
+  {
+   "name": "One W12",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/one-w12-residences"
+  },
+  {
+   "name": "Vizcayne",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "3 months minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/vizcayne-north"
+  },
+  {
+   "name": "Waldorf Astoria Residences Miami",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/waldorf-astoria-residences-miami"
+  },
+  {
+   "name": "YotelPad Miami",
+   "area": "Downtown Miami",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4
+  },
+  {
+   "name": "Aria Reserve North",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 4 times per year",
+     "category": "monthly",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 4 leases a year",
+     "category": "monthly",
+     "perYear": 4
+    }
+   ],
+   "kind": "new",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/properties/aria-reserve-north-tower"
+  },
+  {
+   "name": "Aria Reserve South",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 4 times per year",
+     "category": "monthly",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2
+  },
+  {
+   "name": "Cite on the Bay",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/cite"
+  },
+  {
+   "name": "Cove Miami",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/cove-miami"
+  },
+  {
+   "name": "The Crimson",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/crimson"
+  },
+  {
+   "name": "Edge House Miami",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/edge-house-miami"
+  },
+  {
+   "name": "Elle Residences Miami",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/elle-residences-miami"
+  },
+  {
+   "name": "Emilia Edgewater",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3
+  },
+  {
+   "name": "Gran Paraiso",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 3 times per year",
+     "category": "monthly",
+     "perYear": 3
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/gran-paraiso"
+  },
+  {
+   "name": "Icon Bay",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "31 days minimum, up to 3 times per year",
+     "category": "monthly",
+     "perYear": 3
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2
+  },
+  {
+   "name": "One Paraiso",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 3 times per year",
+     "category": "monthly",
+     "perYear": 3
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/one-paraiso"
+  },
+  {
+   "name": "Opera Tower",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum, 12 times a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3,
+   "href": "/buildings/opera-tower"
+  },
+  {
+   "name": "Paraiso Bay",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 3 times per year",
+     "category": "monthly",
+     "perYear": 3
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/paraiso-bay"
+  },
+  {
+   "name": "Paraiso Bayviews",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/paraiso-bayviews"
+  },
+  {
+   "name": "Paramount Bay",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/paramount-bay"
+  },
+  {
+   "name": "Quantum on the Bay",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/quantum-on-the-bay-miami"
+    }
+   ],
+   "address": "1900 N Bayshore Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Spectre Miami",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "Vida Residences",
+   "area": "Edgewater",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "Bayside Village",
+   "area": "Fisher Island",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 365 leases a year",
+     "category": "monthly",
+     "perYear": 365
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/bayside-village"
+  },
+  {
+   "name": "Oceanside",
+   "area": "Fisher Island",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2
+  },
+  {
+   "name": "Seaside Village",
+   "area": "Fisher Island",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "Commodore Club East",
+   "area": "Key Biscayne",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2
+  },
+  {
+   "name": "Commodore Club South",
+   "area": "Key Biscayne",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/commodore-club-south-at-key-biscayne"
+  },
+  {
+   "name": "The Ritz-Carlton Key Biscayne Residences",
+   "area": "Key Biscayne",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Sands of Key Biscayne",
+   "area": "Key Biscayne",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Towers of Key Biscayne",
+   "area": "Key Biscayne",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/towers-of-key-biscayne"
+  },
+  {
+   "name": "Faena Residences Miami",
+   "area": "Miami River",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/faena-residences-miami"
+  },
+  {
+   "name": "River District 14",
+   "area": "Miami River",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Wind by Neo",
+   "area": "Miami River",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/wind-condo-miami"
+    }
+   ],
+   "address": "350 S Miami Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "5600 Collins",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/5600"
+  },
+  {
+   "name": "Alden Hotel",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 1
+  },
+  {
+   "name": "The Alexander",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/buildings/the-alexander"
+  },
+  {
+   "name": "Carriage Club North",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/the-carriage-club-north"
+  },
+  {
+   "name": "Casa Cipriani Miami",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/casa-cipriani-miami-beach"
+  },
+  {
+   "name": "Castle Beach Club",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/buildings/castle-beach-club"
+  },
+  {
+   "name": "Faena Hotel Residences",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 1
+  },
+  {
+   "name": "Fontainebleau II Tresor",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4
+  },
+  {
+   "name": "Fontainebleau III Sorrento",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4
+  },
+  {
+   "name": "Mimosa",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "4 months minimum, up to 3 times per year",
+     "category": "three-month",
+     "perYear": 3
+    },
+    {
+     "source": "rehub",
+     "rule": "4-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2
+  },
+  {
+   "name": "Mirasol Ocean Towers",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/mirasol-ocean-towers"
+  },
+  {
+   "name": "Mosaic on Miami Beach",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/mosaic-on-miami-beach"
+  },
+  {
+   "name": "Nautica",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/nautica"
+  },
+  {
+   "name": "Ocean Spray",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "Oceanfront Plaza",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/oceanfront-plaza"
+  },
+  {
+   "name": "The Pavilion",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/the-pavilion"
+  },
+  {
+   "name": "The Residences at the Miami Beach Edition",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "Seacoast 5151",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/seacoast-5151"
+  },
+  {
+   "name": "Tower 41",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 2,
+   "href": "/buildings/tower-41"
+  },
+  {
+   "name": "Twenty-Nine Indian Creek",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/twenty-nine-indian-creek"
+  },
+  {
+   "name": "Hyde Midtown",
+   "area": "Midtown",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3
+  },
+  {
+   "name": "Midblock",
+   "area": "Midtown",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4,
+   "href": "/buildings/midblock-miami"
+  },
+  {
+   "name": "Midtown Park Residences by Proper",
+   "area": "Midtown",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "1 month minimum, up to 4 times per year",
+     "category": "monthly",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 4 leases a year",
+     "category": "monthly",
+     "perYear": 4
+    }
+   ],
+   "kind": "new",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/properties/midtown-park-residences-by-proper"
+  },
+  {
+   "name": "The Standard Residences Midtown",
+   "area": "Midtown",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/properties/the-standard-residences-midtown"
+  },
+  {
+   "name": "Bayshore Yacht & Tennis Club",
+   "area": "North Bay Village",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/buildings/bayshore-yacht-tennis-club"
+  },
+  {
+   "name": "Eloquence on the Bay",
+   "area": "North Bay Village",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 2,
+   "href": "/buildings/eloquence-on-the-bay"
+  },
+  {
+   "name": "Shoma Bay",
+   "area": "North Bay Village",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/shoma-bay"
+  },
+  {
+   "name": "72 Carlyle",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/72-carlyle-miami-beach"
+  },
+  {
+   "name": "72 Park",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "7200 Collins",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/7200-collins"
+  },
+  {
+   "name": "Akoya",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3,
+   "href": "/buildings/akoya"
+  },
+  {
+   "name": "Bel Aire on the Ocean",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3,
+   "href": "/buildings/bel-aire-on-the-ocean"
+  },
+  {
+   "name": "Carillon Miami Beach (Center Tower)",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/buildings/central-carillon-beach"
+  },
+  {
+   "name": "Casablanca",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/buildings/the-casablanca"
+  },
+  {
+   "name": "Casablanca Villas",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/casablanca-villas"
+  },
+  {
+   "name": "Eighty Seven Park",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 4 times per year",
+     "category": "monthly",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 2
+  },
+  {
+   "name": "Ella Miami Beach",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/ella-miami-beach"
+  },
+  {
+   "name": "Palma Miami Beach Residences",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/palma-miami-beach"
+  },
+  {
+   "name": "Peloro Miami Beach",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/peloro"
+  },
+  {
+   "name": "Nexo Residences",
+   "area": "North Miami Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/buildings/nexo-residences"
+  },
+  {
+   "name": "1 Hotel & Homes",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily via hotel program",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4
+  },
+  {
+   "name": "1215 on West",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "1818 Meridian House",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "Apogee",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/apogee-miami"
+    }
+   ],
+   "address": "800 S Pointe Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Artecity Governor",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2
+  },
+  {
+   "name": "Bentley Beach Hilton",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "Boulan South Beach",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/buildings/boulan-south-beach"
+  },
+  {
+   "name": "The Carlyle",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3
+  },
+  {
+   "name": "Casa Grande",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/buildings/casa-grande"
+  },
+  {
+   "name": "Congress Hotel / The Strand",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3
+  },
+  {
+   "name": "Continuum North Tower",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/continuum-north-miami-beach"
+    }
+   ],
+   "address": "50 S Pointe Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/continuum-on-south-beach-north-tower"
+  },
+  {
+   "name": "Continuum South Tower",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "4 months minimum, 3 times a year",
+     "category": "three-month",
+     "perYear": 3,
+     "url": "https://www.thineagency.com/continuum-south-miami-beach"
+    }
+   ],
+   "address": "100 S Pointe Dr",
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Decoplage",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3,
+   "href": "/buildings/the-decoplage"
+  },
+  {
+   "name": "Flamingo South Beach",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3
+  },
+  {
+   "name": "The Georgian",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 1 times per year",
+     "category": "monthly",
+     "perYear": 1
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 365 leases a year",
+     "category": "monthly",
+     "perYear": 365
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/the-georgian"
+  },
+  {
+   "name": "Icon South Beach",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/icon-miami-beach"
+    }
+   ],
+   "address": "450 Alton Rd",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "The Mercury",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "Mondrian South Beach",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4
+  },
+  {
+   "name": "Murano Grande",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/murano-grande-miami"
+    }
+   ],
+   "address": "400 Alton Rd",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/murano-grande-at-portofino"
+  },
+  {
+   "name": "Ocean Place",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/ocean-place"
+  },
+  {
+   "name": "Ocean Walk on South Beach",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/buildings/ocean-walk-on-south-beach"
+  },
+  {
+   "name": "Portofino Tower",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/portofino-tower"
+    }
+   ],
+   "address": "300 S Pointe Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/portofino-tower"
+  },
+  {
+   "name": "Roney Palace",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3,
+   "href": "/buildings/the-roney-palace"
+  },
+  {
+   "name": "The Sails",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2,
+   "href": "/buildings/the-sails"
+  },
+  {
+   "name": "Setai",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4,
+   "href": "/buildings/setai-resort-residences"
+  },
+  {
+   "name": "Shelborne",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "W South Beach",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3
+  },
+  {
+   "name": "Yacht Club at Portofino",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "30 days minimum, 12 times a year",
+     "category": "monthly",
+     "perYear": 12,
+     "url": "https://www.thineagency.com/the-yacht-club-at-portofino"
+    }
+   ],
+   "address": "90 Alton Rd",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/yacht-club-at-portofino"
+  },
+  {
+   "name": "Z Ocean",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3
+  },
+  {
+   "name": "400 Sunny Isles",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 2 times per year",
+     "category": "three-month",
+     "perYear": 2
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2
+  },
+  {
+   "name": "Acqualina",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/acqualina-ocean-residences-resort"
+  },
+  {
+   "name": "Aventura Beach Club",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/buildings/the-aventura-beach-club"
+  },
+  {
+   "name": "The Estates at Acqualina",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2
+  },
+  {
+   "name": "Fairview House",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "3+ month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/fairview-house"
+  },
+  {
+   "name": "King David",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "disputed",
+   "sources": 3,
+   "href": "/buildings/king-david-towers"
+  },
+  {
+   "name": "La Perla",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "mrs",
+     "rule": "30-day minimum",
+     "category": "monthly",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 3,
+   "href": "/buildings/la-perla"
+  },
+  {
+   "name": "Le Frontenac",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/buildings/le-frontenac"
+  },
+  {
+   "name": "Le Laurier",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "30 days minimum, up to 12 times per year",
+     "category": "monthly",
+     "perYear": 12
+    },
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "kind": "existing",
+   "category": "monthly",
+   "sources": 2
+  },
+  {
+   "name": "Marenas Resort",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3
+  },
+  {
+   "name": "Marina Bay Club",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Ocean Reserve",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/buildings/ocean-reserve"
+  },
+  {
+   "name": "The Pinnacle",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/the-pinnacle"
+  },
+  {
+   "name": "Porto Bellagio",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "120 days minimum, up to 3 times per year",
+     "category": "three-month",
+     "perYear": 3
+    },
+    {
+     "source": "rehub",
+     "rule": "4-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/porto-bellagio"
+  },
+  {
+   "name": "Sole on the Ocean",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 4
+  },
+  {
+   "name": "St. Tropez Sunny Isles Beach",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2
+  },
+  {
+   "name": "Trump International Beach Resort",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mrs",
+     "rule": "Daily via hotel program",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3
+  },
+  {
+   "name": "Ocean Seven",
+   "area": "Surfside",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "The Waverly at Surfside",
+   "area": "Surfside",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "90 days minimum, up to 4 times per year",
+     "category": "three-month",
+     "perYear": 4
+    },
+    {
+     "source": "rehub",
+     "rule": "3-month minimum",
+     "category": "three-month",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "three-month",
+   "sources": 2,
+   "href": "/buildings/the-waverly-at-surfside-beach"
+  },
+  {
+   "name": "Casa Wyn",
+   "area": "Wynwood",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2
+  },
+  {
+   "name": "The Cloud One Hotel & Residences",
+   "area": "Wynwood",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "30-day minimum, up to 12 leases a year",
+     "category": "monthly",
+     "perYear": 12
+    }
+   ],
+   "category": "monthly",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/the-cloud-one-hotel-and-residences"
+  },
+  {
+   "name": "DUOS Wynwood",
+   "area": "Wynwood",
+   "claims": [
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "category": "short-term",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/duos-wynwood"
+  },
+  {
+   "name": "NoMad Wynwood Residences",
+   "area": "Wynwood",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "mls",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "existing",
+   "category": "short-term",
+   "sources": 3,
+   "href": "/properties/nomad-wynwood"
+  },
+  {
+   "name": "The Rider Residences",
+   "area": "Wynwood",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/the-rider-residences"
+  },
+  {
+   "name": "Twenty Sixth & 2nd Wynwood Residences",
+   "area": "Wynwood",
+   "claims": [
+    {
+     "source": "cbb",
+     "rule": "Daily",
+     "category": "short-term",
+     "perYear": null
+    },
+    {
+     "source": "rehub",
+     "rule": "Nightly",
+     "category": "short-term",
+     "perYear": null
+    }
+   ],
+   "kind": "new",
+   "category": "short-term",
+   "sources": 2,
+   "href": "/properties/twenty-sixth-and-2nd-wynwood"
+  }
+ ]
+}

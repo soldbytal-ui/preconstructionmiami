@@ -7,6 +7,7 @@ import type { Metadata } from 'next';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
 import { DEFAULT_OG, generateBreadcrumbSchema, generateFAQSchema, fitDesc, pickTitle } from '@/lib/seo';
+import { rentalForPath, ruleSummary, rentalSources, rentalChecked, RENTAL_GROUP_LABEL } from '@/lib/rentalPolicies';
 import { BUILDING_COLUMNS, feet, cityOf, isRegisterOnly, type Building } from '@/lib/buildings';
 import InquiryForm from '@/components/projects/InquiryForm';
 import ProjectCard from '@/components/projects/ProjectCard';
@@ -63,6 +64,7 @@ export default async function BuildingPage({ params }: Props) {
   const area = areaOf(b);
   const url = `https://preconstructionmiami.net/buildings/${b.slug}`;
   const text = sentences(b);
+  const rental = rentalForPath(`/buildings/${b.slug}`);
   const near = b.latitude && b.longitude ? { dLat: 900 / 110540, dLng: 900 / (111320 * Math.cos((b.latitude * Math.PI) / 180)) } : null;
 
   const [{ data: sameDev }, { data: nearbyNew }, { data: others }] = await Promise.all([
@@ -155,6 +157,26 @@ export default async function BuildingPage({ params }: Props) {
             <section className="rounded-2xl border border-border bg-surface p-6">
               <h2 className="text-xl font-semibold text-text-primary">Units for sale in {b.name}</h2>
               <p className="mt-2 text-text-muted">We do not show live resale listings yet. Send the form and a licensed local agent will reply with the units currently for sale or rent in this building.</p>
+            </section>
+          )}
+
+          {rental && (
+            <section className="rounded-2xl border border-border bg-surface p-6">
+              <h2 className="text-xl font-semibold text-text-primary">Renting out a unit in {b.name}</h2>
+              <p className="mt-2 text-text-primary font-medium">{RENTAL_GROUP_LABEL[rental.category]}: {ruleSummary(rental)}</p>
+              <ul className="mt-2 space-y-1 text-sm text-text-muted">
+                {rental.claims.map((c, i) => (
+                  <li key={i}>
+                    {c.rule}, according to{' '}
+                    <a href={c.url || rentalSources[c.source]?.url} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-accent-green">{rentalSources[c.source]?.name}</a>
+                    {rentalSources[c.source]?.date ? ` (${rentalSources[c.source].date})` : ''}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-text-muted">
+                Taken from published lists, not the association&rsquo;s own documents, and checked {new Date(rentalChecked).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}. Rules change: confirm with the association before you buy.{' '}
+                <Link href="/miami-condos-that-allow-airbnb" className="underline hover:text-accent-green">All buildings by rental rule</Link>
+              </p>
             </section>
           )}
 

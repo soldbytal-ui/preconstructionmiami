@@ -840,3 +840,31 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Checked:** map feed 7,833 points (about 1 MB before compression); 3D map loads with no errors at 1440
   (8.4 s, software GL) and 390 (5.0 s, unchanged from before); labels appear on low-rise condos in Kendall;
   building pages and search fine at both widths.
+
+## 6 Dec 2026, 5:45 am round (Miami time)
+
+- **Database:** answering normally (0.5 s). Live map feed carries 7,833 condo points.
+- **Fix to Saturday night's import:** stripping unit numbers ("#29") had also removed the comma before the town in
+  529 addresses ("8111 Cleary Blvd Plantation, FL"). `build.py` corrected; the 529 addresses are being rewritten
+  through `building-ingest` (`fix.py`), followed by a second Census lookup for the 827 profiles without a map
+  position, now with the cleaned addresses.
+- **Duplicates found and parked (29):** the import's address check compared a street to a full address, so some
+  researched towers got a second profile from the register (1010 Brickell, Brickell Flatiron, both Brickell
+  Heights towers, Paraiso Bayviews, Venetia, The Peninsula, Alaqua and others). For each, the register's address
+  was added to the researched profile as a second address (useful for listing matching) or filled where it had
+  none (Vue at Brickell, Elysee, Jade at Brickell Bay now have addresses and ZIPs). The 29 duplicates were taken
+  off the map and noted "Duplicate of ...". **Removing them is a delete, so it waits for Tal.** List:
+  `scripts/condo-register/` and `/home/claude/work/sfl/dedup-done.json`.
+- **Live: rental rules on building pages.** Where the rental-rules page has a rule for a building, its profile
+  now shows it ("Monthly rentals allowed: 30-day minimum, up to 12 leases a year"), each source named and linked
+  with its date, a note that the rules come from published lists and should be confirmed with the association,
+  and a link to the full rental page. Re-running the rental compile against all profiles linked 20 more buildings
+  (Canvas, Paramount Bay, Akoya, The Decoplage, La Perla and others; each checked by hand against its address);
+  141 of 221 rental buildings now link to a page. Matching is stricter for register profiles (full name only)
+  and leaves out Broward, Palm Beach and parked duplicates.
+- **Checked** at 1440 and 390: building pages with and without a rental rule, the rental page and `/buildings`,
+  no page errors, no sideways scroll.
+- **Research idea:** competitor building pages (Condo Black Book and similar) lead with rental rules, pet rules
+  and HOA fees per building. We now show rental rules; pet rules and fees need a public source per building.
+- **Next:** finish `fix.py`; second addresses for towers listed under two street numbers; floors and year built
+  from county records.

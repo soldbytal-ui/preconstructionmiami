@@ -48,7 +48,7 @@ for (k,z),g in by.items():
     yrs=sorted({r['recorded'][-4:] for r in g if r['recorded']})
     note=f"Recorded as a condominium with the State of Florida in {yrs[0]}." if yrs else None
     if len(g)>1: note=(note+' ' if note else '')+f"The address holds {len(g)} condominium registrations (sections or phases)."
-    rows.append({'id':hashlib.md5(('dbpr-'+o['project']).encode()).hexdigest(),'name':name,'slug':slug,'address':re.sub(r'\s+#\s*\S+','',re.sub(r'\bA1a\b','A1A',addr(o['street'],city))),'zip':z,
+    rows.append({'id':hashlib.md5(('dbpr-'+o['project']).encode()).hexdigest(),'name':name,'slug':slug,'address':re.sub(r'\bA1a\b','A1A',addr(re.sub(r'\s*#\s*[^,\s]+','',o['street']),city)),'zip':z,
       'neighborhoodId':hood,'totalUnits':units,'latitude':round(lat,6) if lat else None,'longitude':round(lng,6) if lng else None,'tenure':'condo','note':note,
       'sources':[REG[o['county']],CENSUS],'_county':o['county'],'_raw':o['name'],'_projects':[r['project'] for r in g]})
 print(len(rows),'new profiles;',dict(skip))

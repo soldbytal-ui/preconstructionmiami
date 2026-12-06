@@ -33,7 +33,15 @@ for line in open('thine.txt'):
 key=open('/home/claude/work/anon.key').read().strip()
 def q(path):
     return json.load(urllib.request.urlopen(urllib.request.Request("https://fnyrtptmcazhmoztmuay.supabase.co/rest/v1/"+path,headers={'apikey':key,'Authorization':'Bearer '+key}),timeout=40))
-projects=q("projects?select=slug,name,status&limit=1000"); buildings=q("buildings?select=slug,name&limit=2000")
+projects=q("projects?select=slug,name,status&limit=1000")
+# Every building profile, read 1,000 at a time; the rental lists cover Miami-Dade, so Broward and Palm Beach profiles are left out
+buildings=[]
+for off in range(0,20000,1000):
+    page=q(f"buildings?select=slug,name,sources,note&order=id&offset={off}&limit=1000"); buildings+=page
+    if len(page)<1000: break
+buildings=[b for b in buildings if not any('condo_PB.csv' in str(x) for x in (b.get('sources') or [])) and not (b.get('note') or '').startswith('Duplicate of')]
+REG={b['slug'] for b in buildings if 'https://geocoding.geo.census.gov/geocoder/' in (b.get('sources') or [])}
+bare=lambda s: re.sub(r'^the\s+','',re.sub(r'\(.*?\)','',s).strip().lower())
 STOP=set('the residences residence miami hotel and at by on of condo condominium tower towers club brickell beach private collection'.split())
 def norm(s,keep=()):
     w=[x for x in re.sub(r'[^a-z0-9 ]',' ',s.lower().replace('&',' and ')).split() if x not in STOP or x in keep]
@@ -41,7 +49,7 @@ def norm(s,keep=()):
 idx={}
 for kind,rows in (('properties',projects),('buildings',buildings)):
     for r in rows: idx.setdefault(norm(r['name']),[]).append((kind,r['slug'],r['name'],r.get('status')))
-MANUAL={'The Crosby':'/properties/the-crosby-miami-worldcenter','14 ROC':'/properties/14roc-miami','Legacy Hotel & Residences':'/properties/legacy-at-miami-worldcenter','Icon Brickell III (W Miami)':'/buildings/w-miami-icon-brickell-tower-3','Axis on Brickell':'/buildings/axis-at-brickell-village','Brickell House':'/buildings/brickell-house','Dua Miami (SLS Brickell)':'/buildings/sls-brickell','Setai':'/buildings/setai-resort-residences','Murano Grande':'/buildings/murano-grande-at-portofino','Continuum North Tower':'/buildings/continuum-on-south-beach-north-tower','Acqualina':'/buildings/acqualina-ocean-residences-resort','Carillon Miami Beach (Center Tower)':'/buildings/central-carillon-beach','Cite on the Bay':'/buildings/cite','5600 Collins':'/buildings/5600','Commodore Club South':'/buildings/commodore-club-south-at-key-biscayne','Vizcayne':'/buildings/vizcayne-north'}
+MANUAL={'Bay Harbor Towers':'/properties/bay-harbor-towers','Cove Miami':'/properties/cove-miami','The Crosby':'/properties/the-crosby-miami-worldcenter','14 ROC':'/properties/14roc-miami','Legacy Hotel & Residences':'/properties/legacy-at-miami-worldcenter','Icon Brickell III (W Miami)':'/buildings/w-miami-icon-brickell-tower-3','Axis on Brickell':'/buildings/axis-at-brickell-village','Brickell House':'/buildings/brickell-house','Dua Miami (SLS Brickell)':'/buildings/sls-brickell','Setai':'/buildings/setai-resort-residences','Murano Grande':'/buildings/murano-grande-at-portofino','Continuum North Tower':'/buildings/continuum-on-south-beach-north-tower','Acqualina':'/buildings/acqualina-ocean-residences-resort','Carillon Miami Beach (Center Tower)':'/buildings/central-carillon-beach','Cite on the Bay':'/buildings/cite','5600 Collins':'/buildings/5600','Commodore Club South':'/buildings/commodore-club-south-at-key-biscayne','Vizcayne':'/buildings/vizcayne-north'}
 NOLINK={'One Miami','Faena Hotel Residences','Icon South Beach'}
 NEWKIND={p['slug'] for p in projects if p.get('status') not in ('COMPLETED',)}
 out=[];matched=[]
@@ -53,7 +61,8 @@ for b in B.values():
     n=norm(re.sub(r'\(.*?\)','',b['name']))
     hit=idx.get(n)
     if b['name'] in MANUAL: b['href']=MANUAL[b['name']]
-    elif hit and n and len(hit)==1 and b['name'] not in NOLINK:
+    elif hit and n and len(hit)==1 and b['name'] not in NOLINK and not (hit[0][1] in REG and bare(hit[0][2])!=bare(b['name'])):
+        # profiles taken from the state register link only on the full name, since their names are often generic
         b['href']=f"/{hit[0][0]}/{hit[0][1]}"; matched.append((b['name'],hit[0][2],b['href']))
         if hit[0][0]=='properties' and hit[0][3] not in ('COMPLETED',): b['kind']='new'
     out.append(b)
