@@ -912,3 +912,8 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   correct; map load 3.6 s on the phone check (was 5.0 s).
 - **Research:** none beyond the health check this round.
 - **Still waiting on Tal:** delete the 29 parked duplicate profiles.
+
+## 6 Dec 2026, 5:51 pm round
+- Checked: Supabase answering; live map feed 7,959 points (7,927 with residence counts).
+- Tried reading year built from Miami-Dade parcel data: condo reference folios carry YEAR_BUILT 0, so that source is dropped.
+- Second-pass check of the 8 flagged models against official gallery renders: Vita at Grove Isle now reads as one continuous curved building (segments widened to join); Viceroy Aventura glass darkened and Shoma Bay glass warmed to match renders. Shorecrest, Olara, Ziggurat, Surf Row and NoMad Wynwood agree closely enough; left as is.
