@@ -772,3 +772,31 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   operators' own published station lists).
 - **Nothing changed on the site this round.**
 - **Next:** the last 16 of the 63 (from Cora Merrick Park), then the eight flagged models.
+
+## 5 Dec 2026, 11:45 pm round (Miami time)
+
+- **Database:** answering normally (0.6 s). (Session switched from Fable to Opus mid-round; work continues.)
+- **Second pass, last 16 of the 63** (gallery sheets `p2/p2-8.jpg` to `p2-10.jpg`; comparisons
+  `cmp/pass2-g-0.jpg`, `pass2-g-1.jpg`).
+  - Building image found in the gallery for 8, and 7 agree in overall form: Cora Merrick Park (pale frame,
+    bronze bays, 13 storeys), Rosewood Residences Hillsboro Beach (long ten-storey slab), Residences at The
+    Boca Raton (cream stone frame, recessed terraces), Bay Harbor Towers (two offset wings), Twenty Sixth & 2nd
+    Wynwood (dark base, blue glass block), 42 Pine (offset white volumes), The Village at Coral Gables
+    (courtyard buildings, terracotta roofs).
+  - Flagged: Millux Place Miami. The rendering is a narrow, tall boutique tower with a planted wall and wood
+    balcony bands; ours is a squat 24 x 34 m box of 8 storeys. The rendering shows more storeys than the
+    listing's 8, so the floor count may also be wrong; not changed without a source.
+  - No building image in the gallery: THE WELL Bay Harbor Islands (stock spa pictures), Ella Miami Beach
+    (illustrations only), Alhambra Parc, THE WELL Coconut Grove, The Lincoln Coconut Grove (base only),
+    Botanic Residences, DUOS Wynwood, Bay Villas (aerial of the whole estate).
+- **Second pass complete: all 63 looked at.** 26 checked against a gallery image: 2 corrected (JEM, HUB), 2
+  flagged (38 West Eleventh, Millux), 22 agree. 37 have no building view in their gallery and need one from
+  the official site.
+- **Research: Tri-Rail and Brightline stations.** The state geodata library (UF GeoPlan) has a public
+  "Fixed-Guideway Transit Network Stations" layer, but it is the 2003 edition: no Brightline, and Tri-Rail
+  only partly (no MiamiCentral). Not usable. Remaining options: the operators' own published station lists
+  (GTFS feeds), to look at next rail round.
+  Source: https://sagittarius.at.geoplan.ufl.edu/arcgis/rest/services/fgdl/BTS/MapServer/2
+- **Nothing changed on the site this round.**
+- **Next:** update `docs/model-shape-checks.md` with the second-pass results; the ten flagged models; Tri-Rail
+  GTFS.
