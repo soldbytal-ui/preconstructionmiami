@@ -885,3 +885,17 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Nothing changed in the site's code this round** (data only; the map feed picks up the new positions within
   six hours).
 - **Still waiting on Tal:** delete the 29 parked duplicate profiles.
+
+## 6 Dec 2026, 11:45 am round (Miami time)
+
+- **Database:** answering normally (0.9 s).
+- **Broward map positions** from Broward County's open address points (`scripts/condo-register/broward_geo.py`):
+  24 of the 264 unplaced Broward profiles found and saved (all inside Broward). A retry with case-insensitive
+  street names found none more: checked by hand, the remaining register addresses (for example 2821 Somerset Dr,
+  Lauderdale Lakes) are not in the county's address points at all, typically internal streets of large
+  complexes. Left as they are: they keep address and ZIP for listing matching.
+- **Unplaced now:** about 680 profiles (Miami-Dade 216, Broward 240, Palm Beach 218).
+- **Research:** the county parcel layers (folio and parcel centre) would place these, since the register lists
+  each condominium's parcel; worth trying next for Miami-Dade, where the parcel service is already known.
+- **Nothing changed in the site's code this round.**
+- **Still waiting on Tal:** delete the 29 parked duplicate profiles.
