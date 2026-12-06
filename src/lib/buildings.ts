@@ -10,7 +10,7 @@ export type Building = {
 };
 
 export const BUILDING_COLUMNS =
-  'id, name, slug, address, architect, floors, totalUnits, yearBuilt, heightM, latitude, longitude, tenure, note, sources, mainImageUrl, images, developerId, neighborhoodId, developer:developers(name, slug), neighborhood:neighborhoods(name, slug)';
+  'id, name, slug, address, zip, architect, floors, totalUnits, yearBuilt, heightM, latitude, longitude, tenure, note, sources, mainImageUrl, images, developerId, neighborhoodId, developer:developers(name, slug), neighborhood:neighborhoods(name, slug)';
 
 /** Source marker for profiles built from the state condominium register alone (name, address, residences, position). */
 export const REGISTER_SOURCE = 'https://geocoding.geo.census.gov/geocoder/';

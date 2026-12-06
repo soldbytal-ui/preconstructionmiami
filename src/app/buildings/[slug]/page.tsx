@@ -117,7 +117,7 @@ export default async function BuildingPage({ params }: Props) {
               <span className="h-2 w-2 rounded-full bg-[#8A9098]" aria-hidden />{b.tenure === 'rental' ? 'Existing rental building' : 'Existing condominium'}
             </span>
             <h1 className="display-big mt-3 text-text-primary">{b.name}</h1>
-            <p className="mt-2 text-text-muted">{[b.address, area].filter(Boolean).join(' · ').replace(' · ', ', ')}</p>
+            <p className="mt-2 text-text-muted">{[[b.address, (b as any).zip].filter(Boolean).join(' '), b.neighborhood && b.neighborhood.name !== cityOf(b.address) ? b.neighborhood.name : null].filter(Boolean).join(' · ')}</p>
             {b.developer && <p className="mt-1 text-text-muted">by <Link href={`/developers/${b.developer.slug}`} className="font-medium text-text-primary hover:text-accent-green">{b.developer.name}</Link></p>}
           </header>
 

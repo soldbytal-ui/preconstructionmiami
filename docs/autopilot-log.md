@@ -815,3 +815,28 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Nothing changed on the site this round.**
 - **Next:** pick a non-model item for variety (map speed, or rental-policy 6-month group), then the ten flagged
   models when official images can be found.
+
+## 6 Dec 2026, 3:00 to 4:30 am: every South Florida condominium gets a profile (Tal's request)
+
+- **Tal, 2:48 am:** "set everything up for every existing condominium in south Florida to get IDX"; chose every
+  condo in Miami-Dade, Broward and Palm Beach, and approved applying the listings migration.
+- **Applied** `20261128_idx_listings.sql` (ZIP and second-address columns on buildings; `idx_listings`,
+  `idx_unmatched`, `idx_sync_runs`, all empty).
+- **ZIP codes on the existing 382:** 342 from the county files already in `data/` (they had never been loaded,
+  because the column did not exist), 30 from the Census geocoder, 2 from Miami-Dade's address records
+  (Quantum on the Bay One and Da Vinci on Douglas, whose register ZIPs were Boca Raton's by mistake). 374 of 382
+  now have one; the 8 without have no street address at all.
+- **8,278 new condominium profiles** from the State of Florida register (Approved only): Miami-Dade 3,645,
+  Broward 2,878, Palm Beach 1,756 (one refused: a name that cleans to "& M"). One profile per street address and
+  ZIP; 7,451 have a map position (Census geocoder), the rest keep address and ZIP for listing matching.
+  Not covered: 744 register addresses with no street number (mostly large communities such as Century Village).
+  Method and scripts: `scripts/condo-register/`; data `data/condo-register-profiles-2026-12-06.json`.
+- **Site changes for the scale:** paged reads (the database returns 1,000 rows at most per request) in the map
+  feed, sitemap and listings sync; the building page reads nearby buildings by area instead of all; town names
+  from the address; low-rise wording; register-only profiles are `noindex` and out of the sitemap until they have
+  listings or a confirmed fact; `/buildings` lists the researched towers plus a new search over all profiles
+  (`/buildings/search`); the feed client asks by ZIP in groups of 30.
+- **building-ingest** function now accepts `zip` and `addressAliases`.
+- **Checked:** map feed 7,833 points (about 1 MB before compression); 3D map loads with no errors at 1440
+  (8.4 s, software GL) and 390 (5.0 s, unchanged from before); labels appear on low-rise condos in Kendall;
+  building pages and search fine at both widths.
