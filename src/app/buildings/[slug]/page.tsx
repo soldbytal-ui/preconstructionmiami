@@ -24,6 +24,11 @@ async function load(slug: string) {
   return { b: data as unknown as Building | null, error };
 }
 
+// Miami-Dade ZIP ranges (Broward's 33009, 33019-33029 and 33060-33099 are excluded)
+const isMiamiDadeZip = (z?: string | null) => {
+  const n = Number(z);
+  return (n >= 33010 && n <= 33018) || (n >= 33030 && n <= 33039) || (n >= 33054 && n <= 33056) || (n >= 33101 && n <= 33199);
+};
 const areaOf = (b: Building) => b.neighborhood?.name || cityOf(b.address) || 'South Florida';
 const isTower = (b: Building) => (b.floors || 0) >= 8 || (b.heightM || 0) >= 27;
 
@@ -177,6 +182,20 @@ export default async function BuildingPage({ params }: Props) {
                 Taken from published lists, not the association&rsquo;s own documents, and checked {new Date(rentalChecked).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}. Rules change: confirm with the association before you buy.{' '}
                 <Link href="/miami-condos-that-allow-airbnb" className="underline hover:text-accent-green">All buildings by rental rule</Link>
               </p>
+            </section>
+          )}
+
+          {b.tenure !== 'rental' && !(b.floors && b.floors < 3) && (
+            <section className="rounded-2xl border border-border bg-surface p-6">
+              <h2 className="text-xl font-semibold text-text-primary">Safety inspections and reserves</h2>
+              <p className="mt-2 text-text-muted">Florida law requires condominium buildings of three storeys or more to pass milestone structural inspections and to keep a structural integrity reserve study (SIRS). Before you buy in {b.name}, ask the association for both, and check the public filings:</p>
+              <ul className="mt-3 space-y-1 text-sm">
+                <li><a href="https://www2.myfloridalicense.com/condominiums/condominiums-and-cooperatives-sirs-reporting/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-accent-green">Reserve studies (SIRS) filed with the State of Florida</a></li>
+                {isMiamiDadeZip((b as any).zip) && (
+                  <li><a href="https://www.miamidade.gov/Apps/RER/carbr/Home/Recert" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-accent-green">Miami-Dade County building recertification search</a></li>
+                )}
+              </ul>
+              <p className="mt-3 text-xs text-text-muted">We do not check these filings ourselves. Some cities run their own recertification records.</p>
             </section>
           )}
 

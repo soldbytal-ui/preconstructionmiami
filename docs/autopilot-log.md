@@ -932,3 +932,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Built (map speed):** upgraded mapbox-gl 3.20.0 → 3.34.4, the newest release at least two weeks old. Newer releases wait until they are two weeks old. The new package no longer supplies GeoJSON types globally, so @types/geojson is added and four files import them.
 - Checks (local build vs live, swiftshader): no page errors at 1440 or 390 on /miami-3d, / and /preconstruction-3d; map ready in 6.5–11.1 s at 1440 (live 9.4–11.2 s) and about 4.2 s at 390 (live 4.5–4.6 s). Towers, labels and controls render as before.
 - Next: once 3.36.x is two weeks old (after 17 Dec), consider it for the feature-state fix.
+
+## 7 Dec 2026, 7:55 am round (2:55 am Miami)
+- Checked: the mapbox 3.34.4 deploy is READY and live (/miami-3d 200 in 0.45 s); feed 8,026 points; Supabase answering.
+- Tried the 216 unplaced Miami-Dade profiles again: their addresses are not in the county address points either (example: 1401 SW 112th Ave does not exist there; many register addresses are ranges or lists). Parked; they keep address and ZIP for IDX matching.
+- Rental-policy growth: searched for a new published list with per-building 6-month minimums. Brickellsold, ActiveRain, Josh Stein and Haute Living name no per-building terms, so there is nothing new to add.
+- **Research idea:** Florida DBPR publishes condominium SIRS (reserve study) submissions in a public Qlik database (two views, before and after July 2025). Condo Scout-style profiles (units, floors, year built) are the competitor norm. Possible later item: show SIRS filed / not filed per building. This needs a reliable way to read the Qlik app first, so ask Tal before adding any safety data per building.
+  Sources: https://www2.myfloridalicense.com/condominiums/condominiums-and-cooperatives-sirs-reporting/ and https://www.miamilivingmagazine.com/post/how-condo-scout-brings-data-driven-search-to-miami-condos
+- **Built (new idea):** every existing-condominium profile (3+ storeys or unknown) now has a "Safety inspections and reserves" box. It explains Florida's milestone inspection and SIRS rules and links to the State SIRS filings, plus Miami-Dade's recertification search for Miami-Dade ZIPs. It makes no claims about any building.
+- Checks: Icon (Miami-Dade), Granada Village C (Broward), Palm Beach Trace at 1440 and 390: all 200, no page errors, county link shown only for Miami-Dade.
