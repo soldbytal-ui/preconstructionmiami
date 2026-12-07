@@ -45,3 +45,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - llms.txt and llms-full.txt "Key pages" grew from 4 to 10. They now also point at existing condo buildings, tallest buildings, the condo pipeline, condos that allow Airbnb, architects and the pre-construction 3D map. Descriptions match each page's own title and meta description.
 - robots.txt is unchanged: all search and answer crawlers are already allowed.
 - AI discoverability score: 90 → 92.
+
+## Update, 7 December 2026 (autopilot): titles on building profiles
+- Sampled 30 of the 382 indexable building profiles. Titles and descriptions are within length and unique.
+- Titles no longer promise resales the page does not have: "Facts" now, "Facts and Resales" once live listings exist.
+- Titles and descriptions score: 90 → 91.

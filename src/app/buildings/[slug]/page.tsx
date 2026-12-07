@@ -51,11 +51,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!b) return { title: 'Building Not Found' };
   const area = areaOf(b);
   const noun = isTower(b) ? 'Condo Tower' : 'Condos';
-  const title = pickTitle([`${b.name}: ${area} ${noun} Facts and Resales`, `${b.name}: ${area} ${noun}`, b.name]);
+  // "Resales" only once the building has live listings, so the title never promises what the page lacks
+  const listed = summarizeCount(await listingsForBuilding(b.id)) > 0;
+  const title = pickTitle([`${b.name}: ${area} ${noun} ${listed ? 'Facts and Resales' : 'Facts'}`, `${b.name}: ${area} ${noun}`, b.name]);
   const description = fitDesc(sentences(b).join(' '), 160);
   const url = `https://preconstructionmiami.net/buildings/${b.slug}`;
   // Register-only profiles stay out of search results until they carry live listings or a confirmed fact
-  const thin = isRegisterOnly(b as any) && summarizeCount(await listingsForBuilding(b.id)) === 0;
+  const thin = isRegisterOnly(b as any) && !listed;
   return { title: { absolute: title }, description, alternates: { canonical: url }, ...(thin && { robots: { index: false, follow: true } }), openGraph: { title, description, url, type: 'website', images: b.mainImageUrl ? [{ url: b.mainImageUrl }] : DEFAULT_OG } };
 }
 

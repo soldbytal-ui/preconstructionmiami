@@ -975,3 +975,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Research:** nicholsarchitects.com is a parked domain (for sale), so the firm needs another contact route. Our architect index lists 20 firms; Kobi Karp has 11 credited projects with us.
 - **Built:** one architect pitch draft to Kobi Karp (Info@KobiKarp.com, from the firm's own contact page). It offers corrections and invites a link from their press page. Logged in data/outreach/log.csv. That makes 4 drafts today, under the 5-a-day cap.
 - No site code changed.
+
+## 7 Dec 2026, 8:03 pm round (3:03 pm Miami): SEO and content (titles and descriptions, building profiles)
+- **Research:** sampled 30 of the 382 indexable building profiles from the live sitemap. Titles were 43–60 characters, descriptions 132–160, pages 511–753 words, no duplicates. But every title promised "Resales" while no building has listings yet.
+- **Fixed:** titles now say "Facts" and switch to "Facts and Resales" automatically once a building has live listings (the IDX feed). The listing count is computed once and also drives the existing noindex rule.
+- Checks: build OK; /buildings/brickell-place, /buildings and / return 200 with no page errors at 1440 and 390.
+- Also today (Tal): Benji presenter reel draft (work/yt/ig/benji-villa-miami-presenter.mp4) for Benji's approval. IDX approved; waiting on the Bridge token and Tal's yes for Vercel environment variables.
