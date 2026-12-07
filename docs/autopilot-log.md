@@ -969,3 +969,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - hqresidencesmiami.com: named as official by the exclusive sales agent, The Agency
 - Next (part 2): delanomiamiresidences, iconbeachresidences, faenaresidencesmiami, unaresidencesmiami, atelierresidencesmiami, elleresidencesmiami, viceroybrickellresidences, mrcresidenceswpb, alinabocaraton, kempinskidesigndistrict, lillimiami.
 - No site code changed this round.
+
+## 7 Dec 2026, 5:01 pm round (12:01 pm Miami): outreach
+- Gmail: the 3 floor-plan drafts have not been sent yet, so there are no replies to check.
+- **Research:** nicholsarchitects.com is a parked domain (for sale), so the firm needs another contact route. Our architect index lists 20 firms; Kobi Karp has 11 credited projects with us.
+- **Built:** one architect pitch draft to Kobi Karp (Info@KobiKarp.com, from the firm's own contact page). It offers corrections and invites a link from their press page. Logged in data/outreach/log.csv. That makes 4 drafts today, under the 5-a-day cap.
+- No site code changed.
