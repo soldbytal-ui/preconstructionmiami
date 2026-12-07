@@ -981,3 +981,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Fixed:** titles now say "Facts" and switch to "Facts and Resales" automatically once a building has live listings (the IDX feed). The listing count is computed once and also drives the existing noindex rule.
 - Checks: build OK; /buildings/brickell-place, /buildings and / return 200 with no page errors at 1440 and 390.
 - Also today (Tal): Benji presenter reel draft (work/yt/ig/benji-villa-miami-presenter.mp4) for Benji's approval. IDX approved; waiting on the Bridge token and Tal's yes for Vercel environment variables.
+
+## 7 Dec 2026, 11:04 pm round (6:04 pm Miami): site health (official-website audit, part 2)
+- **Research:** official sites usually show the developer: a developer link in the footer, a developer privacy policy, a "Team" page, or a title that says "Official". Seen this round: PMG on Delano, Related on Icon Beach and Viceroy, OKO and Fortune on LILLI, Dagrosa on Kempinski.
+- Checked 11 sites; 10 are official: Alina, Delano, Elle, Faena, Icon Beach, Kempinski, LILLI, Mr. C West Palm Beach, Una, Viceroy Brickell.
+- atelierresidencesmiami.com is a GoDaddy "Launching Soon" placeholder that names no owner, so I can't verify it. It is removed from data/verified-websites.json, which hides the "Official website" button on that listing until a verifiable site exists. The listing data itself is unchanged.
+- Audit total so far: 20 of 117 checked, 4 switched (7 Dec), 1 hidden. Next part: the remaining sites, in batches of about 12.
