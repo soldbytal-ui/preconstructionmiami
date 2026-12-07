@@ -954,3 +954,7 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Checks: build OK, typecheck OK; /, /llms.txt and /tallest-buildings return 200 with no page errors at 1440 and 390.
 - Also today (Tal's requests): floor-plan pop-up on phones; outreach drafts and log (data/outreach); backlink plan doc; four Instagram reels with Higgsfield opener, voice and music (work/yt/ig, not in the repo).
 - Next SEO area: titles and descriptions of /buildings profiles that now carry facts.
+
+## 7 Dec 2026, Tal request: official websites on 4 listings
+- Six Fisher Island, St. Regis Sunny Isles, Mandarin Oriental Residences and 1428 Brickell linked to agents' look-alike sites. With Tal's yes, their websiteUrl now points to the developers' official sites. Each site is confirmed by a developer or press source, listed in data/outreach/README.md.
+- Possible follow-up: check every listing's websiteUrl the same way.
