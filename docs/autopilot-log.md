@@ -958,3 +958,14 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 ## 7 Dec 2026, Tal request: official websites on 4 listings
 - Six Fisher Island, St. Regis Sunny Isles, Mandarin Oriental Residences and 1428 Brickell linked to agents' look-alike sites. With Tal's yes, their websiteUrl now points to the developers' official sites. Each site is confirmed by a developer or press source, listed in data/outreach/README.md.
 - Possible follow-up: check every listing's websiteUrl the same way.
+
+## 7 Dec 2026, 1:59 pm round (8:59 am Miami): site health (official-website audit, part 1)
+- **Research:** how to tell an agent's look-alike site from the official one. Signals that mean agent: an agent named in the author/creator meta, a personal broker email, a "presented by an agent affiliated with…" line, or a ring of links to other projects' look-alike domains. A site built by the exclusive sales brokerage (IDX tools, resale listings) can still be the official one, if the developer's or sales team's press release names it.
+- Checked 5 likely suspects from data/verified-websites.json, all official:
+  - bentleyresidencesmiami.com: links Dezer Development, bentleyinfo@dezer.com
+  - continuummiami.com: own team, press and legal pages
+  - editionresidencesedgewater.com: team, press and legal pages
+  - palmtreeresidencesmiami.com: PMG, team page
+  - hqresidencesmiami.com: named as official by the exclusive sales agent, The Agency
+- Next (part 2): delanomiamiresidences, iconbeachresidences, faenaresidencesmiami, unaresidencesmiami, atelierresidencesmiami, elleresidencesmiami, viceroybrickellresidences, mrcresidenceswpb, alinabocaraton, kempinskidesigndistrict, lillimiami.
+- No site code changed this round.
