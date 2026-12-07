@@ -1,5 +1,6 @@
 'use client';
 
+import type * as GeoJSON from 'geojson';
 import { useMemo } from 'react';
 import Map, { Source, Layer, NavigationControl } from 'react-map-gl/mapbox';
 import type { Part } from '@/lib/massing';

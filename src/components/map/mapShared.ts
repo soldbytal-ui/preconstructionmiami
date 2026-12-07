@@ -1,3 +1,4 @@
+import type * as GeoJSON from 'geojson';
 export type MapProject = {
   id: string;
   name: string;

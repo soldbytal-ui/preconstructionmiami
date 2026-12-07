@@ -925,3 +925,10 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Built (profile coverage):** `scripts/condo-register/pb_geo.py` matched Palm Beach register profiles the Census lookup missed by house number, street and ZIP, one request every 3 s. 207 tried, 67 placed (all inside county bounds), saved through building-ingest (update only, no deletes). Duplicates awaiting removal were skipped.
 - Still without a position: about 607 (Miami-Dade 216, Broward 240, Palm Beach 151). They keep address and ZIP for IDX matching. Next: try Miami-Dade parcel centres for the 216.
 - No site code changed (data only); the map feed picks up the new points when its cache refreshes.
+
+## 7 Dec 2026, 4:54 am round (11:54 pm Miami)
+- **Site health:** map feed now 8,026 points (last round's 67 Palm Beach positions are live). Crawled 51 pages (main sections plus 40 random sitemap URLs) and every one of their 857 internal links: 0 broken.
+- **Research:** Mapbox GL JS 3.36 fixes fill layers being re-uploaded every frame with many feature states, and 3.37 (release candidate) precompiles shaders for faster first load. Source: https://github.com/mapbox/mapbox-gl-js/releases
+- **Built (map speed):** upgraded mapbox-gl 3.20.0 → 3.34.4, the newest release at least two weeks old. Newer releases wait until they are two weeks old. The new package no longer supplies GeoJSON types globally, so @types/geojson is added and four files import them.
+- Checks (local build vs live, swiftshader): no page errors at 1440 or 390 on /miami-3d, / and /preconstruction-3d; map ready in 6.5–11.1 s at 1440 (live 9.4–11.2 s) and about 4.2 s at 390 (live 4.5–4.6 s). Towers, labels and controls render as before.
+- Next: once 3.36.x is two weeks old (after 17 Dec), consider it for the feature-state fix.

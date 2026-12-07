@@ -1,5 +1,6 @@
 'use client';
 
+import type * as GeoJSON from 'geojson';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { EXISTING_DETAIL } from '@/lib/existing-detail';

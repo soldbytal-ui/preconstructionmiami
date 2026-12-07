@@ -1,5 +1,6 @@
 'use client';
 
+import type * as GeoJSON from 'geojson';
 import MapSkeleton from './MapSkeleton';
 import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import Map, { NavigationControl, Source, Layer } from 'react-map-gl/mapbox';
