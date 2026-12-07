@@ -946,3 +946,11 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - On phones the floor-plan gate was a clipped form inside the blurred preview. Now phones see a "View N floor plans" button over the preview, which opens the form as a bottom pop-up (close button, Escape, tap outside, page behind doesn't scroll, 16 px inputs so iOS doesn't zoom, above the chat button). Desktop is unchanged. Same lead capture (source floor_plan) and email fallback.
 - Checked on iPhone 13 emulation (888 Brickell): button → pop-up → submit (lead call stubbed) → pop-up closes and both plans show; no page errors. At 1440 the inline form shows and the phone button is hidden.
 - Noticed: 888 Brickell's "Floor Plan 2" is an aerial photo, not a plan. Left as is (listing data).
+
+## 7 Dec 2026, 10:57 am round (5:57 am Miami): SEO and content (AI discoverability)
+- Checked: the floor-plan pop-up deploy is live; Supabase answering.
+- **Research:** the repo's `geo` skill checklist. AI crawler rules are complete. llms.txt is generated from the database and current (175 projects), but its "Key pages" listed only 4 pages, so AI assistants were never pointed at our most citable pages.
+- **Fixed:** llms.txt and llms-full.txt now also list existing condo buildings, tallest buildings, the condo pipeline, condos that allow Airbnb, architects and the pre-construction 3D map. Each one-line description matches that page's own title and description.
+- Checks: build OK, typecheck OK; /, /llms.txt and /tallest-buildings return 200 with no page errors at 1440 and 390.
+- Also today (Tal's requests): floor-plan pop-up on phones; outreach drafts and log (data/outreach); backlink plan doc; four Instagram reels with Higgsfield opener, voice and music (work/yt/ig, not in the repo).
+- Next SEO area: titles and descriptions of /buildings profiles that now carry facts.
