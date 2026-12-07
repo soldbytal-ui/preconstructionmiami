@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type FloorPlan = { url: string; label?: string };
 
@@ -19,6 +19,17 @@ export default function FloorPlans({
   const [loading, setLoading] = useState(false);
   const [mailto, setMailto] = useState('');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+
+  // Phone pop-up: Escape closes it and the page behind does not scroll
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSheetOpen(false); };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [sheetOpen]);
 
   if (!floorPlans || floorPlans.length === 0) return null;
 
@@ -44,12 +55,59 @@ export default function FloorPlans({
       setMailto(fallback);
     }
     setUnlocked(true);
+    setSheetOpen(false);
     setLoading(false);
   };
+
+  const gateForm = (sheet = false) => (
+            <form onSubmit={handleUnlock} className={sheet ? 'relative bg-surface rounded-t-3xl p-6 pb-8 w-full space-y-4 shadow-2xl' : 'bg-surface border border-border rounded-2xl p-6 max-w-sm w-full mx-4 space-y-4 shadow-2xl'}>
+              {sheet && (
+                <button type="button" onClick={() => setSheetOpen(false)} aria-label="Close" className="absolute right-4 top-4 h-9 w-9 rounded-full text-2xl leading-none text-text-muted hover:text-text-primary">&times;</button>
+              )}
+              <div className="text-center">
+                <div className="w-12 h-12 bg-accent-green/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <svg className="w-6 h-6 text-accent-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+                <h3 id={sheet ? 'fp-sheet-title' : undefined} className="text-lg font-semibold text-text-primary">View Floor Plans</h3>
+                <p className="text-sm text-text-muted mt-1">
+                  Enter your details to access {floorPlans.length} floor {floorPlans.length === 1 ? 'plan' : 'plans'} for {projectName}
+                </p>
+              </div>
+              <input
+                type="text"
+                autoComplete="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Full Name *"
+                required
+                className={`w-full px-4 py-3 bg-surface2 border border-border rounded-xl ${sheet ? 'text-base' : 'text-sm'} text-text-primary placeholder:text-text-muted focus:ring-2 focus:ring-accent-green/30 focus:border-accent-green outline-none transition-colors`}
+              />
+              <input
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email Address *"
+                required
+                className={`w-full px-4 py-3 bg-surface2 border border-border rounded-xl ${sheet ? 'text-base' : 'text-sm'} text-text-primary placeholder:text-text-muted focus:ring-2 focus:ring-accent-green/30 focus:border-accent-green outline-none transition-colors`}
+              />
+              <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
+                {loading ? 'Unlocking...' : 'Unlock Floor Plans'}
+              </button>
+            </form>
+  );
 
   return (
     <div>
       <h2 className="text-2xl font-semibold text-text-primary mb-4">Floor Plans</h2>
+
+      {!unlocked && sheetOpen && (
+        <div className="fixed inset-0 z-[60] flex items-end bg-black/50 sm:hidden" role="dialog" aria-modal="true" aria-labelledby="fp-sheet-title" onClick={() => setSheetOpen(false)}>
+          <div className="w-full" onClick={(e) => e.stopPropagation()}>{gateForm(true)}</div>
+        </div>
+      )}
 
       {!unlocked ? (
         <div className="relative rounded-2xl overflow-hidden border border-border">
@@ -64,39 +122,15 @@ export default function FloorPlans({
           </div>
 
           {/* Gate overlay */}
-          <div className="absolute inset-0 bg-bg/80 backdrop-blur-sm flex items-center justify-center">
-            <form onSubmit={handleUnlock} className="bg-surface border border-border rounded-2xl p-6 max-w-sm w-full mx-4 space-y-4 shadow-2xl">
-              <div className="text-center">
-                <div className="w-12 h-12 bg-accent-green/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <svg className="w-6 h-6 text-accent-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-text-primary">View Floor Plans</h3>
-                <p className="text-sm text-text-muted mt-1">
-                  Enter your details to access {floorPlans.length} floor {floorPlans.length === 1 ? 'plan' : 'plans'} for {projectName}
-                </p>
-              </div>
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Full Name *"
-                required
-                className="w-full px-4 py-3 bg-surface2 border border-border rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:ring-2 focus:ring-accent-green/30 focus:border-accent-green outline-none transition-colors"
-              />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email Address *"
-                required
-                className="w-full px-4 py-3 bg-surface2 border border-border rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:ring-2 focus:ring-accent-green/30 focus:border-accent-green outline-none transition-colors"
-              />
-              <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
-                {loading ? 'Unlocking...' : 'Unlock Floor Plans'}
-              </button>
-            </form>
+          <div className="absolute inset-0 bg-bg/80 backdrop-blur-sm hidden sm:flex items-center justify-center">
+            {gateForm()}
+          </div>
+
+          {/* Phones: a button over the preview opens the form as a pop-up */}
+          <div className="absolute inset-0 bg-bg/60 flex sm:hidden items-center justify-center p-4">
+            <button type="button" onClick={() => setSheetOpen(true)} className="btn-primary w-full max-w-xs">
+              View {floorPlans.length} floor {floorPlans.length === 1 ? 'plan' : 'plans'}
+            </button>
           </div>
         </div>
       ) : (

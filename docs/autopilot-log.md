@@ -941,3 +941,8 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   Sources: https://www2.myfloridalicense.com/condominiums/condominiums-and-cooperatives-sirs-reporting/ and https://www.miamilivingmagazine.com/post/how-condo-scout-brings-data-driven-search-to-miami-condos
 - **Built (new idea):** every existing-condominium profile (3+ storeys or unknown) now has a "Safety inspections and reserves" box. It explains Florida's milestone inspection and SIRS rules and links to the State SIRS filings, plus Miami-Dade's recertification search for Miami-Dade ZIPs. It makes no claims about any building.
 - Checks: Icon (Miami-Dade), Granada Village C (Broward), Palm Beach Trace at 1440 and 390: all 200, no page errors, county link shown only for Miami-Dade.
+
+## 7 Dec 2026, Tal request (4:10 am Miami): floor plans on phones
+- On phones the floor-plan gate was a clipped form inside the blurred preview. Now phones see a "View N floor plans" button over the preview, which opens the form as a bottom pop-up (close button, Escape, tap outside, page behind doesn't scroll, 16 px inputs so iOS doesn't zoom, above the chat button). Desktop is unchanged. Same lead capture (source floor_plan) and email fallback.
+- Checked on iPhone 13 emulation (888 Brickell): button → pop-up → submit (lead call stubbed) → pop-up closes and both plans show; no page errors. At 1440 the inline form shows and the phone button is hidden.
+- Noticed: 888 Brickell's "Floor Plan 2" is an aerial photo, not a plan. Left as is (listing data).
