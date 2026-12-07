@@ -917,3 +917,11 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Checked: Supabase answering; live map feed 7,959 points (7,927 with residence counts).
 - Tried reading year built from Miami-Dade parcel data: condo reference folios carry YEAR_BUILT 0, so that source is dropped.
 - Second-pass check of the 8 flagged models against official gallery renders: Vita at Grove Isle now reads as one continuous curved building (segments widened to join); Viceroy Aventura glass darkened and Shoma Bay glass warmed to match renders. Shorecrest, Olara, Ziggurat, Surf Row and NoMad Wynwood agree closely enough; left as is.
+
+## 7 Dec 2026, 1:53 am round (8:53 pm Miami)
+- Checked: home page 200 in 0.4 s, /buildings 200 in 0.7 s; Supabase answering.
+- **Research:** Palm Beach County publishes its situs addresses openly (OpenData/open_data_v2 layer 0, "Situs Address": house number, street, ZIP, parcel number, point geometry).
+  Source: https://pbcmaps.pbcgov.org/arcgis/rest/services/OpenData/open_data_v2/FeatureServer/0
+- **Built (profile coverage):** `scripts/condo-register/pb_geo.py` matched Palm Beach register profiles the Census lookup missed by house number, street and ZIP, one request every 3 s. 207 tried, 67 placed (all inside county bounds), saved through building-ingest (update only, no deletes). Duplicates awaiting removal were skipped.
+- Still without a position: about 607 (Miami-Dade 216, Broward 240, Palm Beach 151). They keep address and ZIP for IDX matching. Next: try Miami-Dade parcel centres for the 216.
+- No site code changed (data only); the map feed picks up the new points when its cache refreshes.
