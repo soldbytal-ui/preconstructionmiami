@@ -39,3 +39,9 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 2. **No author or review signals on blog posts.** Posts have BlogPosting data but no named author with credentials. Needs a decision on whose name goes on them.
 3. **About and Contact pages are short** (258 and 123 words) and say little about who runs the site. For trust signals they should name the operator and the licensed partners.
 4. **Not measured here:** page speed (Core Web Vitals), actual Google index coverage and rankings. Those need Search Console access.
+
+## Update, 7 December 2026 (autopilot): AI discoverability
+
+- llms.txt and llms-full.txt "Key pages" grew from 4 to 10. They now also point at existing condo buildings, tallest buildings, the condo pipeline, condos that allow Airbnb, architects and the pre-construction 3D map. Descriptions match each page's own title and meta description.
+- robots.txt is unchanged: all search and answer crawlers are already allowed.
+- AI discoverability score: 90 → 92.
