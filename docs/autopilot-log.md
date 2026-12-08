@@ -1024,3 +1024,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Tried and dropped:** eager loading with fetchpriority=high, plus a preconnect to storage. Measured no gain, because the time goes on downloading the bytes. Not pushed.
 - **Real fix (needs Tal):** resized WebP copies of these photos at about 1200 px wide, roughly 80–150 KB each. This needs either (a) a storage write key (the Supabase service role key, the same environment variable the IDX sync needs), so autopilot can upload resized copies next to the originals; or (b) turning on Vercel image optimisation, which may cost money on the current plan.
 - No site code changed this round.
+
+## 8 Dec 2026, 5:16 pm round (12:16 pm Miami): outreach
+- **Research:** the architects index shows Kobi Karp with 18 new projects (the 7 Dec log said 11, a miscount; the draft itself gives no number), Revuelta 12, and Sieger Suarez 8 new plus 3 completed.
+- Revuelta's site fails its TLS certificate check, so it is skipped; no bypassing certificate errors.
+- **Built:** one architect pitch draft to Sieger Suarez (INFO@SIEGERSUAREZ.COM, from the firm's own contact page). Logged. That is 4 drafts today, under the cap.
+- No site code changed.
