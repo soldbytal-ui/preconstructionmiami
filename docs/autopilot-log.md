@@ -1030,3 +1030,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Revuelta's site fails its TLS certificate check, so it is skipped; no bypassing certificate errors.
 - **Built:** one architect pitch draft to Sieger Suarez (INFO@SIEGERSUAREZ.COM, from the firm's own contact page). Logged. That is 4 drafts today, under the cap.
 - No site code changed.
+
+## 8 Dec 2026, 8:18 pm round (3:18 pm Miami): SEO and content (thin pages)
+- **Research:** word counts on all 407 non-building sitemap pages. Medians: listings 683, area pages 911, blog 1,611, architects 272, developers 340. The thinnest were developer pages at 94–109 words (Groupe Pacific, Millennium Partners, The DYL Group, Brack Capital): no new projects and one finished building, which already has its own page.
+- **Fixed:**
+  - Developer pages with no new projects and at most one finished building are now noindex, follow.
+  - The sitemap lists a developer only if it has a new project or at least two finished buildings: 138 → 134 developer URLs.
+  - Pages with real content are unchanged (Related Group still index).
+- Checks: build OK; robots meta verified on 4 developers; pages return 200 with no errors at 1440 and 390.
+- Next thin-content candidates: architect pages (179–221 words for the 2-project firms) and /contact-us (123 words, which needs Tal's details).

@@ -76,8 +76,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
-    // Developer pages with no listed projects are left out: there is nothing on them to rank
-    ...(developers || []).filter((d: any) => (d.projects?.[0]?.count || 0) + (d.buildings?.[0]?.count || 0) > 0).map((d: any) => ({
+    // Developer pages need a new project or at least two finished buildings; thinner ones are noindex and left out
+    ...(developers || []).filter((d: any) => (d.projects?.[0]?.count || 0) > 0 || (d.buildings?.[0]?.count || 0) >= 2).map((d: any) => ({
       url: `${baseUrl}/developers/${d.slug}`,
       lastModified: toW3CDate(d.updatedAt),
       changeFrequency: 'monthly' as const,

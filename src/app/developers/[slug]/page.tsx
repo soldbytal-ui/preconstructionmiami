@@ -38,6 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const jvIds = (jv || []).filter((v) => v.name.split(/\s*[,&/]\s*/).some((part: string) => part.trim().toLowerCase() === dev.name.toLowerCase())).map((v) => v.id);
   const { data: ps } = await supabase.from('projects').select(CARD_COLUMNS).in('developerId', [dev.id, ...jvIds]);
   const f = projectFacts((ps || []) as any);
+  // A firm with no new projects and at most one finished building has a near-empty page; keep it out of search (the building's own page covers it)
+  const thin = f.total === 0 && (await buildingsByDeveloper([dev.id, ...jvIds])).length <= 1;
   const title = pickTitle([
     `${dev.name}: ${f.total} New Condo ${f.total === 1 ? 'Project' : 'Projects'} in South Florida`,
     `${dev.name}: ${f.total} New Condo ${f.total === 1 ? 'Project' : 'Projects'}`,
@@ -53,6 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: title },
     description,
+    ...(thin && { robots: { index: false, follow: true } }),
     alternates: {
       canonical: `https://preconstructionmiami.net/developers/${slug}`,
     },

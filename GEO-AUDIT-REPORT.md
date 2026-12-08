@@ -59,3 +59,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - Orphans: 0 of 789 sitemap URLs (260-page crawl from the home page).
 - Sitemap lastmod now reflects real data changes. It was "today" on 441 URLs because of a timestamp-parsing bug and build-date defaults.
 - Indexation score: 92 → 93.
+
+## Update, 8 December 2026 (autopilot): thin content
+- Word counts on 407 non-building pages: median 683 for listings, 911 for areas, 1,611 for the blog.
+- Developer pages with no new projects and at most one finished building (around 100 words each) are now noindex and out of the sitemap.
+- Content quality score: 80 → 81.
