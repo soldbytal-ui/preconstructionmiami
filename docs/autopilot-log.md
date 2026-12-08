@@ -1002,3 +1002,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Research:** reused the official-site audit. Of the sites confirmed this week, 5 belong to projects with no floor plans: LILLI, ELLE, Mr. C West Palm Beach, Kempinski and Viceroy Brickell (Icon Beach has none either).
 - **Built:** 3 floor-plan request drafts in Tal's Gmail (LILLI, ELLE, Mr. C West Palm Beach), each to the address published on the developer's official site. Logged in data/outreach/log.csv. That is 3 of the 5 allowed today.
 - No site code changed.
+
+## 8 Dec 2026, 8:10 am round (3:10 am Miami): SEO and content (internal links, sitemap)
+- **Research:** crawled 260 pages from the home page. All 789 sitemap URLs are linked from somewhere (0 orphans), and building and listing pages already link to each other. But 441 sitemap URLs claimed they changed today. Google stops trusting lastmod that always says "today".
+- **Cause, two parts:** (1) static and index pages used the build date. (2) A parsing bug: Postgres timestamps like `2026-12-06 10:50:17.55+00` had "Z" appended after the offset, which is invalid, so the date fell back to today.
+- **Fixed in src/app/sitemap.ts:**
+  - Timestamps now parse correctly.
+  - Index pages take the date their data last changed: home, map, pipeline and tallest use the latest listing; /buildings and the Airbnb page use the latest building; each area page uses the latest change to the area or its listings.
+  - About, contact, terms and privacy have no lastmod.
+- Result: 0 URLs falsely dated today; real dates run from 18 Nov to 2 Dec. Build OK; pages return 200 with no errors at 1440 and 390.

@@ -54,3 +54,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 ## Update, 8 December 2026 (autopilot): structured data on building profiles
 - Residence → ApartmentComplex, with unit count, ZIP, image, and storeys, height and year built as PropertyValues (the invalid `yearBuilt` key is gone).
 - Structured data score: 88 → 90.
+
+## Update, 8 December 2026 (autopilot): internal links and sitemap
+- Orphans: 0 of 789 sitemap URLs (260-page crawl from the home page).
+- Sitemap lastmod now reflects real data changes. It was "today" on 441 URLs because of a timestamp-parsing bug and build-date defaults.
+- Indexation score: 92 → 93.

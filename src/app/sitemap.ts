@@ -8,7 +8,10 @@ import { allRows, isRegisterOnly } from '@/lib/buildings';
 // Normalize Supabase timestamps to valid W3C Datetime (YYYY-MM-DD)
 function toW3CDate(dateStr: string | null | undefined): string {
   if (!dateStr) return new Date().toISOString().split('T')[0];
-  const d = new Date(dateStr.endsWith('Z') ? dateStr : dateStr + 'Z');
+  // Postgres returns '2026-12-06 10:50:17.55+00'; turn the bare '+00' offset into '+00:00' and add Z only when there is no offset
+  let t = dateStr.trim().replace(' ', 'T').replace(/([+-]\d\d)$/, '$1:00');
+  if (!/(Z|[+-]\d\d:\d\d)$/.test(t)) t += 'Z';
+  const d = new Date(t);
   return isNaN(d.getTime()) ? new Date().toISOString().split('T')[0] : d.toISOString().split('T')[0];
 }
 
@@ -17,8 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const today = new Date().toISOString().split('T')[0];
 
   const [{ data: projects }, { data: neighborhoods }, { data: blogPosts }, { data: developers }] = await Promise.all([
-    supabase.from('projects').select('slug, updatedAt'),
-    supabase.from('neighborhoods').select('slug, updatedAt, projects(count)'),
+    supabase.from('projects').select('slug, updatedAt, neighborhoodId'),
+    supabase.from('neighborhoods').select('id, slug, updatedAt, projects(count)'),
     supabase.from('blog_posts').select('slug, updatedAt').not('publishedAt', 'is', null),
     supabase.from('developers').select('slug, updatedAt, projects(count), buildings(count)'),
   ]);
@@ -27,35 +30,43 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const listed = new Set((await allRows<any>((from, to) => supabase.from('idx_listings').select('buildingId').range(from, to), 20000)).map((r) => r.buildingId));
   const buildings = allBuildings.filter((b) => !isRegisterOnly(b) || listed.has(b.id));
 
+  // lastmod = when the data behind a page last changed, not the day the sitemap was built (Google ignores lastmod it cannot trust)
+  const latest = (rows: any[] | null | undefined) => (rows || []).reduce((m: string, r: any) => { const d = r?.updatedAt ? toW3CDate(r.updatedAt) : ''; return d > m ? d : m; }, '') || today;
+  const projectsDate = latest(projects);
+  const buildingsDate = latest(buildings);
+  const blogDate = latest(blogPosts);
+  const developersDate = latest([...(developers || []), ...(projects || [])]);
+  const areaDate = (n: any) => latest([n, ...(projects || []).filter((p: any) => p.neighborhoodId === n.id)]);
+
   return [
-    { url: baseUrl, lastModified: today, changeFrequency: 'daily', priority: 1 },
-    { url: `${baseUrl}/new-condos`, lastModified: today, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/miami-3d`, lastModified: today, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${baseUrl}/areas`, lastModified: today, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/preconstruction-3d`, lastModified: today, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/tallest-buildings`, lastModified: today, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${baseUrl}/miami-condos-that-allow-airbnb`, lastModified: today, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/miami-condo-pipeline`, lastModified: today, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${baseUrl}/buildings`, lastModified: today, changeFrequency: 'weekly', priority: 0.7 },
+    { url: baseUrl, lastModified: projectsDate, changeFrequency: 'daily', priority: 1 },
+    { url: `${baseUrl}/new-condos`, lastModified: projectsDate, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${baseUrl}/miami-3d`, lastModified: projectsDate > buildingsDate ? projectsDate : buildingsDate, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/areas`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/preconstruction-3d`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/tallest-buildings`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/miami-condos-that-allow-airbnb`, lastModified: buildingsDate, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/miami-condo-pipeline`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/buildings`, lastModified: buildingsDate, changeFrequency: 'weekly', priority: 0.7 },
     ...(buildings || []).map((b: any) => ({ url: `${baseUrl}/buildings/${b.slug}`, lastModified: toW3CDate(b.updatedAt), changeFrequency: 'monthly' as const, priority: 0.6 })),
-    { url: `${baseUrl}/developers`, lastModified: today, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/architects`, lastModified: today, changeFrequency: 'weekly', priority: 0.6 },
-    ...(await allArchitects()).filter(hasProfile).map((a) => ({ url: `${baseUrl}/architects/${a.slug}`, lastModified: today, changeFrequency: 'weekly' as const, priority: 0.6 })),
-    { url: `${baseUrl}/blog`, lastModified: today, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/about`, lastModified: today, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${baseUrl}/contact-us`, lastModified: today, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${baseUrl}/terms`, lastModified: today, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${baseUrl}/privacy`, lastModified: today, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/developers`, lastModified: developersDate, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/architects`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.6 },
+    ...(await allArchitects()).filter(hasProfile).map((a) => ({ url: `${baseUrl}/architects/${a.slug}`, lastModified: projectsDate, changeFrequency: 'weekly' as const, priority: 0.6 })),
+    { url: `${baseUrl}/blog`, lastModified: blogDate, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/about`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/contact-us`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/terms`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
     ...(projects || []).map((p: any) => ({
       url: `${baseUrl}/properties/${p.slug}`,
       lastModified: toW3CDate(p.updatedAt),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
-    // Area pages are rebuilt from live listings, so they are current as of today; empty areas are left out
+    // Area pages change when the area or one of its listings changes; empty areas are left out
     ...(neighborhoods || []).filter((n: any) => (n.projects?.[0]?.count || 0) > 0).map((n: any) => ({
       url: `${baseUrl}/new-condos-${n.slug}`,
-      lastModified: today,
+      lastModified: areaDate(n),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
