@@ -50,3 +50,7 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - Sampled 30 of the 382 indexable building profiles. Titles and descriptions are within length and unique.
 - Titles no longer promise resales the page does not have: "Facts" now, "Facts and Resales" once live listings exist.
 - Titles and descriptions score: 90 → 91.
+
+## Update, 8 December 2026 (autopilot): structured data on building profiles
+- Residence → ApartmentComplex, with unit count, ZIP, image, and storeys, height and year built as PropertyValues (the invalid `yearBuilt` key is gone).
+- Structured data score: 88 → 90.

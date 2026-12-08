@@ -987,3 +987,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Checked 11 sites; 10 are official: Alina, Delano, Elle, Faena, Icon Beach, Kempinski, LILLI, Mr. C West Palm Beach, Una, Viceroy Brickell.
 - atelierresidencesmiami.com is a GoDaddy "Launching Soon" placeholder that names no owner, so I can't verify it. It is removed from data/verified-websites.json, which hides the "Official website" button on that listing until a verifiable site exists. The listing data itself is unchanged.
 - Audit total so far: 20 of 117 checked, 4 switched (7 Dec), 1 hidden. Next part: the remaining sites, in batches of about 12.
+
+## 8 Dec 2026, 2:06 am round (9:06 pm Miami, 7 Dec): SEO and content (structured data, building profiles)
+- **Research:** the live JSON-LD on building profiles used type Residence with a `yearBuilt` key, but yearBuilt is not a Residence property in schema.org, so validators drop it. Unit count, ZIP and image were not marked up at all.
+- **Fixed:** building profiles now use ApartmentComplex (a Residence subtype), with:
+  - numberOfAccommodationUnits for the unit count
+  - postalCode in the address
+  - image when the profile has one
+  - storeys, height (metres) and year built as additionalProperty values
+- Checks: build OK; Santa Maria and Brickell Place output checked; building, buildings index and home pages return 200 with no page errors at 1440 and 390.

@@ -101,10 +101,17 @@ export default async function BuildingPage({ params }: Props) {
   ].filter(Boolean) as { question: string; answer: string }[];
 
   const schema = {
-    '@context': 'https://schema.org', '@type': b.tenure === 'rental' ? 'ApartmentComplex' : 'Residence', name: b.name, url, description: text.join(' '),
-    ...(b.address && { address: { '@type': 'PostalAddress', streetAddress: b.address.split(',')[0], addressLocality: cityOf(b.address) || 'Miami', addressRegion: 'FL', addressCountry: 'US' } }),
+    // ApartmentComplex (a Residence subtype) carries the unit count; floors, height and year built go in additionalProperty, since yearBuilt is not a Residence property
+    '@context': 'https://schema.org', '@type': 'ApartmentComplex', name: b.name, url, description: text.join(' '),
+    ...(b.address && { address: { '@type': 'PostalAddress', streetAddress: b.address.split(',')[0], addressLocality: cityOf(b.address) || 'Miami', addressRegion: 'FL', ...((b as any).zip && { postalCode: (b as any).zip }), addressCountry: 'US' } }),
     ...(b.latitude && b.longitude && { geo: { '@type': 'GeoCoordinates', latitude: b.latitude, longitude: b.longitude } }),
-    ...(b.yearBuilt && { yearBuilt: b.yearBuilt }),
+    ...(b.totalUnits && { numberOfAccommodationUnits: { '@type': 'QuantitativeValue', value: b.totalUnits } }),
+    ...(b.mainImageUrl && { image: b.mainImageUrl }),
+    ...((b.floors || b.heightM || b.yearBuilt) && { additionalProperty: [
+      ...(b.floors ? [{ '@type': 'PropertyValue', name: 'Storeys', value: b.floors }] : []),
+      ...(b.heightM ? [{ '@type': 'PropertyValue', name: 'Height', value: b.heightM, unitCode: 'MTR' }] : []),
+      ...(b.yearBuilt ? [{ '@type': 'PropertyValue', name: 'Year built', value: b.yearBuilt }] : []),
+    ] }),
   };
 
   return (
