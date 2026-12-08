@@ -1039,3 +1039,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - Pages with real content are unchanged (Related Group still index).
 - Checks: build OK; robots meta verified on 4 developers; pages return 200 with no errors at 1440 and 390.
 - Next thin-content candidates: architect pages (179–221 words for the 2-project firms) and /contact-us (123 words, which needs Tal's details).
+
+## 8 Dec 2026, 11:20 pm round (6:20 pm Miami): tower realism (official-site renderings)
+- **Research:** the 37 models that could not be checked have no building view in their own gallery. The official sites confirmed in this week's website audit are a second source: their hero and share images.
+- **Checked:** 20 official sites (one request every 3 s; images viewed for comparison only, nothing stored). Only ELLE and Cove show the whole building.
+  - ELLE Residences: form agrees. Corrected colour in public/tower-models.json: whiter slab bands and frame, paler grey-green glass, as in the official hero.
+  - Cove Miami: form agrees; the only exterior is a sunset view that tints it rose, so colour stays until a daylight view appears.
+- Recorded as a third pass in docs/model-shape-checks.md, with the 18 sites that still show no building.
+- Checks: build OK; /miami-3d and the ELLE listing return 200 with no page errors at 1440 and 390; map canvas renders.
+- **Next:** official-website audit part 4 (from "aria-reserve"); outreach once the UTC day turns (9 Dec: 5 drafts allowed).

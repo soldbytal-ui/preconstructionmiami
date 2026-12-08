@@ -78,3 +78,18 @@ Miami Beach, Smart Brickell II) and the eight with none (see the 4 Dec 5:30 pm l
 ## Everything else
 
 Agreed with its main image in overall form at the time of the check.
+
+## Third pass (8 Dec): official developer sites for the 37 without a building view
+
+Official sites confirmed in the website audit were searched for a full-building rendering (viewed for comparison
+only; nothing copied to our storage). 20 sites tried; only 2 show the whole building, the rest show interiors,
+terraces or skyline views.
+
+- ELLE Residences: form agrees (slender shaft on a four-level podium). Colour corrected: whiter slab bands and
+  frame, paler grey-green glass, as in the official hero image.
+- Cove Miami: form agrees (slender banded tower on a broad waterfront podium). The only official exterior is a
+  sunset view, which tints everything rose, so colour is left as is until a daylight view appears.
+
+Still no full-building view on the official site: Cipriani, Viceroy Brickell, Icon Beach, Alhambra Parc, Four
+Seasons Coconut Grove, Baccarat (aerial only), Continuum, Four Seasons Fort Lauderdale, Gaia, Midtown Park, One
+Twenty Brickell, Ritz-Carlton West Palm Beach, Season One; The Crosby, Tula and Avenia publish no share image.
