@@ -1011,3 +1011,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - Index pages take the date their data last changed: home, map, pipeline and tallest use the latest listing; /buildings and the Airbnb page use the latest building; each area page uses the latest change to the area or its listings.
   - About, contact, terms and privacy have no lastmod.
 - Result: 0 URLs falsely dated today; real dates run from 18 Nov to 2 Dec. Build OK; pages return 200 with no errors at 1440 and 390.
+
+## 8 Dec 2026, 11:12 am round (6:12 am Miami): site health (official-website audit, part 3)
+- **Research:** a site built and run by the exclusive sales brokerage still counts as official when it names the developer or carries the developer's legal and privacy pages. Examples this round: One World Properties (owpbrokers) on 2200 Brickell and 7200 Collins; Douglas Elliman with Lefferts on 72 Carlyle; Sotheby's with Horizon on 9900 West.
+- Checked 12, all official: 14 ROC, 2200 Brickell, 42 Pine, 501 First (Aria Development), 72 Carlyle, 7200 Collins, 888 Brickell (dolcegabbana.com), 9900 West, Alana Bay Harbor Islands, Alhambra Parc, Anantara (One Thousand Group), Andare (Related).
+- Audit total: 32 of 117 checked; 4 switched, 1 hidden. Next: alphabetical from "aria-reserve".
+- No site code changed.
