@@ -996,3 +996,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
   - image when the profile has one
   - storeys, height (metres) and year built as additionalProperty values
 - Checks: build OK; Santa Maria and Brickell Place output checked; building, buildings index and home pages return 200 with no page errors at 1440 and 390.
+
+## 8 Dec 2026, 5:08 am round (12:08 am Miami): outreach
+- Gmail: the 4 earlier drafts are still unsent; no replies to check.
+- **Research:** reused the official-site audit. Of the sites confirmed this week, 5 belong to projects with no floor plans: LILLI, ELLE, Mr. C West Palm Beach, Kempinski and Viceroy Brickell (Icon Beach has none either).
+- **Built:** 3 floor-plan request drafts in Tal's Gmail (LILLI, ELLE, Mr. C West Palm Beach), each to the address published on the developer's official site. Logged in data/outreach/log.csv. That is 3 of the 5 allowed today.
+- No site code changed.
