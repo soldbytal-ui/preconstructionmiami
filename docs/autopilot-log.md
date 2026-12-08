@@ -1017,3 +1017,10 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Checked 12, all official: 14 ROC, 2200 Brickell, 42 Pine, 501 First (Aria Development), 72 Carlyle, 7200 Collins, 888 Brickell (dolcegabbana.com), 9900 West, Alana Bay Harbor Islands, Alhambra Parc, Anantara (One Thousand Group), Andare (Related).
 - Audit total: 32 of 117 checked; 4 switched, 1 hidden. Next: alphabetical from "aria-reserve".
 - No site code changed.
+
+## 8 Dec 2026, 2:14 pm round (9:14 am Miami): SEO and content (page speed)
+- **Measured** live mobile LCP (Moto G4, about 1.6 Mbps): home 0.7–2.2 s, listing 1.8 s, area 0.7 s, tallest 0.7 s; building profile 6.7–7.1 s and blog 7.2 s. CLS was 0.00–0.07 everywhere (fine).
+- **Cause:** the slow pages put a full-size photo first, straight from Supabase storage: 340–680 KB, not resized (for example santamariabuilding.jpg is 678 KB). The site never uses Next's image optimiser, probably on purpose, because of Vercel's image-optimisation quota.
+- **Tried and dropped:** eager loading with fetchpriority=high, plus a preconnect to storage. Measured no gain, because the time goes on downloading the bytes. Not pushed.
+- **Real fix (needs Tal):** resized WebP copies of these photos at about 1200 px wide, roughly 80–150 KB each. This needs either (a) a storage write key (the Supabase service role key, the same environment variable the IDX sync needs), so autopilot can upload resized copies next to the originals; or (b) turning on Vercel image optimisation, which may cost money on the current plan.
+- No site code changed this round.
