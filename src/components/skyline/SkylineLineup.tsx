@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { SkylineTower } from '@/lib/skyline';
+import RENDERS from '@/lib/skyline-renders.json';
 
 const M_TO_FT = 3.28084;
 const STATUS: Record<string, { label: string; color: string; group: 'building' | 'planned' }> = {
@@ -24,7 +25,33 @@ function height(m: number, unit: Unit) {
   return unit === 'ft' ? `${Math.round(m * M_TO_FT).toLocaleString('en-US')} ft` : `${Math.round(m).toLocaleString('en-US')} m`;
 }
 
+/** Width in metres the tower takes up in the lineup: its picture when there is one, else the flat drawing. */
+function drawnWidthM(t: SkylineTower) {
+  const r = (RENDERS as Record<string, number[]>)[t.slug];
+  return r ? r[0] * (t.heightM / r[2]) : t.widthM;
+}
+
 function Silhouette({ t, scale, dim }: { t: SkylineTower; scale: number; dim: boolean }) {
+  const r = (RENDERS as Record<string, number[]>)[t.slug];
+  if (r) {
+    // Picture of the same 3D model as on the map, front-on; scaled so the model's height equals the tower's listed height
+    const [wM, hM, modelH] = r;
+    const k = (t.heightM / modelH) * scale;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={`/skyline/${t.slug}.webp`}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        decoding="async"
+        width={Math.round(wM * k)}
+        height={Math.round(hM * k)}
+        className="block max-w-none transition-opacity duration-200"
+        style={{ width: wM * k, height: hM * k, opacity: dim ? 0.28 : 1 }}
+      />
+    );
+  }
   const w = Math.max(18, t.widthM * scale);
   const h = t.heightM * scale;
   return (
@@ -107,7 +134,7 @@ export default function SkylineLineup({ towers, total }: { towers: SkylineTower[
               const rank = towers.indexOf(t) + 1;
               const est = t.heightSource !== 'published';
               return (
-                <li key={t.id} className="shrink-0" style={{ width: Math.max(124, Math.ceil(t.widthM * scale) + 14) }}>
+                <li key={t.id} className="shrink-0" style={{ width: Math.max(124, Math.ceil(drawnWidthM(t) * scale) + 14) }}>
                   <Link
                     href={`/properties/${t.slug}`}
                     className="group flex flex-col items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-text-primary"
@@ -141,7 +168,7 @@ export default function SkylineLineup({ towers, total }: { towers: SkylineTower[
       </div>
 
       <p className="container-main mt-3 text-sm text-text-muted">
-        Showing the {shown.length} tallest of {total} towers. Every tower is drawn to the same scale. Scroll sideways to see them all; select one to open its listing.
+        Showing the {shown.length} tallest of {total} towers. Every tower is drawn to the same scale, using the same illustrative 3D model as the map. Scroll sideways to see them all; select one to open its listing.
       </p>
     </div>
   );

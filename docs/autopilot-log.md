@@ -1057,3 +1057,11 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Data note for later: 501 First Residences is marked COMPLETED in the database; worth checking against the official site before anything changes.
 - Checks: build OK; Brickell, Related Group and Sapir pages return 200 with no page errors at 1440 and 390. GEO-AUDIT-REPORT.md updated (titles 91 → 92).
 - **Next:** outreach (9 Dec allowance of 5); official-website audit part 4 from "aria-reserve".
+
+## 9 Dec 2026, 8:25 am round (3:25 am Miami): Tallest page uses the 3D models
+- Tal asked (8 Dec, 11:21 pm) whether the Tallest page's flat drawings had nicer updated versions; they did not, the page drew older flat massing. I offered to switch it this round.
+- **Built:** a front-on picture of each of the 175 map models (same towerGeometry builder and day lighting as the map, orthographic camera, 6° elevation, 3 px per metre, transparent background) saved as WebP in public/skyline (2.4 MB in total, about 14 KB each, loaded lazily). src/lib/skyline-renders.json holds each picture's width and height in metres; the lineup scales every picture so the model's height equals the tower's listed height, keeping the true scale. Towers without a model keep the flat drawing.
+- Tooling: scripts/skyline-renders (lineup.html goes in /home/claude/work/i2t/site; run node lineup.js <outdir> <slugs…> with the renderer on port 8765). Re-run after any model change.
+- **Research note:** CTBUH and Future Model Toronto both show lineups as rendered elevations rather than flat blocks; this matches that style.
+- Checks: build OK; /tallest-buildings returns 200 with no page errors at 1440 (14 pictures loaded) and 390 (11); bottoms sit on the baseline and labels are unchanged.
+- **Next:** outreach (9 Dec allowance of 5); official-website audit part 4 from "aria-reserve".

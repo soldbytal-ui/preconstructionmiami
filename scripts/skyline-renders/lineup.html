@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/examples/jsm/":"./three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { buildTower } from './towerGeometry.js';
+import { makeMaterials } from './mats.js';
+const q = new URLSearchParams(location.search), W = +(q.get('w') || 480), Hh = +(q.get('h') || 640);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true }); r.setClearColor(0x000000, 0); r.toneMapping = THREE.NoToneMapping; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+// lighting as on the map by day (archLayer.ts)
+const pm = new THREE.PMREMGenerator(r); const sk = new THREE.Scene(); sk.background = new THREE.Color('#bcd3e8'); scene.environment = pm.fromScene(sk, 0.04).texture; scene.environmentIntensity = 0.5;
+scene.add(new THREE.HemisphereLight(0xdcecff, 0xb8ad98, 1.15));
+const sun = new THREE.DirectionalLight(0xfff1dd, 1.9); sun.position.set(-200, 420, 260); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshBasicMaterial({ color: '#f3ecdc' })); 
+const d = await (await fetch('./tower-models.json')).json();
+const p = d.projects.find((x) => x.slug === q.get('slug'));
+const b = buildTower(p, { detail: +(q.get('detail') || 2) }), mats = makeMaterials(q.get('v') || 'new');
+const model = new THREE.Group(), inner = new THREE.Group(); inner.rotation.x = -Math.PI / 2; model.add(inner);
+for (const [k, gg] of Object.entries(b.groups)) {
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(gg.positions, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(gg.normals, 3));
+  const c = gg.colors; for (let i = 0; i < c.length; i++) c[i] = c[i] <= 0.04045 ? c[i] / 12.92 : Math.pow((c[i] + 0.055) / 1.055, 2.4); geo.setAttribute('color', new THREE.BufferAttribute(c, 3));
+  if (gg.uvs) geo.setAttribute('uv', new THREE.BufferAttribute(gg.uvs, 2));
+  inner.add(new THREE.Mesh(geo, mats[k] || mats.stone));
+}
+model.rotation.y = +(q.get('rot') || 35) * Math.PI / 180; scene.add(model);
+const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), H = size.y, wide = Math.max(size.x, size.z);
+const PX = +(q.get('px') || 3), el = (+(q.get('el') || 6)) * Math.PI / 180;
+const ctr = box.getCenter(new THREE.Vector3());
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 20000);
+cam.position.set(ctr.x, ctr.y + Math.sin(el) * 5000, ctr.z + Math.cos(el) * 5000); cam.lookAt(ctr); cam.updateMatrixWorld();
+// fit the frustum to the model's corners as seen from the camera, so one pixel is always 1/PX metres
+let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const v = new THREE.Vector3();
+for (const xx of [box.min.x, box.max.x]) for (const yy of [box.min.y, box.max.y]) for (const zz of [box.min.z, box.max.z]) {
+  v.set(xx, yy, zz).applyMatrix4(cam.matrixWorldInverse); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+cam.left = x0; cam.right = x1; cam.top = y1; cam.bottom = y0; cam.updateProjectionMatrix();
+const W2 = Math.ceil((x1 - x0) * PX), H2 = Math.ceil((y1 - y0) * PX); r.setSize(W2, H2);
+r.render(scene, cam);
+window.__done = { wM: +(x1 - x0).toFixed(1), hM: +(y1 - y0).toFixed(1), modelH: +H.toFixed(1), W: W2, H: H2 };
+</script></body></html>
