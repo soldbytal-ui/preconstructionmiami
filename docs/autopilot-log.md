@@ -1094,3 +1094,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Built:** /florida-condo-safety-law. Short answer first; milestone inspections (3+ habitable storeys, 30 years or 25 by local decision, every 10 years, phase 1/2, 365-day repair start, 45-day owner summary); SIRS (8 items, every 10 years, 31 Dec 2025 deadline or 31 Dec 2026 with a milestone inspection, no waivers in budgets from 1 Jan 2025, DBPR database); what it means for pre-construction and resale buyers, with questions to ask; sources and a not-legal-advice line. Article, FAQPage and BreadcrumbList schema. Linked from building-profile safety boxes, llms.txt and the sitemap.
 - Checks: build OK; page and Brickell Place 200 with no page errors at 1440 and 390; no sideways scroll on phones.
 - **Next:** tower realism or map usability; official-website audit part 5 from "cove-miami".
+
+## 9 Dec 2026, 11:33 pm round (6:33 pm Miami): map usability (shareable tower links)
+- **Research:** Zillow's and Google Earth's 3D views put the selected place in the address, so a view can be sent on; ours opened from ?project= / ?building= links but never wrote them back, so a tower picked on the map could not be shared.
+- **Built:** the /miami-3d address now follows the selection (?project=<slug> or ?building=<slug>, cleared when the panel closes; the update waits until a tower named in an incoming link has opened). A "Share this tower on the map" button under both panels opens the phone's share sheet, or copies the link on a computer ("Link copied").
+- Checks: build OK; at 1440 and 390, links for Okan Tower and Brickell Place keep their address, the share button shows, the copied link is right (desktop), closing clears the address; no page errors.
+- **Next:** SEO round; official-website audit part 5 from "cove-miami".

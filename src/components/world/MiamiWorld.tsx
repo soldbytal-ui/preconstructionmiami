@@ -121,6 +121,24 @@ function paintScene(map: any) {
   }
 }
 
+/** Shares the current address (which names the selected tower): the phone's share sheet where there is one, else copies it. */
+function ShareLink({ name }: { name: string }) {
+  const [done, setDone] = useState(false);
+  const share = async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) { await navigator.share({ title: `${name} on the Miami 3D map`, url }); return; }
+      await navigator.clipboard.writeText(url);
+      setDone(true); setTimeout(() => setDone(false), 2000);
+    } catch { /* the person closed the share sheet, or the clipboard is blocked */ }
+  };
+  return (
+    <button type="button" onClick={share} className="mt-2 w-full text-center text-xs font-medium text-[#5b6672] hover:text-[#1c2530] underline-offset-2 hover:underline" aria-live="polite">
+      {done ? 'Link copied' : 'Share this tower on the map'}
+    </button>
+  );
+}
+
 export default function MiamiWorld() {
   const mapRef = useRef<MapRef>(null);
   const turnRef = useRef({ to: 0, at: 0 });
@@ -401,6 +419,19 @@ export default function MiamiWorld() {
     setFloor(Math.max(2, Math.round(floors / 2)));
     mapRef.current?.getMap().flyTo({ center: [p.longitude, p.latitude], zoom: h > 150 ? 16 : 16.8, pitch: 62, duration: 1800 });
   }, [data, loaded]);
+
+  // Keep the address in step with what is selected, so the page can be bookmarked or shared
+  useEffect(() => {
+    if (!loaded || !data) return;
+    const u = new URL(window.location.href);
+    // Wait until a tower named in the address has been opened, so it is not wiped before it loads
+    if ((u.searchParams.has('project') && !deepLinked.current) || (u.searchParams.has('building') && !deepLinkedB.current)) return;
+    const want = selected ? ['project', selected.slug] : selB ? ['building', selB.slug] : null;
+    const had = u.search;
+    u.searchParams.delete('project'); u.searchParams.delete('building');
+    if (want) u.searchParams.set(want[0], want[1]); else u.searchParams.delete('transit');
+    if (u.search !== had) window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash);
+  }, [selected, selB, loaded, data, existing]);
 
   // /miami-3d?building=<slug> opens the map on that existing tower and highlights it
   const deepLinkedB = useRef(false);
@@ -1057,6 +1088,7 @@ export default function MiamiWorld() {
             ))}
           </div>); })()}
           <Link href={`/buildings/${selB.slug}`} className="mt-3 block text-center rounded-xl py-2.5 text-sm font-semibold text-white bg-[#1c2530]">Open building profile</Link>
+          <ShareLink name={selB.name} />
         </div>
       )}
 
@@ -1106,6 +1138,7 @@ export default function MiamiWorld() {
             <Link href={`/properties/${selected.slug}`} className="block text-center rounded-xl py-2.5 text-sm font-semibold text-white" style={{ background: OFFPLAN }}>
               See full details →
             </Link>
+            <ShareLink name={selected.name} />
           </div>
         </div>
       )}
