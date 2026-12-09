@@ -45,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/areas`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/preconstruction-3d`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/tallest-buildings`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/florida-condo-safety-law`, lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/miami-condos-that-allow-airbnb`, lastModified: buildingsDate, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/miami-condo-pipeline`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/buildings`, lastModified: buildingsDate, changeFrequency: 'weekly', priority: 0.7 },

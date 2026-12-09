@@ -1088,3 +1088,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Audit total: 47 of 117 checked; 4 switched, 2 hidden. Next: alphabetical from "cove-miami" onward.
 - Checks: build OK; Bungalow East and Cove pages 200 with no page errors at 1440 and 390; Cove and Cassia still link to their sites.
 - **Next:** SEO round.
+
+## 9 Dec 2026, 8:31 pm round (3:31 pm Miami): SEO and content (Florida condo safety guide)
+- **Research:** the content gap from 9 Dec (keyword round). Sourced only from the state: DBPR's inspections page (updated 13 Jan 2026) and FAQ, the SIRS reporting page, s. 553.899 and HB 913 (2025).
+- **Built:** /florida-condo-safety-law. Short answer first; milestone inspections (3+ habitable storeys, 30 years or 25 by local decision, every 10 years, phase 1/2, 365-day repair start, 45-day owner summary); SIRS (8 items, every 10 years, 31 Dec 2025 deadline or 31 Dec 2026 with a milestone inspection, no waivers in budgets from 1 Jan 2025, DBPR database); what it means for pre-construction and resale buyers, with questions to ask; sources and a not-legal-advice line. Article, FAQPage and BreadcrumbList schema. Linked from building-profile safety boxes, llms.txt and the sitemap.
+- Checks: build OK; page and Brickell Place 200 with no page errors at 1440 and 390; no sideways scroll on phones.
+- **Next:** tower realism or map usability; official-website audit part 5 from "cove-miami".

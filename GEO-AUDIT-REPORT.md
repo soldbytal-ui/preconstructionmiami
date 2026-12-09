@@ -75,3 +75,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - Orphans were checked on 6 Dec (0 of 789), so this round looked at freshness. Area pages, the pipeline page and the Tallest page printed today's date as "Updated" and as schema dateModified, which says nothing true about the data.
 - Fixed: a shared helper (src/lib/freshness.ts) takes the newest updatedAt of the projects a page shows. Area pages use their own area's projects; the pipeline and Tallest pages use all projects. The visible "Updated" line and dateModified now match the data; the Tallest list gained both.
 - Content quality score: 81 → 82.
+
+## Update, 9 December 2026 (autopilot): content gap filled
+- New page /florida-condo-safety-law: milestone inspections and SIRS explained for buyers, every statement taken from the Florida DBPR inspections and FAQ pages, s. 553.899 and HB 913 (2025), with a sources list and a "checked on" date. A short direct answer opens the page; four questions carry FAQPage schema; Article schema cites the sources.
+- Linked from every existing-building profile's safety box, from llms.txt and from the sitemap.
+- Content quality score: 82 → 84; AI discoverability 92 → 93.

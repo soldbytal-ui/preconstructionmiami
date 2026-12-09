@@ -204,7 +204,7 @@ export default async function BuildingPage({ params }: Props) {
                   <li><a href="https://www.miamidade.gov/Apps/RER/carbr/Home/Recert" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-accent-green">Miami-Dade County building recertification search</a></li>
                 )}
               </ul>
-              <p className="mt-3 text-xs text-text-muted">We do not check these filings ourselves. Some cities run their own recertification records.</p>
+              <p className="mt-3 text-xs text-text-muted">We do not check these filings ourselves. Some cities run their own recertification records. <Link href="/florida-condo-safety-law" className="underline hover:text-accent-green">What the law requires, explained</Link>.</p>
             </section>
           )}
 
