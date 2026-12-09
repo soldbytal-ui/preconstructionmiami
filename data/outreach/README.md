@@ -5,7 +5,7 @@ Rules: contacts only from the target's own public page; drafts in soldbytal@gmai
 Status: draft, sent, replied, link_live, plans_received, declined, no_reply.
 
 Do not email these agent look-alike sites (listing links were switched to the developers' official sites on 7 Dec):
-sixfisherisland.com (Keller Williams agent), stregisresidencessunnyisles.com (balartre agent), theresidencesatmandarinorientalmiami.com (Siddons Group), theresidencesat1428brickell.com (Marcel Iglesias).
+sixfisherisland.com (Keller Williams agent), stregisresidencessunnyisles.com (balartre agent), theresidencesatmandarinorientalmiami.com (Siddons Group), theresidencesat1428brickell.com (Marcel Iglesias), thebungaloweast.com (condosglobal.com agent; footer says "we do not represent the builder"; link hidden 9 Dec, no official site found for developer Merrimac Ventures).
 
 Official sites now on the listings, each confirmed by a developer or press source:
 - Six Fisher Island: https://6-fisherisland.com (linked from relatedgroup.com/properties/six-fisher-island)

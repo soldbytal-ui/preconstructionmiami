@@ -1078,3 +1078,13 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Fixed:** src/lib/freshness.ts gives the newest project updatedAt (per area on area pages); area pages, /miami-condo-pipeline and /tallest-buildings show that date and use it as dateModified. Brickell now reads "Updated November 30, 2026".
 - Checks: build OK; Brickell, pipeline and Tallest pages 200 with no page errors at 1440 and 390. GEO-AUDIT-REPORT.md updated (content 81 → 82).
 - **Next:** tower realism or building facts; official-website audit part 4 from "aria-reserve".
+
+## 9 Dec 2026, 5:29 pm round (12:29 pm Miami): site health (official-website audit, part 4)
+- Building facts skipped on purpose: year built has no usable public source until IDX (county parcels give 0, the property search is behind a bot check).
+- **Checked 15** (aria-reserve-north-tower to cove-miami), one request each, 3 s apart; for each, the footer, the Florida 718.503 developer disclaimer, the named developer, or a firecrawl read for script-built pages.
+  - Official: Arte Surfside, Avenia (Vertical Developments), Baccarat (444 Brickell One LLC / Related), Bay Harbor Towers (PPG Development), Bentley Residences (Dezer), Casa Bella, Cassia (Alta Developers), Cipriani, Continuum, Cora Merrick Park, Cove ("Official developer site"), Alina Residences.
+  - **Hidden:** Bungalow East. thebungaloweast.com is a condosglobal.com agent page whose footer says "we do not represent the builder". The developer, Merrimac Ventures, has no Bungalow East page and bungaloweast.com is a broken Wix domain, so no official site to switch to; the link is hidden (removed from data/verified-websites.json) and the domain added to the outreach do-not-email list.
+  - Not readable without getting past a bot check, so left as checked on 1 Dec: Aria Reserve, Botanic Residences, Banyan Tree WPB.
+- Audit total: 47 of 117 checked; 4 switched, 2 hidden. Next: alphabetical from "cove-miami" onward.
+- Checks: build OK; Bungalow East and Cove pages 200 with no page errors at 1440 and 390; Cove and Cassia still link to their sites.
+- **Next:** SEO round.
