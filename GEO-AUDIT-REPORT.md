@@ -70,3 +70,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - Accuracy fix: area and developer titles and descriptions counted finished buildings as "new" or "pre-construction" projects (Brickell said 29; 26 are still selling or building). Counts now use active projects only, "Tallest" names the tallest active project, and developers with only finished buildings get a "Developer Profile" title and a description naming what they built instead of "1 New Condo Project".
 - Gap left for a later round: a buyer's guide to Florida's condo safety laws (milestone inspections, SIRS), which competitors cover and which needs sourcing from statute and DBPR pages.
 - Titles and descriptions score: 91 → 92.
+
+## Update, 9 December 2026 (autopilot): freshness signals
+- Orphans were checked on 6 Dec (0 of 789), so this round looked at freshness. Area pages, the pipeline page and the Tallest page printed today's date as "Updated" and as schema dateModified, which says nothing true about the data.
+- Fixed: a shared helper (src/lib/freshness.ts) takes the newest updatedAt of the projects a page shows. Area pages use their own area's projects; the pipeline and Tallest pages use all projects. The visible "Updated" line and dateModified now match the data; the Tallest list gained both.
+- Content quality score: 81 → 82.

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { throwIfOutage } from '@/lib/supabase';
 import { DEFAULT_OG, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo';
 import { getPipeline, yearOf, type PipeRow } from '@/lib/pipeline';
+import { lastProjectUpdate, isoDay, longDay } from '@/lib/freshness';
 
 export const revalidate = 21600;
 
@@ -86,8 +87,9 @@ export default async function PipelinePage() {
   const building = byStage.filter((g) => g.key !== 'Planned').reduce((s, g) => s + g.units, 0);
   const tall = rows.filter((p) => p.heightIsPublished && (p.heightM || 0) >= 182.88).sort((a, b) => (b.heightM || 0) - (a.heightM || 0));
   const biggest = [...rows].sort((a, b) => (b.totalUnits || 0) - (a.totalUnits || 0)).slice(0, 10);
-  const updated = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-  const iso = new Date().toISOString().slice(0, 10);
+  const changed = await lastProjectUpdate();
+  const updated = longDay(changed);
+  const iso = isoDay(changed);
 
   const faqs = [
     { question: 'How many new condos are being built in Miami and South Florida?', answer: `PreConstructionMiami tracks ${rows.length} new condo projects that are planned or under construction across Miami-Dade, Broward and Palm Beach counties, with about ${num(units)} residences between them. About ${num(building)} of those residences are in buildings already under construction.` },

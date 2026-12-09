@@ -1071,3 +1071,10 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - 4 new floor-plan drafts in soldbytal@gmail.com, addresses taken from each project's own site: Okan Tower (sales@okandevelopment.com), Villa Miami, Edge House Miami, JEM Private Residences. Logged in data/outreach/log.csv. ORA by Casa Tua lists only a phone number and a form, so no draft.
 - Research: the projects without floor plans were ranked by height; the next candidates with official sites are Baccarat, Faena, Mandarin Oriental, 1428 Brickell and EDITION Edgewater (their sites show only forms, so their contact pages need checking).
 - **Next:** SEO round; official-website audit part 4 from "aria-reserve".
+
+## 9 Dec 2026, 2:27 pm round (9:27 am Miami): SEO and content (freshness)
+- Supabase answering (build fetched data).
+- **Research:** hub pages checked for schema and dates; all have ItemList or Dataset schema. Area, pipeline and Tallest pages showed today's date as "Updated", which AI and search engines discount and which is not true of the data.
+- **Fixed:** src/lib/freshness.ts gives the newest project updatedAt (per area on area pages); area pages, /miami-condo-pipeline and /tallest-buildings show that date and use it as dateModified. Brickell now reads "Updated November 30, 2026".
+- Checks: build OK; Brickell, pipeline and Tallest pages 200 with no page errors at 1440 and 390. GEO-AUDIT-REPORT.md updated (content 81 → 82).
+- **Next:** tower realism or building facts; official-website audit part 4 from "aria-reserve".

@@ -17,6 +17,7 @@ import InquiryForm from '@/components/projects/InquiryForm';
 import DynamicMap from '@/components/map/DynamicMap';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
 import { projectFacts, summarySentences, factFaqs } from '@/lib/facts';
+import { lastProjectUpdate, isoDay, longDay } from '@/lib/freshness';
 
 type Props = { params: Promise<{ neighborhood: string }> };
 
@@ -102,11 +103,12 @@ export default async function NeighborhoodPage({ params }: Props) {
   const faqs = projectCount > 0
     ? factFaqs(neighborhood.name, facts)
     : [{ question: `Are there new condo projects in ${neighborhood.name}?`, answer: `We are not tracking any new condo projects in ${neighborhood.name} at the moment. New launches are added as they are announced.` }];
-  const updated = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const changed = await lastProjectUpdate({ neighborhoodId: neighborhood.id });
+  const updated = longDay(changed);
   const pageUrl = `https://preconstructionmiami.net/new-condos-${neighborhood.slug}`;
   const collectionSchema = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: `New condos in ${neighborhood.name}`, url: pageUrl,
-    description: summary.join(' '), dateModified: new Date().toISOString().slice(0, 10), inLanguage: 'en-US',
+    description: summary.join(' '), dateModified: isoDay(changed), inLanguage: 'en-US',
     about: { '@type': 'Place', name: `${neighborhood.name}, Florida`, address: { '@type': 'PostalAddress', addressLocality: neighborhood.name, addressRegion: 'FL', addressCountry: 'US' } },
     isPartOf: { '@type': 'WebSite', name: 'PreConstructionMiami', url: 'https://preconstructionmiami.net' },
   };

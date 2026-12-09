@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getSkyline, fmtFt, fmtM } from '@/lib/skyline';
 import SkylineLineup from '@/components/skyline/SkylineLineup';
 import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
+import { lastProjectUpdate, isoDay, longDay } from '@/lib/freshness';
 
 export const revalidate = 21600;
 
@@ -40,11 +41,13 @@ export default async function TallestBuildingsPage() {
   const over200 = all.filter((t) => t.heightM >= 200).length;
   const building = all.filter((t) => t.status === 'UNDER_CONSTRUCTION' || t.status === 'NEAR_COMPLETION').length;
   const published = all.filter((t) => t.heightSource === 'published').length;
+  const changed = await lastProjectUpdate();
 
   const listSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Tallest buildings planned and under construction in Miami',
+    dateModified: isoDay(changed),
     itemListElement: ranked.slice(0, 25).map((t, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -88,7 +91,7 @@ export default async function TallestBuildingsPage() {
 
       <section className="container-main mt-20">
         <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-text-primary">Ranked by height</h2>
-        <p className="mt-2 max-w-2xl text-text-muted">The 50 tallest towers we list that are planned or under construction.</p>
+        <p className="mt-2 max-w-2xl text-text-muted">The 50 tallest towers we list that are planned or under construction. Updated {longDay(changed)}.</p>
 
         <div className="mt-6 overflow-x-auto rounded-xl border border-border">
           <table className="w-full min-w-[720px] text-sm">
