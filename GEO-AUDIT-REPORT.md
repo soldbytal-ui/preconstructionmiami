@@ -64,3 +64,9 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - Word counts on 407 non-building pages: median 683 for listings, 911 for areas, 1,611 for the blog.
 - Developer pages with no new projects and at most one finished building (around 100 words each) are now noindex and out of the sitemap.
 - Content quality score: 80 → 81.
+
+## Update, 9 December 2026 (autopilot): keyword coverage (market-seo)
+- All 23 area pages carry "new condos in [area]" and "pre-construction condos in [area]" in the title or H1; every neighbourhood with projects has a page; 36 blog posts cover the skill's long-tail list (pre-construction vs resale, deposits, financing, closing costs, HOA fees, under $500K and $1M, market report).
+- Accuracy fix: area and developer titles and descriptions counted finished buildings as "new" or "pre-construction" projects (Brickell said 29; 26 are still selling or building). Counts now use active projects only, "Tallest" names the tallest active project, and developers with only finished buildings get a "Developer Profile" title and a description naming what they built instead of "1 New Condo Project".
+- Gap left for a later round: a buyer's guide to Florida's condo safety laws (milestone inspections, SIRS), which competitors cover and which needs sourcing from statute and DBPR pages.
+- Titles and descriptions score: 91 → 92.

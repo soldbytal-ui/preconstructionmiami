@@ -1048,3 +1048,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Recorded as a third pass in docs/model-shape-checks.md, with the 18 sites that still show no building.
 - Checks: build OK; /miami-3d and the ELLE listing return 200 with no page errors at 1440 and 390; map canvas renders.
 - **Next:** official-website audit part 4 (from "aria-reserve"); outreach once the UTC day turns (9 Dec: 5 drafts allowed).
+
+## 9 Dec 2026, 2:23 am round (9:23 pm Miami, 8 Dec): SEO and content (keyword coverage)
+- Supabase answering (neighbourhood and status queries).
+- **Research (market-seo skill):** all 23 area pages cover "new condos in" and "pre-construction condos in" their area; no neighbourhood with projects lacks a page; the blog covers the skill's long-tail list. Open content gap: Florida condo safety laws for buyers (needs statute and DBPR sources).
+- **Found:** area and developer titles counted completed buildings as new projects (Brickell 29 vs 26 active; Related Group 19 vs 16), and 4+ developers with only finished buildings were titled "1 New Condo Project".
+- **Fixed:** counts in area and developer titles and descriptions use active projects only; "Tallest" in area descriptions is the tallest active project; completed-only developers get "Developer Profile" and a description naming what they developed.
+- Data note for later: 501 First Residences is marked COMPLETED in the database; worth checking against the official site before anything changes.
+- Checks: build OK; Brickell, Related Group and Sapir pages return 200 with no page errors at 1440 and 390. GEO-AUDIT-REPORT.md updated (titles 91 → 92).
+- **Next:** outreach (9 Dec allowance of 5); official-website audit part 4 from "aria-reserve".

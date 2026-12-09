@@ -40,17 +40,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = projectFacts((ps || []) as any);
   // A firm with no new projects and at most one finished building has a near-empty page; keep it out of search (the building's own page covers it)
   const thin = f.total === 0 && (await buildingsByDeveloper([dev.id, ...jvIds])).length <= 1;
+  // Counts in titles and descriptions are projects still being sold or built; finished ones are not "new"
+  const live = f.live.length;
   const title = pickTitle([
-    `${dev.name}: ${f.total} New Condo ${f.total === 1 ? 'Project' : 'Projects'} in South Florida`,
-    `${dev.name}: ${f.total} New Condo ${f.total === 1 ? 'Project' : 'Projects'}`,
+    ...(live ? [
+      `${dev.name}: ${live} New Condo ${live === 1 ? 'Project' : 'Projects'} in South Florida`,
+      `${dev.name}: ${live} New Condo ${live === 1 ? 'Project' : 'Projects'}`,
+    ] : []),
     `${dev.name}: Developer Profile`,
     dev.name, // a long joint-venture name is its own title, so no two developer pages share one
     dev.name.split(',')[0] + ' and partners: Developer Profile',
   ]);
-  const names = (ps || []).slice(0, 3).map((p: any) => p.name).join(', ');
-  const description = f.total
-    ? fitDesc(`${dev.name} has ${f.total} new condo ${f.total === 1 ? 'project' : 'projects'} in South Florida${names ? `, including ${names}` : ''}. Compare storeys, residences, prices and completion dates.`, 160)
-    : fitDesc(dev.description, 160) || `${dev.name}: developer profile on PreConstructionMiami.`;
+  const names = (f.live as any[]).slice(0, 3).map((p: any) => p.name).join(', ');
+  const description = live
+    ? fitDesc(`${dev.name} has ${live} new condo ${live === 1 ? 'project' : 'projects'} in South Florida${names ? `, including ${names}` : ''}. Compare storeys, residences, prices and completion dates.`, 160)
+    : fitDesc(dev.description, 160)
+      || (f.done.length ? fitDesc(`${dev.name} developed ${(f.done as any[]).slice(0, 3).map((p: any) => p.name).join(', ')} in South Florida. Storeys, residences and completion details.`, 160) : '')
+      || `${dev.name}: developer profile on PreConstructionMiami.`;
 
   return {
     title: { absolute: title },

@@ -31,11 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Title and description come from the live listings, so the counts and prices in search results stay true
   const { data: ps } = await supabase.from('projects').select(CARD_COLUMNS).eq('neighborhoodId', n.id);
   const f = projectFacts((ps || []) as any);
-  const title = f.total
-    ? [`New Condos in ${n.name}: ${f.total} Pre-Construction ${f.total === 1 ? 'Project' : 'Projects'}`, `New Condos in ${n.name}: ${f.total} New ${f.total === 1 ? 'Project' : 'Projects'}`].find((t) => t.length <= 60) || `New Condos in ${n.name}`
+  // Counts are projects still being sold or built; finished ones are not "new"
+  const live = f.live.length;
+  const tallestLive = f.byFloors.find((p: any) => p.status !== 'COMPLETED');
+  const title = live
+    ? [`New Condos in ${n.name}: ${live} Pre-Construction ${live === 1 ? 'Project' : 'Projects'}`, `New Condos in ${n.name}: ${live} New ${live === 1 ? 'Project' : 'Projects'}`].find((t) => t.length <= 60) || `New Condos in ${n.name}`
     : fitTitle(`New Pre-Construction Condos in ${n.name}`);
-  const description = f.total
-    ? fitDesc(`${f.total} new condo ${f.total === 1 ? 'project' : 'projects'} in ${n.name}${f.cheapest?.priceMin ? `, from ${formatPrice(f.cheapest.priceMin)}` : ''}. ${f.tallest?.floors ? `Tallest: ${f.tallest.name}, ${f.tallest.floors} storeys. ` : ''}Prices, developers and completion dates.`, 160)
+  const description = live
+    ? fitDesc(`${live} new condo ${live === 1 ? 'project' : 'projects'} in ${n.name}${f.cheapest?.priceMin ? `, from ${formatPrice(f.cheapest.priceMin)}` : ''}. ${tallestLive?.floors ? `Tallest: ${tallestLive.name}, ${tallestLive.floors} storeys. ` : ''}Prices, developers and completion dates.`, 160)
     : `New pre-construction condos in ${n.name}: prices, developers and completion dates as projects are announced.`;
   const url = `https://preconstructionmiami.net/new-condos-${n.slug}`;
   return {
