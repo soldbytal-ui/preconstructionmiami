@@ -1065,3 +1065,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Research note:** CTBUH and Future Model Toronto both show lineups as rendered elevations rather than flat blocks; this matches that style.
 - Checks: build OK; /tallest-buildings returns 200 with no page errors at 1440 (14 pictures loaded) and 390 (11); bottoms sit on the baseline and labels are unchanged.
 - **Next:** outreach (9 Dec allowance of 5); official-website audit part 4 from "aria-reserve".
+
+## 9 Dec 2026, 11:26 am round (6:26 am Miami): outreach
+- No replies yet to the 8 drafts from 7 and 8 Dec (none sent yet, as far as Gmail shows).
+- 4 new floor-plan drafts in soldbytal@gmail.com, addresses taken from each project's own site: Okan Tower (sales@okandevelopment.com), Villa Miami, Edge House Miami, JEM Private Residences. Logged in data/outreach/log.csv. ORA by Casa Tua lists only a phone number and a form, so no draft.
+- Research: the projects without floor plans were ranked by height; the next candidates with official sites are Baccarat, Faena, Mandarin Oriental, 1428 Brickell and EDITION Edgewater (their sites show only forms, so their contact pages need checking).
+- **Next:** SEO round; official-website audit part 4 from "aria-reserve".
