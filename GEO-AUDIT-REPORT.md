@@ -86,3 +86,9 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - 20 titles ran past 65 characters with the site name added, 18 of them architect pages ("Kobi Karp Architecture & Interior Design: Miami Condo Towers | PreConstructionMiami", 83). Architect titles now pick the longest option that fits 42 characters before the site name (for example "Arquitectonica: 55 Miami Condo Towers", 60 in all). The other two are blog titles set in the database (68), left as written.
 - /buildings description shortened from 181 to 147 characters.
 - Titles and descriptions score: 92 → 94.
+
+## Update, 10 December 2026 (autopilot): llms.txt and AI crawler rules
+- robots.txt allows every major AI crawler (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended, Amazonbot, meta-externalagent, CCBot, Bytespider) and keeps /admin and /api out. No change needed.
+- llms.txt and llms-full.txt said "175 pre-construction and under-construction" developments and counted area projects including finished ones (Brickell 29), and printed today's date as "Updated". Now: 156 active plus 19 completed, area counts of active projects only (Brickell 26), and the date the project data last changed.
+- Note: during this round the live site briefly answered automated requests with Vercel's Security Checkpoint (403), including /robots.txt and /sitemap.xml, after a burst of checking requests from one address; an hour later all returned 200. Live checks are now spaced out.
+- AI discoverability score: 93 → 94.

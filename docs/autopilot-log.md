@@ -1117,3 +1117,10 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Audit total: 67 of 117 checked; 4 switched, 2 hidden. Next: after "jean-georges-miami-tropic-residences".
 - No site change, so no build. Outreach for 10 Dec held back: 12 drafts from 7 to 9 Dec are still unsent in Gmail, and more would only pile up.
 - **Next:** SEO round.
+
+## 10 Dec 2026, 8:37 am and 11:39 am rounds (3:37 and 6:39 am Miami): SEO (llms.txt accuracy)
+- 8:37 round: while checking listing schema on the live site, Vercel's Security Checkpoint returned 403 to my requests (also /robots.txt and /sitemap.xml). The firewall settings are not readable with this connection (Vercel MCP: no firewall access). At 11:39 everything returned 200 again, so it was most likely the platform's automatic protection reacting to my own burst of requests. Live checks now go one every 2 s or more, and big sweeps run against a local build.
+- **Fixed (11:39 round):** llms.txt and llms-full.txt counted completed buildings as new (175; Brickell 29) and used today's date. Now 156 active plus 19 completed, area counts of active projects (Brickell 26), and "Data last updated" from the newest project change. robots.txt AI rules checked and fine.
+- Checks: build OK; llms.txt lines verified locally; Arquitectonica and /buildings 200 with no page errors at 1440 and 390. GEO-AUDIT-REPORT.md updated (AI discoverability 93 → 94).
+- Data note: two blog titles in the database give older counts (Bay Harbor "All 9", now 10 active). Left as written.
+- **Next:** tower realism or map; official-website audit part 6 after "jean-georges-miami-tropic-residences".

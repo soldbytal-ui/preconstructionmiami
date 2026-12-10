@@ -10,18 +10,22 @@ export async function buildLlms(full: boolean): Promise<string> {
   const [{ data: projects }, { data: hoods }, { data: posts }, { data: devs }] = await Promise.all([
     supabase
       .from('projects')
-      .select('name, slug, status, address, floors, totalUnits, priceMin, priceMax, estCompletion, description, architect, neighborhood:neighborhoods(name, slug), developer:developers(name)')
+      .select('name, slug, status, updatedAt, address, floors, totalUnits, priceMin, priceMax, estCompletion, description, architect, neighborhood:neighborhoods(name, slug), developer:developers(name)')
       .order('name'),
-    supabase.from('neighborhoods').select('name, slug, projects(count)').order('name'),
+    supabase.from('neighborhoods').select('name, slug, projects(status)').order('name'),
     supabase.from('blog_posts').select('title, slug, excerpt').not('publishedAt', 'is', null).order('publishedAt', { ascending: false }),
     supabase.from('developers').select('name, slug, projects(count)').order('name'),
   ]);
   const P: any[] = projects || [];
-  const today = new Date().toISOString().slice(0, 10);
+  // Counts are projects still selling or being built; finished buildings are listed but not counted as new
+  const live = P.filter((p) => p.status !== 'COMPLETED');
+  const done = P.length - live.length;
+  // The date the data last changed, not today's date
+  const updated = P.reduce((m: string, p: any) => (p.updatedAt && p.updatedAt > m ? p.updatedAt : m), '').slice(0, 10) || new Date().toISOString().slice(0, 10);
   const L: string[] = [];
 
   L.push('# PreConstructionMiami.net', '');
-  L.push(`> A directory of ${P.length} pre-construction and under-construction condo developments across Miami-Dade, Broward and Palm Beach counties, with prices, completion dates, developers and a 3D map. Updated ${today}.`, '');
+  L.push(`> A directory of ${live.length} pre-construction and under-construction condo developments${done ? ` (plus ${done} completed)` : ''} across Miami-Dade, Broward and Palm Beach counties, with prices, completion dates, developers and a 3D map. Data last updated ${updated}.`, '');
   L.push('PreConstructionMiami.net is an informational platform. It is not a real estate brokerage and does not take part in transactions. Inquiries are passed to licensed local real estate professionals. Prices and dates are approximate and should be confirmed with the developer.', '');
 
   L.push('## Key pages', '');
@@ -39,7 +43,7 @@ export async function buildLlms(full: boolean): Promise<string> {
 
   L.push('## Neighborhoods', '');
   for (const n of (hoods as any[]) || []) {
-    const c = n.projects?.[0]?.count || 0;
+    const c = ((n.projects as any[]) || []).filter((p) => p.status !== 'COMPLETED').length;
     if (c) L.push(`- [New condos in ${n.name}](${SITE}/new-condos-${n.slug}): ${c} ${c === 1 ? 'project' : 'projects'}`);
   }
   L.push('');
