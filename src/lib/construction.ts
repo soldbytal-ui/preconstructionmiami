@@ -1,0 +1,56 @@
+/**
+ * Big towers under way or approved in Miami that are not condos for sale: offices, rental apartments, hotels and
+ * mixed-use. Facts and sources live in data/construction.json (checked by hand, each with its source); the 3D
+ * models for the map are built from it by scripts/construction/models.py into public/construction-models.json.
+ */
+import raw from '../../data/construction.json';
+
+export type ConstructionUse = 'office' | 'rental' | 'residential' | 'mixed' | 'hotel';
+export type ConstructionStatus = 'construction' | 'topped-out' | 'approved' | 'proposed';
+export type ConstructionSource = { label: string; url: string; date?: string };
+export type ConstructionProject = {
+  slug: string; name: string; use: ConstructionUse; status: ConstructionStatus; statusNote?: string;
+  address: string; area: string; latitude: number; longitude: number;
+  floors: number; floorsNote?: string; heightFt?: number; heightNote?: string;
+  units?: number; unitsNote?: string; developer?: string; architect?: string; completion?: string;
+  summary: string; sources: ConstructionSource[];
+};
+
+export const constructionChecked = raw.checked as string;
+export const constructionProjects = raw.projects as ConstructionProject[];
+
+export const USE_LABEL: Record<ConstructionUse, string> = {
+  office: 'Office tower',
+  rental: 'Rental apartments',
+  residential: 'Residential (tenure not stated)',
+  mixed: 'Mixed-use',
+  hotel: 'Hotel',
+};
+export const USE_COLOR: Record<ConstructionUse, string> = {
+  office: '#5d7d93', mixed: '#6a7f8c', rental: '#a39a86', residential: '#a39a86', hotel: '#7d6f8a',
+};
+export const STATUS_LABEL: Record<ConstructionStatus, string> = {
+  construction: 'Under construction',
+  'topped-out': 'Topped out',
+  approved: 'Approved',
+  proposed: 'Proposed',
+};
+export const STATUS_ORDER: ConstructionStatus[] = ['construction', 'topped-out', 'approved', 'proposed'];
+
+export function constructionBySlug(slug: string) {
+  return constructionProjects.find((p) => p.slug === slug) || null;
+}
+
+/** One plain line: storeys, published height if any, and homes. */
+export function sizeLine(p: ConstructionProject): string {
+  const parts = [p.floorsNote ? p.floorsNote : `${p.floors} storeys`];
+  if (p.heightFt) parts.push(`${p.heightFt.toLocaleString('en-US')} ft`);
+  if (p.units) parts.push(`${p.units.toLocaleString('en-US')} ${p.use === 'rental' ? 'rental apartments' : 'homes'}`);
+  return parts.join(' · ');
+}
+
+/** Straight-line distance in miles, for "nearby" lists. */
+export function milesBetween(a: { latitude: number; longitude: number }, b: { latitude: number; longitude: number }) {
+  const dx = (a.longitude - b.longitude) * 100200, dy = (a.latitude - b.latitude) * 110900;
+  return Math.hypot(dx, dy) / 1609.34;
+}

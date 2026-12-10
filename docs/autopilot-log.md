@@ -1141,3 +1141,13 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Read the remaining 158 Thine Agency condo profiles (one every 2.5 s); 117 had a Miami-Dade address and a policy line; one malformed line (Natiivo / Gale Miami) fixed by hand. thine.txt now holds 257 profiles.
 - Page grows from 306 to 382 buildings: six-month 73 → 122, short-term 110 → 113, monthly 71 → 80, three-month 37 → 42; disputed 15 → 25 (where Thine's figure differs from another list, both are shown); 210 link to our own pages.
 - Checks: build OK; /miami-condos-that-allow-airbnb and 14 ROC 200 with no page errors at 1440 and 390.
+
+## 10 Dec 2026, evening (Tal's request, 6:29 pm Miami): "All construction" layer
+- Tal asked for a map of all construction (offices, rentals, etc.) with profiles and 3D, after spotting the Citadel site missing from the map.
+- **Research:** Florida YIMBY, CTBUH Skyscraper Center, developers' and architects' own pages, Markets of Tomorrow's office list (for discovery and two status points). First batch, 9 towers not in our condo list: Citadel HQ (1201 Brickell Bay), 1401 Brickell by Santander, One Bayfront Plaza, Namdar tower (250 SW 7th St), Miami Starlite (128 SW 7th St), 2900 Terrace, Mohawk at Wynwood, Forma Suites (200 NE 30th St), 1575 Alton Road. Positions from Miami-Dade's address points.
+- **Data:** data/construction.json (facts, status notes, sources with dates); src/lib/construction.ts. No database change.
+- **3D:** scripts/construction/models.py builds public/construction-models.json: generic straight-slab profiles from the shared builder, coloured by use (office blue, rental warm grey, mixed slate), at the published height or storeys x 4.3 m (office) / 3.4 m (residential), rotated to the nearest project model's street grid. Pictures for the pages in public/construction (lineup renderer, 188 KB).
+- **Pages:** /construction (list by status, ItemList schema) and /construction/[slug] (facts, sources with dates, condos for sale within half a mile, other construction nearby, Place/ApartmentComplex schema). Sitemap and llms.txt entries.
+- **Map:** "All construction: offices, rentals" switch on /miami-3d loads the models as their own layer with name labels and use-coloured dots, a card per tower linking to its profile, and ?construction=all or ?construction=<slug> links.
+- Checks: build OK; pages 200; map card opens from the deep link at 1440 and 390; no page errors.
+- **Next rounds:** grow the list (hotels, more rentals in Edgewater/Downtown/Miami Beach, Royal Caribbean HQ, Highland Park, The Ursa, Sweetbird North), one batch per round, each with sources.

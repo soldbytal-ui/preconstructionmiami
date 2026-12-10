@@ -10,6 +10,7 @@ import type { MapMouseEvent, MapRef } from 'react-map-gl/mapbox';
 import { type BuildingsData, type MapProject, loadBuildings, shortPrice } from '@/components/map/mapShared';
 import { thumbUrl, STATUS_LABELS, completionInfo } from '@/lib/utils';
 import { RESIDENTIAL_FLOOR_M } from '@/lib/massing';
+import { constructionProjects, constructionBySlug, USE_LABEL as C_USE, USE_COLOR as C_COLOR, STATUS_LABEL as C_STATUS, sizeLine as cSize, type ConstructionProject } from '@/lib/construction';
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
@@ -164,6 +165,21 @@ export default function MiamiWorld() {
   // Aerial imagery in place of the drawn base map. Same map, same camera: only the ground changes
   const [sat, setSat] = useState(false);
   // Rail lines and stations (county open data), drawn only when asked for; ?transit=1 opens the map with them on
+  // "All construction": offices, rental towers and other big non-condo towers, drawn as their own models
+  const [cons, setCons] = useState(false);
+  const [selC, setSelC] = useState<ConstructionProject | null>(null);
+  const consRef = useRef<{ pick: (x: number, y: number) => string | null; setActive: (slugs: string[]) => void; setSelected: (slug: string | null) => void; setSun: (s: { alt: number; az: number }, night: boolean) => void } | null>(null);
+  const consLinked = useRef<string | null>(null);
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get('construction');
+    if (!v) return;
+    setCons(true);
+    if (v !== 'all') consLinked.current = v;
+  }, []);
+  const consPoints = useMemo<GeoJSON.FeatureCollection>(() => ({
+    type: 'FeatureCollection',
+    features: constructionProjects.map((c) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [c.longitude, c.latitude] }, properties: { slug: c.slug, name: c.name, kind: C_USE[c.use].replace(' (tenure not stated)', ''), color: C_COLOR[c.use], floors: c.floors } })),
+  }), []);
   const [transit, setTransit] = useState(false);
   const [transitData, setTransitData] = useState<GeoJSON.FeatureCollection | null>(null);
   useEffect(() => { if (new URLSearchParams(window.location.search).get('transit') === '1') setTransit(true); }, []);
@@ -388,7 +404,11 @@ export default function MiamiWorld() {
   const onClick = useCallback((e: MapMouseEvent) => {
     if (view) return;
     const f = e.features?.[0];
-    if (f && (f.layer?.id === 'w-ex-pad' || f.layer?.id === 'w-ex-label')) { setSelected(null); setSelB(f.properties as any); return; }
+    if (f && (f.layer?.id === 'w-ex-pad' || f.layer?.id === 'w-ex-label')) { setSelected(null); setSelC(null); setSelB(f.properties as any); return; }
+    // A construction tower: its label, or its model
+    const cHit = f?.layer?.id === 'w-cons-label' ? (f.properties as any)?.slug : (consRef.current?.pick(e.point.x, e.point.y) || '').replace(/^c:/, '');
+    if (cons && cHit) { const c = constructionBySlug(cHit); if (c) { setSelected(null); setSelB(null); setSelC(c); return; } }
+    setSelC(null);
     // A finished tower drawn as a detailed model is clicked on its real shape
     const shown = detailRef.current;
     if (!f && shown?.id.startsWith('b:') && shown.hit(e.point.x, e.point.y)) {
@@ -402,7 +422,7 @@ export default function MiamiWorld() {
       const floors = p.floors || Math.max(4, Math.round(heightOf(data, p.id) / RESIDENTIAL_FLOOR_M));
       setFloor(Math.max(2, Math.round(floors / 2)));
     }
-  }, [pick, data, view, existing]);
+  }, [pick, data, view, existing, cons]);
 
   // /miami-3d?project=<slug> opens the map on that tower
   const deepLinked = useRef(false);
@@ -726,6 +746,32 @@ export default function MiamiWorld() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded, fxReady, data, detail, filed]);
   useEffect(() => { archRef.current?.setSun(sun, night); }, [sun, night, archOn]);
+  // The construction models load only when the layer is switched on
+  useEffect(() => {
+    const map = mapRef.current?.getMap();
+    if (!map || !loaded || !cons) return;
+    let cancelled = false;
+    Promise.all([import('./archLayer'), fetch('/construction-models.json').then((r) => (r.ok ? r.json() : null))]).then(([mod, json]) => {
+      if (cancelled || !json?.projects) return;
+      if (map.getLayer('w-cons')) map.removeLayer('w-cons');
+      const made = mod.createArchLayer('w-cons', json.projects, { night, sun, mobile: isTouch || narrow, onShown: () => {} });
+      map.addLayer(made.layer, map.getLayer('w-ex-pad') ? 'w-ex-pad' : undefined);
+      made.setActive(json.projects.map((m: any) => m.slug));
+      consRef.current = made;
+      // /miami-3d?construction=<slug> flies to that tower and opens its card
+      const want = consLinked.current && constructionBySlug(consLinked.current);
+      if (want) {
+        consLinked.current = null;
+        setSelected(null); setSelB(null); setSelC(want);
+        map.flyTo({ center: [want.longitude, want.latitude], zoom: want.floors > 40 ? 15.8 : 16.6, pitch: 60, duration: 1800 });
+      }
+    }).catch((e) => { console.warn('construction models', e); });
+    return () => { cancelled = true; if (map.getLayer('w-cons')) map.removeLayer('w-cons'); consRef.current = null; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded, cons]);
+  useEffect(() => { consRef.current?.setSun(sun, night); }, [sun, night, cons]);
+  useEffect(() => { consRef.current?.setSelected(selC ? selC.slug : null); }, [selC]);
+  useEffect(() => { if (!cons) setSelC(null); }, [cons]);
   // Which models are drawn follows the stage filter; in the window view the tower you are standing in is left out
   useEffect(() => {
     if (!data || !archRef.current) return;
@@ -836,7 +882,7 @@ export default function MiamiWorld() {
         onClick={onClick}
         onMouseMove={(e) => setHovered(view ? null : pick(e)?.id || (e.features?.[0]?.layer?.id?.startsWith('w-ex') ? 'existing' : null))}
         onMouseLeave={() => setHovered(null)}
-        interactiveLayerIds={[...(towers ? ['w-towers', 'w-towers-planned'] : []), ...(existing && showExisting ? ['w-ex-pad', 'w-ex-label'] : [])]}
+        interactiveLayerIds={[...(towers ? ['w-towers', 'w-towers-planned'] : []), ...(existing && showExisting ? ['w-ex-pad', 'w-ex-label'] : []), ...(cons ? ['w-cons-label'] : [])]}
         cursor={hovered ? 'pointer' : 'grab'}
         cooperativeGestures={isTouch}
         maxPitch={85}
@@ -959,6 +1005,21 @@ export default function MiamiWorld() {
           </Source>
         )}
 
+        {/* All construction: a label over each non-condo tower, in its use colour */}
+        {cons && !view && (
+          <Source id="w-cons-pts" type="geojson" data={consPoints}>
+            <Layer id="w-cons-label" type="symbol" minzoom={11}
+              layout={{
+                'text-field': ['format', ['get', 'name'], { 'font-scale': 0.95 }, '\n', {}, ['get', 'kind'], { 'font-scale': 0.8 }] as any,
+                'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 11, 10, 16, 13],
+                'text-anchor': 'bottom', 'text-offset': [0, -0.6], 'text-max-width': 12, 'symbol-sort-key': ['-', 0, ['get', 'floors']],
+              }}
+              paint={{ 'text-color': night ? '#E6E9EF' : '#1c2530', 'text-halo-color': ['get', 'color'] as any, 'text-halo-width': 0.6, 'text-halo-blur': 0.2 }} />
+            <Layer id="w-cons-dot" type="circle" minzoom={10}
+              paint={{ 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 16, 6], 'circle-color': ['get', 'color'] as any, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5, 'circle-pitch-alignment': 'map' }} />
+          </Source>
+        )}
+
         {/* Rail: Metrorail, Metromover and Tri-Rail lines with their stations */}
         {transit && transitData && !view && (
           <Source id="w-transit" type="geojson" data={transitData}>
@@ -1055,6 +1116,10 @@ export default function MiamiWorld() {
               <span>Rail lines and stations</span>
               <span className={`font-normal ${transit ? 'text-white/80' : 'text-[#5b6770]'}`}>{transit ? 'On' : 'Off'}</span>
             </button>
+            <button type="button" onClick={() => setCons((v) => !v)} aria-pressed={cons} className={`mt-2 flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-medium ${cons ? 'border-[#1c2530] bg-[#1c2530] text-white' : 'border-black/10 text-[#1c2530]'}`}>
+              <span>All construction: offices, rentals</span>
+              <span className={`font-normal ${cons ? 'text-white/80' : 'text-[#5b6770]'}`}>{cons ? 'On' : 'Off'}</span>
+            </button>
             <ul className="mt-2.5 space-y-1 text-[11px] text-[#3d4852]">
               {transit && (
                 <li className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -1065,9 +1130,30 @@ export default function MiamiWorld() {
               )}
               <li className="flex items-center gap-2"><span className="w-3 h-3 shrink-0 rounded-sm" style={{ background: 'linear-gradient(135deg,#8aa3b3,#cfc6b8)', outline: `2px dashed ${OFFPLAN_LINE}`, outlineOffset: 1 }} /> New project, click for details</li>
               <li className="flex items-center gap-2"><span className="w-3 h-3 shrink-0 rounded-full border-[1.5px] border-[#4A515B] bg-[#6F7782]/25" /> Finished tower with a profile</li>
+              {cons && (
+                <li className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  {([['Office', C_COLOR.office], ['Rental', C_COLOR.rental], ['Mixed-use', C_COLOR.mixed]] as const).map(([n, col]) => (
+                    <span key={n} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border border-white" style={{ background: col }} />{n}</span>
+                  ))}
+                  <Link href="/construction" className="underline">List</Link>
+                </li>
+              )}
               {archOn && <li className="text-text-muted leading-snug">Tower models are our own computer-made illustrations. We try to match each published design, but they are not accurate and should not be relied on.</li>}
             </ul>
           </div>
+        </div>
+      )}
+
+      {/* Construction tower card */}
+      {selC && !selected && !selB && !view && (
+        <div className="absolute bottom-3 left-3 right-3 sm:bottom-auto sm:left-auto sm:top-4 sm:right-4 z-10 sm:w-[320px] rounded-2xl bg-white shadow-xl border border-black/5 p-4">
+          <button onClick={() => setSelC(null)} aria-label="Close" className="absolute top-2 right-2 w-8 h-8 rounded-full bg-[#f4f6f8] text-[#1c2530] text-lg leading-none">×</button>
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#EEF0F2] text-[#4A515B]"><span className="h-2 w-2 rounded-full" style={{ background: C_COLOR[selC.use] }} />{C_STATUS[selC.status]} · {C_USE[selC.use]}</span>
+          <h2 className="text-lg font-semibold mt-1.5 leading-tight pr-8">{selC.name}</h2>
+          <p className="text-xs text-[#5b6770] mt-0.5">{cSize(selC)}</p>
+          <p className="mt-2 text-sm leading-snug text-[#3d4852] line-clamp-4">{selC.summary}</p>
+          <Link href={`/construction/${selC.slug}`} className="mt-3 block text-center rounded-xl py-2.5 text-sm font-semibold text-white bg-[#1c2530]">Open profile and sources</Link>
+          <p className="mt-2 text-[11px] leading-snug text-[#7a8791]">Not for sale through us. The model is a generic illustration at the {selC.heightFt ? 'published' : 'estimated'} height.</p>
         </div>
       )}
 

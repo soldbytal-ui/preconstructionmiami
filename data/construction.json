@@ -1,0 +1,176 @@
+{
+  "checked": "2026-12-10",
+  "note": "Big towers under way or approved in Miami that are not condos for sale: offices, rental apartments, hotels and mixed-use. Every fact comes from the sources listed with it. Heights marked estimated are worked out from the storey count for the 3D illustration only.",
+  "projects": [
+    {
+      "slug": "citadel-headquarters-1201-brickell-bay",
+      "name": "Citadel headquarters, 1201 Brickell Bay Drive",
+      "use": "office",
+      "status": "construction",
+      "statusNote": "Construction restarted in October 2026 after the county approved an updated soil-work safety plan.",
+      "address": "1201 Brickell Bay Drive, Miami, FL 33131",
+      "area": "Brickell",
+      "latitude": 25.761231, "longitude": -80.189277,
+      "floors": 52, "heightFt": 958, "heightNote": "above mean sea level, as filed",
+      "developer": "Citadel, with Related Companies",
+      "architect": "Foster + Partners (AAI Architects, architect of record)",
+      "completion": "2028",
+      "summary": "A 52-storey office tower for Citadel and Citadel Securities: about 1.64 million sq ft of offices plus about 70,000 sq ft of restaurant, food and social-club space. Miami-Dade County approved the General Development Plan in December 2025. No residences.",
+      "sources": [
+        { "label": "Florida YIMBY: shoreline review submitted for 1201 Brickell Bay Drive", "url": "https://floridayimby.com/?p=40861", "date": "6 Jul 2026" },
+        { "label": "Markets of Tomorrow: Citadel HQ project page (construction restart, 2028)", "url": "https://www.oftmw.com/projects/citadel-hq/", "date": "Oct 2026" },
+        { "label": "CTBUH Skyscraper Center: 1201 Brickell Bay Drive", "url": "https://www.skyscrapercenter.com/building/1201-brickell-bay-drive/48159" }
+      ]
+    },
+    {
+      "slug": "santander-tower-1401-brickell",
+      "name": "1401 Brickell by Santander",
+      "use": "office",
+      "status": "construction",
+      "statusNote": "Vertical construction under way with two tower cranes (December 2026).",
+      "address": "1401 Brickell Avenue, Miami, FL 33131",
+      "area": "Brickell",
+      "latitude": 25.759749, "longitude": -80.191629,
+      "floors": 50, "heightFt": 765,
+      "architect": "Handel Architects",
+      "completion": "2029",
+      "summary": "A 50-storey, roughly 765 ft office tower in the Financial District. It will house Santander's Miami operations, including Santander Private Banking, plus offices for other tenants.",
+      "sources": [
+        { "label": "Florida YIMBY: vertical construction advances at Santander's 50-story Brickell tower", "url": "https://floridayimby.com/2026/12/vertical-construction-advances-at-santanders-50-story-brickell-tower.html", "date": "10 Dec 2026" },
+        { "label": "CTBUH Skyscraper Center: Santander Tower", "url": "https://www.skyscrapercenter.com/building/santander-tower/50078" },
+        { "label": "Markets of Tomorrow: Miami office pipeline (completion 2029)", "url": "https://www.oftmw.com/markets/miami-office/", "date": "Dec 2026" }
+      ]
+    },
+    {
+      "slug": "one-bayfront-plaza",
+      "name": "One Bayfront Plaza",
+      "use": "mixed",
+      "status": "approved",
+      "statusNote": "Approved; demolition of the old 19-storey building was in its final phase in March 2026.",
+      "address": "100 South Biscayne Boulevard, Miami, FL 33131",
+      "area": "Downtown Miami",
+      "latitude": 25.772931, "longitude": -80.187829,
+      "floors": 93, "heightFt": 1049,
+      "developer": "Florida East Coast Realty",
+      "summary": "A planned 93-storey, 1,049 ft supertall on Biscayne Boulevard with over 3 million sq ft of Class AAA offices, a luxury hotel, residences and retail. It was the first tower over 1,000 ft approved in Miami. An updated design has not been published.",
+      "sources": [
+        { "label": "Florida YIMBY: One Bayfront Plaza site nears clearance as demolition enters final phase", "url": "https://floridayimby.com/2026/03/one-bayfront-plaza-site-nears-clearance-as-demolition-enters-final-phase-in-downtown-miami.html", "date": "25 Mar 2026" },
+        { "label": "Wikipedia: One Bayfront Plaza", "url": "https://en.wikipedia.org/wiki/One_Bayfront_Plaza" }
+      ]
+    },
+    {
+      "slug": "namdar-250-sw-7th-street",
+      "name": "Namdar tower, 250 SW 7th Street",
+      "use": "rental",
+      "status": "approved",
+      "statusNote": "$345 million construction loan closed in November 2026.",
+      "address": "250 SW 7th Street, Miami, FL 33130",
+      "area": "Brickell",
+      "latitude": 25.766935, "longitude": -80.198391,
+      "floors": 42,
+      "units": 1008, "unitsNote": "rental apartments",
+      "developer": "Namdar Group",
+      "architect": "Behar Font & Partners",
+      "summary": "A 42-storey, 871,000 sq ft tower with 1,008 rental apartments (studios to two bedrooms, each with a balcony), 2,600 sq ft of shops and 258 parking spaces.",
+      "sources": [
+        { "label": "Florida YIMBY: $345 million construction loan closes for 42-story residential tower in Brickell", "url": "https://floridayimby.com/2026/11/345-million-construction-loan-closes-for-42-story-residential-tower-in-brickell-miami.html", "date": "24 Nov 2026" }
+      ]
+    },
+    {
+      "slug": "miami-starlite-128-sw-7th-street",
+      "name": "Miami Starlite, 128 SW 7th Street",
+      "use": "rental",
+      "status": "construction",
+      "statusNote": "Foundation work under way (March 2026), built by Suffolk Construction.",
+      "address": "128 SW 7th Street, Miami, FL 33130",
+      "area": "Brickell",
+      "latitude": 25.76688, "longitude": -80.196338,
+      "floors": 39,
+      "units": 517, "unitsNote": "apartments",
+      "developer": "Focus and Group Fox Management",
+      "architect": "Gensler",
+      "summary": "A 39-storey, roughly 800,000 sq ft apartment tower with 517 homes on the site of the old Miami Starlite Motel, with rounded floor plates and a landscaped amenity deck.",
+      "sources": [
+        { "label": "Florida YIMBY: construction underway on 39-story Miami Starlite in Brickell", "url": "https://floridayimby.com/2026/03/construction-underway-on-39-story-miami-starlite-in-brickell.html", "date": "31 Mar 2026" },
+        { "label": "Gensler: 128 Southwest Seventh Street", "url": "https://www.gensler.com/projects/128-southwest-seventh-street" }
+      ]
+    },
+    {
+      "slug": "2900-terrace",
+      "name": "2900 Terrace",
+      "use": "rental",
+      "status": "topped-out",
+      "statusNote": "Topped out in late August 2026, nearly three months ahead of schedule.",
+      "address": "401 NE 29th Street, Miami, FL 33137",
+      "area": "Edgewater",
+      "latitude": 25.80454, "longitude": -80.18841,
+      "floors": 32,
+      "units": 324, "unitsNote": "rental apartments",
+      "developer": "Oak Row Equities and LNDMRK Development",
+      "architect": "Arquitectonica",
+      "completion": "Q4 2027",
+      "summary": "A 32-storey rental tower with 324 apartments, about 15,500 sq ft of shops and 504 parking spaces, on one of the last open sites east of Biscayne Boulevard.",
+      "sources": [
+        { "label": "Florida YIMBY: 2900 Terrace tops out nearly three months ahead of schedule", "url": "https://floridayimby.com/2026/08/2900-terrace-tops-out-nearly-three-months-ahead-of-schedule-in-edgewater-miami.html", "date": "31 Aug 2026" },
+        { "label": "citybiz (Business Wire): Oak Row Equities secures $210.5 million construction financing for 2900 Terrace", "url": "https://www.citybiz.co/article/709126/oak-row-equities-secures-210-5-million-construction-financing-for-2900-terrace-in-miamis-edgewater-neighborhood/", "date": "20 Jun 2025" }
+      ]
+    },
+    {
+      "slug": "mohawk-at-wynwood",
+      "name": "Mohawk at Wynwood",
+      "use": "rental",
+      "status": "construction",
+      "statusNote": "Broke ground in September 2026.",
+      "address": "50 NE 29th Street, Miami, FL 33137",
+      "area": "Wynwood",
+      "latitude": 25.803736, "longitude": -80.193868,
+      "floors": 12, "floorsNote": "two buildings, 12 and 8 storeys",
+      "units": 300, "unitsNote": "rental apartments",
+      "developer": "Rilea Group",
+      "architect": "Deforma Studio",
+      "completion": "2029",
+      "summary": "Two rental buildings of 12 and 8 storeys with 300 apartments, about 29,000 sq ft of shops and a pedestrian walkway between NE 28th and 29th streets.",
+      "sources": [
+        { "label": "Florida YIMBY: Rilea Group breaks ground on Mohawk at Wynwood", "url": "https://floridayimby.com/2026/09/rilea-group-breaks-ground-on-mohawk-at-wynwood-at-50-ne-29th-street-in-miami.html", "date": "27 Sep 2026" },
+        { "label": "Florida YIMBY: Rilea Group secures $150M construction financing for Mohawk at Wynwood", "url": "https://floridayimby.com/2026/01/rilea-group-secures-150m-construction-financing-for-mohawk-at-wynwood-at-50-ne-29th-street-in-miami.html", "date": "3 Jan 2026" }
+      ]
+    },
+    {
+      "slug": "forma-suites-200-ne-30th-street",
+      "name": "Forma Suites, 200 NE 30th Street",
+      "use": "rental",
+      "status": "proposed",
+      "statusNote": "Proposed in December 2025 as the second phase of Forma.",
+      "address": "200 NE 30th Street, Miami, FL 33137",
+      "area": "Edgewater",
+      "latitude": 25.805101, "longitude": -80.190914,
+      "floors": 42,
+      "units": 360, "unitsNote": "apartments",
+      "developer": "Crescent Heights",
+      "architect": "Arquitectonica",
+      "summary": "A proposed 42-storey tower with 360 larger apartments (one to three bedrooms), about 31,500 sq ft of offices in a connected five-storey building, retail and 520 parking spaces.",
+      "sources": [
+        { "label": "Florida YIMBY: Crescent Heights proposes Forma Suites for 200 NE 30th St", "url": "https://floridayimby.com/2025/12/crescent-heights-proposes-forma-suites-for-200-ne-30th-st-miami-fl.html", "date": "17 Dec 2025" },
+        { "label": "Axios Miami: what's going up in Edgewater, Brickell and the Design District", "url": "https://www.axios.com/local/miami/2025/12/17/whats-going-up-multi-family-units-edgewater-brickell-design-district", "date": "17 Dec 2025" }
+      ]
+    },
+    {
+      "slug": "1575-alton-road",
+      "name": "1575 Alton Road",
+      "use": "residential",
+      "status": "proposed",
+      "statusNote": "Filed for administrative approval under Florida's Live Local Act (September 2026).",
+      "address": "1575 Alton Road, Miami Beach, FL 33139",
+      "area": "Miami Beach",
+      "latitude": 25.788702, "longitude": -80.140784,
+      "floors": 43, "heightFt": 557,
+      "units": 163, "unitsNote": "homes, 62 of them workforce housing",
+      "developer": "Crescent Heights",
+      "architect": "RSP Architects",
+      "summary": "A proposed 43-storey, 557 ft mixed-use residential tower with 163 homes, 62 of them priced as workforce housing (up to 120% of area median income), plus commercial space and parking. The site holds a 1935 Firestone building that some residents want preserved.",
+      "sources": [
+        { "label": "Florida YIMBY: Crescent Heights proposes 43-story, 557-foot tower at 1575 Alton Road", "url": "https://floridayimby.com/2026/09/42111.html", "date": "21 Sep 2026" }
+      ]
+    }
+  ]
+}

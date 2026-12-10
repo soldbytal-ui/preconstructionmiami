@@ -1,0 +1,152 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { supabase } from '@/lib/supabase';
+import { DEFAULT_OG, generateBreadcrumbSchema, pickTitle } from '@/lib/seo';
+import RENDERS from '@/lib/construction-renders.json';
+import {
+  constructionProjects, constructionBySlug, constructionChecked, USE_LABEL, STATUS_LABEL, sizeLine, milesBetween,
+} from '@/lib/construction';
+
+export const revalidate = 21600;
+export function generateStaticParams() {
+  return constructionProjects.map((p) => ({ slug: p.slug }));
+}
+
+const SITE = 'https://preconstructionmiami.net';
+const fmtDate = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const p = constructionBySlug(params.slug);
+  if (!p) return {};
+  const kind = USE_LABEL[p.use].replace(' (tenure not stated)', '');
+  const title = pickTitle([`${p.name}: ${p.floors}-Storey ${kind}`, `${p.name}: ${kind}`, p.name]);
+  const description = `${STATUS_LABEL[p.status]}: ${p.summary}`.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+  const url = `${SITE}/construction/${p.slug}`;
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: DEFAULT_OG } };
+}
+
+export default async function Page({ params }: { params: { slug: string } }) {
+  const p = constructionBySlug(params.slug);
+  if (!p) notFound();
+  const url = `${SITE}/construction/${p.slug}`;
+
+  // Condo projects for sale within about half a mile, closest first
+  const { data: nearRows } = await supabase.from('projects').select('name, slug, status, latitude, longitude, floors')
+    .gte('latitude', p.latitude - 0.009).lte('latitude', p.latitude + 0.009)
+    .gte('longitude', p.longitude - 0.01).lte('longitude', p.longitude + 0.01).neq('status', 'COMPLETED');
+  const near = ((nearRows as any[]) || []).map((r) => ({ ...r, mi: milesBetween(p, r) })).filter((r) => r.mi <= 0.6)
+    .sort((a, b) => a.mi - b.mi).slice(0, 6);
+  const others = constructionProjects.filter((o) => o.slug !== p.slug).map((o) => ({ ...o, mi: milesBetween(p, o) })).sort((a, b) => a.mi - b.mi).slice(0, 4);
+
+  const render = (RENDERS as Record<string, number[]>)[p.slug];
+  const facts: [string, string][] = [
+    ['Use', USE_LABEL[p.use]],
+    ['Status', STATUS_LABEL[p.status]],
+    ['Storeys', p.floorsNote ? p.floorsNote : String(p.floors)],
+    ...(p.heightFt ? [['Height', `${p.heightFt.toLocaleString('en-US')} ft${p.heightNote ? ` (${p.heightNote})` : ''}`] as [string, string]] : []),
+    ...(p.units ? [['Homes', `${p.units.toLocaleString('en-US')} ${p.unitsNote || ''}`.trim()] as [string, string]] : []),
+    ...(p.developer ? [['Developer', p.developer] as [string, string]] : []),
+    ...(p.architect ? [['Architect', p.architect] as [string, string]] : []),
+    ...(p.completion ? [['Expected completion', p.completion] as [string, string]] : []),
+    ['Address', p.address],
+  ];
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': p.use === 'rental' || p.use === 'residential' ? 'ApartmentComplex' : 'Place',
+    name: p.name, url, description: p.summary,
+    address: { '@type': 'PostalAddress', streetAddress: p.address.split(',')[0], addressLocality: p.address.includes('Miami Beach') ? 'Miami Beach' : 'Miami', addressRegion: 'FL', addressCountry: 'US' },
+    geo: { '@type': 'GeoCoordinates', latitude: p.latitude, longitude: p.longitude },
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Storeys', value: p.floors },
+      ...(p.heightFt ? [{ '@type': 'PropertyValue', name: 'Height', value: Math.round(p.heightFt * 0.3048), unitCode: 'MTR' }] : []),
+      { '@type': 'PropertyValue', name: 'Status', value: STATUS_LABEL[p.status] },
+    ],
+    subjectOf: p.sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })),
+  };
+  const crumbs = generateBreadcrumbSchema([
+    { name: 'Home', url: SITE }, { name: 'All construction', url: `${SITE}/construction` }, { name: p.name, url },
+  ]);
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+        <nav className="text-sm text-text-muted">
+          <Link href="/" className="hover:underline">Home</Link> / <Link href="/construction" className="hover:underline">All construction</Link> / {p.name}
+        </nav>
+        <div className="mt-6 grid gap-8 md:grid-cols-[1fr_260px]">
+          <div>
+            <p className="text-sm font-medium text-text-muted">{USE_LABEL[p.use]} · {p.area}</p>
+            <h1 className="mt-1 text-3xl font-bold leading-tight text-text-primary sm:text-4xl">{p.name}</h1>
+            <p className="mt-2 text-text-muted">{sizeLine(p)}</p>
+            <p className="mt-5 leading-relaxed text-text-primary">{p.summary}</p>
+            {p.statusNote && <p className="mt-3 leading-relaxed text-text-muted"><span className="font-semibold text-text-primary">{STATUS_LABEL[p.status]}.</span> {p.statusNote}</p>}
+
+            <dl className="mt-6 divide-y divide-border rounded-2xl border border-border bg-surface">
+              {facts.map(([k, v]) => (
+                <div key={k} className="flex gap-4 px-5 py-3 text-sm">
+                  <dt className="w-40 shrink-0 text-text-muted">{k}</dt>
+                  <dd className="text-text-primary">{v}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href={`/miami-3d?construction=${p.slug}`} className="rounded-full bg-[#1c2530] px-5 py-2.5 text-sm font-semibold text-white">See it on Miami 3D</Link>
+              <Link href="/construction" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-text-primary">All construction</Link>
+            </div>
+
+            {near.length > 0 && (
+              <section className="mt-10">
+                <h2 className="text-xl font-semibold text-text-primary">Condos for sale nearby</h2>
+                <p className="mt-1 text-sm text-text-muted">New condo projects within about half a mile, which this tower will sit beside.</p>
+                <ul className="mt-3 space-y-1.5">
+                  {near.map((r) => (
+                    <li key={r.slug} className="text-text-primary">
+                      <Link href={`/properties/${r.slug}`} className="underline underline-offset-2 hover:text-accent-green">{r.name}</Link>
+                      <span className="text-sm text-text-muted"> · {r.mi < 0.1 ? 'next door' : `${r.mi.toFixed(1)} mi`}{r.floors ? ` · ${r.floors} storeys` : ''}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <section className="mt-10">
+              <h2 className="text-xl font-semibold text-text-primary">Sources</h2>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-text-muted">
+                {p.sources.map((s) => (
+                  <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-accent-green">{s.label}</a>{s.date ? ` (${s.date})` : ''}</li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-text-muted">
+                Facts checked against these sources on {fmtDate(constructionChecked)}. Plans change; this tower is not for sale through us.
+              </p>
+            </section>
+
+            <section className="mt-10">
+              <h2 className="text-xl font-semibold text-text-primary">Other construction nearby</h2>
+              <ul className="mt-2 space-y-1.5">
+                {others.map((o) => (
+                  <li key={o.slug}><Link href={`/construction/${o.slug}`} className="underline underline-offset-2 hover:text-accent-green">{o.name}</Link><span className="text-sm text-text-muted"> · {USE_LABEL[o.use]} · {o.mi.toFixed(1)} mi</span></li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          {render && (
+            <figure className="self-start rounded-2xl bg-[#0e131b] p-4 md:sticky md:top-24">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/construction/${p.slug}.webp`} alt={`Illustrative 3D model of ${p.name}`} className="mx-auto max-h-[420px] w-auto" width={Math.round(render[0] * 3)} height={Math.round(render[1] * 3)} />
+              <figcaption className="mt-3 text-xs leading-relaxed text-[#9aa4ae]">
+                Illustration from our 3D map: a generic shape at the {p.heightFt ? 'published height' : 'height its storeys suggest'}, not the architect&rsquo;s design.
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
