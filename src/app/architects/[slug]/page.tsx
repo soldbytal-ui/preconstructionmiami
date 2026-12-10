@@ -53,7 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await architectBySlug((await params).slug);
   if (!a) return { title: 'Architect not found' };
   const n = a.projects.length + a.buildings.length;
-  const title = pickTitle([`${a.name}: ${n} Condo Towers in South Florida`, `${a.name}: Miami Condo Towers`, `${a.name}: Architect Profile`, a.name]);
+  // Kept to 42 characters so the whole title, with the site name, shows in search results
+  const title = pickTitle([`${a.name}: ${n} Condo Towers in South Florida`, `${a.name}: ${n} Miami Condo Towers`, `${a.name}: Miami Condo Towers`, `${a.name}: Condo Towers`, a.name], 42);
   const description = fitDesc(sentences(a).out.join(' '));
   const url = `${BASE}/architects/${a.slug}`;
   return {

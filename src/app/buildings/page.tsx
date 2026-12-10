@@ -9,7 +9,7 @@ export const revalidate = 21600;
 
 const URL = 'https://preconstructionmiami.net/buildings';
 const TITLE = 'Miami Condo Buildings: Profiles of Existing Towers';
-const DESC = 'Profiles of the condo buildings already standing across Miami, Miami Beach, Sunny Isles, Aventura and more: address, residences, and where known the height, developer and architect.';
+const DESC = 'Profiles of existing condo buildings in Miami, Miami Beach, Sunny Isles, Aventura and beyond: address, residences, height, developer and architect.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -33,8 +33,9 @@ export function fitTitle(base: string): string {
 }
 
 /** First title option that fits. */
-export function pickTitle(options: string[]): string {
-  return options.find((o) => o.length <= 60) || options[options.length - 1];
+/** First option that fits; `max` is for the page's own title, before the site name the layout adds (" | PreConstructionMiami", 23 characters). */
+export function pickTitle(options: string[], max = 60): string {
+  return options.find((o) => o.length <= max) || options[options.length - 1];
 }
 
 export function generateLocalBusinessSchema() {

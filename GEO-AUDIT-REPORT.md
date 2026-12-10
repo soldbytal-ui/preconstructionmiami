@@ -80,3 +80,9 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - New page /florida-condo-safety-law: milestone inspections and SIRS explained for buyers, every statement taken from the Florida DBPR inspections and FAQ pages, s. 553.899 and HB 913 (2025), with a sources list and a "checked on" date. A short direct answer opens the page; four questions carry FAQPage schema; Article schema cites the sources.
 - Linked from every existing-building profile's safety box, from llms.txt and from the sitemap.
 - Content quality score: 82 → 84; AI discoverability 92 → 93.
+
+## Update, 10 December 2026 (autopilot): titles and descriptions, full sweep
+- All 786 sitemap URLs fetched from a local build: 0 duplicate titles, 0 duplicate descriptions, 0 errors, every page one H1, no noindex pages in the sitemap.
+- 20 titles ran past 65 characters with the site name added, 18 of them architect pages ("Kobi Karp Architecture & Interior Design: Miami Condo Towers | PreConstructionMiami", 83). Architect titles now pick the longest option that fits 42 characters before the site name (for example "Arquitectonica: 55 Miami Condo Towers", 60 in all). The other two are blog titles set in the database (68), left as written.
+- /buildings description shortened from 181 to 147 characters.
+- Titles and descriptions score: 92 → 94.

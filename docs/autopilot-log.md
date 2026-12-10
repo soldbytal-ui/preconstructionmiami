@@ -1100,3 +1100,11 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Built:** the /miami-3d address now follows the selection (?project=<slug> or ?building=<slug>, cleared when the panel closes; the update waits until a tower named in an incoming link has opened). A "Share this tower on the map" button under both panels opens the phone's share sheet, or copies the link on a computer ("Link copied").
 - Checks: build OK; at 1440 and 390, links for Okan Tower and Brickell Place keep their address, the share button shows, the copied link is right (desktop), closing clears the address; no page errors.
 - **Next:** SEO round; official-website audit part 5 from "cove-miami".
+
+## 10 Dec 2026, 2:34 am round (9:34 pm Miami, 9 Dec): SEO (titles and descriptions sweep)
+- Supabase answering (build fetched data).
+- **Audit:** every sitemap URL (786) from a local build: no duplicates, no errors, one H1 each, no noindex in the sitemap. 18 architect titles were too long with the site name added; /buildings description was 181 characters.
+- **Fixed:** pickTitle takes an optional length limit; architect pages use 42 (so the full title with " | PreConstructionMiami" stays at 65 or under) with new shorter options; /buildings description now 147.
+- Research note: Google shows about 60 characters of a title; the brand at the end is what gets cut, so the fix keeps the building firm's name and count whole.
+- Checks: build OK; Arquitectonica and /buildings 200 with no page errors at 1440 and 390. GEO-AUDIT-REPORT.md updated (titles 92 → 94).
+- **Next:** tower realism or map; official-website audit part 5 from "cove-miami"; outreach once 10 Dec allowance is due.
