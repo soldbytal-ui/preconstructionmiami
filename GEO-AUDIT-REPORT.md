@@ -92,3 +92,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - llms.txt and llms-full.txt said "175 pre-construction and under-construction" developments and counted area projects including finished ones (Brickell 29), and printed today's date as "Updated". Now: 156 active plus 19 completed, area counts of active projects only (Brickell 26), and the date the project data last changed.
 - Note: during this round the live site briefly answered automated requests with Vercel's Security Checkpoint (403), including /robots.txt and /sitemap.xml, after a burst of checking requests from one address; an hour later all returned 200. Live checks are now spaced out.
 - AI discoverability score: 93 → 94.
+
+## Update, 10 December 2026 (autopilot): internal links and on-page facts
+- 51 new-project listings appear on the rental-rules page, but their own pages said nothing about renting out a unit and did not link back. Building profiles already did.
+- The rental-rule box is now a shared component (RentalRuleCard) shown on both building and project pages: the rule, each source linked with its date, a "confirm with the association" line, and a link to the full rental page. That adds a sourced, buyer-relevant fact and a two-way link on 51 project pages.
+- Content quality score: 84 → 85.

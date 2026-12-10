@@ -1130,3 +1130,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Built:** read 150 more profiles (one every 2.5 s), kept the 123 in Miami-Dade areas with a policy line, normalised the wording, and re-ran compile.py (which now treats 1-day and 1-week minimums as short-term and skips 12- and 24-month buildings, as for the other lists). The page grows from 213 to 306 buildings: six-month 13 → 73, three-month 29 → 37, monthly 63 → 71, short-term 103 → 110; 15 disputed (sources disagree, shown as such); 173 have 2+ sources; 169 link to our own pages.
 - Checks: build OK; /miami-condos-that-allow-airbnb and /buildings/regalia 200 with no page errors at 1440 and 390.
 - **Next:** SEO round; Thine's remaining ~175 profiles in a later round; official-website audit part 6.
+
+## 10 Dec 2026, 5:43 pm round (12:43 pm Miami): SEO (internal links, rental rules on project pages)
+- **Research:** after today's rental-page growth, 51 project listings are covered by a published rental rule, but only building profiles showed it.
+- **Built:** RentalRuleCard (src/components/rentals) shared by /buildings/[slug] and /properties/[slug]; project pages show it above "Rail nearby". Sources, dates, the confirm-with-the-association note and the link to /miami-condos-that-allow-airbnb unchanged.
+- Checks: build OK; 14 ROC, Okan Tower and Canvas show the box; pages 200 with no page errors at 1440 and 390. GEO-AUDIT-REPORT.md updated (content 84 → 85).
+- **Next:** tower realism / map; Thine's remaining profiles; official-website audit part 6.

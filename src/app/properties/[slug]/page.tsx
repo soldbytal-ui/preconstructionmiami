@@ -1,3 +1,5 @@
+import { rentalForPath } from '@/lib/rentalPolicies';
+import RentalRuleCard from '@/components/rentals/RentalRuleCard';
 // Cached and refreshed in the background every 5 minutes.
 export const revalidate = 21600;
 // Pages are generated on first visit, then cached (ISR).
@@ -321,6 +323,9 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <div className="text-text-primary font-medium"><ArchitectLinks field={project.architect} profiles={architectProfiles} /></div>
               </div>
             )}
+
+            {/* Published rental rule, where a list covers this building */}
+            {(() => { const r = rentalForPath(`/properties/${project.slug}`); return r ? <RentalRuleCard name={project.name} rental={r} /> : null; })()}
 
             {/* Rail stations close by (county open data, straight-line distance) */}
             {(() => {
