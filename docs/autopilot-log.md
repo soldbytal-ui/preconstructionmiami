@@ -1108,3 +1108,12 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Research note: Google shows about 60 characters of a title; the brand at the end is what gets cut, so the fix keeps the building firm's name and count whole.
 - Checks: build OK; Arquitectonica and /buildings 200 with no page errors at 1440 and 390. GEO-AUDIT-REPORT.md updated (titles 92 → 94).
 - **Next:** tower realism or map; official-website audit part 5 from "cove-miami"; outreach once 10 Dec allowance is due.
+
+## 10 Dec 2026, 5:35 am round (12:35 am Miami): site health (official-website audit, part 5)
+- **Checked 20** (delano-residences-miami to jean-georges-miami-tropic-residences), 3 s apart: footer, 718.503 disclaimer, "official website" wording, developer or sales-firm credit.
+  - Official: Delano, Domus Brickell Center (subdomain of the brand's own domusflats.com), E11EVEN Hotel & Residences and E11EVEN Beyond, Edge House (Douglas Elliman Development Marketing named as exclusive sales; the developer's own site), Edgeworth, EDITION Edgewater, Ella, ELLE, both Four Seasons (Fort Partners' own pages), Gaia, Glass House, House of Wellness, HQ, HUB, Icon Beach, Miami Tropic (Terra's own page).
+  - Behind a Cloudflare check, left as checked on 1 Dec: Duos Wynwood, Faena Residences.
+  - No switches or hides this time.
+- Audit total: 67 of 117 checked; 4 switched, 2 hidden. Next: after "jean-georges-miami-tropic-residences".
+- No site change, so no build. Outreach for 10 Dec held back: 12 drafts from 7 to 9 Dec are still unsent in Gmail, and more would only pile up.
+- **Next:** SEO round.
