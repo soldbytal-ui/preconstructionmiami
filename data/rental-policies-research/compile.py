@@ -11,7 +11,7 @@ def cat(rule):
     if re.search(r'6[- ]month',r): return 'six-month'
     if re.search(r'(90|120) days|[34]\+?[- ]months?',r): return 'three-month'
     if re.search(r'\b(30|31)[- ]days?|1 month',r): return 'monthly'
-    if re.search(r'daily|nightly|3 days|3-night',r): return 'short-term'
+    if re.search(r'daily|nightly|3 days|3-night|\b1 (?:day|week) minimum',r): return 'short-term'
     raise SystemExit('uncategorised: '+rule)
 def per_year(rule):
     m=re.search(r'(\d+) (?:times?|leases)',rule) or re.search(r'(\d+) times? a year',rule)
@@ -28,7 +28,9 @@ for src in ('cbb','rehub','mrs','mls'):
         if len(p)<3: continue
         add(src,p[0],p[1],p[2],p[3] if len(p)>3 else None)
 for line in open('thine.txt'):
-    p=[x.strip() for x in line.strip().split('|')]; add('thine',p[0],p[1],p[2],None,p[3],p[4])
+    p=[x.strip() for x in line.strip().split('|')]
+    if len(p)<5 or re.match(r'(12|24) months',p[2]): continue  # yearly-lease buildings stay out, as for the other lists
+    add('thine',p[0],p[1],p[2],None,p[3],p[4])
 # our own pages
 key=open('/home/claude/work/anon.key').read().strip()
 def q(path):

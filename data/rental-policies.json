@@ -101,6 +101,109 @@
    "href": "/buildings/the-grand"
   },
   {
+   "name": "3030 Condo",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/3030-aventura"
+    }
+   ],
+   "address": "3030 188th St",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Artech",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/artech-aventura"
+    }
+   ],
+   "address": "2950 188th St",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Atlantic 1",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/atlantic-one-aventura"
+    }
+   ],
+   "address": "21200 Point Pl",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Atlantic 3",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/atlantic-three-aventura"
+    }
+   ],
+   "address": "21050 Point Pl",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Coronado 1",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 month minimum, 12 times a year",
+     "category": "monthly",
+     "perYear": 12,
+     "url": "https://www.thineagency.com/coronado-aventura"
+    }
+   ],
+   "address": "20335 Country Club Dr",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Hamptons South",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/hamptons-south-aventura"
+    }
+   ],
+   "address": "20201 Country Club Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/hamptons-south"
+  },
+  {
    "name": "Hamptons West",
    "area": "Aventura",
    "claims": [
@@ -115,11 +218,369 @@
      "rule": "3+ month minimum",
      "category": "three-month",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/hamptons-west-aventura"
     }
    ],
    "kind": "existing",
+   "address": "20281 Country Club Dr",
    "category": "disputed",
-   "sources": 2
+   "sources": 3
+  },
+  {
+   "name": "Hidden Bay",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/hidden-bay-aventura"
+    }
+   ],
+   "address": "3370 Hidden Bay Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "The Landmark",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/the-landmark-aventura"
+    }
+   ],
+   "address": "20185 Country Club Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/the-landmark"
+  },
+  {
+   "name": "Mystic Pointe 1",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/mystic-pointe-aventura"
+    }
+   ],
+   "address": "3600 Mystic Pointe Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "One Island Place",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/one-island-place-aventura"
+    }
+   ],
+   "address": "3801 207th St",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "The Parc",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/the-parc-aventura"
+    }
+   ],
+   "address": "19400 Turnberry Way",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Parc Central East",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/parc-central-aventura"
+    }
+   ],
+   "address": "3300 192nd St",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Porto Vita North",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/porto-vita-north-aventura"
+    }
+   ],
+   "address": "1 38th Ct",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Porto Vita South",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/porto-vita-south-aventura"
+    }
+   ],
+   "address": "19955 38th Ct",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/towers-of-porto-vita-south-tower"
+  },
+  {
+   "name": "South Tower At The Point",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/the-point-south-tower-aventura"
+    }
+   ],
+   "address": "21055 Yacht Club Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/south-tower-at-the-point"
+  },
+  {
+   "name": "Turnberry Isle",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/turnberry-isle-aventura"
+    }
+   ],
+   "address": "19707 Turnberry Way",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/turnberry-isle"
+  },
+  {
+   "name": "Turnberry Village North",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/turnberry-village-aventura"
+    }
+   ],
+   "address": "20000 Country Club Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Venture",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/the-venture-aventura"
+    }
+   ],
+   "address": "18800 29th Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Villa Dorada",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 week minimum, no limit on leases",
+     "category": "short-term",
+     "perYear": null,
+     "url": "https://www.thineagency.com/villa-dorada-aventura"
+    }
+   ],
+   "address": "20350 Country Club",
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Waterview",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 week minimum, no limit on leases",
+     "category": "short-term",
+     "perYear": null,
+     "url": "https://www.thineagency.com/waterview-aventura"
+    }
+   ],
+   "address": "20505 Country Club Dr",
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "The Yacht Club At Aventura",
+   "area": "Aventura",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 week minimum, no limit on leases",
+     "category": "short-term",
+     "perYear": null,
+     "url": "https://www.thineagency.com/yacht-club-aventura"
+    }
+   ],
+   "address": "19877 Country Club Dr",
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/the-yacht-club-at-aventura"
+  },
+  {
+   "name": "Bal Harbour 101",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/bal-harbour-101"
+    }
+   ],
+   "address": "10155 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/bal-harbour-101"
+  },
+  {
+   "name": "Balmoral",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/balmoral-bal-harbour"
+    }
+   ],
+   "address": "9801 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/the-balmoral"
+  },
+  {
+   "name": "Bellini",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/bellini-bal-harbour"
+    }
+   ],
+   "address": "10225 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/bellini"
+  },
+  {
+   "name": "Harbour House",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/harbour-house-bal-harbour"
+    }
+   ],
+   "address": "10275 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/harbour-house"
+  },
+  {
+   "name": "Kenilworth",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/kenilworth-bal-harbour"
+    }
+   ],
+   "address": "10205 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/kenilworth"
   },
   {
    "name": "One Bal Harbour",
@@ -144,6 +605,23 @@
    "href": "/buildings/residences-at-one-bal-harbour"
   },
   {
+   "name": "The Plaza",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/the-plaza-bal-harbour"
+    }
+   ],
+   "address": "10185 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
    "name": "The Residences at Beach Haus Bal Harbour",
    "area": "Bal Harbour",
    "claims": [
@@ -157,6 +635,41 @@
    "category": "short-term",
    "sources": 1,
    "kind": "existing"
+  },
+  {
+   "name": "The Ritz Carlton",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/ritz-carlton-bal-harbour"
+    }
+   ],
+   "address": "10295 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "St Regis",
+   "area": "Bal Harbour",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/st-regis-bal-harbour"
+    }
+   ],
+   "address": "9701 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "new",
+   "href": "/properties/st-regis-residences-brickell"
   },
   {
    "name": "St. Regis Bal Harbour Center",
@@ -273,6 +786,41 @@
    "sources": 1,
    "kind": "new",
    "href": "/properties/bay-harbor-towers"
+  },
+  {
+   "name": "Bay Harborview",
+   "area": "Bay Harbor Islands",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/harborview-bay-harbor-islands"
+    }
+   ],
+   "address": "10140 Bay Harbor Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/bay-harborview"
+  },
+  {
+   "name": "Blair House",
+   "area": "Bay Harbor Islands",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/blair-house-bay-harbor-islands"
+    }
+   ],
+   "address": "9102 Bay Harbor Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
   },
   {
    "name": "The Ivory",
@@ -529,6 +1077,24 @@
    "href": "/buildings/brickell-house"
   },
   {
+   "name": "Brickell On The River",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/brickell-on-the-river-south"
+    }
+   ],
+   "address": "41 5th St",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/brickell-on-the-river"
+  },
+  {
    "name": "Brickell on the River South",
    "area": "Brickell",
    "claims": [
@@ -572,6 +1138,23 @@
    "href": "/buildings/brickell-ten"
   },
   {
+   "name": "Bristol Tower",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/bristol-tower-miami"
+    }
+   ],
+   "address": "2127 Brickell Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
    "name": "The Club at Brickell Bay",
    "area": "Brickell",
    "claims": [
@@ -603,6 +1186,41 @@
    "kind": "existing",
    "category": "short-term",
    "sources": 4
+  },
+  {
+   "name": "The Club At Brickell Bay",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "3 months minimum, 4 times a year",
+     "category": "three-month",
+     "perYear": 4,
+     "url": "https://www.thineagency.com/the-club-at-brickell-bay"
+    }
+   ],
+   "address": "1200 Brickell Bay Dr",
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Courvoisier Courts",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/courvoisier-courts-miami"
+    }
+   ],
+   "address": "701 Brickell Key Blvd",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/courvoisier-courts"
   },
   {
    "name": "Domus Brickell Center",
@@ -703,12 +1321,56 @@
      "rule": "Daily",
      "category": "short-term",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/fortune-house-miami"
     }
    ],
    "kind": "existing",
+   "address": "185 14th Ter",
    "category": "disputed",
-   "sources": 3,
+   "sources": 4,
    "href": "/buildings/fortune-house"
+  },
+  {
+   "name": "Four Ambassadors",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 day minimum, no limit on leases",
+     "category": "short-term",
+     "perYear": null,
+     "url": "https://www.thineagency.com/four-ambassadors-miami"
+    }
+   ],
+   "address": "825 Brickell Bay Dr",
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/the-four-ambassadors"
+  },
+  {
+   "name": "Four Seasons",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/four-seasons-miami"
+    }
+   ],
+   "address": "1435 Brickell Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/four-seasons-hotel-residences-miami"
   },
   {
    "name": "Four Seasons Residences Brickell",
@@ -853,6 +1515,24 @@
    "href": "/buildings/infinity-at-brickell"
   },
   {
+   "name": "Isola",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/isola-brickell-key"
+    }
+   ],
+   "address": "770 Claughton Island Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/isola"
+  },
+  {
    "name": "Jade at Brickell Bay",
    "area": "Brickell",
    "claims": [
@@ -905,6 +1585,24 @@
    "href": "/buildings/latitude-on-the-river"
   },
   {
+   "name": "Latitude On The River",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "3 months minimum, 4 times a year",
+     "category": "three-month",
+     "perYear": 4,
+     "url": "https://www.thineagency.com/latitude-on-the-river-brickell"
+    }
+   ],
+   "address": "185 7th St",
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/latitude-on-the-river"
+  },
+  {
    "name": "Le Parc at Brickell",
    "area": "Brickell",
    "claims": [
@@ -941,6 +1639,24 @@
    "category": "short-term",
    "sources": 2,
    "href": "/properties/lofty-brickell"
+  },
+  {
+   "name": "The Mark",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 month minimum, no limit on leases",
+     "category": "monthly",
+     "perYear": null,
+     "url": "https://www.thineagency.com/the-mark-brickell"
+    }
+   ],
+   "address": "1155 Brickell Bay Dr",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/the-mark-on-brickell"
   },
   {
    "name": "The Mark on Brickell",
@@ -1052,6 +1768,24 @@
    "href": "/buildings/mybrickell"
   },
   {
+   "name": "Neo Vertika",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/neo-vertika-miami"
+    }
+   ],
+   "address": "690 1st Ct",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/neo-vertika"
+  },
+  {
    "name": "Nine at Mary Brickell Village",
    "area": "Brickell",
    "claims": [
@@ -1072,6 +1806,42 @@
    "category": "monthly",
    "sources": 2,
    "href": "/buildings/nine-at-mary-brickell-village"
+  },
+  {
+   "name": "Nordica",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "3 months minimum, 2 times a year",
+     "category": "three-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/nordica-miami"
+    }
+   ],
+   "address": "2525 3rd Ave",
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/nordica"
+  },
+  {
+   "name": "One Miami East",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/one-miami-east"
+    }
+   ],
+   "address": "335 Biscayne Blvd",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/one-miami-east"
   },
   {
    "name": "One Twenty Brickell Residences",
@@ -1161,6 +1931,24 @@
    "sources": 2
   },
   {
+   "name": "The Sail",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 month minimum, 12 times a year",
+     "category": "monthly",
+     "perYear": 12,
+     "url": "https://www.thineagency.com/the-sail-brickell"
+    }
+   ],
+   "address": "170 14th St",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/the-sail"
+  },
+  {
    "name": "The Sail on Brickell",
    "area": "Brickell",
    "claims": [
@@ -1175,6 +1963,24 @@
    "sources": 1,
    "kind": "existing",
    "href": "/buildings/the-sail"
+  },
+  {
+   "name": "Santa Maria",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/santa-maria-brickell"
+    }
+   ],
+   "address": "1643 Brickell Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/santa-maria"
   },
   {
    "name": "SLS Lux Brickell",
@@ -1273,6 +2079,23 @@
    "sources": 1
   },
   {
+   "name": "Solaris",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/solaris-at-brickell-bay"
+    }
+   ],
+   "address": "186 12th Ter",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
    "name": "Sonder Brickell",
    "area": "Brickell",
    "claims": [
@@ -1286,6 +2109,23 @@
    "kind": "new",
    "category": "short-term",
    "sources": 1
+  },
+  {
+   "name": "St Louis",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/st-louis-miami"
+    }
+   ],
+   "address": "800 Claughton Island Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
   },
   {
    "name": "The Standard Residences Brickell",
@@ -1304,6 +2144,24 @@
    "href": "/properties/the-standard-residences-brickell"
   },
   {
+   "name": "Vue At Brickell",
+   "area": "Brickell",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "3 months minimum, 4 times a year",
+     "category": "three-month",
+     "perYear": 4,
+     "url": "https://www.thineagency.com/vue-at-brickell"
+    }
+   ],
+   "address": "1250 Miami Ave",
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/vue-at-brickell"
+  },
+  {
    "name": "Arya Hotel Coconut Grove",
    "area": "Coconut Grove",
    "claims": [
@@ -1317,6 +2175,41 @@
    "kind": "existing",
    "category": "short-term",
    "sources": 1
+  },
+  {
+   "name": "Dixie Grove",
+   "area": "Coconut Grove",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 month minimum, no limit on leases",
+     "category": "monthly",
+     "perYear": null,
+     "url": "https://www.thineagency.com/dixie-grove-miami"
+    }
+   ],
+   "address": "2630 28th St",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Grovenor House",
+   "area": "Coconut Grove",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/grovenor-house-miami"
+    }
+   ],
+   "address": "2627 Bayshore Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/grovenor-house"
   },
   {
    "name": "The Mutiny",
@@ -1333,11 +2226,19 @@
      "rule": "Nightly",
      "category": "short-term",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "1 month minimum, no limit on leases",
+     "category": "monthly",
+     "perYear": null,
+     "url": "https://www.thineagency.com/the-mutiny-miami"
     }
    ],
    "kind": "existing",
-   "category": "short-term",
-   "sources": 2,
+   "address": "2951 Bayshore Dr",
+   "category": "disputed",
+   "sources": 3,
    "href": "/buildings/the-mutiny"
   },
   {
@@ -2840,6 +3741,24 @@
    "href": "/buildings/the-alexander"
   },
   {
+   "name": "Blue Diamond",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/blue-diamond-miami-beach"
+    }
+   ],
+   "address": "4779 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/blue-diamond"
+  },
+  {
    "name": "Carriage Club North",
    "area": "Mid-Beach",
    "claims": [
@@ -2860,6 +3779,24 @@
    "category": "monthly",
    "sources": 2,
    "href": "/buildings/the-carriage-club-north"
+  },
+  {
+   "name": "The Carriage House",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 1 time a year",
+     "category": "six-month",
+     "perYear": 1,
+     "url": "https://www.thineagency.com/the-carriage-house-miami"
+    }
+   ],
+   "address": "5401 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/the-carriage-house"
   },
   {
    "name": "Casa Cipriani Miami",
@@ -2925,6 +3862,40 @@
    "kind": "existing",
    "category": "short-term",
    "sources": 1
+  },
+  {
+   "name": "Fontainebleau 2",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 week minimum, no limit on leases",
+     "category": "short-term",
+     "perYear": null,
+     "url": "https://www.thineagency.com/fontainebleau-miami"
+    }
+   ],
+   "address": "4401 Collins Ave",
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Fontainebleau 3",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 month minimum, no limit on leases",
+     "category": "monthly",
+     "perYear": null,
+     "url": "https://www.thineagency.com/fontainebleau-ocean-club"
+    }
+   ],
+   "address": "4391 Collins Ave",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing"
   },
   {
    "name": "Fontainebleau II Tresor",
@@ -2993,6 +3964,23 @@
    "sources": 4
   },
   {
+   "name": "Green Diamond",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/green-diamond-miami-beach"
+    }
+   ],
+   "address": "4775 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
    "name": "Mimosa",
    "area": "Mid-Beach",
    "claims": [
@@ -3034,6 +4022,24 @@
    "category": "three-month",
    "sources": 2,
    "href": "/buildings/mirasol-ocean-towers"
+  },
+  {
+   "name": "Mosaic",
+   "area": "Mid-Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "3 months minimum, 4 times a year",
+     "category": "three-month",
+     "perYear": 4,
+     "url": "https://www.thineagency.com/mosaic-miami-beach"
+    }
+   ],
+   "address": "3801 Collins Ave",
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/mosaic-on-miami-beach"
   },
   {
    "name": "Mosaic on Miami Beach",
@@ -3180,11 +4186,19 @@
      "rule": "30-day minimum, up to 12 leases a year",
      "category": "monthly",
      "perYear": 12
+    },
+    {
+     "source": "thine",
+     "rule": "1 month minimum, 4 times a year",
+     "category": "monthly",
+     "perYear": 4,
+     "url": "https://www.thineagency.com/seacoast-miami"
     }
    ],
    "kind": "existing",
+   "address": "5161 Collins Ave",
    "category": "monthly",
-   "sources": 2,
+   "sources": 3,
    "href": "/buildings/seacoast-5151"
   },
   {
@@ -3329,6 +4343,24 @@
    "category": "monthly",
    "sources": 2,
    "href": "/properties/the-standard-residences-midtown"
+  },
+  {
+   "name": "360 Condo",
+   "area": "North Bay Village",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "3 months minimum, 2 times a year",
+     "category": "three-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/360-condo-north-bay-village"
+    }
+   ],
+   "address": "7900 Harbor Island Dr",
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/360"
   },
   {
    "name": "Bayshore Yacht & Tennis Club",
@@ -3482,11 +4514,19 @@
      "rule": "30-day minimum",
      "category": "monthly",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "1 month minimum, 12 times a year",
+     "category": "monthly",
+     "perYear": 12,
+     "url": "https://www.thineagency.com/akoya-miami"
     }
    ],
    "kind": "existing",
+   "address": "6365 Collins Ave",
    "category": "monthly",
-   "sources": 3,
+   "sources": 4,
    "href": "/buildings/akoya"
   },
   {
@@ -3590,6 +4630,24 @@
    "href": "/buildings/casablanca-villas"
   },
   {
+   "name": "Central Carillon",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 week minimum, no limit on leases",
+     "category": "short-term",
+     "perYear": null,
+     "url": "https://www.thineagency.com/carillon-miami"
+    }
+   ],
+   "address": "6801 Collins Ave",
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/central-carillon-beach"
+  },
+  {
    "name": "Eighty Seven Park",
    "area": "North Beach",
    "claims": [
@@ -3631,6 +4689,24 @@
    "category": "short-term",
    "sources": 2,
    "href": "/properties/ella-miami-beach"
+  },
+  {
+   "name": "La Gorce Palace",
+   "area": "North Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/la-gorce-palace"
+    }
+   ],
+   "address": "6301 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/la-gorce-palace"
   },
   {
    "name": "Palma Miami Beach Residences",
@@ -3725,11 +4801,19 @@
      "rule": "Daily",
      "category": "short-term",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "1 week minimum, no limit on leases",
+     "category": "short-term",
+     "perYear": null,
+     "url": "https://www.thineagency.com/1-hotel-miami"
     }
    ],
    "kind": "existing",
+   "address": "102 24th St",
    "category": "short-term",
-   "sources": 4
+   "sources": 5
   },
   {
    "name": "1215 on West",
@@ -3751,6 +4835,24 @@
    "kind": "existing",
    "category": "short-term",
    "sources": 2
+  },
+  {
+   "name": "1500 Ocean Drive",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "90 days minimum, 2 times a year",
+     "category": "three-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/1500-ocean-drive-miami"
+    }
+   ],
+   "address": "1500 Ocean Dr",
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/1500-ocean-drive"
   },
   {
    "name": "1818 Meridian House",
@@ -3791,6 +4893,23 @@
    "kind": "existing"
   },
   {
+   "name": "Artecity",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/artecity-miami-beach"
+    }
+   ],
+   "address": "2160 Park Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
    "name": "Artecity Governor",
    "area": "South Beach",
    "claims": [
@@ -3805,11 +4924,72 @@
      "rule": "30-day minimum, up to 12 leases a year",
      "category": "monthly",
      "perYear": 12
+    },
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/governor-miami-beach"
     }
    ],
    "kind": "existing",
-   "category": "monthly",
-   "sources": 2
+   "address": "435 21st St",
+   "category": "disputed",
+   "sources": 3
+  },
+  {
+   "name": "Artepark North",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/artepark-north"
+    }
+   ],
+   "address": "2155 Washington Ct",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Artepark South",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/artepark-south"
+    }
+   ],
+   "address": "2100 Park Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/artepark-south"
+  },
+  {
+   "name": "Bentley Bay",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/bentley-bay-miami"
+    }
+   ],
+   "address": "520 West Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/the-bentley-bay"
   },
   {
    "name": "Bentley Beach Hilton",
@@ -3966,6 +5146,23 @@
    "kind": "existing"
   },
   {
+   "name": "Cosmopolitan",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/cosmopolitan-miami"
+    }
+   ],
+   "address": "110 Washington Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
    "name": "Decoplage",
    "area": "South Beach",
    "claims": [
@@ -3986,11 +5183,19 @@
      "rule": "30-day minimum",
      "category": "monthly",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "1 month minimum, no limit on leases",
+     "category": "monthly",
+     "perYear": null,
+     "url": "https://www.thineagency.com/decoplage"
     }
    ],
    "kind": "existing",
+   "address": "100 Lincoln Rd",
    "category": "monthly",
-   "sources": 3,
+   "sources": 4,
    "href": "/buildings/the-decoplage"
   },
   {
@@ -4019,6 +5224,23 @@
    "kind": "existing",
    "category": "monthly",
    "sources": 3
+  },
+  {
+   "name": "The Floridian",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/the-floridian-miami-beach"
+    }
+   ],
+   "address": "650 West Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
   },
   {
    "name": "The Georgian",
@@ -4060,6 +5282,23 @@
    "kind": "existing"
   },
   {
+   "name": "Il Villaggio",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "3 months minimum, 2 times a year",
+     "category": "three-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/il-villaggio-miami"
+    }
+   ],
+   "address": "1455 Ocean Dr",
+   "category": "three-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
    "name": "The Mercury",
    "area": "South Beach",
    "claims": [
@@ -4079,6 +5318,23 @@
    "kind": "existing",
    "category": "short-term",
    "sources": 2
+  },
+  {
+   "name": "Mondrian",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 day minimum, no limit on leases",
+     "category": "short-term",
+     "perYear": null,
+     "url": "https://www.thineagency.com/mondrian-south-beach"
+    }
+   ],
+   "address": "1100 West Ave",
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing"
   },
   {
    "name": "Mondrian South Beach",
@@ -4112,6 +5368,24 @@
    "kind": "existing",
    "category": "short-term",
    "sources": 4
+  },
+  {
+   "name": "Murano At Portofino",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/murano-at-portofino"
+    }
+   ],
+   "address": "1000 Pointe Dr",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/murano-at-portofino"
   },
   {
    "name": "Murano Grande",
@@ -4170,6 +5444,42 @@
    "href": "/buildings/ocean-walk-on-south-beach"
   },
   {
+   "name": "One Ocean",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/one-ocean-miami-beach"
+    }
+   ],
+   "address": "1 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/one-ocean"
+  },
+  {
+   "name": "Park Villas",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/park-villas"
+    }
+   ],
+   "address": "2135 Washington Ct",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/park-villas"
+  },
+  {
    "name": "Portofino Tower",
    "area": "South Beach",
    "claims": [
@@ -4208,11 +5518,19 @@
      "rule": "30-day minimum",
      "category": "monthly",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "1 month minimum, no limit on leases",
+     "category": "monthly",
+     "perYear": null,
+     "url": "https://www.thineagency.com/roney-palace"
     }
    ],
    "kind": "existing",
+   "address": "2301 Collins Ave",
    "category": "monthly",
-   "sources": 3,
+   "sources": 4,
    "href": "/buildings/the-roney-palace"
   },
   {
@@ -4264,11 +5582,19 @@
      "rule": "Daily",
      "category": "short-term",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "1 day minimum, no limit on leases",
+     "category": "short-term",
+     "perYear": null,
+     "url": "https://www.thineagency.com/the-setai-miami-beach"
     }
    ],
    "kind": "existing",
+   "address": "101 20th St",
    "category": "short-term",
-   "sources": 4,
+   "sources": 5,
    "href": "/buildings/setai-resort-residences"
   },
   {
@@ -4318,6 +5644,30 @@
    "kind": "existing",
    "category": "short-term",
    "sources": 3
+  },
+  {
+   "name": "The Waverly",
+   "area": "South Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/the-waverly-miami"
+    },
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/the-waverly-surfside"
+    }
+   ],
+   "address": "9172 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
   },
   {
    "name": "Yacht Club at Portofino",
@@ -4408,6 +5758,23 @@
    "href": "/buildings/acqualina-ocean-residences-resort"
   },
   {
+   "name": "Armani Casa",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/armani-casa-sunny-isles"
+    }
+   ],
+   "address": "18975 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
    "name": "Aventura Beach Club",
    "area": "Sunny Isles Beach",
    "claims": [
@@ -4473,6 +5840,58 @@
    "href": "/buildings/fairview-house"
   },
   {
+   "name": "Golden Bay Club",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 month minimum, 12 times a year",
+     "category": "monthly",
+     "perYear": 12,
+     "url": "https://www.thineagency.com/golden-bay-club-sunny-isles"
+    }
+   ],
+   "address": "17050 Bay Rd",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Jade Beach",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/jade-beach-sunny-isles"
+    }
+   ],
+   "address": "17001 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Jade Ocean",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/jade-ocean-sunny-isles"
+    }
+   ],
+   "address": "17121 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/jade-ocean"
+  },
+  {
    "name": "King David",
    "area": "Sunny Isles Beach",
    "claims": [
@@ -4493,11 +5912,19 @@
      "rule": "30-day minimum",
      "category": "monthly",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "1 month minimum, 12 times a year",
+     "category": "monthly",
+     "perYear": 12,
+     "url": "https://www.thineagency.com/king-david-sunny-isles"
     }
    ],
    "kind": "existing",
+   "address": "17555 Atlantic Blvd",
    "category": "disputed",
-   "sources": 3,
+   "sources": 4,
    "href": "/buildings/king-david-towers"
   },
   {
@@ -4521,11 +5948,19 @@
      "rule": "30-day minimum",
      "category": "monthly",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "1 month minimum, 12 times a year",
+     "category": "monthly",
+     "perYear": 12,
+     "url": "https://www.thineagency.com/la-perla-sunny-isles"
     }
    ],
    "kind": "existing",
+   "address": "16699 Collins Ave",
    "category": "monthly",
-   "sources": 3,
+   "sources": 4,
    "href": "/buildings/la-perla"
   },
   {
@@ -4656,11 +6091,19 @@
      "rule": "3-month minimum",
      "category": "three-month",
      "perYear": null
+    },
+    {
+     "source": "thine",
+     "rule": "3 months minimum, 4 times a year",
+     "category": "three-month",
+     "perYear": 4,
+     "url": "https://www.thineagency.com/the-pinnacle-sunny-isles"
     }
    ],
    "kind": "existing",
+   "address": "17555 Collins Ave",
    "category": "three-month",
-   "sources": 2,
+   "sources": 3,
    "href": "/buildings/the-pinnacle"
   },
   {
@@ -4684,6 +6127,76 @@
    "category": "three-month",
    "sources": 2,
    "href": "/buildings/porto-bellagio"
+  },
+  {
+   "name": "Regalia",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/regalia-sunny-isles"
+    }
+   ],
+   "address": "19575 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/regalia"
+  },
+  {
+   "name": "Sands Pointe",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 month minimum, 6 times a year",
+     "category": "monthly",
+     "perYear": 6,
+     "url": "https://www.thineagency.com/sands-pointe-sunny-isles"
+    }
+   ],
+   "address": "16711 Collins Ave",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Sayan",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/sayan-sunny-isles"
+    }
+   ],
+   "address": "16275 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/sayan"
+  },
+  {
+   "name": "Sole",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 week minimum, no limit on leases",
+     "category": "short-term",
+     "perYear": null,
+     "url": "https://www.thineagency.com/sole-sunny-isles"
+    }
+   ],
+   "address": "17315 Collins Ave",
+   "category": "short-term",
+   "sources": 1,
+   "kind": "existing"
   },
   {
    "name": "Sole on the Ocean",
@@ -4740,6 +6253,24 @@
    "sources": 2
   },
   {
+   "name": "The Tropicana",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 month minimum, 12 times a year",
+     "category": "monthly",
+     "perYear": 12,
+     "url": "https://www.thineagency.com/the-tropicana-sunny-isles"
+    }
+   ],
+   "address": "15645 Collins Ave",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/the-tropicana"
+  },
+  {
    "name": "Trump International Beach Resort",
    "area": "Sunny Isles Beach",
    "claims": [
@@ -4767,6 +6298,60 @@
    "sources": 3
   },
   {
+   "name": "Trump Palace",
+   "area": "Sunny Isles Beach",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/trump-palace-sunny-isles"
+    }
+   ],
+   "address": "18101 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/trump-palace"
+  },
+  {
+   "name": "Azure",
+   "area": "Surfside",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/azure-surfside"
+    }
+   ],
+   "address": "9401 Collins Ave",
+   "category": "six-month",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/azure"
+  },
+  {
+   "name": "Carlisle On The Ocean",
+   "area": "Surfside",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "1 month minimum, 4 times a year",
+     "category": "monthly",
+     "perYear": 4,
+     "url": "https://www.thineagency.com/carlisle-on-the-ocean-surfside"
+    }
+   ],
+   "address": "9195 Collins Ave",
+   "category": "monthly",
+   "sources": 1,
+   "kind": "existing",
+   "href": "/buildings/carlisle-on-the-ocean"
+  },
+  {
    "name": "Ocean Seven",
    "area": "Surfside",
    "claims": [
@@ -4778,6 +6363,23 @@
     }
    ],
    "category": "monthly",
+   "sources": 1,
+   "kind": "existing"
+  },
+  {
+   "name": "Spiaggia",
+   "area": "Surfside",
+   "claims": [
+    {
+     "source": "thine",
+     "rule": "6 months minimum, 2 times a year",
+     "category": "six-month",
+     "perYear": 2,
+     "url": "https://www.thineagency.com/spiaggia-surfside"
+    }
+   ],
+   "address": "9499 Collins Ave",
+   "category": "six-month",
    "sources": 1,
    "kind": "existing"
   },

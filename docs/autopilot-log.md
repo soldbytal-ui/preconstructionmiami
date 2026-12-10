@@ -1124,3 +1124,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Checks: build OK; llms.txt lines verified locally; Arquitectonica and /buildings 200 with no page errors at 1440 and 390. GEO-AUDIT-REPORT.md updated (AI discoverability 93 → 94).
 - Data note: two blog titles in the database give older counts (Bay Harbor "All 9", now 10 active). Left as written.
 - **Next:** tower realism or map; official-website audit part 6 after "jean-georges-miami-tropic-residences".
+
+## 10 Dec 2026, 2:41 pm round (9:41 am Miami): rental-policy page grows (6-month group)
+- **Research:** Thine Agency's condo sitemap lists 325 building profiles, each with a "Long Term / Short Term Policy" line; 17 were already in thine.txt.
+- **Built:** read 150 more profiles (one every 2.5 s), kept the 123 in Miami-Dade areas with a policy line, normalised the wording, and re-ran compile.py (which now treats 1-day and 1-week minimums as short-term and skips 12- and 24-month buildings, as for the other lists). The page grows from 213 to 306 buildings: six-month 13 → 73, three-month 29 → 37, monthly 63 → 71, short-term 103 → 110; 15 disputed (sources disagree, shown as such); 173 have 2+ sources; 169 link to our own pages.
+- Checks: build OK; /miami-condos-that-allow-airbnb and /buildings/regalia 200 with no page errors at 1440 and 390.
+- **Next:** SEO round; Thine's remaining ~175 profiles in a later round; official-website audit part 6.
