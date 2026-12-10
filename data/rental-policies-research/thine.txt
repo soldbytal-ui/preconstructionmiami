@@ -138,3 +138,120 @@ One Tequesta Point | Brickell | 12 months minimum, 1 time a year | https://www.t
 Bristol Tower | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/bristol-tower-miami | 2127 Brickell Ave
 Brickell Key 2 | Brickell | 12 months minimum, 1 time a year | https://www.thineagency.com/brickell-key-two | 540 Brickell Key Dr
 Isola | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/isola-brickell-key | 770 Claughton Island Dr
+Imperial | Brickell | 12 months minimum, 1 time a year | https://www.thineagency.com/imperial-at-brickell | 1627 Brickell Ave
+Atlantis | Brickell | 12 months minimum, 1 time a year | https://www.thineagency.com/atlantis-on-brickell | 2025 Brickell Ave
+Villa Regina | Brickell | 12 months minimum, 1 time a year | https://www.thineagency.com/villa-regina-brickell | 1581 Brickell Ave
+Brickell Key 1 | Brickell | 12 months minimum, 1 time a year | https://www.thineagency.com/brickell-key-one | 520 Brickell Key Dr
+The Palace | Brickell | 12 months minimum, 1 time a year | https://www.thineagency.com/the-palace-miami | 1541 Brickell Ave
+Two Grove Isle Condo | Coconut Grove | 6 months minimum, 2 times a year | https://www.thineagency.com/two-grove-isle-coconut-grove | 2 Grove Isle Dr
+Costa Bella | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/costa-bella-brickell | 1450 Brickell Bay Dr
+Brickell Place | Brickell | 12 months minimum, 1 time a year | https://www.thineagency.com/brickell-place-miami | 1865 Brickell Ave
+Brickell Bay Club | Brickell | 12 months minimum, 1 time a year | https://www.thineagency.com/brickell-bay-club | 2333 Brickell Ave
+Una Residences | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/una-residences-miami | 175 25 Rd
+Brickell Mar | Brickell | 1 month minimum, no limit on leases | https://www.thineagency.com/brickell-mar-miami | 2201 Brickell Ave
+Brickell Townhouse | Brickell | 12 months minimum, 1 time a year | https://www.thineagency.com/brickell-townhouse | 2451 Brickell Ave
+The Axis On Brickell | Brickell | 1 month minimum, 12 times a year | https://www.thineagency.com/the-axis-on-brickell | 1111 1St Ave
+The Plaza On Brickell East | Brickell | 1 month minimum, 4 times a year | https://www.thineagency.com/the-plaza-851-brickell | 950 Brickell Bay Dr
+The Plaza On Brickell West | Brickell | 1 month minimum, 4 times a year | https://www.thineagency.com/the-plaza-901-brickell | 951 Brickell Ave
+Aria On The Bay | Downtown Miami | 6 months minimum, 2 times a year | https://www.thineagency.com/aria-on-the-bay-miami | 488 18th St
+Opera Tower | Downtown Miami | 1 month minimum, 12 times a year | https://www.thineagency.com/opera-tower-miami | 1750 Bayshore Dr
+Mirador 1000 | South Beach | 1 month minimum, no limit on leases | https://www.thineagency.com/mirador-1000-miami-beach | 1000 West Ave
+Castle Beach Club | Mid-Beach | 1 week minimum, no limit on leases | https://www.thineagency.com/castle-beach-club-miami | 5445 Collins Ave
+Flamingo South Beach | South Beach | 1 month minimum, 12 times a year | https://www.thineagency.com/the-flamingo-south-beach | 1500 Bay Rd
+Mirador 1200 | South Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/mirador-1200-miami-beach | 1200 West Ave
+Oceanside Plaza | Mid-Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/oceanside-plaza-miami-beach | 5555 Collins Ave
+Club Atlantis | Mid-Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/club-atlantis-miami-beach | 2555 Collins Ave
+The Alexander | Mid-Beach | 1 month minimum, 4 times a year | https://www.thineagency.com/the-alexander-miami | 5225 Collins Ave
+Triton Tower | Mid-Beach | 6 months minimum, 1 time a year | https://www.thineagency.com/triton-tower-condo | 2899 Collins Ave
+The Carriage Club North | Mid-Beach | 90 days minimum, 4 times a year | https://www.thineagency.com/the-carriage-club-north | 5005 COLLINS AV
+The Pavilion | Mid-Beach | 1 month minimum, 4 times a year | https://www.thineagency.com/the-pavilion-miami-beach | 5601 Collins Ave
+Aquasol | North Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/aquasol-miami-beach | 6770 Indian Creek Dr
+Oceanfront Plaza | Mid-Beach | 3 months minimum, 4 times a year | https://www.thineagency.com/oceanfront-plaza-miami-beach | 2625 Collins Ave
+South Bay Club | South Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/south-bay-club-miami-beach | 800 West Ave
+The Bath Club | Mid-Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/the-bath-club-miami | 5959 Collins Ave
+Clearview Towers | Mid-Beach | 1 month minimum, no limit on leases | https://www.thineagency.com/clearview-towers-miami-beach | 2829 Indian Creek Dr
+Bay Garden Manor | South Beach | 1 month minimum, no limit on leases | https://www.thineagency.com/bay-garden-manor-condo-miami-beach | 1250 West Ave
+Port Royale | North Beach | 1 month minimum, no limit on leases | https://www.thineagency.com/port-royale-miami-beach | 6969 Collins Ave
+South Pointe Towers | South Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/south-pointe-tower-miami-beach | 400 Pointe Dr
+300 Collins | South Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/300-collins-ave | 300 Collins Ave
+Ocean House | South Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/ocean-house-miami-beach | 125 Ocean Dr
+Marea | South Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/marea-miami-beach | 801 Pointe Dr
+Hilton Bentley | South Beach | 1 week minimum, no limit on leases | https://www.thineagency.com/hilton-bentley-south-beach | 101 Ocean Dr
+Glass 120 | South Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/glass-120-miami-beach | 120 Ocean Dr
+321 Ocean | South Beach | 12 months minimum, 1 time a year | https://www.thineagency.com/321-ocean-drive | 321 Ocean Dr
+Eden House | North Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/eden-house-miami-beach | 6700 Indian Creek Dr
+Ritz-Carlton Residences | Mid-Beach | 1 week minimum, no limit on leases | https://www.thineagency.com/ritz-carlton-residences-miami-beach | 4701 MERIDIAN
+Arlen Beach | Mid-Beach | 4 months minimum, 3 times a year | https://www.thineagency.com/arlen-beach-condominium | 5701 Collins Ave
+The Courts At South Beach | South Beach | 1 month minimum, no limit on leases | https://www.thineagency.com/the-courts-at-south-beach | 100 Jefferson Ave
+Burleigh House | North Beach | 4 months minimum, 3 times a year | https://www.thineagency.com/burleigh-house-miami-beach | 7135 Collins Ave
+Solimar | Surfside | 6 months minimum, 2 times a year | https://www.thineagency.com/solimar-surfside | 9595 Collins Ave
+Oceana | Bal Harbour | 6 months minimum, 2 times a year | https://www.thineagency.com/oceana-bal-harbour | 10201 Collins Ave
+One Bal Harbour | Bal Harbour | 6 months minimum, 2 times a year | https://www.thineagency.com/one-bal-harbour | 10295 Collins Ave
+St Regis Center Tower | Bal Harbour | 3 months minimum, 4 times a year | https://www.thineagency.com/st-regis-bal-harbour-center | 9703 Collins Ave
+Kai | Bay Harbor Islands | 12 months minimum, 1 time a year | https://www.thineagency.com/kai-bay-harbor | 9940 Bay Harbor Dr
+Riva | Bay Harbor Islands | 6 months minimum, 2 times a year | https://www.thineagency.com/riva-bay-harbor | 9400 Bay Harbor Dr
+Grandview Palace | North Bay Village | 12 months minimum, 1 time a year | https://www.thineagency.com/grandview-palace | 7601 Treasure Dr
+Bayshore Yacht & Tennis Club | North Bay Village | 1 month minimum, no limit on leases | https://www.thineagency.com/bayshore-yacht-and-tennis-club | 7904 West Dr
+Echo | Aventura | 12 months minimum, 1 time a year | https://www.thineagency.com/echo-aventura | 3250 188th St
+Turnberry Village South | Aventura | 6 months minimum, 2 times a year | https://www.thineagency.com/turnberry-village-south | 19900 Country Club Dr
+Turnberry On The Green | Aventura | 6 months minimum, 2 times a year | https://www.thineagency.com/turnberry-on-the-green-aventura | 19501 COUNTRY CLUB DR
+Mystic Pointe Tower 500 | Aventura | 6 months minimum, 1 time a year | https://www.thineagency.com/mystic-pointe-tower-500-aventura | 3530 Mystic Pointe Dr
+The Atrium At Aventura | Aventura | 6 months minimum, 2 times a year | https://www.thineagency.com/the-atrium-aventura | 3131 188th St
+Paramount Miami Worldcenter | Downtown Miami | 3 months minimum, 4 times a year | https://www.thineagency.com/paramount-miami | 851 1st Ave
+Sls Lux | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/sls-lux-brickell | 801 Miami Ave
+Hyde Midtown | Edgewater | 1 month minimum, 12 times a year | https://www.thineagency.com/hyde-midtown-miami | 3401 1ST AVE
+Paraiso Bayviews | Edgewater | 1 month minimum, 4 times a year | https://www.thineagency.com/paraiso-bayviews-miami | 501 31st Street
+Reach Brickell | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/reach-brickell-city-centre | 68 6th St
+One Paraiso | Edgewater | 6 months minimum, 2 times a year | https://www.thineagency.com/one-paraiso-miami | 3131 7th Ave
+Paraiso Bay | Edgewater | 6 months minimum, 2 times a year | https://www.thineagency.com/paraiso-bay-miami | 650 32 St
+Brickell Flatiron | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/brickell-flatiron-miami | 1000 Brickell Plaza
+Sls Brickell | Brickell | 1 month minimum, no limit on leases | https://www.thineagency.com/sls-brickell-miami | 1300 Miami Ave
+Epic Residences | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/epic-residences-miami | 200 Biscayne Boulevard Way
+Gran Paraiso | Edgewater | 3 months minimum, 4 times a year | https://www.thineagency.com/gran-paraiso-miami | 480 31 St
+Rise Brickell | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/rise-brickell-city-centre | 88 7th St
+Brickell Heights East | Brickell | 1 month minimum, 3 times a year | https://www.thineagency.com/brickell-heights-east-miami | 45 9th St
+Brickell Heights West | Brickell | 1 month minimum, 12 times a year | https://www.thineagency.com/brickell-heights-west-miami | 55 9th St
+Nine At Mary Brickell Village | Brickell | 1 month minimum, 6 times a year | https://www.thineagency.com/nine-brickell-village | 999 1st Ave
+The Grand | Downtown Miami | 1 week minimum, no limit on leases | https://www.thineagency.com/the-grand-miami | 1717 Bayshore Dr
+1010 Brickell | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/1010-brickell-miami | 1010 Brickell Ave
+Centro | Brickell | 1 month minimum, 4 times a year | https://www.thineagency.com/centro-miami | 151 1st St
+Vizcayne North | Downtown Miami | 6 months minimum, 2 times a year | https://www.thineagency.com/vizcayne-north-tower | 244 Biscayne Blvd
+Vizcayne South | Downtown Miami | 6 months minimum, 2 times a year | https://www.thineagency.com/vizcayne-south-tower | 253 2 ST
+Brickell House | Brickell | 1 month minimum, 12 times a year | https://www.thineagency.com/brickell-house-miami | 1300 Brickell Bay Dr
+Biscayne Beach | Edgewater | 6 months minimum, 2 times a year | https://www.thineagency.com/biscayne-beach-miami | 2900 7th Ave
+Icon Bay | Downtown Miami | 1 month minimum, 3 times a year | https://www.thineagency.com/icon-bay-miami | 460 28 ST
+Canvas | Downtown Miami | 90 days minimum, 4 times a year | https://www.thineagency.com/canvas-miami | 1600 1st Ave
+Echo Brickell | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/echo-brickell-miami | 1451 Brickell Ave
+Midblock | Edgewater | 1 week minimum, no limit on leases | https://www.thineagency.com/midblock-miami | 3250 1st Ave
+Millecento | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/millecento-miami | 1100 Miami Ave
+The Bond Brickell | Brickell | 1 month minimum, 4 times a year | https://www.thineagency.com/the-bond-miami | 1080 Brickell Ave
+Paramount Bay | Edgewater | 90 days minimum, 3 times a year | https://www.thineagency.com/paramount-bay-miami | 2020 Bayshore Dr
+Le Parc At Brickell | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/le-parc-at-brickell-miami | 1600 1st Ave
+1060 Brickell | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/1060-brickell-ave | 1060 Brickell Ave
+Four Midtown | Edgewater | 6 months minimum, 2 times a year | https://www.thineagency.com/four-midtown-miami | 3301 1st Ave
+Met 1 | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/met-1-miami | 300 Biscayne Blvd
+Mint | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/mint-miami | 92 3rd St
+Two Midtown | Edgewater | 6 months minimum, 2 times a year | https://www.thineagency.com/two-midtown-miami | 3470 Coast Ave
+The Loft 2 | Downtown Miami | 1 month minimum, 12 times a year | https://www.thineagency.com/the-loft-2-miami | 133 2nd Ave
+The Ivy | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/the-ivy-miami | 90 3rd St
+Bay House | Edgewater | 6 months minimum, 2 times a year | https://www.thineagency.com/bay-house-miami | 600 27th St
+Asia | Brickell | 12 months minimum, 1 time a year | https://www.thineagency.com/asia-brickell-key | 900 Brickell Key Blvd
+Icon Brickell 3 | Brickell | 1 week minimum, no limit on leases | https://www.thineagency.com/icon-brickell-3-miami | 485 Brickell Ave
+One Miami West | Brickell | 6 months minimum, 2 times a year | https://www.thineagency.com/one-miami-west | 325 Biscayne Blvd
+Parque Towers | Sunny Isles Beach | 1 month minimum, 6 times a year | https://www.thineagency.com/parque-towers-sunny-isles-beach | 300 Sunny Isles Blvd
+Porsche Design Tower | Sunny Isles Beach | 6 months minimum, 1 time a year | https://www.thineagency.com/porsche-design-tower | 18555 Collins Ave
+Ocean Reseve | Sunny Isles Beach | 1 week minimum, no limit on leases | https://www.thineagency.com/ocean-reserve-sunny-isles-beach | 19370 Collins Ave
+Trump Royale | Sunny Isles Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/trump-royale-sunny-isles-beach | 18201 Collins Ave
+Trump Tower 1 | Sunny Isles Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/trump-tower-1-sunny-isles-beach | 16001 Collins Ave
+Trump Tower 2 | Sunny Isles Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/trump-tower-2-sunny-isles-beach | 15901 Collins Ave
+Trump Tower 3 | Sunny Isles Beach | 3 months minimum, 4 times a year | https://www.thineagency.com/trump-tower-3-sunny-isles-beach | 15811 Collins Ave
+Jade Signature | Sunny Isles Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/jade-signature-sunny-isles-beach | 16901 Collins Ave
+Arlen House | Sunny Isles Beach | 12 months minimum, 1 time a year | https://www.thineagency.com/arlen-house-sunny-isles-beach | 100 Bayview Dr
+Porto Bellagio | Sunny Isles Beach | 4 months minimum, 3 times a year | https://www.thineagency.com/porto-bellagio-sunny-isles-beach | 17150 Bay Rd
+Blue 27 | Edgewater | 3 months minimum, 3 times a year | https://www.thineagency.com/blue-edgewater | 601 36 St
+Seaside | Fisher Island | 12 months minimum, 1 time a year | https://www.thineagency.com/seaside-miami-beach | 19217 Fisher Island Dr
+Ritz Carlton Residences | Sunny Isles Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/ritz-carlton-residences-sunny-isles-beach | 15701 Collins Ave
+Missoni Baia | Edgewater | 6 months minimum, 2 times a year | https://www.thineagency.com/missoni-baia | 700 Ne 26Th Terrace
+Five Park | South Beach | 6 months minimum, 2 times a year | https://www.thineagency.com/five-park | 500 Alton Rd
+The Elser | Downtown Miami | No Restrictions, Daily minimum | https://www.thineagency.com/the-elser | 398 NE 5TH ST
+Natiivo / Gale Miami | Downtown Miami | daily minimum, no limit on leases | https://www.thineagency.com/natiivo-gale-miami | 159 6 St

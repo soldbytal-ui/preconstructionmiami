@@ -1136,3 +1136,8 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Built:** RentalRuleCard (src/components/rentals) shared by /buildings/[slug] and /properties/[slug]; project pages show it above "Rail nearby". Sources, dates, the confirm-with-the-association note and the link to /miami-condos-that-allow-airbnb unchanged.
 - Checks: build OK; 14 ROC, Okan Tower and Canvas show the box; pages 200 with no page errors at 1440 and 390. GEO-AUDIT-REPORT.md updated (content 84 → 85).
 - **Next:** tower realism / map; Thine's remaining profiles; official-website audit part 6.
+
+## 10 Dec 2026, 8:45 pm round (3:45 pm Miami): rental-policy page, the rest of Thine's profiles
+- Read the remaining 158 Thine Agency condo profiles (one every 2.5 s); 117 had a Miami-Dade address and a policy line; one malformed line (Natiivo / Gale Miami) fixed by hand. thine.txt now holds 257 profiles.
+- Page grows from 306 to 382 buildings: six-month 73 → 122, short-term 110 → 113, monthly 71 → 80, three-month 37 → 42; disputed 15 → 25 (where Thine's figure differs from another list, both are shown); 210 link to our own pages.
+- Checks: build OK; /miami-condos-that-allow-airbnb and 14 ROC 200 with no page errors at 1440 and 390.
