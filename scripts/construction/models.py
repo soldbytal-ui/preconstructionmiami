@@ -32,6 +32,13 @@ for p in data['projects']:
     w, dpt = (54, 42) if office and h > 200 else (46, 34) if office else (44, 26) if floors > 20 else (70, 30)
     g, s, f, a = PALETTE[use]
     towers = [{'x': 0, 'y': 0, 'widthM': w, 'depthM': dpt, 'heightRatio': 1, 'rotation': 0}]
+    note = (p.get('floorsNote') or '').lower()
+    n = next((v for k, v in {'two': 2, 'twin': 2, 'three': 3, 'four': 4, 'seven': 7}.items() if k in note), 1)
+    if 'first of' in note: n = 1   # only the first tower has published details
+    if 'and' in note and n == 1: n = 2   # "towers of 25 and 20 storeys"
+    if n > 1:   # several towers on one site: draw up to three side by side, the same illustrative block
+        k = min(n, 3); gap = w + 14
+        towers = [{'x': round((i - (k - 1) / 2) * gap), 'y': 0, 'widthM': w, 'depthM': dpt, 'heightRatio': 1, 'rotation': 0} for i in range(k)]
     if p['slug'] == 'mohawk-at-wynwood':   # two buildings, 12 and 8 storeys
         towers = [{'x': -20, 'y': 0, 'widthM': 46, 'depthM': 30, 'heightRatio': 1, 'rotation': 0},
                   {'x': 30, 'y': 6, 'widthM': 40, 'depthM': 28, 'heightRatio': 8 / 12, 'rotation': 0}]

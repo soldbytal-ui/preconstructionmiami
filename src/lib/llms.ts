@@ -1,3 +1,4 @@
+import { constructionProjects } from './construction';
 import { supabase } from '@/lib/supabase';
 import { STATUS_LABELS } from '@/lib/utils';
 import { plainText } from '@/lib/seo';
@@ -34,7 +35,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Developers](${SITE}/developers): developer profiles and their projects`);
   L.push(`- [Existing condo buildings](${SITE}/buildings): profiles of finished South Florida condo buildings (address, ZIP, floors and nearest rail where known), searchable by name, address or ZIP`);
   L.push(`- [Tallest buildings](${SITE}/tallest-buildings): the tallest towers planned or under construction in South Florida, drawn to scale and ranked by height`);
-  L.push(`- [All construction in Miami](${SITE}/construction): office towers, rental apartments and mixed-use towers under way or approved that are not condos for sale, each with storeys, status and sources`);
+  L.push(`- [All construction in South Florida](${SITE}/construction): ${constructionProjects.length} office, rental, hotel and residential towers under way, approved or proposed across Miami-Dade, Broward and Palm Beach beyond the condos listed, each with storeys, status and sources`);
   L.push(`- [Florida condo safety law](${SITE}/florida-condo-safety-law): milestone inspections and structural integrity reserve studies (SIRS) explained for condo buyers, with deadlines and state sources`);
   L.push(`- [Condo pipeline](${SITE}/miami-condo-pipeline): new condo residences planned and under construction, counted by completion year, stage, neighborhood and developer`);
   L.push(`- [Condos that allow Airbnb](${SITE}/miami-condos-that-allow-airbnb): short-term rental rules by building, each with its published source`);

@@ -1,176 +1,2118 @@
 {
-  "checked": "2026-12-10",
-  "note": "Big towers under way or approved in Miami that are not condos for sale: offices, rental apartments, hotels and mixed-use. Every fact comes from the sources listed with it. Heights marked estimated are worked out from the storey count for the 3D illustration only.",
-  "projects": [
+ "checked": "2026-12-11",
+ "note": "Big towers under way, approved or proposed across South Florida beyond the condos listed on this site: offices, rental apartments, hotels, mixed-use and residential towers whose tenure is not stated or that we do not yet list. Every fact comes from the sources listed with it. Heights marked estimated are worked out from the storey count for the 3D illustration only.",
+ "projects": [
+  {
+   "slug": "citadel-headquarters-1201-brickell-bay",
+   "name": "Citadel headquarters, 1201 Brickell Bay Drive",
+   "use": "office",
+   "status": "construction",
+   "statusNote": "Construction restarted in October 2026 after the county approved an updated soil-work safety plan.",
+   "address": "1201 Brickell Bay Drive, Miami, FL 33131",
+   "area": "Brickell",
+   "latitude": 25.761231,
+   "longitude": -80.189277,
+   "floors": 52,
+   "heightFt": 958,
+   "heightNote": "above mean sea level, as filed",
+   "developer": "Citadel, with Related Companies",
+   "architect": "Foster + Partners (AAI Architects, architect of record)",
+   "completion": "2028",
+   "summary": "A 52-storey office tower for Citadel and Citadel Securities: about 1.64 million sq ft of offices plus about 70,000 sq ft of restaurant, food and social-club space. Miami-Dade County approved the General Development Plan in December 2025. No residences.",
+   "sources": [
     {
-      "slug": "citadel-headquarters-1201-brickell-bay",
-      "name": "Citadel headquarters, 1201 Brickell Bay Drive",
-      "use": "office",
-      "status": "construction",
-      "statusNote": "Construction restarted in October 2026 after the county approved an updated soil-work safety plan.",
-      "address": "1201 Brickell Bay Drive, Miami, FL 33131",
-      "area": "Brickell",
-      "latitude": 25.761231, "longitude": -80.189277,
-      "floors": 52, "heightFt": 958, "heightNote": "above mean sea level, as filed",
-      "developer": "Citadel, with Related Companies",
-      "architect": "Foster + Partners (AAI Architects, architect of record)",
-      "completion": "2028",
-      "summary": "A 52-storey office tower for Citadel and Citadel Securities: about 1.64 million sq ft of offices plus about 70,000 sq ft of restaurant, food and social-club space. Miami-Dade County approved the General Development Plan in December 2025. No residences.",
-      "sources": [
-        { "label": "Florida YIMBY: shoreline review submitted for 1201 Brickell Bay Drive", "url": "https://floridayimby.com/?p=40861", "date": "6 Jul 2026" },
-        { "label": "Markets of Tomorrow: Citadel HQ project page (construction restart, 2028)", "url": "https://www.oftmw.com/projects/citadel-hq/", "date": "Oct 2026" },
-        { "label": "CTBUH Skyscraper Center: 1201 Brickell Bay Drive", "url": "https://www.skyscrapercenter.com/building/1201-brickell-bay-drive/48159" }
-      ]
+     "label": "Florida YIMBY: shoreline review submitted for 1201 Brickell Bay Drive",
+     "url": "https://floridayimby.com/?p=40861",
+     "date": "6 Jul 2026"
     },
     {
-      "slug": "santander-tower-1401-brickell",
-      "name": "1401 Brickell by Santander",
-      "use": "office",
-      "status": "construction",
-      "statusNote": "Vertical construction under way with two tower cranes (December 2026).",
-      "address": "1401 Brickell Avenue, Miami, FL 33131",
-      "area": "Brickell",
-      "latitude": 25.759749, "longitude": -80.191629,
-      "floors": 50, "heightFt": 765,
-      "architect": "Handel Architects",
-      "completion": "2029",
-      "summary": "A 50-storey, roughly 765 ft office tower in the Financial District. It will house Santander's Miami operations, including Santander Private Banking, plus offices for other tenants.",
-      "sources": [
-        { "label": "Florida YIMBY: vertical construction advances at Santander's 50-story Brickell tower", "url": "https://floridayimby.com/2026/12/vertical-construction-advances-at-santanders-50-story-brickell-tower.html", "date": "10 Dec 2026" },
-        { "label": "CTBUH Skyscraper Center: Santander Tower", "url": "https://www.skyscrapercenter.com/building/santander-tower/50078" },
-        { "label": "Markets of Tomorrow: Miami office pipeline (completion 2029)", "url": "https://www.oftmw.com/markets/miami-office/", "date": "Dec 2026" }
-      ]
+     "label": "Markets of Tomorrow: Citadel HQ project page (construction restart, 2028)",
+     "url": "https://www.oftmw.com/projects/citadel-hq/",
+     "date": "Oct 2026"
     },
     {
-      "slug": "one-bayfront-plaza",
-      "name": "One Bayfront Plaza",
-      "use": "mixed",
-      "status": "approved",
-      "statusNote": "Approved; demolition of the old 19-storey building was in its final phase in March 2026.",
-      "address": "100 South Biscayne Boulevard, Miami, FL 33131",
-      "area": "Downtown Miami",
-      "latitude": 25.772931, "longitude": -80.187829,
-      "floors": 93, "heightFt": 1049,
-      "developer": "Florida East Coast Realty",
-      "summary": "A planned 93-storey, 1,049 ft supertall on Biscayne Boulevard with over 3 million sq ft of Class AAA offices, a luxury hotel, residences and retail. It was the first tower over 1,000 ft approved in Miami. An updated design has not been published.",
-      "sources": [
-        { "label": "Florida YIMBY: One Bayfront Plaza site nears clearance as demolition enters final phase", "url": "https://floridayimby.com/2026/03/one-bayfront-plaza-site-nears-clearance-as-demolition-enters-final-phase-in-downtown-miami.html", "date": "25 Mar 2026" },
-        { "label": "Wikipedia: One Bayfront Plaza", "url": "https://en.wikipedia.org/wiki/One_Bayfront_Plaza" }
-      ]
-    },
-    {
-      "slug": "namdar-250-sw-7th-street",
-      "name": "Namdar tower, 250 SW 7th Street",
-      "use": "rental",
-      "status": "approved",
-      "statusNote": "$345 million construction loan closed in November 2026.",
-      "address": "250 SW 7th Street, Miami, FL 33130",
-      "area": "Brickell",
-      "latitude": 25.766935, "longitude": -80.198391,
-      "floors": 42,
-      "units": 1008, "unitsNote": "rental apartments",
-      "developer": "Namdar Group",
-      "architect": "Behar Font & Partners",
-      "summary": "A 42-storey, 871,000 sq ft tower with 1,008 rental apartments (studios to two bedrooms, each with a balcony), 2,600 sq ft of shops and 258 parking spaces.",
-      "sources": [
-        { "label": "Florida YIMBY: $345 million construction loan closes for 42-story residential tower in Brickell", "url": "https://floridayimby.com/2026/11/345-million-construction-loan-closes-for-42-story-residential-tower-in-brickell-miami.html", "date": "24 Nov 2026" }
-      ]
-    },
-    {
-      "slug": "miami-starlite-128-sw-7th-street",
-      "name": "Miami Starlite, 128 SW 7th Street",
-      "use": "rental",
-      "status": "construction",
-      "statusNote": "Foundation work under way (March 2026), built by Suffolk Construction.",
-      "address": "128 SW 7th Street, Miami, FL 33130",
-      "area": "Brickell",
-      "latitude": 25.76688, "longitude": -80.196338,
-      "floors": 39,
-      "units": 517, "unitsNote": "apartments",
-      "developer": "Focus and Group Fox Management",
-      "architect": "Gensler",
-      "summary": "A 39-storey, roughly 800,000 sq ft apartment tower with 517 homes on the site of the old Miami Starlite Motel, with rounded floor plates and a landscaped amenity deck.",
-      "sources": [
-        { "label": "Florida YIMBY: construction underway on 39-story Miami Starlite in Brickell", "url": "https://floridayimby.com/2026/03/construction-underway-on-39-story-miami-starlite-in-brickell.html", "date": "31 Mar 2026" },
-        { "label": "Gensler: 128 Southwest Seventh Street", "url": "https://www.gensler.com/projects/128-southwest-seventh-street" }
-      ]
-    },
-    {
-      "slug": "2900-terrace",
-      "name": "2900 Terrace",
-      "use": "rental",
-      "status": "topped-out",
-      "statusNote": "Topped out in late August 2026, nearly three months ahead of schedule.",
-      "address": "401 NE 29th Street, Miami, FL 33137",
-      "area": "Edgewater",
-      "latitude": 25.80454, "longitude": -80.18841,
-      "floors": 32,
-      "units": 324, "unitsNote": "rental apartments",
-      "developer": "Oak Row Equities and LNDMRK Development",
-      "architect": "Arquitectonica",
-      "completion": "Q4 2027",
-      "summary": "A 32-storey rental tower with 324 apartments, about 15,500 sq ft of shops and 504 parking spaces, on one of the last open sites east of Biscayne Boulevard.",
-      "sources": [
-        { "label": "Florida YIMBY: 2900 Terrace tops out nearly three months ahead of schedule", "url": "https://floridayimby.com/2026/08/2900-terrace-tops-out-nearly-three-months-ahead-of-schedule-in-edgewater-miami.html", "date": "31 Aug 2026" },
-        { "label": "citybiz (Business Wire): Oak Row Equities secures $210.5 million construction financing for 2900 Terrace", "url": "https://www.citybiz.co/article/709126/oak-row-equities-secures-210-5-million-construction-financing-for-2900-terrace-in-miamis-edgewater-neighborhood/", "date": "20 Jun 2025" }
-      ]
-    },
-    {
-      "slug": "mohawk-at-wynwood",
-      "name": "Mohawk at Wynwood",
-      "use": "rental",
-      "status": "construction",
-      "statusNote": "Broke ground in September 2026.",
-      "address": "50 NE 29th Street, Miami, FL 33137",
-      "area": "Wynwood",
-      "latitude": 25.803736, "longitude": -80.193868,
-      "floors": 12, "floorsNote": "two buildings, 12 and 8 storeys",
-      "units": 300, "unitsNote": "rental apartments",
-      "developer": "Rilea Group",
-      "architect": "Deforma Studio",
-      "completion": "2029",
-      "summary": "Two rental buildings of 12 and 8 storeys with 300 apartments, about 29,000 sq ft of shops and a pedestrian walkway between NE 28th and 29th streets.",
-      "sources": [
-        { "label": "Florida YIMBY: Rilea Group breaks ground on Mohawk at Wynwood", "url": "https://floridayimby.com/2026/09/rilea-group-breaks-ground-on-mohawk-at-wynwood-at-50-ne-29th-street-in-miami.html", "date": "27 Sep 2026" },
-        { "label": "Florida YIMBY: Rilea Group secures $150M construction financing for Mohawk at Wynwood", "url": "https://floridayimby.com/2026/01/rilea-group-secures-150m-construction-financing-for-mohawk-at-wynwood-at-50-ne-29th-street-in-miami.html", "date": "3 Jan 2026" }
-      ]
-    },
-    {
-      "slug": "forma-suites-200-ne-30th-street",
-      "name": "Forma Suites, 200 NE 30th Street",
-      "use": "rental",
-      "status": "proposed",
-      "statusNote": "Proposed in December 2025 as the second phase of Forma.",
-      "address": "200 NE 30th Street, Miami, FL 33137",
-      "area": "Edgewater",
-      "latitude": 25.805101, "longitude": -80.190914,
-      "floors": 42,
-      "units": 360, "unitsNote": "apartments",
-      "developer": "Crescent Heights",
-      "architect": "Arquitectonica",
-      "summary": "A proposed 42-storey tower with 360 larger apartments (one to three bedrooms), about 31,500 sq ft of offices in a connected five-storey building, retail and 520 parking spaces.",
-      "sources": [
-        { "label": "Florida YIMBY: Crescent Heights proposes Forma Suites for 200 NE 30th St", "url": "https://floridayimby.com/2025/12/crescent-heights-proposes-forma-suites-for-200-ne-30th-st-miami-fl.html", "date": "17 Dec 2025" },
-        { "label": "Axios Miami: what's going up in Edgewater, Brickell and the Design District", "url": "https://www.axios.com/local/miami/2025/12/17/whats-going-up-multi-family-units-edgewater-brickell-design-district", "date": "17 Dec 2025" }
-      ]
-    },
-    {
-      "slug": "1575-alton-road",
-      "name": "1575 Alton Road",
-      "use": "residential",
-      "status": "proposed",
-      "statusNote": "Filed for administrative approval under Florida's Live Local Act (September 2026).",
-      "address": "1575 Alton Road, Miami Beach, FL 33139",
-      "area": "Miami Beach",
-      "latitude": 25.788702, "longitude": -80.140784,
-      "floors": 43, "heightFt": 557,
-      "units": 163, "unitsNote": "homes, 62 of them workforce housing",
-      "developer": "Crescent Heights",
-      "architect": "RSP Architects",
-      "summary": "A proposed 43-storey, 557 ft mixed-use residential tower with 163 homes, 62 of them priced as workforce housing (up to 120% of area median income), plus commercial space and parking. The site holds a 1935 Firestone building that some residents want preserved.",
-      "sources": [
-        { "label": "Florida YIMBY: Crescent Heights proposes 43-story, 557-foot tower at 1575 Alton Road", "url": "https://floridayimby.com/2026/09/42111.html", "date": "21 Sep 2026" }
-      ]
+     "label": "CTBUH Skyscraper Center: 1201 Brickell Bay Drive",
+     "url": "https://www.skyscrapercenter.com/building/1201-brickell-bay-drive/48159"
     }
-  ]
+   ]
+  },
+  {
+   "slug": "santander-tower-1401-brickell",
+   "name": "1401 Brickell by Santander",
+   "use": "office",
+   "status": "construction",
+   "statusNote": "Vertical construction under way with two tower cranes (December 2026).",
+   "address": "1401 Brickell Avenue, Miami, FL 33131",
+   "area": "Brickell",
+   "latitude": 25.759749,
+   "longitude": -80.191629,
+   "floors": 50,
+   "heightFt": 765,
+   "architect": "Handel Architects",
+   "completion": "2029",
+   "summary": "A 50-storey, roughly 765 ft office tower in the Financial District. It will house Santander's Miami operations, including Santander Private Banking, plus offices for other tenants.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: vertical construction advances at Santander's 50-story Brickell tower",
+     "url": "https://floridayimby.com/2026/12/vertical-construction-advances-at-santanders-50-story-brickell-tower.html",
+     "date": "10 Dec 2026"
+    },
+    {
+     "label": "CTBUH Skyscraper Center: Santander Tower",
+     "url": "https://www.skyscrapercenter.com/building/santander-tower/50078"
+    },
+    {
+     "label": "Markets of Tomorrow: Miami office pipeline (completion 2029)",
+     "url": "https://www.oftmw.com/markets/miami-office/",
+     "date": "Dec 2026"
+    }
+   ]
+  },
+  {
+   "slug": "one-bayfront-plaza",
+   "name": "One Bayfront Plaza",
+   "use": "mixed",
+   "status": "approved",
+   "statusNote": "Approved; demolition of the old 19-storey building was in its final phase in March 2026.",
+   "address": "100 South Biscayne Boulevard, Miami, FL 33131",
+   "area": "Downtown Miami",
+   "latitude": 25.772931,
+   "longitude": -80.187829,
+   "floors": 93,
+   "heightFt": 1049,
+   "developer": "Florida East Coast Realty",
+   "summary": "A planned 93-storey, 1,049 ft supertall on Biscayne Boulevard with over 3 million sq ft of Class AAA offices, a luxury hotel, residences and retail. It was the first tower over 1,000 ft approved in Miami. An updated design has not been published.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: One Bayfront Plaza site nears clearance as demolition enters final phase",
+     "url": "https://floridayimby.com/2026/03/one-bayfront-plaza-site-nears-clearance-as-demolition-enters-final-phase-in-downtown-miami.html",
+     "date": "25 Mar 2026"
+    },
+    {
+     "label": "Wikipedia: One Bayfront Plaza",
+     "url": "https://en.wikipedia.org/wiki/One_Bayfront_Plaza"
+    }
+   ]
+  },
+  {
+   "slug": "namdar-250-sw-7th-street",
+   "name": "Namdar tower, 250 SW 7th Street",
+   "use": "rental",
+   "status": "approved",
+   "statusNote": "$345 million construction loan closed in November 2026.",
+   "address": "250 SW 7th Street, Miami, FL 33130",
+   "area": "Brickell",
+   "latitude": 25.766935,
+   "longitude": -80.198391,
+   "floors": 42,
+   "units": 1008,
+   "unitsNote": "rental apartments",
+   "developer": "Namdar Group",
+   "architect": "Behar Font & Partners",
+   "summary": "A 42-storey, 871,000 sq ft tower with 1,008 rental apartments (studios to two bedrooms, each with a balcony), 2,600 sq ft of shops and 258 parking spaces.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: $345 million construction loan closes for 42-story residential tower in Brickell",
+     "url": "https://floridayimby.com/2026/11/345-million-construction-loan-closes-for-42-story-residential-tower-in-brickell-miami.html",
+     "date": "24 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "miami-starlite-128-sw-7th-street",
+   "name": "Miami Starlite, 128 SW 7th Street",
+   "use": "rental",
+   "status": "construction",
+   "statusNote": "Foundation work under way (March 2026), built by Suffolk Construction.",
+   "address": "128 SW 7th Street, Miami, FL 33130",
+   "area": "Brickell",
+   "latitude": 25.76688,
+   "longitude": -80.196338,
+   "floors": 39,
+   "units": 517,
+   "unitsNote": "apartments",
+   "developer": "Focus and Group Fox Management",
+   "architect": "Gensler",
+   "summary": "A 39-storey, roughly 800,000 sq ft apartment tower with 517 homes on the site of the old Miami Starlite Motel, with rounded floor plates and a landscaped amenity deck.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: construction underway on 39-story Miami Starlite in Brickell",
+     "url": "https://floridayimby.com/2026/03/construction-underway-on-39-story-miami-starlite-in-brickell.html",
+     "date": "31 Mar 2026"
+    },
+    {
+     "label": "Gensler: 128 Southwest Seventh Street",
+     "url": "https://www.gensler.com/projects/128-southwest-seventh-street"
+    }
+   ]
+  },
+  {
+   "slug": "2900-terrace",
+   "name": "2900 Terrace",
+   "use": "rental",
+   "status": "topped-out",
+   "statusNote": "Topped out in late August 2026, nearly three months ahead of schedule.",
+   "address": "401 NE 29th Street, Miami, FL 33137",
+   "area": "Edgewater",
+   "latitude": 25.80454,
+   "longitude": -80.18841,
+   "floors": 32,
+   "units": 324,
+   "unitsNote": "rental apartments",
+   "developer": "Oak Row Equities and LNDMRK Development",
+   "architect": "Arquitectonica",
+   "completion": "Q4 2027",
+   "summary": "A 32-storey rental tower with 324 apartments, about 15,500 sq ft of shops and 504 parking spaces, on one of the last open sites east of Biscayne Boulevard.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 2900 Terrace tops out nearly three months ahead of schedule",
+     "url": "https://floridayimby.com/2026/08/2900-terrace-tops-out-nearly-three-months-ahead-of-schedule-in-edgewater-miami.html",
+     "date": "31 Aug 2026"
+    },
+    {
+     "label": "citybiz (Business Wire): Oak Row Equities secures $210.5 million construction financing for 2900 Terrace",
+     "url": "https://www.citybiz.co/article/709126/oak-row-equities-secures-210-5-million-construction-financing-for-2900-terrace-in-miamis-edgewater-neighborhood/",
+     "date": "20 Jun 2025"
+    }
+   ]
+  },
+  {
+   "slug": "mohawk-at-wynwood",
+   "name": "Mohawk at Wynwood",
+   "use": "rental",
+   "status": "construction",
+   "statusNote": "Broke ground in September 2026.",
+   "address": "50 NE 29th Street, Miami, FL 33137",
+   "area": "Wynwood",
+   "latitude": 25.803736,
+   "longitude": -80.193868,
+   "floors": 12,
+   "floorsNote": "two buildings, 12 and 8 storeys",
+   "units": 300,
+   "unitsNote": "rental apartments",
+   "developer": "Rilea Group",
+   "architect": "Deforma Studio",
+   "completion": "2029",
+   "summary": "Two rental buildings of 12 and 8 storeys with 300 apartments, about 29,000 sq ft of shops and a pedestrian walkway between NE 28th and 29th streets.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Rilea Group breaks ground on Mohawk at Wynwood",
+     "url": "https://floridayimby.com/2026/09/rilea-group-breaks-ground-on-mohawk-at-wynwood-at-50-ne-29th-street-in-miami.html",
+     "date": "27 Sep 2026"
+    },
+    {
+     "label": "Florida YIMBY: Rilea Group secures $150M construction financing for Mohawk at Wynwood",
+     "url": "https://floridayimby.com/2026/01/rilea-group-secures-150m-construction-financing-for-mohawk-at-wynwood-at-50-ne-29th-street-in-miami.html",
+     "date": "3 Jan 2026"
+    }
+   ]
+  },
+  {
+   "slug": "forma-suites-200-ne-30th-street",
+   "name": "Forma Suites, 200 NE 30th Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Proposed in December 2025 as the second phase of Forma.",
+   "address": "200 NE 30th Street, Miami, FL 33137",
+   "area": "Edgewater",
+   "latitude": 25.805101,
+   "longitude": -80.190914,
+   "floors": 42,
+   "units": 360,
+   "unitsNote": "apartments",
+   "developer": "Crescent Heights",
+   "architect": "Arquitectonica",
+   "summary": "A proposed 42-storey tower with 360 larger apartments (one to three bedrooms), about 31,500 sq ft of offices in a connected five-storey building, retail and 520 parking spaces.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Crescent Heights proposes Forma Suites for 200 NE 30th St",
+     "url": "https://floridayimby.com/2025/12/crescent-heights-proposes-forma-suites-for-200-ne-30th-st-miami-fl.html",
+     "date": "17 Dec 2025"
+    },
+    {
+     "label": "Axios Miami: what's going up in Edgewater, Brickell and the Design District",
+     "url": "https://www.axios.com/local/miami/2025/12/17/whats-going-up-multi-family-units-edgewater-brickell-design-district",
+     "date": "17 Dec 2025"
+    }
+   ]
+  },
+  {
+   "slug": "1575-alton-road",
+   "name": "1575 Alton Road",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Filed for administrative approval under Florida's Live Local Act (September 2026).",
+   "address": "1575 Alton Road, Miami Beach, FL 33139",
+   "area": "Miami Beach",
+   "latitude": 25.788702,
+   "longitude": -80.140784,
+   "floors": 43,
+   "heightFt": 557,
+   "units": 163,
+   "unitsNote": "homes, 62 of them workforce housing",
+   "developer": "Crescent Heights",
+   "architect": "RSP Architects",
+   "summary": "A proposed 43-storey, 557 ft mixed-use residential tower with 163 homes, 62 of them priced as workforce housing (up to 120% of area median income), plus commercial space and parking. The site holds a 1935 Firestone building that some residents want preserved.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Crescent Heights proposes 43-story, 557-foot tower at 1575 Alton Road",
+     "url": "https://floridayimby.com/2026/09/42111.html",
+     "date": "21 Sep 2026"
+    }
+   ]
+  },
+  {
+   "slug": "livwrk-wynwood",
+   "name": "LIVWRK Wynwood, 2400 North Miami Avenue",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 10 Jun 2025; check the source for anything newer.",
+   "address": "2418 N Miami Ave, Miami, FL",
+   "area": "Wynwood",
+   "latitude": 25.800599,
+   "longitude": -80.195367,
+   "floors": 45,
+   "floorsNote": "three 45-storey towers",
+   "heightFt": 487,
+   "units": 1363,
+   "developer": "LIVWRK",
+   "architect": "Brian Vargo and MKDA",
+   "summary": "Three 45-storey towers on a 1.7-acre site under Florida's Live Local Act, with 1,363 homes, 40% of them workforce housing, above an eight-storey parking podium. Wynwood's Design Review Committee voted 4-1 in June 2025 to recommend approval.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Wynwood Design Review Committee Recommends Approval for LIVWRK Wynwood, a Three-Tower Development with Workforce Housing",
+     "url": "https://floridayimby.com/2025/06/wynwood-design-review-committee-recommends-approval-for-livwrk-wynwood-a-three-tower-development-with-workforce-housing.html",
+     "date": "10 Jun 2025"
+    },
+    {
+     "label": "Florida YIMBY: Three 45-Story Towers Proposed With 1,363 Units in Miami’s Wynwood Arts District",
+     "url": "https://floridayimby.com/2025/06/three-45-story-towers-proposed-with-1363-units-in-miamis-wynwood-arts-district.html",
+     "date": "1 Jun 2025"
+    }
+   ]
+  },
+  {
+   "slug": "1399-sw-1st-avenue-brickell",
+   "name": "1399 SW 1st Avenue (former Mexican Consulate site)",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 11 Jun 2025; check the source for anything newer.",
+   "address": "1399 SW 1st Ave, Miami, FL",
+   "area": "Brickell",
+   "latitude": 25.760996,
+   "longitude": -80.194783,
+   "floors": 41,
+   "units": 544,
+   "developer": "CF TSG Brickell, LLC",
+   "summary": "A 41-storey mixed-use tower filed with Miami-Dade County as a pre-application: 544 homes, about 12.5% workforce housing, ground-floor shops and 421 parking spaces.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 41-Story Tower Proposed at Former Mexican Consulate Site in Brickell, Miami",
+     "url": "https://floridayimby.com/2025/06/41-story-tower-proposed-at-former-mexican-consulate-site-in-brickell-miami.html",
+     "date": "11 Jun 2025"
+    }
+   ]
+  },
+  {
+   "slug": "biscayne-18-melo",
+   "name": "Biscayne 18, 331 NE 18th Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 15 Jun 2025; check the source for anything newer.",
+   "address": "331 NE 18th St, Miami, FL",
+   "area": "Edgewater",
+   "latitude": 25.793895,
+   "longitude": -80.188386,
+   "floors": 46,
+   "floorsNote": "two 46-storey towers",
+   "units": 1178,
+   "developer": "Melo Group (17 Plaza LLC)",
+   "summary": "Twin 46-storey rental towers proposed on a full 1.57-acre block between Biscayne Boulevard and NE 4th Avenue, with 1,178 rental units.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Melo Group Proposes Biscayne 18, Twin 46-Story Towers With 1,178 Units At 331 NE 18th Street In Edgewater, Miami",
+     "url": "https://floridayimby.com/2025/06/melo-group-proposes-biscayne-18-twin-46-story-towers-with-1178-units-at-331-ne-18th-street-in-edgewater-miami.html",
+     "date": "15 Jun 2025"
+    }
+   ]
+  },
+  {
+   "slug": "arch-creek-2056-ne-140th-street",
+   "name": "Arch Creek, 2056 NE 140th Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 16 Jun 2025; check the source for anything newer.",
+   "address": "2056 NE 140th St, North Miami, FL",
+   "area": "North Miami",
+   "latitude": 25.905493,
+   "longitude": -80.157113,
+   "floors": 10,
+   "floorsNote": "two 10-storey buildings",
+   "units": 293,
+   "developer": "Arch Creek Equities LLC",
+   "summary": "Two 10-storey apartment buildings on either side of a street, with 293 studio to two-bedroom apartments.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Two-Tower 'Arch Creek' Proposed for 2056 NE 140th Street, North Miami, Florida",
+     "url": "https://floridayimby.com/2025/06/two-tower-arch-creek-proposed-for-2056-ne-140th-street-north-miami-florida.html",
+     "date": "16 Jun 2025"
+    }
+   ]
+  },
+  {
+   "slug": "flagler-house-west-palm-beach",
+   "name": "Flagler House, 3705 S Flagler Drive",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 23 Jun 2025; check the source for anything newer.",
+   "address": "3705 S Flagler Dr, West Palm Beach, FL",
+   "area": "West Palm Beach",
+   "latitude": 26.678502,
+   "longitude": -80.04874,
+   "floors": 18,
+   "heightFt": 194,
+   "heightNote": "above grade",
+   "units": 39,
+   "developer": "Perko Development and Kolter Urban (PK Flagler LLC)",
+   "summary": "An 18-storey luxury building with 39 two- to four-bedroom homes, replacing a 1980s low-rise building with the same number of units.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 18-Story 'Flagler House' Planned for 3705 S Flagler Drive, West Palm Beach, Florida",
+     "url": "https://floridayimby.com/2025/06/18-story-flagler-house-planned-for-3705-s-flagler-drive-west-palm-beach-florida.html",
+     "date": "23 Jun 2025"
+    }
+   ]
+  },
+  {
+   "slug": "7737-ne-2nd-avenue",
+   "name": "7737 NE 2nd Avenue",
+   "use": "rental",
+   "status": "construction",
+   "statusNote": "Stage as reported by Florida YIMBY on 27 Jun 2025; check the source for anything newer.",
+   "address": "7737 NE 2nd Ave, Miami, FL",
+   "area": "Little River",
+   "latitude": 25.846187,
+   "longitude": -80.19257,
+   "floors": 12,
+   "units": 191,
+   "architect": "ODP Architecture and Design",
+   "summary": "A 12-storey rental building with 191 studio to three-bedroom units and about 350,000 sq ft of new construction. Construction started in June 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Construction Starts on Unnamed 12-Story Venture at 7737 NE 2nd Ave, Miami, FL",
+     "url": "https://floridayimby.com/2025/06/construction-starts-on-unnamed-12-story-venture-at-7737-ne-2nd-ave-miami-fl.html",
+     "date": "27 Jun 2025"
+    }
+   ]
+  },
+  {
+   "slug": "palm-beach-atlantic-university-residence-hall",
+   "name": "Palm Beach Atlantic University residence hall, 1200 South Dixie Highway",
+   "use": "residential",
+   "status": "construction",
+   "statusNote": "Stage as reported by Florida YIMBY on 11 Oct 2025; check the source for anything newer.",
+   "address": "1200 S Dixie Hwy, West Palm Beach, FL",
+   "area": "West Palm Beach",
+   "latitude": 26.702787,
+   "longitude": -80.053684,
+   "floors": 25,
+   "units": 275,
+   "unitsNote": "apartment-style units with 990 student beds",
+   "developer": "Gilbane with Palm Beach Atlantic University",
+   "architect": "CUBE 3",
+   "summary": "A 25-storey student residence hall for nearly 1,000 students, financed as a $240 million public-private partnership. Ground was broken in October 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Palm Beach Atlantic University And Gilbane Break Ground On 25-Story Residence Hall In West Palm Beach",
+     "url": "https://floridayimby.com/2025/10/palm-beach-atlantic-university-and-gilbane-break-ground-on-25-story-residence-hall-in-west-palm-beach.html",
+     "date": "11 Oct 2025"
+    },
+    {
+     "label": "Florida YIMBY: Gilbane and Palm Beach Atlantic University Reach Financial Close on $240 Million Mixed-Use Student Housing Project in Downtown West Palm Beach",
+     "url": "https://floridayimby.com/2025/06/gilbane-and-palm-beach-atlantic-university-reach-financial-close-on-240-million-mixed-use-student-housing-project-in-downtown-west-palm-beach.html",
+     "date": "29 Jun 2025"
+    }
+   ]
+  },
+  {
+   "slug": "8000-east-drive-north-bay-village",
+   "name": "8000 East Drive (Related Group and Macklowe)",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 11 Feb 2026; check the source for anything newer.",
+   "address": "8000 East Dr, North Bay Village, FL",
+   "area": "North Bay Village",
+   "latitude": 25.854186,
+   "longitude": -80.157569,
+   "floors": 43,
+   "floorsNote": "two 43-storey towers",
+   "heightFt": 498,
+   "units": 364,
+   "unitsNote": "condominium residences",
+   "developer": "Related Group and Macklowe Properties",
+   "summary": "Two 43-storey condominium towers on the bayfront at 8000 and 7946 East Drive on Harbor Island, with 364 one- to four-bedroom homes. A shoreline review application was filed in February 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Shoreline Development Review Filed for Two 498-Foot Residential Towers in North Bay Village",
+     "url": "https://floridayimby.com/2026/02/shoreline-development-review-filed-for-two-498-foot-residential-towers-in-north-bay-village.html",
+     "date": "11 Feb 2026"
+    },
+    {
+     "label": "Florida YIMBY: Related Group And Macklowe Properties Plan Two 43-Story Residential Towers At 8000 East Drive In North Bay Village",
+     "url": "https://floridayimby.com/2025/06/related-group-and-macklowe-properties-plan-two-43-story-residential-towers-at-8000-east-drive-in-north-bay-village.html",
+     "date": "30 Jun 2025"
+    }
+   ]
+  },
+  {
+   "slug": "70-nw-36th-street",
+   "name": "70 NW 36th Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 30 Jun 2025; check the source for anything newer.",
+   "address": "70 NW 36th St, Miami, FL",
+   "area": "Wynwood",
+   "latitude": 25.810126,
+   "longitude": -80.196814,
+   "floors": 37,
+   "units": 364,
+   "developer": "Bazbaz Development",
+   "architect": "Arquitectonica",
+   "summary": "A 37-storey Live Local Act tower replacing an automotive building, with 364 units, 40% of them workforce housing.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Houston-Based Developer Proposes 37-Story High-Rise for 70 NW 36th St, Miami, FL",
+     "url": "https://floridayimby.com/2025/06/houston-based-developer-proposes-37-story-high-rise-for-70-nw-36th-st-miami-fl.html",
+     "date": "30 Jun 2025"
+    }
+   ]
+  },
+  {
+   "slug": "lofts-at-carver-theater",
+   "name": "Lofts at Carver Theater, 6016 NW 7th Avenue",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 4 Jul 2025; check the source for anything newer.",
+   "address": "6016 NW 7th Ave, Miami, FL",
+   "area": "Liberty City",
+   "latitude": 25.831096,
+   "longitude": -80.208718,
+   "floors": 11,
+   "units": 71,
+   "developer": "Atlantic Pacific Communities with Miami-Dade County",
+   "architect": "Corwil Architects",
+   "summary": "An 11-storey attainable-housing building across from the Audrey Edmonson Transit Village, filed as a pre-application in July 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Atlantic Pacific Proposes 11-Story Attainable Housing Project at 6016 NW 7th Avenue in Liberty City, Miami",
+     "url": "https://floridayimby.com/2025/07/atlantic-pacific-proposes-11-story-attainable-housing-project-at-6016-nw-7th-avenue-in-liberty-city-miami.html",
+     "date": "4 Jul 2025"
+    }
+   ]
+  },
+  {
+   "slug": "75-broadway-brickell",
+   "name": "75 Broadway (Ytech), 75 SW 15th Road",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 4 Nov 2026; check the source for anything newer.",
+   "address": "75 SW 15th Rd, Miami, FL",
+   "area": "Brickell",
+   "latitude": 25.759353,
+   "longitude": -80.194653,
+   "floors": 52,
+   "units": 106,
+   "developer": "Ytech",
+   "architect": "Kohn Pedersen Fox",
+   "summary": "A luxury residential tower on Broadway (SW 15th Road) with no more than three homes per floor. Ytech filed it as 54-storey Seven Broadway in July 2025 and unveiled it as 52-storey 75 Broadway with 106 residences in November 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Ytech Unveils 52-Story 75 Broadway Residential Tower In Brickell",
+     "url": "https://floridayimby.com/2026/11/ytech-unveils-52-story-75-broadway-residential-tower-in-brickell.html",
+     "date": "4 Nov 2026"
+    },
+    {
+     "label": "Florida YIMBY: Ytech Submits Plans to UDRB for 54-Story 'Seven Broadway' in Brickell, Miami",
+     "url": "https://floridayimby.com/2025/07/ytech-submits-plans-to-udrb-for-54-story-seven-broadway-in-brickell-miami.html",
+     "date": "14 Jul 2025"
+    }
+   ]
+  },
+  {
+   "slug": "7501-ne-2nd-avenue-little-river",
+   "name": "7501 and 7553 NE 2nd Avenue",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Stage as reported by Florida YIMBY on 11 Aug 2025; check the source for anything newer.",
+   "address": "7553 NE 2nd Ave, Miami, FL",
+   "area": "Little River",
+   "latitude": 25.844605,
+   "longitude": -80.192451,
+   "floors": 22,
+   "heightFt": 235,
+   "units": 348,
+   "developer": "Midtown Capital Partners affiliate",
+   "architect": "Corwil Architects",
+   "summary": "A 22-storey Live Local Act tower approved by Miami's Urban Development Review Board in August 2025, two blocks south of NE 79th Street.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: UDRB Approves 22-Story Live Local Act Tower From Midtown Capital Partners In Little River",
+     "url": "https://floridayimby.com/2025/08/udrb-approves-22-story-live-local-act-tower-from-midtown-capital-partners-in-little-river.html",
+     "date": "11 Aug 2025"
+    },
+    {
+     "label": "Florida YIMBY: 22-Story Live Local Act Tower Proposed for 7501 and 7553 NE 2nd Avenue in Little River",
+     "url": "https://floridayimby.com/2025/07/22-story-live-local-act-tower-proposed-for-7501-and-7553-ne-2nd-avenue-in-little-river.html",
+     "date": "15 Jul 2025"
+    }
+   ]
+  },
+  {
+   "slug": "rio-vista-apartments-413-nw-3rd-street",
+   "name": "Rio Vista Apartments, 413 NW 3rd Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 16 Jul 2025; check the source for anything newer.",
+   "address": "413 NW 3rd St, Miami, FL",
+   "area": "Downtown Miami",
+   "latitude": 25.777109,
+   "longitude": -80.201454,
+   "floors": 10,
+   "units": 140,
+   "developer": "Bricka CB Development (Bricka Real Estate and CB Development)",
+   "summary": "A 10-storey apartment building near the Miami River on the northern edge of the Lummus Park Historic District.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Developers Propose Rio Vista Apartments at 413 NW 3rd Street in Miami",
+     "url": "https://floridayimby.com/2025/07/developers-propose-rio-vista-apartments-at-413-nw-3rd-street-in-miami.html",
+     "date": "16 Jul 2025"
+    }
+   ]
+  },
+  {
+   "slug": "gallery-at-little-havana",
+   "name": "Gallery at Little Havana, 1275 SW 1st Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 23 Jul 2025; check the source for anything newer.",
+   "address": "1275 SW 1st St, Miami, FL",
+   "area": "Little Havana",
+   "latitude": 25.772848,
+   "longitude": -80.215958,
+   "floors": 12,
+   "units": 130,
+   "unitsNote": "affordable one- and two-bedroom units",
+   "developer": "Related Group",
+   "summary": "A fully affordable 12-storey apartment building with 130 units, each with a private terrace.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 'Gallery at Little Havana' Could Offer 130 Affordable Housing Units at 1275 SW 1st St, Miami, FL",
+     "url": "https://floridayimby.com/2025/07/gallery-at-little-havana-could-offer-130-affordable-housing-units-at-1275-sw-1st-st-miami-fl.html",
+     "date": "23 Jul 2025"
+    }
+   ]
+  },
+  {
+   "slug": "3350-biscayne-boulevard",
+   "name": "3350 Biscayne Boulevard (Tulip Developments)",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Stage as reported by Florida YIMBY on 13 Oct 2025; check the source for anything newer.",
+   "address": "3350 Biscayne Blvd, Miami, FL",
+   "area": "Edgewater",
+   "latitude": 25.808258,
+   "longitude": -80.189303,
+   "floors": 47,
+   "units": 499,
+   "developer": "Tulip Developments Group",
+   "architect": "Kobi Karp Architecture & Interior Design",
+   "summary": "A 47-storey Live Local Act residential tower that secured city approval in October 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 47-Story Tower At 3350 Biscayne Boulevard Heads To Miami’s Urban Development Review Board",
+     "url": "https://floridayimby.com/2025/10/47-story-tower-at-3350-biscayne-boulevard-heads-to-miamis-urban-development-review-board.html",
+     "date": "13 Oct 2025"
+    },
+    {
+     "label": "Florida YIMBY: New Rendering Revealed as Tulip Developments Secures City Approval for 47-Story Residential Tower in Edgewater Under Florida’s Live Local Act",
+     "url": "https://floridayimby.com/2025/07/new-rendering-revealed-as-tulip-developments-secures-city-approval-for-47-story-residential-tower-in-edgewater-under-floridas-live-local-act.html",
+     "date": "25 Jul 2025"
+    }
+   ]
+  },
+  {
+   "slug": "13400-sw-248th-street-homestead",
+   "name": "13400 SW 248th Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 3 Aug 2025; check the source for anything newer.",
+   "address": "13400 SW 248th St, Homestead, FL",
+   "area": "Homestead",
+   "latitude": 25.536256,
+   "longitude": -80.410122,
+   "floors": 12,
+   "units": 279,
+   "developer": "MG Developer",
+   "summary": "A 12-storey apartment building with retail on a former auto-dealership site, with a pool, fitness centre and co-working space.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: MG Developer Plans 12-Story Apartment with Retail for 13400 SW 248th St, Homestead, FL",
+     "url": "https://floridayimby.com/2025/08/mg-developer-plans-12-story-apartment-with-retail-for-13400-sw-248th-st-homestead-fl.html",
+     "date": "3 Aug 2025"
+    }
+   ]
+  },
+  {
+   "slug": "the-huehub",
+   "name": "The HueHub, 8395 NW 27th Avenue",
+   "use": "rental",
+   "status": "approved",
+   "statusNote": "Stage as reported by Florida YIMBY on 5 Aug 2025; check the source for anything newer.",
+   "address": "8395 NW 27th Ave, Miami, FL",
+   "area": "West Little River",
+   "latitude": 25.850522,
+   "longitude": -80.242198,
+   "floors": 35,
+   "floorsNote": "seven 35-storey towers",
+   "units": 4032,
+   "unitsNote": "furnished apartments",
+   "developer": "Pablo Castro with Laura Tauber",
+   "architect": "Arquitectonica",
+   "summary": "An $880 million transit-oriented community one block from the Northside Metrorail station: 4,032 furnished apartments in seven towers, 40% for households at or below 120% of area median income. It received final county approval in August 2025, the largest Live Local Act project to date.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: The HueHub Receives Final Approval, Paving Way for Miami-Dade’s Largest Live Local Act Project",
+     "url": "https://floridayimby.com/2025/08/the-huehub-receives-final-approval-paving-way-for-miami-dades-largest-live-local-act-project.html",
+     "date": "5 Aug 2025"
+    }
+   ]
+  },
+  {
+   "slug": "2000-wynwood",
+   "name": "2000 Wynwood, 2000 North Miami Avenue",
+   "use": "rental",
+   "status": "construction",
+   "statusNote": "Stage as reported by Florida YIMBY on 12 Aug 2025; check the source for anything newer.",
+   "address": "2000 N Miami Ave, Miami, FL",
+   "area": "Wynwood",
+   "latitude": 25.795652,
+   "longitude": -80.195331,
+   "floors": 12,
+   "units": 310,
+   "developer": "Clearline Real Estate with Shawmut Design and Construction",
+   "architect": "LEO A DALY",
+   "summary": "A 12-storey mixed-use building with 310 homes and 12,500 sq ft of ground-floor retail. Ground was broken in August 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Shawmut Design and Construction and Clearline Real Estate Break Ground on 2000 Wynwood Mixed-Use Development In Miami",
+     "url": "https://floridayimby.com/2025/08/shawmut-design-and-construction-and-clearline-real-estate-break-ground-on-2000-wynwood-mixed-use-development-in-miami.html",
+     "date": "12 Aug 2025"
+    }
+   ]
+  },
+  {
+   "slug": "the-aurelian-coral-gables",
+   "name": "The Aurelian, 912 East Ponce de Leon Boulevard",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 13 Aug 2025; check the source for anything newer.",
+   "address": "912 E Ponce De Leon Blvd, Coral Gables, FL",
+   "area": "Coral Gables",
+   "latitude": 25.762624,
+   "longitude": -80.257583,
+   "floors": 12,
+   "units": 161,
+   "developer": "Empira Group",
+   "architect": "Behar Font",
+   "summary": "A 12-storey Class-A apartment building on a site Empira bought for $18 million, expected to break ground in early 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Empira Acquires Coral Gables Site for 12-Story Residential Development Designed by Behar Font",
+     "url": "https://floridayimby.com/2025/08/empira-acquires-coral-gables-site-for-12-story-residential-development-designed-by-behar-font.html",
+     "date": "13 Aug 2025"
+    }
+   ]
+  },
+  {
+   "slug": "croissant-park-north-and-south",
+   "name": "Croissant Park North and South, 1801 South Andrews Avenue",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 29 Aug 2025; check the source for anything newer.",
+   "address": "1801 S Andrews Ave, Fort Lauderdale, FL",
+   "area": "Fort Lauderdale",
+   "latitude": 26.099219,
+   "longitude": -80.141803,
+   "floors": 28,
+   "floorsNote": "four towers",
+   "units": 932,
+   "developer": "Murphy Property Group (South Andrews Holdings LLC)",
+   "architect": "FSMY Architects + Planners",
+   "summary": "A four-tower Live Local Act development on two parcels in Fort Lauderdale's Poinciana Park neighbourhood, with 932 homes.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 932-Unit, Four-Tower Development Proposed Under Live Local Act in Fort Lauderdale’s Poinciana Park",
+     "url": "https://floridayimby.com/2025/08/932-unit-four-tower-development-proposed-under-live-local-act-in-fort-lauderdales-poinciana-park.html",
+     "date": "29 Aug 2025"
+    }
+   ]
+  },
+  {
+   "slug": "astor-progreso-village",
+   "name": "Astor Progreso Village, 4 NW 7th Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 6 Sep 2025; check the source for anything newer.",
+   "address": "4 NW 7th St, Fort Lauderdale, FL",
+   "area": "Fort Lauderdale",
+   "latitude": 26.131542,
+   "longitude": -80.144003,
+   "floors": 12,
+   "heightFt": 127,
+   "units": 249,
+   "developer": "Midtown Capital Partners",
+   "architect": "CUBE 3",
+   "summary": "A 12-storey mixed-use building on a former salvage yard beside the FEC railway, with 249 apartments.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Astor Progreso Village Planned As 12-Story Mixed-Use Development In Fort Lauderdale",
+     "url": "https://floridayimby.com/2025/09/astor-progreso-village-planned-as-12-story-mixed-use-development-in-fort-lauderdale.html",
+     "date": "6 Sep 2025"
+    }
+   ]
+  },
+  {
+   "slug": "sixty-uptown-magic-city",
+   "name": "SIXTY Uptown Magic City, 6001 NE 2nd Avenue",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 10 Sep 2025; check the source for anything newer.",
+   "address": "6001 NE 2nd Ave, Miami, FL",
+   "area": "Little Haiti",
+   "latitude": 25.831784,
+   "longitude": -80.190264,
+   "floors": 25,
+   "heightFt": 309,
+   "heightNote": "above sea level (FAA approval)",
+   "units": 349,
+   "summary": "A 25-storey apartment tower in the Magic City Innovation District with 349 apartments and 13,200 sq ft of shops. The FAA approved its height in September 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 'SIXTY Uptown Magic City' to Feature 349 Luxury Apartments at 6001 NE 2nd Ave, Miami, FL",
+     "url": "https://floridayimby.com/2025/09/sixty-uptown-magic-city-to-feature-349-luxury-apartments-at-6001-ne-2nd-ave-miami-fl.html",
+     "date": "10 Sep 2025"
+    }
+   ]
+  },
+  {
+   "slug": "anatomia-allapattah",
+   "name": "Anatomia, 1469 NW 13th Terrace",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Stage as reported by Florida YIMBY on 19 Sep 2025; check the source for anything newer.",
+   "address": "1469 NW 13th Ter, Miami, FL",
+   "area": "Allapattah",
+   "latitude": 25.787001,
+   "longitude": -80.220273,
+   "floors": 30,
+   "units": 499,
+   "developer": "The Calta Group",
+   "architect": "Corwil Architects",
+   "summary": "A 30-storey Live Local Act tower in Miami's Health District, approved 5-1 by the Urban Development Review Board in September 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 30-Story Live Local Act Project ‘Anatomia’ Approved by Miami’s Urban Development Review Board",
+     "url": "https://floridayimby.com/2025/09/30-story-live-local-act-project-anatomia-approved-by-miamis-urban-development-review-board.html",
+     "date": "19 Sep 2025"
+    },
+    {
+     "label": "Florida YIMBY: 30-Story 'Anatomia' Proposed for 1469 NW 13th Terrace, Miami, FL, 33125",
+     "url": "https://floridayimby.com/2025/09/30-story-anatomia-proposed-for-1469-nw-13th-terrace-miami-fl-33125.html",
+     "date": "13 Sep 2025"
+    }
+   ]
+  },
+  {
+   "slug": "arthaus-fort-lauderdale",
+   "name": "ArtHaus, 514 SW 3rd Avenue",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Stage as reported by Florida YIMBY on 19 Sep 2025; check the source for anything newer.",
+   "address": "514 SW 3rd Ave, Fort Lauderdale, FL",
+   "area": "Fort Lauderdale",
+   "latitude": 26.115927,
+   "longitude": -80.146152,
+   "floors": 26,
+   "units": 265,
+   "unitsNote": "43 workforce homes",
+   "developer": "Moderno Development Group",
+   "architect": "Dorsky + Yue",
+   "summary": "A 26-storey tower formerly called 500 Art Lofts, with 265 homes over a seven-storey parking podium. Fort Lauderdale granted site plan approval in September 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 26-Story 'ArtHaus' to Offer 265 Residences in Fort Lauderdale, FL",
+     "url": "https://floridayimby.com/2025/09/26-story-arthaus-to-offer-265-residences-in-fort-lauderdale-fl.html",
+     "date": "19 Sep 2025"
+    }
+   ]
+  },
+  {
+   "slug": "shelton-miami",
+   "name": "Shelton Miami, 1998 NE 135th Street",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 22 Sep 2025; check the source for anything newer.",
+   "address": "1998 NE 135th St, North Miami, FL",
+   "area": "North Miami",
+   "latitude": 25.89981,
+   "longitude": -80.156412,
+   "floors": 11,
+   "heightFt": 121,
+   "units": 18,
+   "developer": "Shelton",
+   "architect": "Kobi Karp Architects",
+   "summary": "An 11-storey building with 18 large residences on Little Arch Creek, the Turkish developer's first US project.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Shelton Miami, An 11-Story Residential Tower By Turkey-Based Developer Shelton, Planned For 1998 NE 135th Street In North Miami",
+     "url": "https://floridayimby.com/2025/09/shelton-miami-an-11-story-residential-tower-by-turkey-based-developer-shelton-planned-for-1998-ne-135th-street-in-north-miami.html",
+     "date": "22 Sep 2025"
+    }
+   ]
+  },
+  {
+   "slug": "824-alton-road",
+   "name": "824 Alton Road",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 4 Oct 2026; check the source for anything newer.",
+   "address": "824 Alton Rd, Miami Beach, FL",
+   "area": "Miami Beach",
+   "latitude": 25.778816,
+   "longitude": -80.141224,
+   "floors": 39,
+   "units": 149,
+   "unitsNote": "72 workforce homes",
+   "developer": "Crescent Heights",
+   "summary": "Crescent Heights first filed a 31-storey tower with 120 homes; October 2026 Live Local Act plans call for 39 storeys, more than 500 ft, and 149 homes.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Developer Revises Plans for Workforce Housing High-Rise at 824 Alton Road, Miami, Florida",
+     "url": "https://floridayimby.com/2026/10/developer-revises-plans-for-workforce-housing-high-rise-at-824-alton-road-miami-florida.html",
+     "date": "4 Oct 2026"
+    },
+    {
+     "label": "Florida YIMBY: 31-Story Tower with Workforce Housing Proposed for 824 Alton Rd, Miami Beach, FL",
+     "url": "https://floridayimby.com/2025/10/31-story-tower-with-workforce-housing-proposed-for-824-alton-rd-miami-beach-fl.html",
+     "date": "9 Oct 2025"
+    }
+   ]
+  },
+  {
+   "slug": "1210-nw-2nd-avenue-overtown",
+   "name": "1210 NW 2nd Avenue",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 12 Oct 2025; check the source for anything newer.",
+   "address": "1210 NW 2nd Ave, Miami, FL",
+   "area": "Overtown",
+   "latitude": 25.786203,
+   "longitude": -80.198743,
+   "floors": 55,
+   "heightFt": 575,
+   "developer": "David Om, LLC",
+   "architect": "Kobi Karp Architecture & Interior Design",
+   "summary": "A 55-storey mixed-use tower with about 495,000 sq ft of floor area, the tallest ever proposed in Overtown. Submitted for review in October 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 55-Story Tower Designed By Kobi Karp Proposed At 1210 NW 2nd Avenue In Overtown, Miami",
+     "url": "https://floridayimby.com/2025/10/55-story-tower-designed-by-kobi-karp-proposed-at-1210-nw-2nd-avenue-in-overtown-miami.html",
+     "date": "12 Oct 2025"
+    }
+   ]
+  },
+  {
+   "slug": "opus-at-701-fort-lauderdale",
+   "name": "Opus at 701, 701 Bayshore Drive",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 15 Oct 2025; check the source for anything newer.",
+   "address": "701 Bayshore Dr, Fort Lauderdale, FL",
+   "area": "Fort Lauderdale",
+   "latitude": 26.133,
+   "longitude": -80.108356,
+   "floors": 13,
+   "units": 54,
+   "developer": "CNB Contracting",
+   "summary": "A 13-storey Intracoastal building with 54 luxury homes, mostly three-bedroom, on sites at 632 and 701 Bayshore Drive.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 13-Story 'Opus at 701' Proposed for 632 and 701 Bayshore Drive, Fort Lauderdale, Florida",
+     "url": "https://floridayimby.com/2025/10/13-story-opus-at-701-proposed-for-632-and-701-bayshore-drive-fort-lauderdale-florida.html",
+     "date": "15 Oct 2025"
+    }
+   ]
+  },
+  {
+   "slug": "wyn-tower",
+   "name": "Wyn Tower, 3327 NW 2nd Avenue",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 17 Oct 2025; check the source for anything newer.",
+   "address": "3327 NW 2nd Ave, Miami, FL",
+   "area": "Wynwood",
+   "latitude": 25.807897,
+   "longitude": -80.199144,
+   "floors": 36,
+   "units": 293,
+   "unitsNote": "117 workforce homes",
+   "developer": "ABH Developer Group",
+   "summary": "A 36-storey Live Local Act tower with 293 studio to two-bedroom apartments plus shops and offices.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 36-Story 'Wyn Tower' Proposed for 3327 NW 2nd Ave, Miami, FL",
+     "url": "https://floridayimby.com/2025/10/36-story-wyn-tower-proposed-for-3327-nw-2nd-ave-miami-fl.html",
+     "date": "17 Oct 2025"
+    }
+   ]
+  },
+  {
+   "slug": "the-waterway-riviera-beach",
+   "name": "The Waterway, 3140 Lake Shore Drive",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 25 Oct 2025; check the source for anything newer.",
+   "address": "3140 Lake Shore Dr, Riviera Beach, FL",
+   "area": "Riviera Beach",
+   "latitude": 26.787998,
+   "longitude": -80.052052,
+   "floors": 25,
+   "floorsNote": "three towers, 25 and 21 storeys",
+   "heightFt": 300,
+   "heightNote": "tallest tower",
+   "units": 785,
+   "developer": "KMG Holdings, LLC",
+   "summary": "Three towers in Riviera Beach: one of 25 storeys and two of 21, with 785 homes in total.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Developer Proposes Three-Tower Mixed-Used Project at 3140 Lake Shore Dr, West Palm Beach, FL",
+     "url": "https://floridayimby.com/2025/10/developer-proposes-three-tower-mixed-used-project-at-3140-lake-shore-dr-west-palm-beach-fl.html",
+     "date": "25 Oct 2025"
+    }
+   ]
+  },
+  {
+   "slug": "calle-8-brickell",
+   "name": "Calle 8, 190 SW 8th Street",
+   "use": "mixed",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 26 Oct 2025; check the source for anything newer.",
+   "address": "190 SW 8th St, Miami, FL",
+   "area": "Brickell",
+   "latitude": 25.766015,
+   "longitude": -80.197075,
+   "floors": 68,
+   "developer": "Millennium Developments of Brickell (G&G Business Developments)",
+   "architect": "BMA Architects (Design Architecture Consultants, architect of record)",
+   "summary": "A 68-storey mixed-use tower from the developer of Aston Martin Residences. Updated plans were filed with Miami-Dade County in October 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 68-Story ‘Calle 8’ Skyscraper Gets Refined Design and Program in Latest Miami-Dade County Filing",
+     "url": "https://floridayimby.com/2025/10/68-story-calle-8-skyscraper-gets-refined-design-and-program-in-latest-miami-dade-county-filing.html",
+     "date": "26 Oct 2025"
+    }
+   ]
+  },
+  {
+   "slug": "namdar-towers-50-ne-3rd-street",
+   "name": "Namdar Towers (222), 50 NE 3rd Street",
+   "use": "rental",
+   "status": "construction",
+   "statusNote": "Stage as reported by Florida YIMBY on 20 Mar 2026; check the source for anything newer.",
+   "address": "50 NE 3rd St, Miami, FL",
+   "area": "Downtown Miami",
+   "latitude": 25.776824,
+   "longitude": -80.19262,
+   "floors": 43,
+   "floorsNote": "two 43-storey towers",
+   "units": 1394,
+   "unitsNote": "apartments over two phases",
+   "developer": "Namdar Group",
+   "architect": "Behar Font & Partners",
+   "summary": "Two 43-storey apartment towers joined on floors one to eight: 680 units in phase one and 714 in phase two. Decking began on phase two in March 2026, with completion expected in spring 2028.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Vertical Construction Begins on Phase II of Downtown Miami’s 222 | Namdar Towers",
+     "url": "https://floridayimby.com/2026/03/vertical-construction-begins-on-phase-ii-of-downtown-miamis-222-namdar-towers.html",
+     "date": "20 Mar 2026"
+    },
+    {
+     "label": "Florida YIMBY: Namdar Group Advances Two-Tower Project at 50 N.E. 3rd Street, Miami, Florida",
+     "url": "https://floridayimby.com/2025/11/namdar-group-advances-two-tower-project-at-50-n-e-3rd-street-miami-florida.html",
+     "date": "6 Nov 2025"
+    }
+   ]
+  },
+  {
+   "slug": "alton-biscayne",
+   "name": "Alton Biscayne, 11240 Biscayne Boulevard",
+   "use": "rental",
+   "status": "construction",
+   "statusNote": "Stage as reported by Florida YIMBY on 10 Nov 2025; check the source for anything newer.",
+   "address": "11240 Biscayne Blvd, Miami, FL",
+   "area": "North Miami",
+   "latitude": 25.880194,
+   "longitude": -80.168584,
+   "floors": 12,
+   "units": 336,
+   "developer": "Kolter Multifamily",
+   "architect": "Cohen Freedman Encinosa",
+   "summary": "A 12-storey apartment community on a 3.3-acre site with a 7-storey garage. Construction started in November 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Construction Begins On Alton Biscayne, A 12-Story, 336-Unit Residential Development In North Miami",
+     "url": "https://floridayimby.com/2025/11/construction-begins-on-alton-biscayne-a-12-story-336-unit-residential-development-in-north-miami.html",
+     "date": "10 Nov 2025"
+    }
+   ]
+  },
+  {
+   "slug": "1725-kennedy-causeway-north-bay-village",
+   "name": "1681 and 1725 Kennedy Causeway",
+   "use": "mixed",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 17 Nov 2025; check the source for anything newer.",
+   "address": "1725 Kennedy Causeway, North Bay Village, FL",
+   "area": "North Bay Village",
+   "latitude": 25.84849,
+   "longitude": -80.14966,
+   "floors": 30,
+   "heightFt": 364,
+   "units": 147,
+   "developer": "MG Prosper NBV (Prosper Group and MG Developer)",
+   "architect": "Revuelta Architecture International",
+   "summary": "A 30-storey mixed-use tower on a 0.98-acre site. A shoreline development review application was filed in November 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Shoreline Review Filed For Planned 30-Story Tower At 1681 And 1725 Kennedy Causeway in North Bay Village",
+     "url": "https://floridayimby.com/2025/11/shoreline-review-filed-for-planned-30-story-tower-at-1681-and-1725-kennedy-causeway-in-north-bay-village.html",
+     "date": "17 Nov 2025"
+    }
+   ]
+  },
+  {
+   "slug": "helm-design-district",
+   "name": "Helm Design District, 220 NE 43rd Street",
+   "use": "mixed",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 17 Dec 2025; check the source for anything newer.",
+   "address": "220 NE 43rd St, Miami, FL",
+   "area": "Design District",
+   "latitude": 25.815027,
+   "longitude": -80.190736,
+   "floors": 36,
+   "floorsNote": "a 36-storey tower and an 8-storey office building",
+   "developer": "HELM Equities (4201 NE 2 Ave LLC)",
+   "architect": "CUBE3",
+   "summary": "A 36-storey residential tower and an 8-storey commercial and office building, filed with Miami's Urban Development Review Board in December 2025.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Plans Filed for 36-Story Mixed-Use Development at 220 NE 43rd Street in Miami’s Design District",
+     "url": "https://floridayimby.com/2025/12/plans-filed-for-36-story-mixed-use-tower-at-220-ne-43rd-street-in-miamis-design-district.html",
+     "date": "17 Dec 2025"
+    }
+   ]
+  },
+  {
+   "slug": "avalon-south-miami-ii",
+   "name": "Avalon South Miami II, 7230 SW 59th Avenue",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 19 Dec 2025; check the source for anything newer.",
+   "address": "7230 SW 59th Ave, South Miami, FL",
+   "area": "South Miami",
+   "latitude": 25.703702,
+   "longitude": -80.289535,
+   "floors": 16,
+   "units": 254,
+   "developer": "AvalonBay Communities",
+   "summary": "A 16-storey mixed-use building with 254 apartments, a rooftop lounge and 16,573 sq ft of commercial space.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Mixed-use 'Avalon South Miami II' Proposed for 7230 SW 59th Ave, South Miami, FL",
+     "url": "https://floridayimby.com/2025/12/mixed-use-avalon-south-miami-ii-proposed-for-7230-sw-59th-ave-south-miami-fl.html",
+     "date": "19 Dec 2025"
+    }
+   ]
+  },
+  {
+   "slug": "11-north-andrews-avenue",
+   "name": "11 North Andrews Avenue",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 10 Jan 2026; check the source for anything newer.",
+   "address": "11 N Andrews Ave, Fort Lauderdale, FL",
+   "area": "Fort Lauderdale",
+   "latitude": 26.122468,
+   "longitude": -80.14357,
+   "floors": 27,
+   "heightFt": 294,
+   "units": 378,
+   "developer": "Bachow Ventures with Infinity Collective",
+   "architect": "Cube3",
+   "summary": "A 27-storey mixed-use tower at Broward Boulevard and North Andrews Avenue. Revised plans were filed in January 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Revised Plans Filed for Mixed-Use Tower at 11 North Andrews Avenue in Downtown Fort Lauderdale",
+     "url": "https://floridayimby.com/2026/01/revised-plans-filed-for-mixed-use-tower-at-11-north-andrews-avenue-in-downtown-fort-lauderdale.html",
+     "date": "10 Jan 2026"
+    }
+   ]
+  },
+  {
+   "slug": "nema-3180-biscayne-boulevard",
+   "name": "NEMA, 3180 Biscayne Boulevard",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 22 Sep 2026; check the source for anything newer.",
+   "address": "3180 Biscayne Blvd, Miami, FL",
+   "area": "Edgewater",
+   "latitude": 25.806936,
+   "longitude": -80.189713,
+   "floors": 49,
+   "floorsNote": "two towers, the taller 49 storeys",
+   "units": 1030,
+   "unitsNote": "412 income-restricted",
+   "developer": "Crescent Heights",
+   "architect": "RSP Architects",
+   "summary": "Two apartment towers on a shared podium: a 49-storey eastern tower with 618 market-rate apartments and a western tower with 412 income-restricted units. Scheduled for Miami's Urban Development Review Board in September 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 1,030-Units Planned Across Two Towers At 3180 Biscayne Boulevard In Miami",
+     "url": "https://floridayimby.com/2026/09/1030-units-planned-across-two-towers-at-3180-biscayne-boulevard-in-miami.html",
+     "date": "22 Sep 2026"
+    },
+    {
+     "label": "Florida YIMBY: Expansive Affordable Mixed-Income Project Proposed for 250 N.E. 32nd Street, Miami, Florida",
+     "url": "https://floridayimby.com/2026/01/expansive-affordable-mixed-income-project-proposed-for-250-n-e-32nd-street-miami-florida.html",
+     "date": "17 Jan 2026"
+    }
+   ]
+  },
+  {
+   "slug": "3516-nw-7th-avenue-allapattah",
+   "name": "3516 NW 7th Avenue",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 17 Jan 2026; check the source for anything newer.",
+   "address": "3516 NW 7th Ave, Miami, FL",
+   "area": "Allapattah",
+   "latitude": 25.809595,
+   "longitude": -80.207772,
+   "floors": 12,
+   "units": 195,
+   "developer": "Momentum Real Estate Partners",
+   "summary": "A 12-storey mixed-use residential building seeking Live Local Act height and density increases.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 12-Story Mixed-Use Building Proposed at 3516 NW 7th Avenue in Allapattah, Miami",
+     "url": "https://floridayimby.com/2026/01/12-story-mixed-use-building-proposed-at-3516-nw-7th-avenue-in-allapattah-miami.html",
+     "date": "17 Jan 2026"
+    }
+   ]
+  },
+  {
+   "slug": "nomi-7-90",
+   "name": "NOMI 7|90, 9001 NW 7th Avenue",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 19 Feb 2026; check the source for anything newer.",
+   "address": "9001 NW 7th Ave, Miami, FL",
+   "area": "West Little River",
+   "latitude": 25.857677,
+   "longitude": -80.209143,
+   "floors": 19,
+   "heightFt": 221,
+   "units": 480,
+   "architect": "Red Octopus, LLC",
+   "summary": "A 19-storey mixed-use workforce housing project on the NW 7th Avenue corridor, filed as a pre-application in February 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Pre-Application Filed for 19-Story Mixed-Use Workforce Housing Project At 9001 NW 7th Avenue Near West Little River",
+     "url": "https://floridayimby.com/2026/02/pre-application-filed-for-19-story-mixed-use-workforce-housing-project-at-9001-nw-7th-avenue-near-west-little-river.html",
+     "date": "19 Feb 2026"
+    }
+   ]
+  },
+  {
+   "slug": "32-hundred-coral-springs",
+   "name": "32 Hundred, 3200 North University Drive",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 21 Feb 2026; check the source for anything newer.",
+   "address": "3200 N University Dr, Coral Springs, FL",
+   "area": "Coral Springs",
+   "latitude": 26.269451,
+   "longitude": -80.250249,
+   "floors": 11,
+   "heightFt": 127,
+   "units": 300,
+   "developer": "Cade Capital Partners",
+   "architect": "Behar Font Architects",
+   "summary": "An 11-storey mixed-use building in Downtown Coral Springs with 300 homes, shops and a replacement bank branch.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 300-Unit Mixed-Use Tower Proposed at 3200 North University Drive in Coral Springs",
+     "url": "https://floridayimby.com/2026/02/300-unit-mixed-use-tower-proposed-at-3200-north-university-drive-in-coral-springs.html",
+     "date": "21 Feb 2026"
+    }
+   ]
+  },
+  {
+   "slug": "hamilton-house-edgewater",
+   "name": "Hamilton House, 640 NE 34th Street",
+   "use": "residential",
+   "status": "topped-out",
+   "statusNote": "Stage as reported by Florida YIMBY on 11 Mar 2026; check the source for anything newer.",
+   "address": "640 NE 34th St, Miami, FL",
+   "area": "Edgewater",
+   "latitude": 25.808462,
+   "longitude": -80.185661,
+   "floors": 38,
+   "units": 114,
+   "developer": "Aimco",
+   "architect": "Stantec",
+   "summary": "A 38-storey waterfront tower on Biscayne Bay with 114 homes. Its concrete structure reached full height in March 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Aimco's Hamilton House Stands Topped Off at 38-Stories Over Biscayne Bay at 640 NE 34th Street in Edgewater, Miami",
+     "url": "https://floridayimby.com/2026/03/aimcos-hamilton-house-now-stands-38-stories-over-biscayne-bay-at-640-ne-34th-street-in-edgewater-miami.html",
+     "date": "11 Mar 2026"
+    }
+   ]
+  },
+  {
+   "slug": "635-s-dixie-highway-west-palm-beach",
+   "name": "635 S. Dixie Highway",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 14 Mar 2026; check the source for anything newer.",
+   "address": "635 S Dixie Hwy, West Palm Beach, FL",
+   "area": "West Palm Beach",
+   "latitude": 26.708286,
+   "longitude": -80.053988,
+   "floors": 24,
+   "units": 88,
+   "developer": "Mast Capital and Curated JCZM Development",
+   "summary": "A 24-storey mixed-use building with 88 residences replacing a low-rise office building on a 0.85-acre site.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Mast Capital Plans Mixed-Use Project for 635 S. Dixie Highway, West Palm Beach, Florida",
+     "url": "https://floridayimby.com/2026/03/mast-capital-plans-10-story-mixed-use-project-for-635-s-dixie-highway-west-palm-beach-florida.html",
+     "date": "14 Mar 2026"
+    }
+   ]
+  },
+  {
+   "slug": "170-ne-2nd-street-boca-raton",
+   "name": "170 NE 2nd Street hotel",
+   "use": "hotel",
+   "status": "approved",
+   "statusNote": "Stage as reported by Florida YIMBY on 25 Mar 2026; check the source for anything newer.",
+   "address": "170 NE 2nd St, Boca Raton, FL",
+   "area": "Boca Raton",
+   "latitude": 26.352044,
+   "longitude": -80.084222,
+   "floors": 12,
+   "floorsNote": "two 12-storey towers",
+   "summary": "Two 12-storey towers with 219 hotel rooms and 30,840 sq ft of shops and restaurants, replacing a post office. Boca Raton's Community Redevelopment Agency approved the latest plans in March 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Boca Raton CRA Approves Two-Tower 12-Story Project at 170 N.E. Second St., Boca Raton, Florida",
+     "url": "https://floridayimby.com/2026/03/boca-raton-cra-approves-two-tower-12-story-project-at-170-n-e-second-st-boca-raton-florida.html",
+     "date": "25 Mar 2026"
+    }
+   ]
+  },
+  {
+   "slug": "1826-collins-avenue",
+   "name": "1826 Collins Avenue",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 3 Apr 2026; check the source for anything newer.",
+   "address": "1826 Collins Ave, Miami Beach, FL",
+   "area": "Miami Beach",
+   "latitude": 25.794512,
+   "longitude": -80.129636,
+   "floors": 15,
+   "units": 29,
+   "unitsNote": "12 affordable",
+   "developer": "Crescent Heights affiliate",
+   "summary": "A 15-storey building with 29 homes on a 9,500 sq ft site, billed as Miami Beach's first Live Local Act affordable housing project.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Developer Proposes 15-Story Venture with Affordable Housing at 1826 Collins Ave, Miami Beach, Florida",
+     "url": "https://floridayimby.com/2026/04/developer-proposes-15-story-venture-with-affordable-housing-at-1826-collins-ave-miami-beach-florida.html",
+     "date": "3 Apr 2026"
+    }
+   ]
+  },
+  {
+   "slug": "soleste-palm-station-two",
+   "name": "Soleste Palm Station Two, 411 W Railroad Avenue",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 12 May 2026; check the source for anything newer.",
+   "address": "411 W Railroad Ave, West Palm Beach, FL",
+   "area": "West Palm Beach",
+   "latitude": 26.716664,
+   "longitude": -80.056126,
+   "floors": 15,
+   "units": 310,
+   "developer": "Estate Cos.",
+   "summary": "The 15-storey second phase of Soleste Palm Station, with 310 apartments including micro units.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 15-Story 'Soleste Palm Station Two' Proposed for 411 W Railroad Ave, West Palm Beach, FL",
+     "url": "https://floridayimby.com/2026/05/15-story-soleste-palm-station-two-proposed-for-411-w-railroad-ave-west-palm-beach-fl.html",
+     "date": "12 May 2026"
+    }
+   ]
+  },
+  {
+   "slug": "nexo-residences",
+   "name": "Nexo Residences, 13899 Biscayne Boulevard",
+   "use": "residential",
+   "status": "construction",
+   "statusNote": "Stage as reported by Florida YIMBY on 19 May 2026; check the source for anything newer.",
+   "address": "13899 Biscayne Blvd, North Miami Beach, FL",
+   "area": "North Miami Beach",
+   "latitude": 25.903896,
+   "longitude": -80.158343,
+   "floors": 16,
+   "unitsNote": "short-term rental condominium",
+   "developer": "Fortune International Group and Blue Road",
+   "architect": "Carlos Ott with Frankel Benayoun Architects",
+   "summary": "A 16-storey condominium built for short-term rentals, expected to open in the third quarter of 2026, with AvantStay as preferred manager.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Nexo Residences Finalizes Short-Term Rental Management Plan In North Miami Beach",
+     "url": "https://floridayimby.com/2026/05/nexo-residences-finalizes-short-term-rental-management-plan-in-north-miami-beach.html",
+     "date": "19 May 2026"
+    }
+   ]
+  },
+  {
+   "slug": "120-s-dixie-highway-west-palm-beach",
+   "name": "120 S Dixie Highway (Jeff Greene)",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 28 May 2026; check the source for anything newer.",
+   "address": "120 S Dixie Hwy, West Palm Beach, FL",
+   "area": "West Palm Beach",
+   "latitude": 26.712481,
+   "longitude": -80.0534,
+   "floors": 25,
+   "units": 399,
+   "unitsNote": "about 160 workforce",
+   "developer": "Jeff Greene",
+   "summary": "A 25-storey apartment tower with 399 studio to three-bedroom units, 40% for households at or below 120% of area median income.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 25-Story Mixed-Use Tower to Feature Workforce Housing at 120 S Dixie Hwy, West Palm Beach, FL",
+     "url": "https://floridayimby.com/2026/05/25-story-mixed-use-tower-to-feature-workforce-housing-at-120-s-dixie-hwy-west-palm-beach-fl.html",
+     "date": "28 May 2026"
+    }
+   ]
+  },
+  {
+   "slug": "lev-2520-ne-191st-street",
+   "name": "Lev, 2520 NE 191st Street",
+   "use": "residential",
+   "status": "construction",
+   "statusNote": "Stage as reported by Florida YIMBY on 24 Jun 2026; check the source for anything newer.",
+   "address": "2520 NE 191st St, Miami, FL",
+   "area": "Ojus",
+   "latitude": 25.95196,
+   "longitude": -80.150513,
+   "floors": 10,
+   "units": 32,
+   "unitsNote": "condominiums",
+   "summary": "A 10-storey boutique condominium with 32 units, most 700 to 1,200 sq ft. Construction started in June 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Construction Starts on 10-Story 'Lev' at 2520 NE 191st St, Miami, FL",
+     "url": "https://floridayimby.com/2026/06/construction-starts-on-10-story-lev-at-2520-ne-191st-st-miami-fl.html",
+     "date": "24 Jun 2026"
+    }
+   ]
+  },
+  {
+   "slug": "the-pattah",
+   "name": "The Pattah, 1219 NW 35th Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 12 Jul 2026; check the source for anything newer.",
+   "address": "1219 NW 35th St, Miami, FL",
+   "area": "Allapattah",
+   "latitude": 25.809218,
+   "longitude": -80.216144,
+   "floors": 20,
+   "units": 280,
+   "unitsNote": "112 workforce",
+   "summary": "A 20-storey mixed-use building with 280 homes, 40% for households earning up to 120% of area median income.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 20-Story, Mixed-Use 'The Pattah' Planned for 1219 N.W. 35th St., Miami, Florida",
+     "url": "https://floridayimby.com/2026/07/20-story-mixed-use-the-pattah-planned-for-1219-n-w-35th-st-miami-florida.html",
+     "date": "12 Jul 2026"
+    }
+   ]
+  },
+  {
+   "slug": "alida-residences-west-palm-beach",
+   "name": "Alida Residences, 506 Datura Street",
+   "use": "rental",
+   "status": "construction",
+   "statusNote": "Stage as reported by Florida YIMBY on 8 Nov 2026; check the source for anything newer.",
+   "address": "506 Datura St, West Palm Beach, FL",
+   "area": "West Palm Beach",
+   "latitude": 26.712337,
+   "longitude": -80.055474,
+   "floors": 21,
+   "heightFt": 230,
+   "units": 181,
+   "developer": "LD&D and IGEQ, with FrontRange Capital Partners",
+   "architect": "Corwil Architects",
+   "summary": "A 21-storey rental tower with 181 units beside a separate 112-key Tribute Portfolio by Marriott hotel. Foundation work was under way in November 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Foundation Work Underway On 21-Story Alida Residences And Tribute Portfolio Hotel In Downtown West Palm Beach",
+     "url": "https://floridayimby.com/2026/11/foundation-work-underway-on-21-story-alida-residences-and-tribute-portfolio-hotel-in-downtown-west-palm-beach.html",
+     "date": "8 Nov 2026"
+    },
+    {
+     "label": "Florida YIMBY: Construction Begins on Alida Residences and Tribute Portfolio by Marriott Hotel in Downtown West Palm Beach",
+     "url": "https://floridayimby.com/2026/07/construction-begins-on-alida-residences-and-tribute-portfolio-by-marriott-hotel-in-downtown-west-palm-beach.html",
+     "date": "19 Jul 2026"
+    }
+   ]
+  },
+  {
+   "slug": "gwen-cherry-residences",
+   "name": "Gwen Cherry Residences, 170 NE 67th Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 29 Jul 2026; check the source for anything newer.",
+   "address": "170 NE 67th St, Miami, FL",
+   "area": "Little Haiti",
+   "latitude": 25.836273,
+   "longitude": -80.193192,
+   "floors": 11,
+   "floorsNote": "buildings of 11 and 10 storeys",
+   "units": 154,
+   "developer": "Miami-Dade County with two developers",
+   "summary": "Replaces 24 public housing units with 154 homes in two buildings of 11 and 10 storeys.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Two-Tower 154-Unit 'Gwen Cherry Residences' Slated for 170 NE 67th Street, Miami, Florida",
+     "url": "https://floridayimby.com/2026/07/two-tower-154-unit-gwen-cherry-residences-slated-for-170-ne-67th-street-miami-florida.html",
+     "date": "29 Jul 2026"
+    }
+   ]
+  },
+  {
+   "slug": "grand-hyatt-miami-beach",
+   "name": "Grand Hyatt Miami Beach Convention Center Hotel",
+   "use": "hotel",
+   "status": "topped-out",
+   "statusNote": "Stage as reported by Florida YIMBY on 30 Jul 2026; check the source for anything newer.",
+   "address": "1701 Convention Center Dr, Miami Beach, FL",
+   "area": "Miami Beach",
+   "latitude": 25.792807,
+   "longitude": -80.135496,
+   "floors": 17,
+   "developer": "Terra and Turnberry",
+   "architect": "Arquitectonica (Bernardo Fort-Brescia)",
+   "summary": "A 17-storey, 800-room hotel with 110,000 sq ft of meeting space and a skybridge to the Miami Beach Convention Center. It topped out in July 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Construction Tops Out on 17-Story Grand Hyatt Miami Beach Convention Center Hotel",
+     "url": "https://floridayimby.com/2026/07/construction-tops-out-on-17-story-grand-hyatt-miami-beach-convention-center-hotel.html",
+     "date": "30 Jul 2026"
+    }
+   ]
+  },
+  {
+   "slug": "gateway-2-ojus",
+   "name": "Gateway 2, 2627 NE 203rd Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 2 Aug 2026; check the source for anything newer.",
+   "address": "2627 NE 203rd St, Miami, FL",
+   "area": "Ojus",
+   "latitude": 25.963695,
+   "longitude": -80.148656,
+   "floors": 14,
+   "units": 376,
+   "developer": "The Faith Group",
+   "summary": "A 14-storey Live Local Act apartment building replacing a 1980s office building.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 14-Story 'Gateway 2' Could Replace Office Building at 2627 NE 203rd St, Miami, FL",
+     "url": "https://floridayimby.com/2026/08/14-story-gateway-2-could-replace-office-building-at-2627-ne-203rd-st-miami-fl.html",
+     "date": "2 Aug 2026"
+    }
+   ]
+  },
+  {
+   "slug": "66-sw-6th-street-brickell",
+   "name": "66 SW 6th Street (Prosper and Versluys)",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 5 Aug 2026; check the source for anything newer.",
+   "address": "66 SW 6th St, Miami, FL",
+   "area": "Brickell",
+   "latitude": 25.768033,
+   "longitude": -80.194681,
+   "floors": 60,
+   "units": 181,
+   "developer": "Prosper Group and Versluys Group",
+   "summary": "A planned 60-storey luxury residential tower on a one-acre Miami River assemblage bought for $50 million in August 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Developers Close on $50 Million Brickell Waterfront Site for Planned 60-Story Tower",
+     "url": "https://floridayimby.com/2026/08/developers-close-on-50-million-brickell-waterfront-site-for-planned-60-story-tower.html",
+     "date": "5 Aug 2026"
+    }
+   ]
+  },
+  {
+   "slug": "terrasse-fort-lauderdale",
+   "name": "Terrasse, 1645 Cordova Road",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 6 Aug 2026; check the source for anything newer.",
+   "address": "1645 Cordova Rd, Fort Lauderdale, FL",
+   "area": "Fort Lauderdale",
+   "latitude": 26.101272,
+   "longitude": -80.130802,
+   "floors": 36,
+   "floorsNote": "two 36-storey towers and a 19-storey tower",
+   "units": 765,
+   "unitsNote": "306 workforce",
+   "developer": "W D Cordova LLC",
+   "summary": "Three towers with 765 apartments, 306 of them workforce housing.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Three-Tower 'Terrasse' Could Yield 765 Apartments at 1645 Cordova Rd, Fort Lauderdale, FL",
+     "url": "https://floridayimby.com/2026/08/three-tower-terrasse-could-yield-765-apartments-at-1645-cordova-rd-fort-lauderdale-fl.html",
+     "date": "6 Aug 2026"
+    }
+   ]
+  },
+  {
+   "slug": "3333-biscayne-boulevard",
+   "name": "3333 Biscayne Boulevard (Beitel Group)",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Stage as reported by Florida YIMBY on 10 Aug 2026; check the source for anything newer.",
+   "address": "3333 Biscayne Blvd, Miami, FL",
+   "area": "Edgewater",
+   "latitude": 25.808258,
+   "longitude": -80.189303,
+   "floors": 45,
+   "floorsNote": "first of three towers",
+   "units": 667,
+   "unitsNote": "first tower",
+   "developer": "Beitel Group",
+   "summary": "A three-tower development on a full block. A master construction permit filed in 2026 for the first tower calls for 45 storeys and 667 units; site prep and demolition had begun.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Permits Advance For 45-Story, 667-Unit First Tower At 3333 Biscayne Boulevard In Edgewater, Miami",
+     "url": "https://floridayimby.com/2026/08/permits-advance-for-45-story-667-unit-first-tower-at-3333-biscayne-boulevard-in-edgewater-miami.html",
+     "date": "10 Aug 2026"
+    }
+   ]
+  },
+  {
+   "slug": "residences-at-464-fern-street",
+   "name": "Residences at 464 Fern Street",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 21 Aug 2026; check the source for anything newer.",
+   "address": "464 Fern St, West Palm Beach, FL",
+   "area": "West Palm Beach",
+   "latitude": 26.710178,
+   "longitude": -80.054694,
+   "floors": 25,
+   "heightFt": 316,
+   "units": 194,
+   "developer": "Related Ross",
+   "architect": "Roger Ferris + Partners",
+   "summary": "A 25-storey residential tower in Downtown West Palm Beach on a 2.64-acre site Related Ross bought for $55 million.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Plans Filed For 25-Story Residences At 464 Fern Street In Downtown West Palm Beach",
+     "url": "https://floridayimby.com/2026/08/plans-filed-for-25-story-residences-at-464-fern-street-in-downtown-west-palm-beach.html",
+     "date": "21 Aug 2026"
+    }
+   ]
+  },
+  {
+   "slug": "7915-east-drive-north-bay-village",
+   "name": "7915 East Drive (Urbania)",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 1 Sep 2026; check the source for anything newer.",
+   "address": "7915 East Dr, North Bay Village, FL",
+   "area": "North Bay Village",
+   "latitude": 25.850648,
+   "longitude": -80.15724,
+   "floors": 28,
+   "heightFt": 339,
+   "units": 70,
+   "developer": "Urbania Development",
+   "summary": "A 28-storey luxury tower with 70 two- to four-bedroom residences, the smallest about 2,000 sq ft.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Urbania Development Plans 28-Story Tower for 7915 East Drive, North Bay Village, Florida",
+     "url": "https://floridayimby.com/2026/09/urbania-development-plans-28-story-tower-for-7915-east-drive-north-bay-village-florida.html",
+     "date": "1 Sep 2026"
+    }
+   ]
+  },
+  {
+   "slug": "7410-collins-avenue",
+   "name": "7410 Collins Avenue",
+   "use": "rental",
+   "status": "approved",
+   "statusNote": "Stage as reported by Florida YIMBY on 6 Sep 2026; check the source for anything newer.",
+   "address": "7410 Collins Ave, Miami Beach, FL",
+   "area": "Miami Beach",
+   "latitude": 25.85982,
+   "longitude": -80.121322,
+   "floors": 11,
+   "heightFt": 122,
+   "units": 50,
+   "developer": "Abraham Bergman with Opal Realty NY and The Scharf Group",
+   "architect": "Urban Robot",
+   "summary": "An 11-storey building in North Beach with 50 rental homes and ground-floor shops. Administrative site plan approval was granted in September 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 11-Story Mixed-Use Development Approved At 7410 Collins Avenue In Miami Beach",
+     "url": "https://floridayimby.com/2026/09/11-story-mixed-use-development-approved-at-7410-collins-avenue-in-miami-beach.html",
+     "date": "6 Sep 2026"
+    }
+   ]
+  },
+  {
+   "slug": "534-datura-street",
+   "name": "534 Datura",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 11 Sep 2026; check the source for anything newer.",
+   "address": "534 Datura St, West Palm Beach, FL",
+   "area": "West Palm Beach",
+   "latitude": 26.712278,
+   "longitude": -80.056824,
+   "floors": 25,
+   "units": 261,
+   "summary": "A 25-storey workforce housing tower with 261 homes, replacing a nursing home.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Two Developers Plan 25-Story '534 Datura' for 534 Datura St, West Palm Beach, FL",
+     "url": "https://floridayimby.com/2026/09/two-developers-plan-25-story-534-datura-for-534-datura-st-west-palm-beach-fl.html",
+     "date": "11 Sep 2026"
+    }
+   ]
+  },
+  {
+   "slug": "aurevia-north-miami",
+   "name": "Aurevia, 1590 NE 123rd Street",
+   "use": "rental",
+   "status": "approved",
+   "statusNote": "Stage as reported by Florida YIMBY on 13 Sep 2026; check the source for anything newer.",
+   "address": "1590 NE 123rd St, North Miami, FL",
+   "area": "North Miami",
+   "latitude": 25.889077,
+   "longitude": -80.166609,
+   "floors": 16,
+   "units": 225,
+   "summary": "A 16-storey mixed-use building with 225 apartments, replacing a closed community centre. The North Miami Planning Commission approved it in September 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 16-Story Mixed-Use 'Aurevia' to Occupy Site at 1590 NE 123rd St, North Miami, FL",
+     "url": "https://floridayimby.com/2026/09/16-story-mixed-use-aurevia-to-occupy-site-at-1590-ne-123rd-st-north-miami-fl.html",
+     "date": "13 Sep 2026"
+    }
+   ]
+  },
+  {
+   "slug": "bancroft-1501-collins-avenue",
+   "name": "Bancroft Hotel, 1501 Collins Avenue",
+   "use": "mixed",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 20 Sep 2026; check the source for anything newer.",
+   "address": "1501 Collins Ave, Miami Beach, FL",
+   "area": "Miami Beach",
+   "latitude": 25.787989,
+   "longitude": -80.129733,
+   "floors": 25,
+   "units": 124,
+   "developer": "Pebb Capital, Maxwell Real Estate Group and GFO Investments",
+   "architect": "AS+GG",
+   "summary": "Restores the 1939 art deco Bancroft Hotel and adds a 25-storey tower with residences and hotel rooms.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Developers Seek to Restore Historic Hotel and Build 25-Story Tower at 1501 Collins Avenue, Miami Beach, Florida",
+     "url": "https://floridayimby.com/2026/09/developers-seek-to-restore-historic-hotel-and-build-25-story-tower-at-1501-collins-avenue-miami-beach-florida.html",
+     "date": "20 Sep 2026"
+    }
+   ]
+  },
+  {
+   "slug": "1836-biscayne-boulevard",
+   "name": "1836 Biscayne Boulevard (above First Church of Christ, Scientist)",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 16 Oct 2026; check the source for anything newer.",
+   "address": "1836 Biscayne Blvd, Miami, FL",
+   "area": "Edgewater",
+   "latitude": 25.794363,
+   "longitude": -80.189379,
+   "floors": 43,
+   "heightFt": 464,
+   "units": 406,
+   "developer": "Arden Group",
+   "architect": "Arquitectonica with R.J. Heisenbottle Architects",
+   "summary": "A 43-storey residential tower rising above the historic church, keeping much of it. Revised plans were submitted in October 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Revised Plans Reveal 464-Foot-Tall Residential Tower Above Historic First Church Of Christ, Scientist In Edgewater, Miami",
+     "url": "https://floridayimby.com/2026/10/revised-plans-reveal-464-foot-tall-residential-tower-above-historic-first-church-of-christ-scientist-in-edgewater-miami.html",
+     "date": "16 Oct 2026"
+    }
+   ]
+  },
+  {
+   "slug": "magic-city-275-ne-60th-street",
+   "name": "Magic City Innovation District towers, 275 NE 60th Street",
+   "use": "rental",
+   "status": "approved",
+   "statusNote": "Stage as reported by Florida YIMBY on 26 Oct 2026; check the source for anything newer.",
+   "address": "275 NE 60th St, Miami, FL",
+   "area": "Little Haiti",
+   "latitude": 25.831206,
+   "longitude": -80.190564,
+   "floors": 25,
+   "floorsNote": "towers of 25 and 20 storeys",
+   "units": 553,
+   "developer": "Plaza Equity Partners and Dragon Global",
+   "summary": "Two rental towers with 553 apartments at 225 and 275 NE 60th Street, approved with conditions by Miami's Urban Development Review Board in October 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Two Residential Towers With 553 Units Approved With Conditions At Magic City Innovation District In Little Haiti, Miami",
+     "url": "https://floridayimby.com/2026/10/two-residential-towers-with-553-units-approved-with-conditions-at-magic-city-innovation-district-in-little-haiti-miami.html",
+     "date": "26 Oct 2026"
+    }
+   ]
+  },
+  {
+   "slug": "109-ne-2nd-street-fort-lauderdale",
+   "name": "109 NE 2nd Street",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 27 Oct 2026; check the source for anything newer.",
+   "address": "109 NE 2nd St, Fort Lauderdale, FL",
+   "area": "Fort Lauderdale",
+   "latitude": 26.124231,
+   "longitude": -80.142469,
+   "floors": 56,
+   "heightFt": 645,
+   "units": 696,
+   "architect": "FSMY Architects + Planners",
+   "summary": "A 56-storey tower that would be Fort Lauderdale's tallest, 146 ft above the current record holder, with 696 homes. Scheduled for the Development Review Committee on 27 October 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Fort Lauderdale Development Review Committee to Consider Plans for 56-Story Tower at 109 N.E. 2nd St., Fort Lauderdale, Florida",
+     "url": "https://floridayimby.com/2026/10/fort-lauderdale-development-review-committee-to-consider-plans-for-56-story-tower-at-109-n-e-2nd-st-fort-lauderdale-florida.html",
+     "date": "27 Oct 2026"
+    }
+   ]
+  },
+  {
+   "slug": "1680-alton-road",
+   "name": "1680 Alton Road",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 3 Nov 2026; check the source for anything newer.",
+   "address": "1680 Alton Rd, Miami Beach, FL",
+   "area": "Miami Beach",
+   "latitude": 25.791559,
+   "longitude": -80.141627,
+   "floors": 14,
+   "units": 142,
+   "developer": "Infinity Collective",
+   "summary": "A 14-storey building revised in November 2026 to 142 apartments, with amenities on the top floor.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 14-Story Tower Proposed for 1.38-Acre Site at 1680 Alton Road, Miami Beach, Florida, 33139",
+     "url": "https://floridayimby.com/2026/11/14-story-tower-proposed-for-1-38-acre-site-at-1680-alton-road-miami-beach-florida-33139.html",
+     "date": "3 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "150-sw-7th-street",
+   "name": "150 SW 7th Street",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 9 Nov 2026; check the source for anything newer.",
+   "address": "150 SW 7th St, Miami, FL",
+   "area": "Brickell",
+   "latitude": 25.767015,
+   "longitude": -80.196828,
+   "floors": 44,
+   "heightFt": 537,
+   "units": 200,
+   "developer": "150 158 SW 7th Street, LLC",
+   "summary": "A 44-storey residential tower on a 0.4-acre site with a rooftop pool.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 44-Story Tower Proposed for 0.4-Acre Site at 150 SW 7th St, Miami, FL",
+     "url": "https://floridayimby.com/2026/11/44-story-tower-proposed-for-0-4-acre-site-at-150-sw-7th-st-miami-fl.html",
+     "date": "9 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "125-n-birch-road-fort-lauderdale",
+   "name": "125 N Birch Road (Merrimac Ventures)",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 10 Nov 2026; check the source for anything newer.",
+   "address": "125 N Birch Rd, Fort Lauderdale, FL",
+   "area": "Fort Lauderdale",
+   "latitude": 26.124281,
+   "longitude": -80.105577,
+   "floors": 13,
+   "units": 36,
+   "unitsNote": "condominiums",
+   "developer": "Merrimac Ventures",
+   "summary": "A 13-storey condominium with 36 homes, replacing a 1940s apartment building.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Merrimac Ventures Proposes 13-Story Condo Tower at 125 N Birch Road, Fort Lauderdale, Florida",
+     "url": "https://floridayimby.com/2026/11/merrimac-ventures-proposes-13-story-condo-tower-at-125-n-birch-road-fort-lauderdale-florida.html",
+     "date": "10 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "1008-east-ponce-coral-gables",
+   "name": "1008 East Ponce",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 12 Nov 2026; check the source for anything newer.",
+   "address": "1008 E Ponce De Leon Blvd, Coral Gables, FL",
+   "area": "Coral Gables",
+   "latitude": 25.761694,
+   "longitude": -80.258307,
+   "floors": 12,
+   "units": 67,
+   "developer": "T.A. Builders affiliate",
+   "summary": "A 12-storey building with 67 luxury residences and three live/work units, before the Coral Gables Development Review Committee in November 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Development Review Committee to Consider 12-Story '1008 East Ponce' at 1008 East Ponce De Leon, Coral Gables, Florida",
+     "url": "https://floridayimby.com/2026/11/development-review-committee-to-consider-12-story-1008-east-ponce-at-1008-east-ponce-de-leon-coral-gables-florida.html",
+     "date": "12 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "namdar-101",
+   "name": "Namdar 101, 101 SE 1st Avenue",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 14 Nov 2026; check the source for anything newer.",
+   "address": "101 SE 1st Ave, Miami, FL",
+   "area": "Downtown Miami",
+   "latitude": 25.773507,
+   "longitude": -80.191734,
+   "floors": 42,
+   "floorsNote": "two 42-storey towers",
+   "heightFt": 436,
+   "units": 1344,
+   "developer": "Namdar Group",
+   "architect": "Behar Font & Partners",
+   "summary": "Two 42-storey towers with 1,344 residences, replacing the one-storey Ultramont Mall.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Two 42-Story Towers With 1,344 Residences Proposed At 101 SE 1st Avenue In Downtown Miami",
+     "url": "https://floridayimby.com/2026/11/two-42-story-towers-with-1344-residences-proposed-at-101-se-1st-avenue-in-downtown-miami.html",
+     "date": "14 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "720-ne-27th-street-edgewater",
+   "name": "720 NE 27th Street (Cain and Kushner)",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 16 Nov 2026; check the source for anything newer.",
+   "address": "720 NE 27th St, Miami, FL",
+   "area": "Edgewater",
+   "latitude": 25.802772,
+   "longitude": -80.185591,
+   "floors": 43,
+   "heightFt": 527,
+   "units": 392,
+   "developer": "Cain and Kushner",
+   "architect": "Arquitectonica",
+   "summary": "A 43-storey waterfront residential tower, scheduled for Miami's Urban Development Review Board in November 2026.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 43-Story Residential Tower Submitted For Review At 720 Northeast 27th Street In Edgewater, Miami",
+     "url": "https://floridayimby.com/2026/11/43-story-residential-tower-submitted-for-review-at-720-northeast-27th-street-in-edgewater-miami.html",
+     "date": "16 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "283-catalonia-avenue-coral-gables",
+   "name": "283 Catalonia Avenue",
+   "use": "office",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 18 Nov 2026; check the source for anything newer.",
+   "address": "283 Catalonia Ave, Coral Gables, FL",
+   "area": "Coral Gables",
+   "latitude": 25.744962,
+   "longitude": -80.260175,
+   "floors": 13,
+   "developer": "Constellation Group and Boschetti Group",
+   "summary": "A 13-storey building with about 83,000 sq ft of offices plus restaurants, retail and a 311-space garage.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: Developers Aim for 13-Story Mixed-Use Venture at 283 Catalonia Ave, Coral Gables, FL",
+     "url": "https://floridayimby.com/2026/11/developers-aim-for-13-story-mixed-use-venture-at-283-catalonia-ave-coral-gables-fl.html",
+     "date": "18 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "215-5th-street-west-palm-beach",
+   "name": "215 5th Street",
+   "use": "mixed",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 22 Nov 2026; check the source for anything newer.",
+   "address": "215 5th St, West Palm Beach, FL",
+   "area": "West Palm Beach",
+   "latitude": 26.718111,
+   "longitude": -80.051207,
+   "floors": 25,
+   "units": 91,
+   "unitsNote": "39 condominiums and 52 rentals",
+   "developer": "PF Fund WPB",
+   "architect": "Arquitectonica",
+   "summary": "A 25-storey Live Local Act tower with 39 condominiums, 52 rental apartments and ground-floor retail, just north of Downtown West Palm Beach.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 25-Story Tower Planned Under Live Local Act At 215 5th Street In West Palm Beach",
+     "url": "https://floridayimby.com/2026/11/25-story-tower-planned-under-live-local-act-at-215-5th-street-in-west-palm-beach.html",
+     "date": "22 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "1775-biscayne",
+   "name": "1775 Biscayne",
+   "use": "rental",
+   "status": "construction",
+   "statusNote": "Stage as reported by Florida YIMBY on 23 Nov 2026; check the source for anything newer.",
+   "address": "1775 Biscayne Blvd, Miami, FL",
+   "area": "Downtown Miami",
+   "latitude": 25.79282,
+   "longitude": -80.188556,
+   "floors": 39,
+   "units": 544,
+   "developer": "LCOR",
+   "architect": "ODP Architecture & Design",
+   "summary": "A 39-storey rental tower with 544 apartments. A $150 million construction permit was issued on 19 November 2026; Coastal Construction is the general contractor.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: $150 Million Construction Permit Issued For 39-Story 1775 Biscayne In Miami",
+     "url": "https://floridayimby.com/2026/11/150-million-construction-permit-issued-for-42-story-1775-biscayne-in-miami.html",
+     "date": "23 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "spoke-aventura",
+   "name": "Spoke Aventura, 2600 NE 203rd Street",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 26 Nov 2026; check the source for anything newer.",
+   "address": "2600 NE 203rd St, Aventura, FL",
+   "area": "Aventura",
+   "latitude": 25.96318,
+   "longitude": -80.14918,
+   "floors": 21,
+   "units": 363,
+   "unitsNote": "146 workforce",
+   "summary": "A 21-storey Live Local Act apartment building planned for 2028 completion.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 21-Story, 363-Unit 'Spoke Aventura' Planned for 2028 Completion at 2600 N.E. 203rd Street, Miami, Florida",
+     "url": "https://floridayimby.com/2026/11/21-story-363-unit-spoke-aventura-planned-for-2028-completion-at-2600-n-e-203rd-street-miami-florida.html",
+     "date": "26 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "12350-biscayne-boulevard",
+   "name": "12350 Biscayne Boulevard (former Johnson & Wales campus)",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 6 Dec 2026; check the source for anything newer.",
+   "address": "12350 Biscayne Blvd, North Miami, FL",
+   "area": "North Miami",
+   "latitude": 25.890388,
+   "longitude": -80.163867,
+   "floors": 12,
+   "units": 339,
+   "developer": "Related Group and IMC Equity Group",
+   "summary": "A 12-storey mixed-use development with 339 homes and 27,000 sq ft of retail on part of the former Johnson & Wales campus.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 12-Story Mixed-Use Development With 339 Apartments Proposed At 12350 Biscayne Boulevard In North Miami",
+     "url": "https://floridayimby.com/2026/12/12-story-mixed-use-development-with-339-apartments-proposed-at-12350-biscayne-boulevard-in-north-miami.html",
+     "date": "6 Dec 2026"
+    }
+   ]
+  },
+  {
+   "slug": "20-west-las-olas-boulevard",
+   "name": "20 West Las Olas Boulevard (The Wharf site)",
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 8 Dec 2026; check the source for anything newer.",
+   "address": "20 W Las Olas Blvd, Fort Lauderdale, FL",
+   "area": "Fort Lauderdale",
+   "latitude": 26.119394,
+   "longitude": -80.143512,
+   "floors": 49,
+   "units": 461,
+   "developer": "Las Olas Riverfront LP (Merrimac Ventures' Dev Motwani)",
+   "summary": "A 49-storey tower with 461 residences that would replace The Wharf Fort Lauderdale.",
+   "sources": [
+    {
+     "label": "Florida YIMBY: 49-Story Tower Proposed to Replace The Wharf at 20 West Las Olas Boulevard in Fort Lauderdale",
+     "url": "https://floridayimby.com/2026/12/supertall-49-story-tower-proposed-for-site-of-the-wharf-fort-lauderdale-at-20-w-las-olas-boulevard-fort-lauderdale-florida.html",
+     "date": "8 Dec 2026"
+    }
+   ]
+  }
+ ]
 }

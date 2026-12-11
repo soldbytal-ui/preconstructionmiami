@@ -56,7 +56,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
     '@context': 'https://schema.org',
     '@type': p.use === 'rental' || p.use === 'residential' ? 'ApartmentComplex' : 'Place',
     name: p.name, url, description: p.summary,
-    address: { '@type': 'PostalAddress', streetAddress: p.address.split(',')[0], addressLocality: p.address.includes('Miami Beach') ? 'Miami Beach' : 'Miami', addressRegion: 'FL', addressCountry: 'US' },
+    address: { '@type': 'PostalAddress', streetAddress: p.address.split(',')[0], addressLocality: (p.address.split(',')[1] || 'Miami').trim(), addressRegion: 'FL', addressCountry: 'US' },
     geo: { '@type': 'GeoCoordinates', latitude: p.latitude, longitude: p.longitude },
     additionalProperty: [
       { '@type': 'PropertyValue', name: 'Storeys', value: p.floors },

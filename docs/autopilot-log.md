@@ -1151,3 +1151,10 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Map:** "All construction: offices, rentals" switch on /miami-3d loads the models as their own layer with name labels and use-coloured dots, a card per tower linking to its profile, and ?construction=all or ?construction=<slug> links.
 - Checks: build OK; pages 200; map card opens from the deep link at 1440 and 390; no page errors.
 - **Next rounds:** grow the list (hotels, more rentals in Edgewater/Downtown/Miami Beach, Royal Caribbean HQ, Highland Park, The Ursa, Sweetbird North), one batch per round, each with sources.
+
+## 11 Dec 2026, ~01:30 UTC: All construction widened to South Florida (Tal's request)
+- 78 new towers from 359 Florida YIMBY articles (Jun 2025 to Dec 2026), hand-checked: 87 total (Miami-Dade 66, Broward 10, Palm Beach 11). Only 10+ storeys, condos already listed and Tampa/Orlando excluded.
+- Positions from county address points (Miami-Dade, Palm Beach) and the US Census geocoder (Broward and misses). Every entry links its YIMBY articles; status note says "as reported on <date>".
+- Index grouped by county; models.py draws multi-tower sites; 78 new renders (public/construction, 1.3 MB total).
+- docs/missing-condos.md: condos found that we do not list, for Tal.
+- Checked at 1440 and 390: index, two profiles, FTL deep link card; no page errors.

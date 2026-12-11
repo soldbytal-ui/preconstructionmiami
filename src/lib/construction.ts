@@ -54,3 +54,12 @@ export function milesBetween(a: { latitude: number; longitude: number }, b: { la
   const dx = (a.longitude - b.longitude) * 100200, dy = (a.latitude - b.latitude) * 110900;
   return Math.hypot(dx, dy) / 1609.34;
 }
+
+export type Region = 'Miami-Dade' | 'Broward' | 'Palm Beach';
+export const REGIONS: Region[] = ['Miami-Dade', 'Broward', 'Palm Beach'];
+const BROWARD = new Set(['Fort Lauderdale', 'Coral Springs', 'Hollywood', 'Hallandale Beach', 'Pompano Beach', 'Dania Beach']);
+const PALM_BEACH = new Set(['West Palm Beach', 'Riviera Beach', 'Boca Raton', 'Delray Beach', 'Palm Beach Gardens', 'Palm Beach']);
+/** County for grouping; everything not listed as Broward or Palm Beach is in Miami-Dade. */
+export function regionOf(p: { area: string }): Region {
+  return BROWARD.has(p.area) ? 'Broward' : PALM_BEACH.has(p.area) ? 'Palm Beach' : 'Miami-Dade';
+}
