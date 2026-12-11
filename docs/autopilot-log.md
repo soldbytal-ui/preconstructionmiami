@@ -1171,3 +1171,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Note for later: the map shows rotation as the reverse of the stored value (stored 76.8 shows as 13 degrees clockwise).
 - **Checked:** top-down screenshot before and after; /miami-3d deep link, /preconstruction-3d and home at 1440 and 390, no page errors.
 - **Next:** SEO round (sitemap and indexation, 87 new construction pages); then the 37 no-lot models by building footprint.
+
+## 11 Dec 2026, 8:57 am round (3:57 am Miami): SEO (sitemap and indexation)
+- **Research (10 min):** what a full sitemap and crawl check finds after the construction pages went in (see GEO-AUDIT-REPORT.md). Sitemap clean; the construction pages were HTML orphans.
+- **Built:** footer link to /construction; area pages list up to 8 nearby construction towers (same area name or within 0.9 mi of the area map centre).
+- **Checked:** 4 pages at 1440 and 390, no page errors; phone screenshot of the new block.
+- **Next:** tower realism: facing check of the 37 no-lot models by Miami-Dade building footprint (BuildingFootprint layer) or nearest street.

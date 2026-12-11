@@ -18,6 +18,7 @@ import DynamicMap from '@/components/map/DynamicMap';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
 import { projectFacts, summarySentences, factFaqs } from '@/lib/facts';
 import { lastProjectUpdate, isoDay, longDay } from '@/lib/freshness';
+import { constructionProjects, milesBetween, sizeLine, STATUS_LABEL, USE_LABEL } from '@/lib/construction';
 
 type Props = { params: Promise<{ neighborhood: string }> };
 
@@ -304,6 +305,33 @@ export default async function NeighborhoodPage({ params }: Props) {
                       </Link>
                     ))}
                   </div>
+                </section>
+              );
+            })()}
+
+            {/* Other towers going up nearby (offices, rentals, hotels) from the All construction list */}
+            {(() => {
+              const here = { latitude: mapCenter[0], longitude: mapCenter[1] };
+              const near = constructionProjects
+                .map((c) => ({ c, d: milesBetween(here, c) }))
+                .filter(({ c, d }) => c.area === neighborhood.name || d < 0.9)
+                .sort((a, b) => a.d - b.d)
+                .slice(0, 8);
+              if (near.length === 0) return null;
+              return (
+                <section>
+                  <h2 className="text-2xl font-bold text-text-primary mb-2">Other towers going up in and around {neighborhood.name}</h2>
+                  <p className="text-sm text-text-muted mb-5">Rentals, offices, hotels and other towers that are not condos listed here, each with its stage and sources.</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {near.map(({ c }) => (
+                      <Link key={c.slug} href={`/construction/${c.slug}`} className="card p-4 hover:border-accent-green/30 transition-all group">
+                        <div className="text-xs text-text-muted">{STATUS_LABEL[c.status]} · {USE_LABEL[c.use]}</div>
+                        <div className="text-sm font-medium text-text-primary group-hover:text-accent-green transition-colors line-clamp-1">{c.name}</div>
+                        <div className="text-xs text-text-muted mt-1">{sizeLine(c)}</div>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="mt-4"><Link href="/construction" className="text-sm text-accent-green hover:underline">All construction in South Florida &rarr;</Link></div>
                 </section>
               );
             })()}

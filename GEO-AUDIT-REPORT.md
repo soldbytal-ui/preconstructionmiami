@@ -102,3 +102,9 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - Valid JSON on every page; 36 schema types in use. Found and fixed: area pages' Place had no geo (23 pages, now the same centre the area map opens on); developer "brand" on project pages had no url (now links the developer page); the Florida condo safety Article had no author or image (added).
 - Left as is: terms and privacy pages carry no JSON-LD (low value).
 - Structured data score: 92 (was 88). Other scores unchanged: titles 94, content 85, AI discoverability 94.
+
+## 11 Dec 2026 (4 am Miami): sitemap and indexation
+- Sitemap: 874 URLs, no duplicates, all return 200, every canonical matches its URL, none carry noindex. lastmod from 17 Nov to 11 Dec.
+- Crawl of 2,500 pages from the home page: no indexable page missing from the sitemap (the /areas/* pages canonicalise to /new-condos-*).
+- Found: the All construction index and its 87 profiles had no plain HTML link anywhere (only the map's client-side legend). Fixed: footer link on every page, and a "Other towers going up in and around <area>" block on area pages (14 of 23 areas, linking 61 of the 87 profiles); the rest are reached from the index.
+- Internal links score: 90 (was 86). Other scores unchanged.
