@@ -91,8 +91,39 @@
     {
      "label": "Wikipedia: One Bayfront Plaza",
      "url": "https://en.wikipedia.org/wiki/One_Bayfront_Plaza"
+    },
+    {
+     "label": "ArchDaily: KPF's One Bayfront Plaza to Share Title of Miami's Tallest Tower",
+     "url": "https://www.archdaily.com/867130/tower",
+     "date": "13 Mar 2017"
     }
-   ]
+   ],
+   "model": {
+    "shape": "rounded",
+    "widthM": 52,
+    "depthM": 52,
+    "cornerRadius": 0.32,
+    "form": "vase",
+    "topScale": 1,
+    "verticalFins": true,
+    "mullionSpacing": 2.4,
+    "balconyDepth": 0,
+    "glass": "#5f7d94",
+    "slab": "#b9c6d1",
+    "frame": "#eef2f5",
+    "accent": "#f1ead8",
+    "podiumFloors": 0,
+    "podiumWidthFactor": 1.0,
+    "podiumDepthFactor": 1.0,
+    "roof": "lantern",
+    "crownRatio": 0.04
+   },
+   "modelNote": "The shape follows Kohn Pedersen Fox's published 2017 renderings: a rounded-square glass tower that widens toward the top, with full-height vertical fins and a lit crown. An updated design has not been published. Illustrative only.",
+   "modelSource": {
+    "label": "ArchDaily: KPF's One Bayfront Plaza to Share Title of Miami's Tallest Tower",
+    "url": "https://www.archdaily.com/867130/tower"
+   },
+   "architect": "Kohn Pedersen Fox (2017 design)"
   },
   {
    "slug": "namdar-250-sw-7th-street",

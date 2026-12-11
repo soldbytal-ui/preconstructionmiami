@@ -1184,3 +1184,8 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Open: Fouquet's model straddles NE 39th St at its stored point; position needs the filed site plan before moving it. Seven Park (Broward) has no Miami-Dade lot; Broward and Palm Beach towers need their own county lot layers.
 - **Checked:** top-down screenshots before and after; map deep link, /preconstruction-3d and home at 1440 and 390, no page errors.
 - **Next:** SEO round (thin or template content); then facing check for Broward and Palm Beach towers.
+
+## 11 Dec 2026, ~12:40 UTC: One Bayfront Plaza model (Tal: "our 3d model sucks")
+- Was the generic office block (dark square shaft, podium). Now fitted to KPF's published 2017 renderings (ArchDaily, 13 Mar 2017): rounded-square plan, base about 64% of the top width widening mostly in the upper half, rounded-in crown with a lit band, light silver-blue glass, full-height fins, no podium.
+- New builder form 'vase' in towerGeometry.js; construction entries can now carry a `model` override and a `modelNote`/`modelSource` (models.py, data/construction.json); the map card and profile caption say when a model follows a published rendering. Architect added (KPF, 2017 design) with the ArchDaily source.
+- Note: in headless SwiftShader checks, construction models at fine detail (the nearest few) sometimes do not draw although the layer reports them visible; coarse detail always draws. The front-view render matches; worth a look on a real GPU.

@@ -141,7 +141,11 @@ export default async function Page({ params }: { params: { slug: string } }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/construction/${p.slug}.webp`} alt={`Illustrative 3D model of ${p.name}`} className="mx-auto max-h-[420px] w-auto" width={Math.round(render[0] * 3)} height={Math.round(render[1] * 3)} />
               <figcaption className="mt-3 text-xs leading-relaxed text-[#9aa4ae]">
-                Illustration from our 3D map: a generic shape at the {p.heightFt ? 'published height' : 'height its storeys suggest'}, not the architect&rsquo;s design.
+                {p.modelNote ? (
+                  <>Illustration from our 3D map. {p.modelNote}{p.modelSource && <> <a href={p.modelSource.url} rel="nofollow noopener" target="_blank" className="underline">Rendering source</a>.</>}</>
+                ) : (
+                  <>Illustration from our 3D map: a generic shape at the {p.heightFt ? 'published height' : 'height its storeys suggest'}, not the architect&rsquo;s design.</>
+                )}
               </figcaption>
             </figure>
           )}

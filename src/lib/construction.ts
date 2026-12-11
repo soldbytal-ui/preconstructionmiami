@@ -13,7 +13,10 @@ export type ConstructionProject = {
   address: string; area: string; latitude: number; longitude: number;
   floors: number; floorsNote?: string; heightFt?: number; heightNote?: string;
   units?: number; unitsNote?: string; developer?: string; architect?: string; completion?: string;
-  summary: string; sources: ConstructionSource[];
+  summary: string;
+  /** Set when the 3D shape follows a published rendering rather than the generic block */
+  modelNote?: string;
+  modelSource?: { label: string; url: string }; sources: ConstructionSource[];
 };
 
 export const constructionChecked = raw.checked as string;

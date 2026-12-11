@@ -1153,7 +1153,7 @@ export default function MiamiWorld() {
           <p className="text-xs text-[#5b6770] mt-0.5">{cSize(selC)}</p>
           <p className="mt-2 text-sm leading-snug text-[#3d4852] line-clamp-4">{selC.summary}</p>
           <Link href={`/construction/${selC.slug}`} className="mt-3 block text-center rounded-xl py-2.5 text-sm font-semibold text-white bg-[#1c2530]">Open profile and sources</Link>
-          <p className="mt-2 text-[11px] leading-snug text-[#7a8791]">Not for sale through us. The model is a generic illustration at the {selC.heightFt ? 'published' : 'estimated'} height.</p>
+          <p className="mt-2 text-[11px] leading-snug text-[#7a8791]">Not for sale through us. {selC.modelNote ? 'The model is an illustration fitted to the published rendering.' : `The model is a generic illustration at the ${selC.heightFt ? 'published' : 'estimated'} height.`}</p>
         </div>
       )}
 

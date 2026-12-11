@@ -62,6 +62,7 @@ function floorTransform(p,t,w,d){
   if(p.slug==='e11even-hotel-and-residences'&&t<.22){const k=1-t/.22;sx=1-k*.26;x=w*k*.13}
   if(p.slug==='the-st-regis-residences-sunny-isles'){const k=clamp((t-.78)/.22,0,1);sx=.87+.13*Math.sin(t*PI*.8)-k*.35;sy=1-k*.3;x=0}
   if(p.slug==='four-seasons-fort-lauderdale'){sx=sy=1;x=y=0}
+  if(p.form==='vase'){const u=clamp(t,0,1),k=clamp((u-.92)/.08,0,1);sx=sy=.64+.36*Math.pow(u,2)-.1*k*k} // One Bayfront Plaza rendering: base about 64% of the top width, widening most in the upper half, rounding in at the crown
   if(p.slug==='ziggurat'){const k=t>.8?1:0;sx=1-k*.15;sy=1-k*.2;y=0}
   return {w:w*sx,d:d*sy,x,y,rotation};
 }

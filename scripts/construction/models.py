@@ -57,6 +57,11 @@ for p in data['projects']:
         'openCrown': False, 'canopy': False, 'masonry': False,
         'name': p['name'], 'use': use, 'status': p['status'],
     })
+    m = p.get('model')   # per-project shape fitted to a published rendering (see modelNote in data/construction.json)
+    if m:
+        out[-1].update(m)
+        if 'widthM' in m or 'depthM' in m:
+            out[-1]['towers'] = [{'x': 0, 'y': 0, 'widthM': out[-1]['widthM'], 'depthM': out[-1]['depthM'], 'heightRatio': 1, 'rotation': 0}]
 json.dump({'version': 1, 'disclaimer': 'Illustrative shapes; position, storeys and published heights from the sources in data/construction.json.', 'projects': out},
           open(f'{R}/public/construction-models.json', 'w'), separators=(',', ':'))
 print(len(out), 'models', [(m['slug'], m['height'], m['rotation']) for m in out])
