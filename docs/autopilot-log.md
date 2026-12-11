@@ -1164,3 +1164,10 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Built:** JSON-LD check over 72 sampled pages: geo on area Place (23 pages), developer url on project brand, author/image on the safety-law Article. GEO-AUDIT-REPORT.md updated (structured data 92).
 - **Checked:** build, 5 pages at 1440 and 390, no page errors.
 - **Next:** tower realism (cmp offset per earlier log) or map round; SEO round after that (sitemap and indexation: 87 new construction pages).
+
+## 11 Dec 2026, 5:56 am round (12:56 am Miami): tower realism, facing check
+- **Research (10 min):** a way to check which way the map towers face without filed drawings: compare each model's rotation with the edges of the Miami-Dade property-appraiser lot it stands on (PaParcelView layer, point-in-parcel). Proposed towers almost always follow their lot.
+- **Built:** facing check of all 112 Miami-Dade models (results: docs/facing-check-2026-12-11.json). 75 lie on a lot at their point and 37 fall on a road or condo-subdivided land with no lot. Of the 75, 68 match within 12 degrees. Of the 7 that differ: Edge House, Four Seasons Coconut Grove and Shoma Bay follow a diagonal road or curved causeway, which looks right on the map; Jean-Georges is only a few degrees off on screen; Vita at Grove Isle and The Links Estates sit on irregular low-rise lots. **The Standard Residences Brickell was turned about 45 degrees** to its rectangular river lot; its official street rendering shows the podium front square to the street, so it is now aligned (rotation 40.6 to 5.0, public/tower-models.json).
+- Note for later: the map shows rotation as the reverse of the stored value (stored 76.8 shows as 13 degrees clockwise).
+- **Checked:** top-down screenshot before and after; /miami-3d deep link, /preconstruction-3d and home at 1440 and 390, no page errors.
+- **Next:** SEO round (sitemap and indexation, 87 new construction pages); then the 37 no-lot models by building footprint.
