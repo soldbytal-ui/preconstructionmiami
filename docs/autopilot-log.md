@@ -1218,3 +1218,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Fisher Island area:** new neighborhood fisher-island; The Links Estates (now described as 12 single-family estates) and Six Fisher Island moved off Key Biscayne.
 - **Analytics stub:** src/lib/tracking.ts (empty IDs until Tal sends them).
 - **Lead alerts:** a chat routine now reports new rows in public.leads to Tal five times a day. All 44 leads were still status "new".
+
+## 11 Dec 2026, 9:02 pm round (4:02 pm Miami): identifying the 38 permit sites
+- **Research:** property appraiser layer (use, floors, year built) for each lot, then Florida YIMBY's own search by address.
+- **Result** (data/permits/miami-city-candidates.json, "identified"): 10 existing buildings or campuses (city land, schools, a shopping centre, existing rentals and offices doing elevator work), 2 of our own towers (Mandarin Oriental, St. Regis Brickell: pins just over 90 m from the permit point), 3 completed towers (2600 Biscayne/Neo Edgewater, Excel Miami, Mr. C Coconut Grove), 4 under 10 storeys (ENSO 8, Riverside Wharf 9, The Doris 8, Nolan House 5), Havana Enclave under construction (storeys to confirm), and 18 vacant lots with 2 to 5 elevator applications still unnamed, most likely mid-rise.
+- **Takeaway:** in the City of Miami, no active permit points to a 10+ storey tower that is missing from our map. The gaps are mid-rise buildings.
+- **Next:** Miami Beach, Miami-Dade unincorporated and Fort Lauderdale permits; and a decision from Tal on including buildings under 10 storeys.

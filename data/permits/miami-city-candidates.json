@@ -22,7 +22,8 @@
    ],
    "elevatorApplications": 29,
    "matched": null,
-   "matchDistanceM": 3300
+   "matchDistanceM": 3300,
+   "identified": "City of Miami municipal campus; not a new tower"
   },
   {
    "folio": "0141220011450",
@@ -34,7 +35,8 @@
    ],
    "elevatorApplications": 18,
    "matched": null,
-   "matchDistanceM": 185
+   "matchDistanceM": 185,
+   "identified": "Mr. C Residences Coconut Grove (completed)"
   },
   {
    "folio": "0142070030010",
@@ -48,7 +50,8 @@
    ],
    "elevatorApplications": 11,
    "matched": null,
-   "matchDistanceM": 459
+   "matchDistanceM": 459,
+   "identified": "Mandarin Oriental site (on our map as The Residences at Mandarin Oriental)"
   },
   {
    "folio": "0131320190010",
@@ -62,7 +65,8 @@
    ],
    "elevatorApplications": 10,
    "matched": null,
-   "matchDistanceM": 2205
+   "matchDistanceM": 2205,
+   "identified": "existing 1959 mixed-use building"
   },
   {
    "folio": "0132300220060",
@@ -74,7 +78,8 @@
    ],
    "elevatorApplications": 10,
    "matched": null,
-   "matchDistanceM": 264
+   "matchDistanceM": 264,
+   "identified": "2600 Biscayne / Neo Edgewater, 41 storeys, completed 2026 (Florida YIMBY)"
   },
   {
    "folio": "0131320000105",
@@ -87,7 +92,8 @@
    ],
    "elevatorApplications": 8,
    "matched": null,
-   "matchDistanceM": 2916
+   "matchDistanceM": 2916,
+   "identified": "City of Miami land"
   },
   {
    "folio": "0141210450180",
@@ -99,7 +105,8 @@
    ],
    "elevatorApplications": 7,
    "matched": null,
-   "matchDistanceM": 538
+   "matchDistanceM": 538,
+   "identified": "Ransom Everglades school campus"
   },
   {
    "folio": "0131240241550",
@@ -111,7 +118,8 @@
    ],
    "elevatorApplications": 7,
    "matched": null,
-   "matchDistanceM": 237
+   "matchDistanceM": 237,
+   "identified": "Paradise Plaza shopping centre (Design District)"
   },
   {
    "folio": "0102070401020",
@@ -123,7 +131,8 @@
    ],
    "elevatorApplications": 7,
    "matched": null,
-   "matchDistanceM": 184
+   "matchDistanceM": 184,
+   "identified": "existing 2002 rental building"
   },
   {
    "folio": "0141390012405",
@@ -136,7 +145,8 @@
    ],
    "elevatorApplications": 6,
    "matched": null,
-   "matchDistanceM": 139
+   "matchDistanceM": 139,
+   "identified": "St. Regis Residences Brickell (on our map)"
   },
   {
    "folio": "0132310520001",
@@ -184,7 +194,8 @@
    ],
    "elevatorApplications": 4,
    "matched": null,
-   "matchDistanceM": 1975
+   "matchDistanceM": 1975,
+   "identified": "existing Ocean Bank office"
   },
   {
    "folio": "0131140090010",
@@ -199,7 +210,8 @@
    ],
    "elevatorApplications": 4,
    "matched": null,
-   "matchDistanceM": 1302
+   "matchDistanceM": 1302,
+   "identified": "Liberty Square redevelopment (low-rise)"
   },
   {
    "folio": "0141210160730",
@@ -223,7 +235,8 @@
    ],
    "elevatorApplications": 4,
    "matched": null,
-   "matchDistanceM": 286
+   "matchDistanceM": 286,
+   "identified": "Excel Miami, 24 storeys, completed (Florida YIMBY)"
   },
   {
    "folio": "0141030470010",
@@ -235,7 +248,8 @@
    ],
    "elevatorApplications": 3,
    "matched": null,
-   "matchDistanceM": 2242
+   "matchDistanceM": 2242,
+   "identified": "Havana Enclave (Astor Companies), under construction; storeys to confirm"
   },
   {
    "folio": "0141391210010",
@@ -296,7 +310,8 @@
    ],
    "elevatorApplications": 2,
    "matched": null,
-   "matchDistanceM": 387
+   "matchDistanceM": 387,
+   "identified": "ENSO, 8 storeys (Florida YIMBY): under our 10-storey cutoff"
   },
   {
    "folio": "0131140710015",
@@ -353,7 +368,8 @@
    ],
    "elevatorApplications": 2,
    "matched": null,
-   "matchDistanceM": 516
+   "matchDistanceM": 516,
+   "identified": "Riverside Wharf, two 9-storey buildings with a Dream Hotel (Florida YIMBY): under the cutoff"
   },
   {
    "folio": "0141210074610",
@@ -473,7 +489,8 @@
    ],
    "elevatorApplications": 2,
    "matched": null,
-   "matchDistanceM": 222
+   "matchDistanceM": 222,
+   "identified": "Nolan House, 5-storey expansion (Florida YIMBY)"
   },
   {
    "folio": "0131250291060",
@@ -485,7 +502,8 @@
    ],
    "elevatorApplications": 2,
    "matched": null,
-   "matchDistanceM": 125
+   "matchDistanceM": 125,
+   "identified": "The Doris, 8-storey office (Florida YIMBY)"
   },
   {
    "folio": "0141140020010",
@@ -788,5 +806,6 @@
    "matched": "botanic-residences",
    "matchDistanceM": 38
   }
- ]
+ ],
+ "summary": "Of 38 unmatched sites: 10 are existing buildings or campuses, 2 are our own towers, 3 are completed towers, 4 are under 10 storeys, 1 is under construction with storeys to confirm (Havana Enclave), and 18 vacant lots with 2 to 5 elevator applications still to identify (likely mid-rise)."
 }
