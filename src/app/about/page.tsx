@@ -97,8 +97,9 @@ export default async function AboutPage() {
           <h2 className="text-2xl font-bold text-text-primary mb-4">What We Do</h2>
           <p className="text-text-muted leading-relaxed">
             We aggregate every active pre-construction project in South Florida into one searchable platform.
-            Each listing includes detailed specifications, pricing, deposit structures, floor plans, amenities,
-            developer information, and estimated completion dates -- everything you need to make an informed decision.
+            Each listing gives the specifications, starting price, developer and estimated completion that the developer has
+            published. Deposit structures and floor plans are shown where the developer has released them; where a field is
+            empty, it is because we could not confirm it.
           </p>
         </div>
 

@@ -30,3 +30,17 @@ Changed in the projects table after checking each against a dated source. Before
 - the-links-estates and the-residences-at-six-fisher-island are on Fisher Island but filed under Key Biscayne; there is no Fisher Island area yet. Needs a new area (Tal's call).
 
 Descriptions and meta descriptions had their status word ("nearly finished", "under-construction") updated to match.
+
+# Photos and blog, 11 Dec 2026 (afternoon)
+
+## Photos and floor plans from other brokers' sites removed
+47 listings had their main image, gallery or floor plans loaded from broker or listing sites (miamiresidential.com, miamicondoinvestments.com, condoblackbook.com, manhattanmiami.com, newconstructioncondomiami.com, miamiresidence.com, condosandcondos.com and others, including a tracking link and an MLS unit photo). Those images were taken out; images in our own storage and on developers' own sites stay. Listings left with no photo lead with the 3D tower instead (existing ListingHero behaviour).
+Backup of every changed row: table backup_project_images_20261211 (id, slug, mainImageUrl, images). To undo one: update projects p set "mainImageUrl"=b."mainImageUrl", images=b.images from backup_project_images_20261211 b where b.id=p.id and p.slug='...'.
+Listings now without photos, to source official renders for: alchemy-wynwood-residences, atelier-residences-miami, casa-cipriani-miami-beach, colette-residences, domus-brickell-park, flow-house-miami, frida-kahlo-wynwood-residences, indian-creek-residences-and-yacht-club, la-mare-bay-harbor-islands, melia-residences-miami, ombelle-residences, sereno-fort-lauderdale, smart-brickell-ii, the-cloud-one-hotel-and-residences, the-links-estates, twenty-nine-indian-creek, villa-valencia, villa17, visions-at-brickell-station, vista-harbor-residences-and-yacht-club.
+
+## Blog
+- 20 posts written on 29 Mar 2026 showed invented Jan-Apr dates; they now show 29 Mar 2026.
+- Their excerpts were "---" (the list pulled a raw paragraph with link markup); excerpts now use each post's planned summary. Stray "**" removed from their meta titles and descriptions.
+- The three 2026 area round-ups (Brickell, Miami Beach, Downtown and Edgewater) are unpublished and redirect to the 2027 versions.
+- Backup: table backup_blog_posts_20261211 (slug, title, excerpt, publishedAt).
+- Still to refresh for 2027: buyer's guide, market report, Sunny Isles round-up and the other evergreen posts that say "2026".
