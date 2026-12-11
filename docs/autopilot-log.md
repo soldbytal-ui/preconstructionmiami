@@ -1208,3 +1208,13 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Research (10 min):** City of Miami publishes every iBuild permit as an open ArcGIS layer (302,500 records: status, scope, folio, address, point). No storey field, but elevator permits mark multi-storey buildings.
 - **Built:** data/permits/miami-city-candidates.json. 1,251 active or on-hold new-building permits since 2020 on 1,013 lots; 62 lots also have 2+ elevator applications. 24 of those are already on our map; **38 are not** (some are our towers just over 90 m off, e.g. Santander matched the wrong neighbour, St. Regis Brickell, Mandarin Oriental; others look like hospitals, schools and rentals).
 - **Next:** identify the 38 (name, use, storeys) from the property appraiser and public news, add the real towers to All construction with the permit as a source; then the same for Miami-Dade County (unincorporated), Miami Beach and Fort Lauderdale permit data.
+
+## 11 Dec 2026, audit thread (Tal's audit task, run from the preconstruction-miami channel, not the iMac autopilot)
+Changes made today outside the autopilot. Please do not undo them; details and sources in docs/status-sweep-2026-12-11.md.
+- **Status sweep (Supabase):** 15 listings corrected against dated sources (6 now Completed incl. E11EVEN, District 225, The Crosby, Viceroy Brickell, Oasis Hallandale, The Well Bay Harbor; 3 Near completion; Delano now Pre-construction from $800K; Viceroy FTL from $715K; Waldorf Astoria Pompano Beach moved to Pompano Beach).
+- **Counts:** home and About count only unfinished projects; "170+"/"130+" text is "150+".
+- **Broker photos removed on purpose:** 47 listings had images or floor plans hotlinked from broker/listing sites (miamiresidential, miamicondoinvestments, condoblackbook, manhattanmiami, newconstructioncondomiami, miamiresidence, condosandcondos, etc.). Removed; backup in table backup_project_images_20261211. Do not restore them from those hosts. 20 listings now have no photo (list in the sweep doc); replace only with official developer renders stored in our own storage.
+- **Blog:** real dates (29 Mar 2026) on the 20 older posts, excerpts/meta cleaned, three 2026 area round-ups unpublished and redirected to the 2027 versions (src/lib/blog-redirects.json). Backup table backup_blog_posts_20261211.
+- **Fisher Island area:** new neighborhood fisher-island; The Links Estates (now described as 12 single-family estates) and Six Fisher Island moved off Key Biscayne.
+- **Analytics stub:** src/lib/tracking.ts (empty IDs until Tal sends them).
+- **Lead alerts:** a chat routine now reports new rows in public.leads to Tal five times a day. All 44 leads were still status "new".

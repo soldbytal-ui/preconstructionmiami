@@ -135,6 +135,7 @@ export default async function NeighborhoodPage({ params }: Props) {
     'north-bay-village': [25.8460, -80.1530],
     'hallandale-beach': [25.9812, -80.1485],
     'key-biscayne': [25.6935, -80.1627],
+    'fisher-island': [25.7605, -80.1425],
     'fort-lauderdale': [26.1224, -80.1373],
     'bay-harbor-islands': [25.8870, -80.1320],
     'palm-beach': [26.7056, -80.0364],
