@@ -1177,3 +1177,10 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Built:** footer link to /construction; area pages list up to 8 nearby construction towers (same area name or within 0.9 mi of the area map centre).
 - **Checked:** 4 pages at 1440 and 390, no page errors; phone screenshot of the new block.
 - **Next:** tower realism: facing check of the 37 no-lot models by Miami-Dade building footprint (BuildingFootprint layer) or nearest street.
+
+## 11 Dec 2026, 11:58 am round (6:58 am Miami): tower realism, facing check part 2
+- **Research (10 min):** for towers whose point falls on a road or condo-split land, the nearest lot within 35 m (largest ring) is a usable stand-in for the site.
+- **Built:** checked the remaining 27 Miami-Dade models that way (docs/facing-check-2026-12-11-nolot.json); 24 match within 12 degrees. Vista Harbor (follows the Miami River and NW South River Dr) and Indian Creek Residences (follows the diagonal West Bay Harbor Dr lot) look right on screen; the nearest-lot reading was off. **Fouquet's Hotel & Residences (miami-design-residences)** was turned 15 degrees against the Design District's square grid; now aligned (rotation -15.4 to 3.0).
+- Open: Fouquet's model straddles NE 39th St at its stored point; position needs the filed site plan before moving it. Seven Park (Broward) has no Miami-Dade lot; Broward and Palm Beach towers need their own county lot layers.
+- **Checked:** top-down screenshots before and after; map deep link, /preconstruction-3d and home at 1440 and 390, no page errors.
+- **Next:** SEO round (thin or template content); then facing check for Broward and Palm Beach towers.
