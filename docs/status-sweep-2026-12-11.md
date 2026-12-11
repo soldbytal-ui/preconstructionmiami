@@ -44,3 +44,7 @@ Listings now without photos, to source official renders for: alchemy-wynwood-res
 - The three 2026 area round-ups (Brickell, Miami Beach, Downtown and Edgewater) are unpublished and redirect to the 2027 versions.
 - Backup: table backup_blog_posts_20261211 (slug, title, excerpt, publishedAt).
 - Still to refresh for 2027: buyer's guide, market report, Sunny Isles round-up and the other evergreen posts that say "2026".
+
+## 2027 posts (11 Dec, evening)
+- New: /blog/pre-construction-condos-miami-2027-buyers-guide and /blog/miami-condo-market-report-2027 (every figure and legal rule cited inline; written from the 2025 Florida Statutes, MIAMI REALTORS releases, Freddie Mac PMMS of 10 Dec 2026).
+- Retired (unpublished, kept in the table) and redirected: 2026 buyer's guide → 2027 guide; 2026 market report → 2027 report; Sunny Isles 2026 round-up → /new-condos-sunny-isles-beach.

@@ -31,6 +31,9 @@ const nextConfig = {
     return [
       // Short blog addresses used inside older articles
       ...Object.entries(blogRedirects).map(([from, to]) => ({ source: `/blog/${from}`, destination: `/blog/${to}`, permanent: true })),
+      // Sunny Isles 2026 round-up retired: the area page lists every current project there
+      { source: '/blog/top-pre-construction-condos-in-sunny-isles-beach-2026', destination: '/new-condos-sunny-isles-beach', permanent: true },
+      { source: '/blog/top-pre-construction-condos-sunny-isles-beach-2026', destination: '/new-condos-sunny-isles-beach', permanent: true },
       // Listings removed from the site
       { source: '/properties/riva-fort-lauderdale', destination: '/new-condos-fort-lauderdale', permanent: true },
       { source: '/properties/gale-fort-lauderdale', destination: '/new-condos-fort-lauderdale', permanent: true },
