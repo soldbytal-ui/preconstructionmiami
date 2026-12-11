@@ -1203,3 +1203,8 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - **Built:** "What the stage means", "How it compares" (rank by storeys, county count) and "Rail nearby" on every construction profile. Median 254 to 334 words.
 - **Checked:** 4 pages at 1440 and 390, no page errors.
 - **Next:** tower realism for the tallest rental/residential construction towers from their renderings (Calle 8, 66 SW 6th, 109 NE 2nd, 1210 NW 2nd, NEMA, Biscayne 18).
+
+## 11 Dec 2026, 6:01 pm round (1:01 pm Miami): permits pass for "every active construction site" (Tal's question)
+- **Research (10 min):** City of Miami publishes every iBuild permit as an open ArcGIS layer (302,500 records: status, scope, folio, address, point). No storey field, but elevator permits mark multi-storey buildings.
+- **Built:** data/permits/miami-city-candidates.json. 1,251 active or on-hold new-building permits since 2020 on 1,013 lots; 62 lots also have 2+ elevator applications. 24 of those are already on our map; **38 are not** (some are our towers just over 90 m off, e.g. Santander matched the wrong neighbour, St. Regis Brickell, Mandarin Oriental; others look like hospitals, schools and rentals).
+- **Next:** identify the 38 (name, use, storeys) from the property appraiser and public news, add the real towers to All construction with the permit as a source; then the same for Miami-Dade County (unincorporated), Miami Beach and Fort Lauderdale permit data.

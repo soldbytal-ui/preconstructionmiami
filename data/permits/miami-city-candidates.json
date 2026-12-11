@@ -1,0 +1,792 @@
+{
+ "source": "City of Miami iBuild building permits (gis.miami.gov/gis/rest/services/Maps/iBuildPermits/MapServer/0)",
+ "pulled": "2026-12-11",
+ "method": "Active or on-hold NEW CONSTRUCTION / PHASED building permits issued since 2020, kept where the same folio has 2+ elevator permit applications since 2021 (a sign of a multi-storey building). Matched to our map within 90 m.",
+ "sites": [
+  {
+   "folio": "0131320000090",
+   "address": "1896 NW 37 AV, Miami, FL",
+   "latitude": 25.792335,
+   "longitude": -80.256328,
+   "activeNewBuildingPermits": [
+    "BD23005628001B001",
+    "BD24024709001B001",
+    "BD25003093001B001",
+    "BD25007219001B001",
+    "BD25010877001B001",
+    "BD25026033001B001",
+    "BD26000278001B001",
+    "BD26007328001B001",
+    "BD26007780001B001",
+    "BD26013858001B001"
+   ],
+   "elevatorApplications": 29,
+   "matched": null,
+   "matchDistanceM": 3300
+  },
+  {
+   "folio": "0141220011450",
+   "address": "2655 S BAYSHORE DR, Miami, FL",
+   "latitude": 25.730723,
+   "longitude": -80.235761,
+   "activeNewBuildingPermits": [
+    "BD19021170001B001"
+   ],
+   "elevatorApplications": 18,
+   "matched": null,
+   "matchDistanceM": 185
+  },
+  {
+   "folio": "0142070030010",
+   "address": "2 ISLAND DR, Miami, FL",
+   "latitude": 25.764608,
+   "longitude": -80.185211,
+   "activeNewBuildingPermits": [
+    "BD23028759001B001",
+    "BD26002028001B001",
+    "BD26008428001B001"
+   ],
+   "elevatorApplications": 11,
+   "matched": null,
+   "matchDistanceM": 459
+  },
+  {
+   "folio": "0131320190010",
+   "address": "3810 NW 11 ST, Miami, FL",
+   "latitude": 25.782466,
+   "longitude": -80.256465,
+   "activeNewBuildingPermits": [
+    "BD22007814001B001",
+    "BD25023088001B001",
+    "BD25023129001B001"
+   ],
+   "elevatorApplications": 10,
+   "matched": null,
+   "matchDistanceM": 2205
+  },
+  {
+   "folio": "0132300220060",
+   "address": "2626 BISCAYNE BLVD, Miami, FL",
+   "latitude": 25.801957,
+   "longitude": -80.189351,
+   "activeNewBuildingPermits": [
+    "BD19015454001B001"
+   ],
+   "elevatorApplications": 10,
+   "matched": null,
+   "matchDistanceM": 264
+  },
+  {
+   "folio": "0131320000105",
+   "address": "4000 NW 14 ST, Miami, FL",
+   "latitude": 25.788667,
+   "longitude": -80.261439,
+   "activeNewBuildingPermits": [
+    "BD24019509001B001",
+    "BD26001990001B001"
+   ],
+   "elevatorApplications": 8,
+   "matched": null,
+   "matchDistanceM": 2916
+  },
+  {
+   "folio": "0141210450180",
+   "address": "3575 MAIN HWY, Miami, FL",
+   "latitude": 25.7239,
+   "longitude": -80.245696,
+   "activeNewBuildingPermits": [
+    "BD25025038001B001"
+   ],
+   "elevatorApplications": 7,
+   "matched": null,
+   "matchDistanceM": 538
+  },
+  {
+   "folio": "0131240241550",
+   "address": "127 NE 41 ST, Miami, FL",
+   "latitude": 25.814266,
+   "longitude": -80.192971,
+   "activeNewBuildingPermits": [
+    "BD26015559001B001"
+   ],
+   "elevatorApplications": 7,
+   "matched": null,
+   "matchDistanceM": 237
+  },
+  {
+   "folio": "0102070401020",
+   "address": "1010 S MIAMI AV, Miami, FL",
+   "latitude": 25.763986,
+   "longitude": -80.193318,
+   "activeNewBuildingPermits": [
+    "BD26013078001B001"
+   ],
+   "elevatorApplications": 7,
+   "matched": null,
+   "matchDistanceM": 184
+  },
+  {
+   "folio": "0141390012405",
+   "address": "1809 BRICKELL AV, Miami, FL",
+   "latitude": 25.755647,
+   "longitude": -80.195941,
+   "activeNewBuildingPermits": [
+    "BD23018571001B001",
+    "BD24005336001B001"
+   ],
+   "elevatorApplications": 6,
+   "matched": null,
+   "matchDistanceM": 139
+  },
+  {
+   "folio": "0132310520001",
+   "address": "555 NE 15 ST, Miami, FL",
+   "latitude": 25.789815,
+   "longitude": -80.18569,
+   "activeNewBuildingPermits": [
+    "BD24029350001B001"
+   ],
+   "elevatorApplications": 6,
+   "matched": null,
+   "matchDistanceM": 382
+  },
+  {
+   "folio": "0132300080030",
+   "address": "560 NE 34 ST, Miami, FL",
+   "latitude": 25.808574,
+   "longitude": -80.186655,
+   "activeNewBuildingPermits": [
+    "BD22030713001B001"
+   ],
+   "elevatorApplications": 6,
+   "matched": null,
+   "matchDistanceM": 100
+  },
+  {
+   "folio": "0131350100570",
+   "address": "1428 NW 14 AV, Miami, FL",
+   "latitude": 25.787983,
+   "longitude": -80.219066,
+   "activeNewBuildingPermits": [
+    "BD23026274001B001"
+   ],
+   "elevatorApplications": 5,
+   "matched": null,
+   "matchDistanceM": 163
+  },
+  {
+   "folio": "0131320400010",
+   "address": "780 NW 42 AV, Miami, FL",
+   "latitude": 25.779391,
+   "longitude": -80.264197,
+   "activeNewBuildingPermits": [
+    "BD25022964001B001"
+   ],
+   "elevatorApplications": 4,
+   "matched": null,
+   "matchDistanceM": 1975
+  },
+  {
+   "folio": "0131140090010",
+   "address": "1441 NW 62 ST, Miami, FL",
+   "latitude": 25.831952,
+   "longitude": -80.221702,
+   "activeNewBuildingPermits": [
+    "BD24027463001B001",
+    "BD24027528001B001",
+    "BD24028053001B001",
+    "BD24028784001B001"
+   ],
+   "elevatorApplications": 4,
+   "matched": null,
+   "matchDistanceM": 1302
+  },
+  {
+   "folio": "0141210160730",
+   "address": "2871 OAK AV, Miami, FL",
+   "latitude": 25.730079,
+   "longitude": -80.240385,
+   "activeNewBuildingPermits": [
+    "BD22024290001B001"
+   ],
+   "elevatorApplications": 4,
+   "matched": null,
+   "matchDistanceM": 130
+  },
+  {
+   "folio": "0131360080260",
+   "address": "1550 NE MIAMI PL, Miami, FL",
+   "latitude": 25.790401,
+   "longitude": -80.193208,
+   "activeNewBuildingPermits": [
+    "BD23003086001B001"
+   ],
+   "elevatorApplications": 4,
+   "matched": null,
+   "matchDistanceM": 286
+  },
+  {
+   "folio": "0141030470010",
+   "address": "315 NW 27 AV, Miami, FL",
+   "latitude": 25.776045,
+   "longitude": -80.239103,
+   "activeNewBuildingPermits": [
+    "BD20022201001B001"
+   ],
+   "elevatorApplications": 3,
+   "matched": null,
+   "matchDistanceM": 2242
+  },
+  {
+   "folio": "0141391210010",
+   "address": "1101 S MIAMI AV, Miami, FL",
+   "latitude": 25.763316,
+   "longitude": -80.193098,
+   "activeNewBuildingPermits": [
+    "BD22014819001B001"
+   ],
+   "elevatorApplications": 3,
+   "matched": null,
+   "matchDistanceM": 144
+  },
+  {
+   "folio": "0131270050080",
+   "address": "1700 NW 33 ST, Miami, FL",
+   "latitude": 25.80668,
+   "longitude": -80.224081,
+   "activeNewBuildingPermits": [
+    "BD23013852001B001"
+   ],
+   "elevatorApplications": 3,
+   "matched": null,
+   "matchDistanceM": 842
+  },
+  {
+   "folio": "0132070200300",
+   "address": "7950 NE 3 AV, Miami, FL",
+   "latitude": 25.84808,
+   "longitude": -80.191071,
+   "activeNewBuildingPermits": [
+    "BD23028583001B001"
+   ],
+   "elevatorApplications": 3,
+   "matched": null,
+   "matchDistanceM": 258
+  },
+  {
+   "folio": "0132300050030",
+   "address": "436 NE 35 TER, Miami, FL",
+   "latitude": 25.810141,
+   "longitude": -80.187875,
+   "activeNewBuildingPermits": [
+    "BD18016505001B001"
+   ],
+   "elevatorApplications": 3,
+   "matched": null,
+   "matchDistanceM": 102
+  },
+  {
+   "folio": "0141380090230",
+   "address": "3025 SW 3 AV, Miami, FL",
+   "latitude": 25.752631,
+   "longitude": -80.211837,
+   "activeNewBuildingPermits": [
+    "BD23016524001B001",
+    "BD24022437001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 387
+  },
+  {
+   "folio": "0131140710015",
+   "address": "890 NW 69 ST, Miami, FL",
+   "latitude": 25.837648,
+   "longitude": -80.212019,
+   "activeNewBuildingPermits": [
+    "BD20025533001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 799
+  },
+  {
+   "folio": "0141380032361",
+   "address": "845 SW 8 ST, Miami, FL",
+   "latitude": 25.766146,
+   "longitude": -80.208194,
+   "activeNewBuildingPermits": [
+    "BD21019029001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 977
+  },
+  {
+   "folio": "0132180650010",
+   "address": "6021 NE 5 AV, Miami, FL",
+   "latitude": 25.831494,
+   "longitude": -80.185947,
+   "activeNewBuildingPermits": [
+    "BD15016871001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 433
+  },
+  {
+   "folio": "0101130901160",
+   "address": "114 SW NORTH RIVER DR, Miami, FL",
+   "latitude": 25.772708,
+   "longitude": -80.199799,
+   "activeNewBuildingPermits": [
+    "BD25009988001B001",
+    "BD26017251001B001",
+    "BD26017277001B001",
+    "BD26017605001B001",
+    "BD26020929001B001",
+    "BD26021715001B001",
+    "BD26022403001B001",
+    "BD26022522001B001",
+    "BD26024707001B001",
+    "BD26024709001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 516
+  },
+  {
+   "folio": "0141210074610",
+   "address": "3407 ELIZABETH ST, Miami, FL",
+   "latitude": 25.727593,
+   "longitude": -80.248087,
+   "activeNewBuildingPermits": [
+    "BD23021508001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 443
+  },
+  {
+   "folio": "0131350600020",
+   "address": "1480 NW 8 AV, Miami, FL",
+   "latitude": 25.788893,
+   "longitude": -80.208907,
+   "activeNewBuildingPermits": [
+    "BD24002248001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 1047
+  },
+  {
+   "folio": "0131360210820",
+   "address": "219 NW 14 TER, Miami, FL",
+   "latitude": 25.788903,
+   "longitude": -80.199192,
+   "activeNewBuildingPermits": [
+    "BD23003635001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 303
+  },
+  {
+   "folio": "0131240241440",
+   "address": "20 NE 41 ST, Miami, FL",
+   "latitude": 25.814039,
+   "longitude": -80.194987,
+   "activeNewBuildingPermits": [
+    "BD23030170001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 149
+  },
+  {
+   "folio": "0131340410340",
+   "address": "2241 NW 7 ST, Miami, FL",
+   "latitude": 25.779834,
+   "longitude": -80.232124,
+   "activeNewBuildingPermits": [
+    "BD22018087001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 1427
+  },
+  {
+   "folio": "0131270090140",
+   "address": "1785 NW 35 ST, Miami, FL",
+   "latitude": 25.808657,
+   "longitude": -80.225091,
+   "activeNewBuildingPermits": [
+    "BD25000255001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 897
+  },
+  {
+   "folio": "0131250240940",
+   "address": "355 NW 31 ST, Miami, FL",
+   "latitude": 25.805669,
+   "longitude": -80.202524,
+   "activeNewBuildingPermits": [
+    "BD23017446001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 129
+  },
+  {
+   "folio": "0141020057260",
+   "address": "1329 NW 3 ST, Miami, FL",
+   "latitude": 25.776419,
+   "longitude": -80.217047,
+   "activeNewBuildingPermits": [
+    "BD19001894001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 411
+  },
+  {
+   "folio": "0131250270140",
+   "address": "78 NW 32 ST, Miami, FL",
+   "latitude": 25.806605,
+   "longitude": -80.196836,
+   "activeNewBuildingPermits": [
+    "BD23020494001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 272
+  },
+  {
+   "folio": "0141390010250",
+   "address": "1548 BRICKELL AV, Miami, FL",
+   "latitude": 25.757512,
+   "longitude": -80.193772,
+   "activeNewBuildingPermits": [
+    "BD26001424001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 222
+  },
+  {
+   "folio": "0131250291060",
+   "address": "153 NW 25 ST, Miami, FL",
+   "latitude": 25.800871,
+   "longitude": -80.198153,
+   "activeNewBuildingPermits": [
+    "BD22030684001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": null,
+   "matchDistanceM": 125
+  },
+  {
+   "folio": "0141140020010",
+   "address": "4 GROVE ISLE DR, Miami, FL",
+   "latitude": 25.735415,
+   "longitude": -80.220252,
+   "activeNewBuildingPermits": [
+    "BD26012785001B001"
+   ],
+   "elevatorApplications": 23,
+   "matched": "vita-at-grove-isle",
+   "matchDistanceM": 16
+  },
+  {
+   "folio": "0101010801060",
+   "address": "20 NE 11 ST, Miami, FL",
+   "latitude": 25.784678,
+   "longitude": -80.193606,
+   "activeNewBuildingPermits": [
+    "BD21028574001B001"
+   ],
+   "elevatorApplications": 19,
+   "matched": "e11even-hotel-and-residences",
+   "matchDistanceM": 21
+  },
+  {
+   "folio": "0101080301170",
+   "address": "249 NE 3 ST, Miami, FL",
+   "latitude": 25.777263,
+   "longitude": -80.189148,
+   "activeNewBuildingPermits": [
+    "BD22007725001B001"
+   ],
+   "elevatorApplications": 13,
+   "matched": "waldorf-astoria-residences-miami",
+   "matchDistanceM": 31
+  },
+  {
+   "folio": "0101010901140",
+   "address": "175 NE 10 ST, Miami, FL",
+   "latitude": 25.784002,
+   "longitude": -80.190976,
+   "activeNewBuildingPermits": [
+    "BD23029000001B001",
+    "BD25005050001B001"
+   ],
+   "elevatorApplications": 11,
+   "matched": "jem-private-residences",
+   "matchDistanceM": 30
+  },
+  {
+   "folio": "0102100507010",
+   "address": "1401 BRICKELL AV, Miami, FL",
+   "latitude": 25.759611,
+   "longitude": -80.192252,
+   "activeNewBuildingPermits": [
+    "BD24024742001B001",
+    "BD25017718001B001"
+   ],
+   "elevatorApplications": 10,
+   "matched": "the-residences-at-1428-brickell",
+   "matchDistanceM": 58
+  },
+  {
+   "folio": "0101060301060",
+   "address": "555 N MIAMI AV, Miami, FL",
+   "latitude": 25.779544,
+   "longitude": -80.193688,
+   "activeNewBuildingPermits": [
+    "BD19018756001B001"
+   ],
+   "elevatorApplications": 10,
+   "matched": "okan-tower",
+   "matchDistanceM": 10
+  },
+  {
+   "folio": "0101010801010",
+   "address": "90 NE 11 ST, Miami, FL",
+   "latitude": 25.78471,
+   "longitude": -80.192556,
+   "activeNewBuildingPermits": [
+    "BD22028869001B001"
+   ],
+   "elevatorApplications": 10,
+   "matched": "e11even-residences-beyond",
+   "matchDistanceM": 33
+  },
+  {
+   "folio": "0102100001020",
+   "address": "99 SE 5 ST, Miami, FL",
+   "latitude": 25.769296,
+   "longitude": -80.191014,
+   "activeNewBuildingPermits": [
+    "BD22006164001B001",
+    "BD24015106001B001"
+   ],
+   "elevatorApplications": 9,
+   "matched": "baccarat-residences-miami",
+   "matchDistanceM": 22
+  },
+  {
+   "folio": "0101010701041",
+   "address": "38 NW 11 ST, Miami, FL",
+   "latitude": 25.784643,
+   "longitude": -80.194771,
+   "activeNewBuildingPermits": [
+    "BD24003027001B001"
+   ],
+   "elevatorApplications": 9,
+   "matched": "38-west-eleventh-residences",
+   "matchDistanceM": 21
+  },
+  {
+   "folio": "0102090601040",
+   "address": "1420 S MIAMI AV, Miami, FL",
+   "latitude": 25.760142,
+   "longitude": -80.193754,
+   "activeNewBuildingPermits": [
+    "BD22010804001B001"
+   ],
+   "elevatorApplications": 8,
+   "matched": "cipriani-residences-miami",
+   "matchDistanceM": 24
+  },
+  {
+   "folio": "0101060301030",
+   "address": "46 NE 6 ST, Miami, FL",
+   "latitude": 25.779857,
+   "longitude": -80.192836,
+   "activeNewBuildingPermits": [
+    "BD23010187001B001"
+   ],
+   "elevatorApplications": 8,
+   "matched": "600-miami-worldcenter",
+   "matchDistanceM": 39
+  },
+  {
+   "folio": "0132300260190",
+   "address": "725 NE 24 ST, Miami, FL",
+   "latitude": 25.800367,
+   "longitude": -80.185625,
+   "activeNewBuildingPermits": [
+    "BD23012364001B001"
+   ],
+   "elevatorApplications": 8,
+   "matched": "aria-reserve-north-tower",
+   "matchDistanceM": 11
+  },
+  {
+   "folio": "0141400120010",
+   "address": "175 SE 25 RD, Miami, FL",
+   "latitude": 25.749276,
+   "longitude": -80.201374,
+   "activeNewBuildingPermits": [
+    "BD18018345001B001"
+   ],
+   "elevatorApplications": 8,
+   "matched": "una-residences",
+   "matchDistanceM": 23
+  },
+  {
+   "folio": "0131250040240",
+   "address": "100 NE 29 ST, Miami, FL",
+   "latitude": 25.803916,
+   "longitude": -80.192851,
+   "activeNewBuildingPermits": [
+    "BD23020919001B001"
+   ],
+   "elevatorApplications": 7,
+   "matched": "the-rider-residences",
+   "matchDistanceM": 30
+  },
+  {
+   "folio": "0101090801040",
+   "address": "50 NE 3 ST, Miami, FL",
+   "latitude": 25.776986,
+   "longitude": -80.192627,
+   "activeNewBuildingPermits": [
+    "BD23028187001B001",
+    "BD25010338001B001",
+    "BD25027790001B001",
+    "BD26004816001B001",
+    "BD26004817001B001",
+    "BD26013181001B001",
+    "BD26014187001B001",
+    "BD26017401001B001",
+    "BD26017404001B001",
+    "BD26017579001B001"
+   ],
+   "elevatorApplications": 6,
+   "matched": "construction/namdar-towers-50-ne-3rd-street",
+   "matchDistanceM": 18
+  },
+  {
+   "folio": "0101050801110",
+   "address": "55 NE 6 ST, Miami, FL",
+   "latitude": 25.78002,
+   "longitude": -80.192611,
+   "activeNewBuildingPermits": [
+    "BD23015044001B001"
+   ],
+   "elevatorApplications": 6,
+   "matched": "600-miami-worldcenter",
+   "matchDistanceM": 28
+  },
+  {
+   "folio": "0132300430010",
+   "address": "710 NE 29 ST, Miami, FL",
+   "latitude": 25.804282,
+   "longitude": -80.185586,
+   "activeNewBuildingPermits": [
+    "BD23009076001B001"
+   ],
+   "elevatorApplications": 4,
+   "matched": "villa-miami",
+   "matchDistanceM": 18
+  },
+  {
+   "folio": "0132300130850",
+   "address": "401 NE 29 ST, Miami, FL",
+   "latitude": 25.804388,
+   "longitude": -80.188403,
+   "activeNewBuildingPermits": [
+    "BD24009935001B001"
+   ],
+   "elevatorApplications": 4,
+   "matched": "construction/2900-terrace",
+   "matchDistanceM": 17
+  },
+  {
+   "folio": "0102050801110",
+   "address": "255 SW 9 ST, Miami, FL",
+   "latitude": 25.765371,
+   "longitude": -80.198443,
+   "activeNewBuildingPermits": [
+    "BD21007347001B001"
+   ],
+   "elevatorApplications": 4,
+   "matched": "smart-brickell-ii",
+   "matchDistanceM": 17
+  },
+  {
+   "folio": "0102060901040",
+   "address": "244 SW 9 ST, Miami, FL",
+   "latitude": 25.765222,
+   "longitude": -80.198212,
+   "activeNewBuildingPermits": [
+    "BD23020012001B001"
+   ],
+   "elevatorApplications": 3,
+   "matched": "smart-brickell-ii",
+   "matchDistanceM": 14
+  },
+  {
+   "folio": "0131370370010",
+   "address": "711 N MIAMI AV, Miami, FL",
+   "latitude": 25.781149,
+   "longitude": -80.193736,
+   "activeNewBuildingPermits": [
+    "BD24024688001B001"
+   ],
+   "elevatorApplications": 3,
+   "matched": "the-crosby-miami-worldcenter",
+   "matchDistanceM": 62
+  },
+  {
+   "folio": "0131250480390",
+   "address": "2000 N MIAMI AV, Miami, FL",
+   "latitude": 25.795777,
+   "longitude": -80.194962,
+   "activeNewBuildingPermits": [
+    "BD22030590001B001"
+   ],
+   "elevatorApplications": 3,
+   "matched": "construction/2000-wynwood",
+   "matchDistanceM": 39
+  },
+  {
+   "folio": "0132300130990",
+   "address": "501 NE 29 ST, Miami, FL",
+   "latitude": 25.804424,
+   "longitude": -80.186738,
+   "activeNewBuildingPermits": [
+    "BD23009084001B001",
+    "BD24002483001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": "cove-miami",
+   "matchDistanceM": 57
+  },
+  {
+   "folio": "0102000701090",
+   "address": "758 NW 2 ST, Miami, FL",
+   "latitude": 25.775584,
+   "longitude": -80.207362,
+   "activeNewBuildingPermits": [
+    "BD22026231001B001"
+   ],
+   "elevatorApplications": 2,
+   "matched": "botanic-residences",
+   "matchDistanceM": 38
+  }
+ ]
+}
