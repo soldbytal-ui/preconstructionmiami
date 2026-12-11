@@ -4,6 +4,8 @@ import Footer from '@/components/layout/Footer';
 import ChatWidget from '@/components/chat/ChatWidget';
 import PublicOnly from '@/components/layout/PublicOnly';
 import AccountProvider from '@/components/account/AccountProvider';
+import Script from 'next/script';
+import { GA_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION } from '@/lib/tracking';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -38,6 +40,7 @@ export const metadata: Metadata = {
     description: 'Access 150+ pre-construction condo developments across Miami and South Florida.',
     images: ['/og-image.png'],
   },
+  ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
   robots: {
     index: true,
     follow: true,
@@ -72,6 +75,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PublicOnly><Footer /></PublicOnly>
         </AccountProvider>
         <PublicOnly><ChatWidget /></PublicOnly>
+        {GA_MEASUREMENT_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
+            <Script id="ga-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

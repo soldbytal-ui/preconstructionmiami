@@ -1,6 +1,7 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
+import { trackLead } from '@/lib/tracking';
 import { useRef, useState } from 'react';
 
 type FormData = { name: string; email: string; phone: string; message: string; company?: string };
@@ -35,6 +36,7 @@ export default function InquiryForm({
       if (!res.ok) throw new Error();
 
       setStatus('success');
+      trackLead(source || 'inquiry');
       reset();
     } catch {
       setStatus('error');
