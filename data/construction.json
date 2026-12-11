@@ -34,7 +34,36 @@
      "label": "CTBUH Skyscraper Center: 1201 Brickell Bay Drive",
      "url": "https://www.skyscrapercenter.com/building/1201-brickell-bay-drive/48159"
     }
-   ]
+   ],
+   "model": {
+    "shape": "ellipse",
+    "widthM": 64,
+    "depthM": 60,
+    "cornerRadius": 0.5,
+    "form": "taper",
+    "topScale": 0.78,
+    "taperStart": 0.04,
+    "verticalFins": false,
+    "mullionSpacing": 4.0,
+    "balconyDepth": 0,
+    "slabEvery": 1,
+    "glass": "#a3bfd2",
+    "slab": "#f3f4f2",
+    "frame": "#f3f4f2",
+    "accent": "#e6eaeb",
+    "podiumFloors": 4,
+    "podiumWidthFactor": 1.3,
+    "podiumDepthFactor": 1.3,
+    "podiumShape": "ellipse",
+    "roof": "disc",
+    "crownRatio": 0.05,
+    "discScale": 1.28
+   },
+   "modelNote": "The shape follows the Foster + Partners renderings filed in July 2026: a round glass shaft that narrows toward the top inside a white structural grid, on a rounded podium, under a broad round crown that cantilevers past the shaft. Illustrative only.",
+   "modelSource": {
+    "label": "Florida YIMBY coverage with the published renderings",
+    "url": "https://floridayimby.com/2026/07/shoreline-review-submitted-for-foster-partners-designed-office-tower-at-1201-brickell-bay-drive-in-brickell.html"
+   }
   },
   {
    "slug": "santander-tower-1401-brickell",
@@ -66,7 +95,39 @@
      "url": "https://www.oftmw.com/markets/miami-office/",
      "date": "Dec 2026"
     }
-   ]
+   ],
+   "model": {
+    "shape": "rounded",
+    "widthM": 46,
+    "depthM": 31,
+    "cornerRadius": 0.45,
+    "form": "straight",
+    "topScale": 1,
+    "verticalFins": false,
+    "mullionSpacing": 3.0,
+    "balconyDepth": 0.8,
+    "slabEvery": 1,
+    "glass": "#5f7a91",
+    "slab": "#efeeea",
+    "frame": "#e8e8e4",
+    "accent": "#d8232a",
+    "podiumFloors": 0,
+    "podiumWidthFactor": 1.0,
+    "podiumDepthFactor": 1.0,
+    "roof": "band",
+    "crownRatio": 0.07,
+    "diagrid": {
+     "floors": 7,
+     "bays": 16,
+     "color": "#f1f0ec",
+     "width": 0.7
+    }
+   },
+   "modelNote": "The shape follows the published Handel Architects rendering: a rounded-rectangle glass tower wrapped in a white diagonal exoskeleton, with planted terraces and a solid white crown band over a red strip. Illustrative only.",
+   "modelSource": {
+    "label": "Florida YIMBY: vertical construction advances at Santander's 50-story Brickell tower",
+    "url": "https://floridayimby.com/2026/12/vertical-construction-advances-at-santanders-50-story-brickell-tower.html"
+   }
   },
   {
    "slug": "one-bayfront-plaza",
@@ -1152,7 +1213,52 @@
      "url": "https://floridayimby.com/2025/12/plans-filed-for-36-story-mixed-use-tower-at-220-ne-43rd-street-in-miamis-design-district.html",
      "date": "17 Dec 2025"
     }
-   ]
+   ],
+   "model": {
+    "shape": "capsule",
+    "widthM": 46,
+    "depthM": 24,
+    "cornerRadius": 0.5,
+    "form": "straight",
+    "topScale": 1,
+    "verticalFins": false,
+    "mullionSpacing": 3.2,
+    "balconyDepth": 1.6,
+    "slabEvery": 1,
+    "glass": "#3f4c57",
+    "slab": "#dedbd3",
+    "frame": "#cfcbc2",
+    "accent": "#9fb6a0",
+    "podiumFloors": 7,
+    "podiumWidthFactor": 1.55,
+    "podiumDepthFactor": 1.9,
+    "podiumShape": "rounded",
+    "roof": "garden",
+    "crownRatio": 0.03,
+    "towers": [
+     {
+      "x": 0,
+      "y": 0,
+      "widthM": 46,
+      "depthM": 24,
+      "heightRatio": 1,
+      "rotation": 0
+     },
+     {
+      "x": -62,
+      "y": 8,
+      "widthM": 40,
+      "depthM": 34,
+      "heightRatio": 0.22,
+      "rotation": 0
+     }
+    ]
+   },
+   "modelNote": "The shape follows the CUBE3 renderings filed in December 2025: a 36-storey rounded residential tower with banded balconies on a rounded, planted podium, beside an 8-storey office building with a screened facade. Illustrative only.",
+   "modelSource": {
+    "label": "Florida YIMBY: Plans Filed for 36-Story Mixed-Use Development at 220 NE 43rd Street in Miami’s Design District",
+    "url": "https://floridayimby.com/2025/12/plans-filed-for-36-story-mixed-use-tower-at-220-ne-43rd-street-in-miamis-design-district.html"
+   }
   },
   {
    "slug": "avalon-south-miami-ii",
@@ -2030,7 +2136,35 @@
      "url": "https://floridayimby.com/2026/11/developers-aim-for-13-story-mixed-use-venture-at-283-catalonia-ave-coral-gables-fl.html",
      "date": "18 Nov 2026"
     }
-   ]
+   ],
+   "model": {
+    "shape": "rect",
+    "widthM": 46,
+    "depthM": 32,
+    "cornerRadius": 0.02,
+    "form": "straight",
+    "topScale": 0.88,
+    "verticalFins": false,
+    "mullionSpacing": 1.8,
+    "balconyDepth": 0,
+    "slabEvery": 1,
+    "glass": "#4f5f69",
+    "slab": "#e8dfcd",
+    "frame": "#e2d8c4",
+    "accent": "#cdbfa4",
+    "podiumFloors": 3,
+    "podiumWidthFactor": 1.0,
+    "podiumDepthFactor": 1.0,
+    "roof": "flat",
+    "crownRatio": 0.04,
+    "masonry": true,
+    "grid": 5.0
+   },
+   "modelNote": "The shape follows the filed elevation: a cream masonry office building with punched windows, a taller three-storey base and set-back top floors. Illustrative only.",
+   "modelSource": {
+    "label": "Florida YIMBY: Developers Aim for 13-Story Mixed-Use Venture at 283 Catalonia Ave, Coral Gables, FL",
+    "url": "https://floridayimby.com/2026/11/developers-aim-for-13-story-mixed-use-venture-at-283-catalonia-ave-coral-gables-fl.html"
+   }
   },
   {
    "slug": "215-5th-street-west-palm-beach",

@@ -1189,3 +1189,11 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Was the generic office block (dark square shaft, podium). Now fitted to KPF's published 2017 renderings (ArchDaily, 13 Mar 2017): rounded-square plan, base about 64% of the top width widening mostly in the upper half, rounded-in crown with a lit band, light silver-blue glass, full-height fins, no podium.
 - New builder form 'vase' in towerGeometry.js; construction entries can now carry a `model` override and a `modelNote`/`modelSource` (models.py, data/construction.json); the map card and profile caption say when a model follows a published rendering. Architect added (KPF, 2017 design) with the ArchDaily source.
 - Note: in headless SwiftShader checks, construction models at fine detail (the nearest few) sometimes do not draw although the layer reports them visible; coarse detail always draws. The front-view render matches; worth a look on a real GPU.
+
+## 11 Dec 2026, ~13:30 UTC: office towers fitted to their renderings (Tal: "fix all the office 3d buildings")
+- Citadel HQ (Foster + Partners, July 2026 filing renderings): round tapering shaft, light glass with white floor bands, rounded podium, new 'disc' crown cantilevered past the shaft.
+- Santander Tower (published rendering): rounded-rectangle shaft, new 'diagrid' white diagonal exoskeleton, new 'band' crown (white band over a red strip).
+- 283 Catalonia Ave (filed elevation): cream masonry with punched windows (masonry grid), three-storey base.
+- Helm Design District (CUBE3 renderings): 36-storey rounded residential tower with banded balconies on a rounded podium, plus the 8-storey office building.
+- One Bayfront Plaza was done earlier today. All five carry a modelNote and a rendering source on the map card and profile; new renders in public/construction.
+- Builder additions in towerGeometry.js are opt-in (diagrid flag, roof 'disc' and 'band'); no existing tower uses them.

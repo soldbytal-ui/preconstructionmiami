@@ -109,6 +109,11 @@ function regularTower(b,p,tower,detail){
     if(i%stride===0)b.proxyPart(outerA,podiumH+i*fh,podiumH+j*fh,p.glass);
   }
   const topRing=level(bodyFloors);b.loft('stone',topRing,topRing.map(v=>[v[0],v[1],v[2]+.35]),slab);
+  // Diagonal exoskeleton (Santander Tower rendering): long diamonds over the whole shaft, drawn at both detail levels so it reads at map zoom
+  if(p.diagrid){const g=p.diagrid,rows=Math.max(1,Math.round(bodyFloors/(g.floors||6))),off=1.012;
+    const lift=r=>{const cx=r.reduce((a,v)=>a+v[0],0)/r.length,cy=r.reduce((a,v)=>a+v[1],0)/r.length;return r.map(v=>[cx+(v[0]-cx)*off,cy+(v[1]-cy)*off,v[2]])};
+    for(let j=0;j<rows;j++){const A=lift(level(Math.round(j*bodyFloors/rows))),B=lift(level(Math.round((j+1)*bodyFloors/rows))),n=A.length,st=Math.max(1,Math.round(n/(g.bays||14)));
+      for(let k=0;k<n;k+=st){b.beam('accent',A[k],B[(k+st)%n],g.width||.55,hex(g.color||'#f2f2ef'));b.beam('accent',A[k],B[(k-st+n)%n],g.width||.55,hex(g.color||'#f2f2ef'))}}}
   const q=floorTransform(p,1,w,d),roofZ=podiumH+bodyH;
   const crown={...p,shape:p.shape};
   if(crownH>.3&&!p.openCrown&&!p.canopy){
@@ -120,6 +125,16 @@ function regularTower(b,p,tower,detail){
       const base=ring(crown,roofZ,q.w*.99,q.d*.99,{x:origin.x+q.x,y:origin.y+q.y,rotation:rot+q.rotation,detail});
       const top=base.map(([x,y,z])=>[x,y,z+crownH*(.12+.88*clamp(p.crownSlopeAxis==='y'?(y-origin.y)/Math.max(1,q.d)+.5:(x-origin.x)/Math.max(1,q.w)+.5,0,1))]);b.loft('glass',base,top,glass);b.cap('metal',top,frame);if(p.slug==='hub-miami')for(let k=0;k<top.length;k++)b.beam('stone',top[k],top[(k+1)%top.length],.75,slab);
       if(detail>1){for(let k=0;k<base.length;k++)b.beam('metal',base[k],top[k],.12,frame)}
+    }else if(p.roof==='disc'){
+      // A broad round crown cantilevered past the shaft on a short neck (Citadel HQ rendering)
+      const o={x:origin.x+q.x,y:origin.y+q.y,rotation:rot+q.rotation,detail},ds=p.discScale||1.3;
+      const r0=ring(p,roofZ,q.w*.82,q.d*.82,o),r1=ring(p,roofZ+crownH*.3,q.w*.82,q.d*.82,o),r2=ring(p,roofZ+crownH*.62,q.w*ds,q.d*ds,o),r3=ring(p,h,q.w*ds*.97,q.d*ds*.97,o);
+      b.loft('glass',r0,r1,glass,false);b.loft('accent',r1,r2,accent,false);b.loft('stone',r2,r3,slab,false);b.cap('stone',r3,slab);
+    }else if(p.roof==='band'){
+      // A solid signage band at the top with a coloured strip under it (Santander Tower rendering)
+      const o={x:origin.x+q.x,y:origin.y+q.y,rotation:rot+q.rotation,detail};
+      const r0=ring(p,roofZ,q.w*1.01,q.d*1.01,o),r1=ring(p,roofZ+crownH*.28,q.w*1.01,q.d*1.01,o),r2=ring(p,h,q.w*1.01,q.d*1.01,o);
+      b.loft('accent',r0,r1,accent,false);b.loft('stone',r1,r2,slab,false);b.cap('stone',r2,slab);
     }else if(p.roof==='spire'){
       const r0=ring(p,roofZ,q.w*.7,q.d*.7,{...origin,rotation:rot,detail}),r1=ring(p,roofZ+crownH*.58,q.w*.45,q.d*.45,{...origin,rotation:rot,detail});b.loft('glass',r0,r1,glass);b.beam('metal',[origin.x,origin.y,roofZ+crownH*.5],[origin.x,origin.y,h],.5,frame);
     }else{
