@@ -1197,3 +1197,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Helm Design District (CUBE3 renderings): 36-storey rounded residential tower with banded balconies on a rounded podium, plus the 8-storey office building.
 - One Bayfront Plaza was done earlier today. All five carry a modelNote and a rendering source on the map card and profile; new renders in public/construction.
 - Builder additions in towerGeometry.js are opt-in (diagrid flag, roof 'disc' and 'band'); no existing tower uses them.
+
+## 11 Dec 2026, 2:59 pm round (9:59 am Miami): SEO (thin content)
+- **Research (10 min):** word counts across the whole sitemap (GEO-AUDIT-REPORT.md). The new construction profiles were the thinnest group.
+- **Built:** "What the stage means", "How it compares" (rank by storeys, county count) and "Rail nearby" on every construction profile. Median 254 to 334 words.
+- **Checked:** 4 pages at 1440 and 390, no page errors.
+- **Next:** tower realism for the tallest rental/residential construction towers from their renderings (Calle 8, 66 SW 6th, 109 NE 2nd, 1210 NW 2nd, NEMA, Biscayne 18).

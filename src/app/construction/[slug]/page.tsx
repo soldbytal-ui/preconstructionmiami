@@ -4,9 +4,12 @@ import type { Metadata } from 'next';
 import { supabase } from '@/lib/supabase';
 import { DEFAULT_OG, generateBreadcrumbSchema, pickTitle } from '@/lib/seo';
 import RENDERS from '@/lib/construction-renders.json';
+import { stationsNear, distanceText } from '@/lib/transit';
 import {
-  constructionProjects, constructionBySlug, constructionChecked, USE_LABEL, STATUS_LABEL, sizeLine, milesBetween,
+  constructionProjects, constructionBySlug, constructionChecked, USE_LABEL, STATUS_LABEL, sizeLine, milesBetween, regionOf,
 } from '@/lib/construction';
+
+const ordinal = (n: number) => { const v = n % 100; return n + (v >= 11 && v <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
 
 export const revalidate = 21600;
 export function generateStaticParams() {
@@ -98,6 +101,42 @@ export default async function Page({ params }: { params: { slug: string } }) {
               <Link href={`/miami-3d?construction=${p.slug}`} className="rounded-full bg-[#1c2530] px-5 py-2.5 text-sm font-semibold text-white">See it on Miami 3D</Link>
               <Link href="/construction" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-text-primary">All construction</Link>
             </div>
+
+            {(() => {
+              const stage: Record<string, string> = {
+                proposed: 'Plans have been filed or announced, but the project still needs its city or county approvals. Heights, unit counts and designs often change at this stage, and some proposed towers are never built.',
+                approved: 'The project has passed a key approval, such as a review board, site plan or zoning vote. It still needs building permits and, usually, construction financing before work starts on site.',
+                construction: 'Work is under way on site. Completion dates in early reports tend to move, so check the newest source below.',
+                'topped-out': 'The structure has reached its full height. The facade, building systems and interiors come next, before the building opens.',
+              };
+              const all = constructionProjects;
+              const taller = all.filter((o) => o.floors > p.floors).length;
+              const region = regionOf(p);
+              const inRegion = all.filter((o) => regionOf(o) === region);
+              const stations = stationsNear(p.latitude, p.longitude);
+              return (
+                <section className="mt-10 space-y-4">
+                  <h2 className="text-xl font-semibold text-text-primary">What the stage means</h2>
+                  <p className="leading-relaxed text-text-muted"><span className="font-semibold text-text-primary">{STATUS_LABEL[p.status]}:</span> {stage[p.status]}{' '}
+                    <Link href="/miami-condo-pipeline" className="text-accent-green hover:underline">How the approval pipeline works</Link>.</p>
+                  <h2 className="pt-2 text-xl font-semibold text-text-primary">How it compares</h2>
+                  <p className="leading-relaxed text-text-muted">
+                    At {p.floors} storeys, {taller === 0 ? 'it is the tallest' : `it ranks ${ordinal(taller + 1)} by storeys`} of the {all.length} towers on our South Florida construction list,
+                    and one of {inRegion.length} in {region} County.{' '}
+                    <Link href="/construction" className="text-accent-green hover:underline">See the full list</Link>.
+                  </p>
+                  {stations.length > 0 && (
+                    <>
+                      <h2 className="pt-2 text-xl font-semibold text-text-primary">Rail nearby</h2>
+                      <ul className="leading-relaxed text-text-muted">
+                        {stations.map((st) => <li key={st.system}>{st.name} station ({st.system}), {distanceText(st.miles)} away in a straight line</li>)}
+                      </ul>
+                      <p className="text-xs text-text-muted">Station data: Miami-Dade County. The walk is longer than the straight-line distance.</p>
+                    </>
+                  )}
+                </section>
+              );
+            })()}
 
             {near.length > 0 && (
               <section className="mt-10">

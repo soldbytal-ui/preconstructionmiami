@@ -108,3 +108,9 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - Crawl of 2,500 pages from the home page: no indexable page missing from the sitemap (the /areas/* pages canonicalise to /new-condos-*).
 - Found: the All construction index and its 87 profiles had no plain HTML link anywhere (only the map's client-side legend). Fixed: footer link on every page, and a "Other towers going up in and around <area>" block on area pages (14 of 23 areas, linking 61 of the 87 profiles); the rest are reached from the index.
 - Internal links score: 90 (was 86). Other scores unchanged.
+
+## 11 Dec 2026 (10 am Miami): thin and template content
+- Word count of the main content on all 874 sitemap pages. Under 300 words: 77 of 88 construction pages (median 254), 32 of 135 developer pages, 15 of 21 architect pages, plus /contact-us, /miami-3d and /preconstruction-3d (tool pages, fine).
+- Fixed this round: construction profiles now explain what their stage means, how the tower ranks by storeys on the 87-tower list and in its county, and the nearest Metrorail or Metromover station (county data). Median now 334 words; 18 still under 300.
+- Next content batch: architect and developer pages under 300 words (portfolio facts from our own data).
+- Content score: 86 (was 85).
