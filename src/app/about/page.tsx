@@ -16,19 +16,24 @@ export const metadata: Metadata = {
   openGraph: {
       images: DEFAULT_OG,
     title: 'About PreConstructionMiami.net',
-    description: 'Miami\'s premier marketplace for new construction condos. We help buyers access pre-launch pricing across 170+ developments.',
+    description: 'Miami\'s premier marketplace for new construction condos. We help buyers access pre-launch pricing across 150+ developments.',
     url: 'https://preconstructionmiami.net/about',
     type: 'website',
   },
   twitter: {
     card: 'summary',
     title: 'About PreConstructionMiami.net',
-    description: 'Miami\'s premier marketplace for new construction condos. Connecting buyers with 170+ developments.',
+    description: 'Miami\'s premier marketplace for new construction condos. Connecting buyers with 150+ developments.',
   },
 };
 
 async function siteCounts() {
-  const count = async (table: string) => (await supabase.from(table).select('id', { count: 'exact', head: true })).count || 0;
+  // Finished buildings are not counted as new developments, so this matches the home page and /new-condos
+  const count = async (table: string) => {
+    let q = supabase.from(table).select('id', { count: 'exact', head: true });
+    if (table === 'projects') q = q.neq('status', 'COMPLETED');
+    return (await q).count || 0;
+  };
   const [projects, developers, buildings, architects] = await Promise.all([count('projects'), count('developers'), count('buildings'), allArchitects()]);
   return { projects, developers, buildings, architects: architects.length, architectProfiles: architects.filter(hasProfile).length };
 }
@@ -83,7 +88,7 @@ export default async function AboutPage() {
         <div className="glass-panel p-8">
           <p className="text-text-muted text-lg leading-relaxed">
             PreConstructionMiami.net is South Florida&apos;s most comprehensive pre-construction condo marketplace.
-            We connect buyers and investors with 170+ new developments across Miami-Dade, Broward, and Palm Beach counties
+            We connect buyers and investors with 150+ new developments across Miami-Dade, Broward, and Palm Beach counties
             -- from ultra-luxury branded residences in Brickell to emerging value plays in Edgewater and beyond.
           </p>
         </div>

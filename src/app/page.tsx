@@ -25,7 +25,7 @@ export default async function HomePage() {
     .order('displayOrder', { ascending: true })
     .limit(12);
 
-  const countRes = await supabase.from('projects').select('*', { count: 'exact', head: true });
+  const countRes = await supabase.from('projects').select('*', { count: 'exact', head: true }).neq('status', 'COMPLETED');
   const nhCountRes = await supabase.from('neighborhoods').select('*', { count: 'exact', head: true });
 
   // An outage must not replace the cached home page with an empty one

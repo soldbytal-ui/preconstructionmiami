@@ -257,7 +257,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="mt-16 bg-gradient-to-r from-accent-green/10 to-transparent border border-accent-green/20 rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center gap-6">
           <div className="flex-1">
             <h3 className="text-2xl font-bold text-text-primary">Ready to Explore Pre-Construction?</h3>
-            <p className="text-text-muted mt-2">Browse 130+ new developments across 24 South Florida neighborhoods.</p>
+            <p className="text-text-muted mt-2">Browse 150+ new developments across 24 South Florida neighborhoods.</p>
           </div>
           <div className="flex gap-3 flex-shrink-0">
             <Link href="/new-condos" className="btn-primary">Browse Projects</Link>

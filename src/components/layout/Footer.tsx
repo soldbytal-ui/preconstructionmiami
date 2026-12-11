@@ -40,7 +40,7 @@ export default function Footer() {
               <span className="font-display font-extrabold text-[22px] tracking-[-0.035em] text-text-primary">preconstruction miami<span className="text-coral">.</span></span>
             </Link>
             <p className="text-sm text-text-muted leading-relaxed">
-              South Florida&apos;s premier marketplace for pre-construction condos. Access 130+ new developments across 24 neighborhoods from Brickell to West Palm Beach.
+              South Florida&apos;s premier marketplace for pre-construction condos. Access 150+ new developments across 24 neighborhoods from Brickell to West Palm Beach.
             </p>
           </div>
           <div>
