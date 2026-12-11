@@ -153,7 +153,7 @@ export function generateRealEstateListingSchema(project: {
   updatedAt?: string | null;
   images?: any;
   neighborhood?: { name: string } | null;
-  developer?: { name: string } | null;
+  developer?: { name: string; slug?: string | null } | null;
 }) {
   const url = `https://preconstructionmiami.net/properties/${project.slug}`;
   const parts = (project.address || '').split(',').map((x) => x.trim()).filter(Boolean);
@@ -199,7 +199,7 @@ export function generateRealEstateListingSchema(project: {
       ...(project.latitude && project.longitude && { geo: { '@type': 'GeoCoordinates', latitude: project.latitude, longitude: project.longitude } }),
       ...(project.totalUnits && { numberOfAccommodationUnits: project.totalUnits }),
       ...(project.floors && { additionalProperty: [{ '@type': 'PropertyValue', name: 'Storeys', value: project.floors }, ...(project.estCompletion ? [{ '@type': 'PropertyValue', name: 'Estimated completion', value: project.estCompletion }] : [])] }),
-      ...(project.developer?.name && { brand: { '@type': 'Organization', name: project.developer.name } }),
+      ...(project.developer?.name && { brand: { '@type': 'Organization', name: project.developer.name, ...(project.developer.slug && { url: `https://preconstructionmiami.net/developers/${project.developer.slug}` }) } }),
     },
   };
 }

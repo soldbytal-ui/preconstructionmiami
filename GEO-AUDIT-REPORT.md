@@ -97,3 +97,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - 51 new-project listings appear on the rental-rules page, but their own pages said nothing about renting out a unit and did not link back. Building profiles already did.
 - The rental-rule box is now a shared component (RentalRuleCard) shown on both building and project pages: the rule, each source linked with its date, a "confirm with the association" line, and a link to the full rental page. That adds a sourced, buyer-relevant fact and a two-way link on 51 project pages.
 - Content quality score: 84 → 85.
+
+## 11 Dec 2026: structured data check (sample of 72 pages, every page type, local build)
+- Valid JSON on every page; 36 schema types in use. Found and fixed: area pages' Place had no geo (23 pages, now the same centre the area map opens on); developer "brand" on project pages had no url (now links the developer page); the Florida condo safety Article had no author or image (added).
+- Left as is: terms and privacy pages carry no JSON-LD (low value).
+- Structured data score: 92 (was 88). Other scores unchanged: titles 94, content 85, AI discoverability 94.

@@ -1158,3 +1158,9 @@ Short entries, newest last. The backlog and rules are in the project doc "3D map
 - Index grouped by county; models.py draws multi-tower sites; 78 new renders (public/construction, 1.3 MB total).
 - docs/missing-condos.md: condos found that we do not list, for Tal.
 - Checked at 1440 and 390: index, two profiles, FTL deep link card; no page errors.
+
+## 11 Dec 2026, 2:55 am round (9:55 pm Miami, 10 Dec): SEO (structured data)
+- **Research (10 min):** Tal asked about selling the map as an API. Mapbox's terms require a separate commercial license for real estate apps and forbid sublicensing. Checked how portable Miami 3D is to MapLibre: we use the mapbox light-v11 style, the composite building extrusions, setFog, setLights and three.js custom layers. All have MapLibre equivalents (custom layers, fill-extrusion on OpenFreeMap/OSM building heights, sky); satellite would need a free imagery source. Waiting on Tal's choice (Mapbox licence vs MapLibre test).
+- **Built:** JSON-LD check over 72 sampled pages: geo on area Place (23 pages), developer url on project brand, author/image on the safety-law Article. GEO-AUDIT-REPORT.md updated (structured data 92).
+- **Checked:** build, 5 pages at 1440 and 390, no page errors.
+- **Next:** tower realism (cmp offset per earlier log) or map round; SEO round after that (sitemap and indexation: 87 new construction pages).

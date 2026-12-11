@@ -66,6 +66,8 @@ export default function Page() {
     datePublished: CHECKED.iso,
     dateModified: CHECKED.iso,
     inLanguage: 'en-US',
+    author: { '@type': 'Organization', name: 'PreConstructionMiami.net', url: 'https://preconstructionmiami.net/about' },
+    image: 'https://preconstructionmiami.net/og-image.png',
     publisher: { '@type': 'Organization', name: 'PreConstructionMiami.net', url: 'https://preconstructionmiami.net' },
     citation: SOURCES.map((s) => s.href),
     about: ['Milestone inspection', 'Structural integrity reserve study', 'Florida condominium law'],

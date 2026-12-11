@@ -150,6 +150,8 @@ export default async function NeighborhoodPage({ params }: Props) {
     ? [mid(pts.map((p: any) => p.latitude)), mid(pts.map((p: any) => p.longitude))]
     : NEIGHBORHOOD_MAP_CENTERS[slug] || [25.7750, -80.1900];
   const spread = pts.length ? Math.max(...pts.map((p: any) => Math.max(Math.abs(p.latitude - mapCenter[0]), Math.abs(p.longitude - mapCenter[1])))) : 0;
+  // Approximate point for the area in the page's structured data: the same centre the map opens on
+  (collectionSchema.about as Record<string, unknown>).geo = { '@type': 'GeoCoordinates', latitude: +mapCenter[0].toFixed(3), longitude: +mapCenter[1].toFixed(3) };
   const mapZoom = spread > 0.05 ? 12.6 : spread > 0.025 ? 13.4 : spread > 0.012 ? 14 : 14.6;
 
   return (
