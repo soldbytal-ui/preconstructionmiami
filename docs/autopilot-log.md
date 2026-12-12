@@ -1224,3 +1224,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Result** (data/permits/miami-city-candidates.json, "identified"): 10 existing buildings or campuses (city land, schools, a shopping centre, existing rentals and offices doing elevator work), 2 of our own towers (Mandarin Oriental, St. Regis Brickell: pins just over 90 m from the permit point), 3 completed towers (2600 Biscayne/Neo Edgewater, Excel Miami, Mr. C Coconut Grove), 4 under 10 storeys (ENSO 8, Riverside Wharf 9, The Doris 8, Nolan House 5), Havana Enclave under construction (storeys to confirm), and 18 vacant lots with 2 to 5 elevator applications still unnamed, most likely mid-rise.
 - **Takeaway:** in the City of Miami, no active permit points to a 10+ storey tower that is missing from our map. The gaps are mid-rise buildings.
 - **Next:** Miami Beach, Miami-Dade unincorporated and Fort Lauderdale permits; and a decision from Tal on including buildings under 10 storeys.
+
+## 12 Dec 2026, 0:04 am round (7:04 pm Miami): SEO (thin content, architects and developers)
+- **Research (10 min):** which architect and developer pages are thin, and how many construction towers name a firm we already profile (Arquitectonica 8, Behar Font 5, Corwil 4, Kobi Karp 3, CUBE 3 2, ODP 2, KPF 2).
+- **Built:** "Other towers by X going up" on architect and developer pages, plus a sentence in the architect summary.
+- **Checked:** 4 pages at 1440 and 390, no page errors.
+- **Next:** permits for Miami Beach, Fort Lauderdale and unincorporated Miami-Dade; Havana Enclave storeys.

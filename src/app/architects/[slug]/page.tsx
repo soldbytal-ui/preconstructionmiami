@@ -5,6 +5,7 @@ import { architectBySlug, hasProfile, type Architect } from '@/lib/architects';
 import { feet } from '@/lib/buildings';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
 import BuildingsTable from '@/components/projects/BuildingsTable';
+import { constructionProjects, STATUS_LABEL, USE_LABEL, sizeLine } from '@/lib/construction';
 import { DEFAULT_OG, fitDesc, pickTitle, generateBreadcrumbSchema, generateFAQSchema, generateItemListSchema } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -34,6 +35,15 @@ function facts(a: Architect) {
   return { works, tallest, areas, developers, years, building };
 }
 
+const GENERIC = /\b(architects?|architecture|architectural|design|designs|studio|interiors?|interior|planning|planners|partners|group|inc|llc|pa|and|the|of|international|associates)\b/g;
+const key = (n: string) => n.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(GENERIC, ' ').replace(/\s+/g, ' ').trim();
+/** Towers on our All construction list (rentals, offices, hotels) that name this firm, matched on the firm's distinctive words */
+function constructionFor(a: Architect) {
+  const k = key(a.name).replace(/ /g, '');
+  if (k.length < 3) return [];
+  return constructionProjects.filter((c) => c.architect && key(c.architect).replace(/ /g, '').includes(k));
+}
+
 function sentences(a: Architect) {
   const f = facts(a);
   const out: string[] = [];
@@ -45,6 +55,8 @@ function sentences(a: Architect) {
     out.push(`The tallest is ${f.tallest.name}${f.tallest.floors ? `, at ${f.tallest.floors} storeys` : ''}${ft ? ` and ${ft.toLocaleString()} ft` : ''}${f.tallest.done ? '' : ' (planned)'}.`);
   }
   if (f.areas.length) out.push(`Its work here is in ${list(f.areas.slice(0, 4))}${f.areas.length > 4 ? ` and ${f.areas.length - 4} other ${f.areas.length - 4 === 1 ? 'area' : 'areas'}` : ''}.`);
+  const cons = constructionFor(a);
+  if (cons.length) out.push(`It is also named on ${plural(cons.length, 'other tower', 'other towers')} on our South Florida construction list, such as rentals, offices and hotels.`);
   if (f.years.length) out.push(`The completed buildings date from ${Math.min(...f.years) === Math.max(...f.years) ? Math.min(...f.years) : `${Math.min(...f.years)} to ${Math.max(...f.years)}`}.`);
   return { f, out };
 }
@@ -110,6 +122,22 @@ export default async function ArchitectPage({ params }: Props) {
         <section className="mt-14 max-w-3xl">
           <h2 className="text-2xl md:text-3xl tracking-[-0.03em] text-text-primary">Developers it works with</h2>
           <p className="mt-3 leading-relaxed text-text-primary">{list(f.developers.slice(0, 12).map(([n, c]) => (c > 1 ? `${n} (${c})` : n)))}.</p>
+        </section>
+      )}
+
+      {constructionFor(a).length > 0 && (
+        <section className="mt-14">
+          <h2 className="text-2xl md:text-3xl tracking-[-0.03em] text-text-primary">Other towers by {a.name} going up</h2>
+          <p className="mt-3 max-w-3xl text-text-muted">From our list of rental, office, hotel and mixed-use towers under way or planned in South Florida, each with its sources.</p>
+          <ul className="mt-6 grid gap-3 md:grid-cols-2">
+            {constructionFor(a).map((c) => (
+              <li key={c.slug}><Link href={`/construction/${c.slug}`} className="block rounded-2xl border border-border bg-surface p-4 hover:border-text-muted">
+                <span className="block text-xs text-text-muted">{STATUS_LABEL[c.status]} · {USE_LABEL[c.use]} · {c.area}</span>
+                <span className="mt-0.5 block font-semibold text-text-primary">{c.name}</span>
+                <span className="mt-1 block text-sm text-text-muted">{sizeLine(c)}</span>
+              </Link></li>
+            ))}
+          </ul>
         </section>
       )}
 

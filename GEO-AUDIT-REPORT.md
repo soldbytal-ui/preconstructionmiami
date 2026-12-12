@@ -114,3 +114,7 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - Fixed this round: construction profiles now explain what their stage means, how the tower ranks by storeys on the 87-tower list and in its county, and the nearest Metrorail or Metromover station (county data). Median now 334 words; 18 still under 300.
 - Next content batch: architect and developer pages under 300 words (portfolio facts from our own data).
 - Content score: 86 (was 85).
+
+## 12 Dec 2026 (7 pm Miami, 11 Dec): thin content, architect and developer pages
+- Architect and developer pages now list the firm's other towers from the All construction list (architects matched on the firm's distinctive words; developers on their full name only, so Related Group never picks up Related Companies or Related Ross). Arquitectonica gains 8 towers, Related Group 3.
+- Architect pages under 300 words: 15 to 11. Developer pages unchanged in count (most developers on the construction list are not listing developers here).

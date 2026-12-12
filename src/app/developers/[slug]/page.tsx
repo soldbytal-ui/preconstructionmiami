@@ -18,6 +18,15 @@ import DevLogo from '@/components/ui/DevLogo';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
 import BuildingsTable from '@/components/projects/BuildingsTable';
 import { buildingsByDeveloper } from '@/lib/buildings';
+import { constructionProjects, STATUS_LABEL, USE_LABEL, sizeLine } from '@/lib/construction';
+
+/** Towers on the All construction list that name this developer, matched on its full name (so "Related Group" never picks up Related Companies or Related Ross) */
+const nameKey = (n: string) => ' ' + n.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(inc|llc|lp|the)\b/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+function constructionByDeveloper(name: string) {
+  const k = nameKey(name);
+  if (k.trim().length < 4) return [];
+  return constructionProjects.filter((c) => c.developer && nameKey(c.developer).includes(k));
+}
 import { projectFacts, summarySentences, factFaqs } from '@/lib/facts';
 import { generateFAQSchema, generateProjectListSchema, fitDesc, pickTitle } from '@/lib/seo';
 
@@ -255,6 +264,22 @@ export default async function DeveloperProfilePage({ params }: Props) {
                 <ProjectCard key={p.id} project={p} />
               ))}
             </div>
+          </div>
+        )}
+
+        {constructionByDeveloper(developer.name).length > 0 && (
+          <div className="mb-16">
+            <h2 className="text-2xl font-semibold text-text-primary mb-2">Other towers by {developer.name} going up</h2>
+            <p className="text-text-muted leading-relaxed max-w-3xl mb-6">Rentals, offices, hotels and other towers from our South Florida construction list, each with its stage and sources.</p>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {constructionByDeveloper(developer.name).map((c) => (
+                <li key={c.slug}><Link href={`/construction/${c.slug}`} className="block card p-4 hover:border-accent-green/30 transition-all">
+                  <span className="block text-xs text-text-muted">{STATUS_LABEL[c.status]} · {USE_LABEL[c.use]} · {c.area}</span>
+                  <span className="mt-0.5 block font-semibold text-text-primary">{c.name}</span>
+                  <span className="mt-1 block text-sm text-text-muted">{sizeLine(c)}</span>
+                </Link></li>
+              ))}
+            </ul>
           </div>
         )}
 
