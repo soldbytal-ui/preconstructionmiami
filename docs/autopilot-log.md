@@ -1248,3 +1248,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Built:** Calle 8 (new 'wedge' form: one vertical face, the other sloping in, white balcony bands), 66 SW 6th St (plain glass slab, the only image is a massing), 1210 NW 2nd Ave (slender light-grey striped tower on an 8-storey base), NEMA (tall east tower and shorter west tower on a shared base, stone grid with bronze accents; west tower height read from the rendering). Model notes on card and profile; new renders.
 - **Checked:** two profiles, a map deep link and home at 1440 and 390, no page errors.
 - **Next:** SEO round (internal links or keyword gaps); then Miami Beach and Fort Lauderdale permits.
+
+## 12 Dec 2026, 12:11 pm round (7:11 am Miami): SEO (AI discoverability, internal links)
+- **Research (10 min):** robots and llms files after the construction additions; llms-full.txt was missing the 109 towers.
+- **Built:** construction section in llms-full.txt with sources; area links on construction profiles (Footer neighbourhood lists exported for reuse).
+- **Checked:** profile, llms-full, area page and home at 1440 and 390, no page errors.
+- **Next:** Miami Beach and Fort Lauderdale permits; outreach drafts are on hold until Tal sends or clears the 12 waiting.

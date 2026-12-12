@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-const MIAMI_DADE = [
+export const MIAMI_DADE = [
   { name: 'Brickell', slug: 'brickell' },
   { name: 'Downtown Miami', slug: 'downtown-miami' },
   { name: 'Edgewater', slug: 'edgewater' },
@@ -20,7 +20,7 @@ const MIAMI_DADE = [
   { name: 'North Miami Beach', slug: 'north-miami-beach' },
 ];
 
-const BROWARD_PALM = [
+export const BROWARD_PALM = [
   { name: 'Fort Lauderdale', slug: 'fort-lauderdale' },
   { name: 'Hollywood', slug: 'hollywood' },
   { name: 'Hallandale Beach', slug: 'hallandale-beach' },

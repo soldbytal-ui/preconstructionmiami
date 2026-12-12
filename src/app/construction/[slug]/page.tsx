@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { DEFAULT_OG, generateBreadcrumbSchema, pickTitle } from '@/lib/seo';
 import RENDERS from '@/lib/construction-renders.json';
 import { stationsNear, distanceText } from '@/lib/transit';
+import { MIAMI_DADE, BROWARD_PALM } from '@/components/layout/Footer';
 import {
   constructionProjects, constructionBySlug, constructionChecked, USE_LABEL, STATUS_LABEL, sizeLine, milesBetween, regionOf,
 } from '@/lib/construction';
@@ -123,6 +124,9 @@ export default async function Page({ params }: { params: { slug: string } }) {
                   <p className="leading-relaxed text-text-muted"><span className="font-semibold text-text-primary">{STATUS_LABEL[p.status]}:</span> {stage[p.status]}{' '}
                     <Link href="/miami-condo-pipeline" className="text-accent-green hover:underline">How the approval pipeline works</Link>.</p>
                   <h2 className="pt-2 text-xl font-semibold text-text-primary">How it compares</h2>
+                  {(() => { const n = [...MIAMI_DADE, ...BROWARD_PALM].find((x) => x.name === p.area); return n ? (
+                    <p className="leading-relaxed text-text-muted">Buying in {n.name}? See the <Link href={`/new-condos-${n.slug}`} className="text-accent-green hover:underline">new condos in {n.name}</Link>.</p>
+                  ) : null; })()}
                   <p className="leading-relaxed text-text-muted">
                     At {p.floors} storeys, {taller === 0 ? 'it is the tallest' : `it ranks ${ordinal(taller + 1)} by storeys`} of the {all.length} towers on our South Florida construction list,
                     and one of {inRegion.length} in {region} County.{' '}

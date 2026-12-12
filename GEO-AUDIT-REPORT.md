@@ -123,3 +123,9 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - No duplicate titles or descriptions; no description over 160 characters.
 - Found: 80+ construction pages and several architect pages had titles over 60 characters once the " | PreConstructionMiami" suffix is counted (the 60 limit had been applied before the suffix). Fixed: construction titles now fit 36 characters before the suffix, with short use words (Rental Tower, Office Tower, Hotel); the area is added when it fits. Architect titles likewise. /construction and /architects index titles shortened.
 - Over 60 now: 6 pages (2 long project names, 2 architect names, 2 blog posts). Titles score: 96 (was 94).
+
+## 12 Dec 2026 (7 am Miami): llms.txt, AI crawlers, internal links
+- robots.txt allows GPTBot, Google-Extended, ClaudeBot, PerplexityBot, Amazonbot, anthropic-ai, CCBot and others; llms.txt (48 KB) lists the 109-tower construction page.
+- Found: llms-full.txt (156 KB) did not include the construction towers. Fixed: a section with every tower (area, storeys, units, use, stage, developer) and its first two source links.
+- Internal links: construction profiles now link to their area's new-condos page where one exists (66 of 109).
+- AI discoverability score: 95 (was 94).
