@@ -1242,3 +1242,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Built:** shorter construction and architect titles (36 characters before the suffix), short use words, area where it fits; index titles shortened.
 - **Checked:** 4 pages at 1440 and 390, no page errors. Over-60 titles: from 100+ to 6.
 - **Next:** tower realism for the tallest construction towers from their renderings (Calle 8, 66 SW 6th, 109 NE 2nd, 1210 NW 2nd, NEMA).
+
+## 12 Dec 2026, 9:09 am round (4:09 am Miami): tallest construction towers fitted to renderings
+- **Research (10 min):** renderings for the five tallest generic construction towers from their Florida YIMBY articles. 109 NE 2nd St (Fort Lauderdale) only shows its podium, so it stays generic.
+- **Built:** Calle 8 (new 'wedge' form: one vertical face, the other sloping in, white balcony bands), 66 SW 6th St (plain glass slab, the only image is a massing), 1210 NW 2nd Ave (slender light-grey striped tower on an 8-storey base), NEMA (tall east tower and shorter west tower on a shared base, stone grid with bronze accents; west tower height read from the rendering). Model notes on card and profile; new renders.
+- **Checked:** two profiles, a map deep link and home at 1440 and 390, no page errors.
+- **Next:** SEO round (internal links or keyword gaps); then Miami Beach and Fort Lauderdale permits.
