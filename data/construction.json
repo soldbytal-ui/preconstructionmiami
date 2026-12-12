@@ -381,7 +381,58 @@
      "url": "https://floridayimby.com/2025/06/three-45-story-towers-proposed-with-1363-units-in-miamis-wynwood-arts-district.html",
      "date": "1 Jun 2025"
     }
-   ]
+   ],
+   "model": {
+    "shape": "rect",
+    "widthM": 30,
+    "depthM": 30,
+    "cornerRadius": 0.03,
+    "form": "straight",
+    "verticalFins": true,
+    "mullionSpacing": 3.2,
+    "balconyDepth": 0.8,
+    "slabEvery": 1,
+    "glass": "#71876c",
+    "slab": "#cfd3c4",
+    "frame": "#56654f",
+    "accent": "#7f9a6a",
+    "podiumFloors": 8,
+    "podiumWidthFactor": 1.4,
+    "podiumDepthFactor": 1.4,
+    "roof": "garden",
+    "crownRatio": 0.03,
+    "towers": [
+     {
+      "x": -42,
+      "y": 0,
+      "widthM": 30,
+      "depthM": 30,
+      "heightRatio": 1,
+      "rotation": 0
+     },
+     {
+      "x": 0,
+      "y": 0,
+      "widthM": 30,
+      "depthM": 30,
+      "heightRatio": 1,
+      "rotation": 0
+     },
+     {
+      "x": 42,
+      "y": 0,
+      "widthM": 30,
+      "depthM": 30,
+      "heightRatio": 1,
+      "rotation": 0
+     }
+    ]
+   },
+   "modelNote": "The shape follows the Brian Vargo and MKDA renderings: three slim towers with a planted green grid facade over an eight-storey parking podium. Illustrative only.",
+   "modelSource": {
+    "label": "Florida YIMBY: Wynwood Design Review Committee Recommends Approval for LIVWRK Wynwood, a Three-Tower Development with Workforce Housing",
+    "url": "https://floridayimby.com/2025/06/wynwood-design-review-committee-recommends-approval-for-livwrk-wynwood-a-three-tower-development-with-workforce-housing.html"
+   }
   },
   {
    "slug": "1399-sw-1st-avenue-brickell",
@@ -426,7 +477,50 @@
      "url": "https://floridayimby.com/2025/06/melo-group-proposes-biscayne-18-twin-46-story-towers-with-1178-units-at-331-ne-18th-street-in-edgewater-miami.html",
      "date": "15 Jun 2025"
     }
-   ]
+   ],
+   "model": {
+    "shape": "rounded",
+    "widthM": 40,
+    "depthM": 26,
+    "cornerRadius": 0.3,
+    "form": "straight",
+    "verticalFins": false,
+    "mullionSpacing": 3,
+    "balconyDepth": 1.5,
+    "slabEvery": 1,
+    "glass": "#9cc3c9",
+    "slab": "#f2f3f1",
+    "frame": "#f2f3f1",
+    "accent": "#cfe2e4",
+    "podiumFloors": 8,
+    "podiumWidthFactor": 1.25,
+    "podiumDepthFactor": 1.6,
+    "roof": "flat",
+    "crownRatio": 0.02,
+    "towers": [
+     {
+      "x": -30,
+      "y": 0,
+      "widthM": 40,
+      "depthM": 26,
+      "heightRatio": 1,
+      "rotation": 0
+     },
+     {
+      "x": 30,
+      "y": 8,
+      "widthM": 40,
+      "depthM": 26,
+      "heightRatio": 1,
+      "rotation": 0
+     }
+    ]
+   },
+   "modelNote": "The shape follows the published renderings: twin towers with rounded corners, light aqua glass and white balcony bands on a shared podium. Illustrative only.",
+   "modelSource": {
+    "label": "Florida YIMBY: Melo Group Proposes Biscayne 18, Twin 46-Story Towers With 1,178 Units At 331 NE 18th Street In Edgewater, Miami",
+    "url": "https://floridayimby.com/2025/06/melo-group-proposes-biscayne-18-twin-46-story-towers-with-1178-units-at-331-ne-18th-street-in-edgewater-miami.html"
+   }
   },
   {
    "slug": "arch-creek-2056-ne-140th-street",
@@ -554,7 +648,50 @@
      "url": "https://floridayimby.com/2025/06/related-group-and-macklowe-properties-plan-two-43-story-residential-towers-at-8000-east-drive-in-north-bay-village.html",
      "date": "30 Jun 2025"
     }
-   ]
+   ],
+   "model": {
+    "shape": "ellipse",
+    "widthM": 44,
+    "depthM": 28,
+    "cornerRadius": 0.5,
+    "form": "straight",
+    "verticalFins": false,
+    "mullionSpacing": 3,
+    "balconyDepth": 2,
+    "slabEvery": 1,
+    "glass": "#9fb6c6",
+    "slab": "#f2f3f1",
+    "frame": "#f2f3f1",
+    "accent": "#dfe6ea",
+    "podiumFloors": 3,
+    "podiumWidthFactor": 1.2,
+    "podiumDepthFactor": 1.5,
+    "roof": "flat",
+    "crownRatio": 0.02,
+    "towers": [
+     {
+      "x": -36,
+      "y": 0,
+      "widthM": 44,
+      "depthM": 28,
+      "heightRatio": 1,
+      "rotation": 0
+     },
+     {
+      "x": 36,
+      "y": 10,
+      "widthM": 40,
+      "depthM": 26,
+      "heightRatio": 1,
+      "rotation": 0
+     }
+    ]
+   },
+   "modelNote": "The shape follows the published renderings: two oval towers wrapped in white balcony bands on the bayfront, both 43 storeys. Illustrative only.",
+   "modelSource": {
+    "label": "Florida YIMBY: Shoreline Development Review Filed for Two 498-Foot Residential Towers in North Bay Village",
+    "url": "https://floridayimby.com/2026/02/shoreline-development-review-filed-for-two-498-foot-residential-towers-in-north-bay-village.html"
+   }
   },
   {
    "slug": "70-nw-36th-street",
@@ -730,7 +867,32 @@
      "url": "https://floridayimby.com/2025/07/new-rendering-revealed-as-tulip-developments-secures-city-approval-for-47-story-residential-tower-in-edgewater-under-floridas-live-local-act.html",
      "date": "25 Jul 2025"
     }
-   ]
+   ],
+   "model": {
+    "shape": "rounded",
+    "widthM": 44,
+    "depthM": 30,
+    "cornerRadius": 0.45,
+    "form": "wave",
+    "verticalFins": false,
+    "mullionSpacing": 3,
+    "balconyDepth": 1.6,
+    "slabEvery": 1,
+    "glass": "#8fb0c4",
+    "slab": "#f2f3f1",
+    "frame": "#f2f3f1",
+    "accent": "#d9e2e7",
+    "podiumFloors": 8,
+    "podiumWidthFactor": 1.35,
+    "podiumDepthFactor": 1.6,
+    "roof": "flat",
+    "crownRatio": 0.02
+   },
+   "modelNote": "The shape follows the Kobi Karp rendering: a rounded white tower with continuous balcony bands and a gentle wave, on a parking podium. Illustrative only.",
+   "modelSource": {
+    "label": "Florida YIMBY: 47-Story Tower At 3350 Biscayne Boulevard Heads To Miami’s Urban Development Review Board",
+    "url": "https://floridayimby.com/2025/10/47-story-tower-at-3350-biscayne-boulevard-heads-to-miamis-urban-development-review-board.html"
+   }
   },
   {
    "slug": "13400-sw-248th-street-homestead",
@@ -2048,7 +2210,32 @@
      "url": "https://floridayimby.com/2026/10/revised-plans-reveal-464-foot-tall-residential-tower-above-historic-first-church-of-christ-scientist-in-edgewater-miami.html",
      "date": "16 Oct 2026"
     }
-   ]
+   ],
+   "model": {
+    "shape": "rect",
+    "widthM": 38,
+    "depthM": 28,
+    "cornerRadius": 0.03,
+    "form": "straight",
+    "verticalFins": false,
+    "mullionSpacing": 2.6,
+    "balconyDepth": 1.8,
+    "slabEvery": 1,
+    "glass": "#3f4952",
+    "slab": "#f2f3f1",
+    "frame": "#e9e9e6",
+    "accent": "#2d3339",
+    "podiumFloors": 9,
+    "podiumWidthFactor": 1.25,
+    "podiumDepthFactor": 1.3,
+    "roof": "garden",
+    "crownRatio": 0.03
+   },
+   "modelNote": "The shape follows the Arquitectonica renderings: a white tower of stacked blocks with dark recessed bands, rising above the restored church at its base. Illustrative only.",
+   "modelSource": {
+    "label": "Florida YIMBY: Revised Plans Reveal 464-Foot-Tall Residential Tower Above Historic First Church Of Christ, Scientist In Edgewater, Miami",
+    "url": "https://floridayimby.com/2026/10/revised-plans-reveal-464-foot-tall-residential-tower-above-historic-first-church-of-christ-scientist-in-edgewater-miami.html"
+   }
   },
   {
    "slug": "magic-city-275-ne-60th-street",
@@ -2233,7 +2420,32 @@
      "url": "https://floridayimby.com/2026/11/43-story-residential-tower-submitted-for-review-at-720-northeast-27th-street-in-edgewater-miami.html",
      "date": "16 Nov 2026"
     }
-   ]
+   ],
+   "model": {
+    "shape": "rect",
+    "widthM": 34,
+    "depthM": 24,
+    "cornerRadius": 0.03,
+    "form": "straight",
+    "verticalFins": true,
+    "mullionSpacing": 2.2,
+    "balconyDepth": 0,
+    "slabEvery": 1,
+    "glass": "#6a5843",
+    "slab": "#a77e52",
+    "frame": "#9b7348",
+    "accent": "#c49a68",
+    "podiumFloors": 6,
+    "podiumWidthFactor": 1.6,
+    "podiumDepthFactor": 1.5,
+    "roof": "flat",
+    "crownRatio": 0.02
+   },
+   "modelNote": "The shape follows the Arquitectonica rendering: a slim bronze-toned waterfront tower on a low base. Illustrative only.",
+   "modelSource": {
+    "label": "Florida YIMBY: 43-Story Residential Tower Submitted For Review At 720 Northeast 27th Street In Edgewater, Miami",
+    "url": "https://floridayimby.com/2026/11/43-story-residential-tower-submitted-for-review-at-720-northeast-27th-street-in-edgewater-miami.html"
+   }
   },
   {
    "slug": "283-catalonia-avenue-coral-gables",

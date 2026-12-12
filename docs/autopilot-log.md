@@ -1254,3 +1254,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Built:** construction section in llms-full.txt with sources; area links on construction profiles (Footer neighbourhood lists exported for reuse).
 - **Checked:** profile, llms-full, area page and home at 1440 and 390, no page errors.
 - **Next:** Miami Beach and Fort Lauderdale permits; outreach drafts are on hold until Tal sends or clears the 12 waiting.
+
+## 2026-12-12 15:13 UTC round — tower realism batch 2
+- Fort Lauderdale permit services (ArcGIS) return HTTP 500; skipped, not retried.
+- Refitted 6 construction towers to their published renderings (shape note + source link on each): 3350 Biscayne (rounded, banded), Biscayne 18 / Melo (twin), LIVWRK Wynwood (three green-grid towers), 1836 Biscayne (white with dark bands), 720 NE 27th (bronze), 8000 East Dr (twin ovals). New renders in public/construction.
+- Gaps: 3350's wave twist and 1836's stacked-block banding are only approximated.
+- Build OK; chk.js no page errors at 1440/390.
