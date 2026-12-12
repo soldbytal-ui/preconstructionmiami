@@ -1260,3 +1260,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Refitted 6 construction towers to their published renderings (shape note + source link on each): 3350 Biscayne (rounded, banded), Biscayne 18 / Melo (twin), LIVWRK Wynwood (three green-grid towers), 1836 Biscayne (white with dark bands), 720 NE 27th (bronze), 8000 East Dr (twin ovals). New renders in public/construction.
 - Gaps: 3350's wave twist and 1836's stacked-block banding are only approximated.
 - Build OK; chk.js no page errors at 1440/390.
+
+## 12 Dec 2026, 6:15 pm round (1:15 pm Miami): SEO (page speed)
+- Research: Playwright perf pass (LCP/CLS/bytes) over 8 page types on a local production build — the first speed audit in the rotation.
+- **Live:** stopped every page downloading the 3.2 MB tower data. DynamicMap/DynamicWorld fetched at module level, which ran on route prefetch; now it starts when a map renders. Non-map pages: ~4.2 MB → 0.2–1.4 MB fetched.
+- **Live:** /blog featured image no longer shifts the layout (CLS 0.13 → 0.007) and loads with high priority.
+- Checks: build OK, chk.js no page errors at 1440/390, home and area maps still load.
+- **Next:** /buildings 667 kB HTML and /construction CLS 0.14 at 390; then Miami Beach / Fort Lauderdale permits (Fort Lauderdale ArcGIS was HTTP 500 at 3:13 pm).

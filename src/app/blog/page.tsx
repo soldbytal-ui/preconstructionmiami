@@ -133,9 +133,9 @@ export default async function BlogPage() {
           className="block mb-12 group"
         >
           <div className="card overflow-hidden grid grid-cols-1 lg:grid-cols-2 gap-0">
-            <div className="min-h-[280px] overflow-hidden">
+            <div className="relative min-h-[280px] overflow-hidden">
               {featured.featuredImage ? (
-                <img src={featured.featuredImage} alt={featured.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <img src={featured.featuredImage} alt={featured.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" fetchPriority="high" />
               ) : (
                 <div className={`w-full h-full bg-gradient-to-br ${GRADIENTS[0]} flex items-center justify-center p-12`}>
                   <svg className="w-24 h-24 text-accent-green/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">

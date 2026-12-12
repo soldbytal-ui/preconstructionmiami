@@ -129,3 +129,11 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 - Found: llms-full.txt (156 KB) did not include the construction towers. Fixed: a section with every tower (area, storeys, units, use, stage, developer) and its first two source links.
 - Internal links: construction profiles now link to their area's new-condos page where one exists (66 of 109).
 - AI discoverability score: 95 (was 94).
+
+## 12 Dec 2026 (1 pm Miami): page speed (first audit of this area)
+Measured on a local production build with Playwright at 1440 and 390 wide (LCP, CLS, bytes per resource type; byte counts are uncompressed).
+- **Critical, fixed:** every page on the site downloaded the 3.2 MB tower data (`/api/buildings-geojson`), even pages with no map (building profiles, construction pages, blog, tallest buildings). Cause: `DynamicMap.tsx` and `DynamicWorld.tsx` started the download at module level, and Next runs those modules when it prefetches the home and area routes from links. The download now starts when a map is actually rendered. Data fetched on non-map pages fell from about 4.2 MB to 0.2–1.4 MB; map pages are unchanged.
+- **Fixed:** /blog layout shift at 1440 was 0.13 (over Google's 0.1 "good" line) because the featured image was lazy-loaded and set the box height. It is now positioned inside a fixed box and loaded with high priority: CLS 0.007, and it is the LCP element.
+- **Already good:** LCP under 0.7 s locally on every page tested; page JS 96–115 kB first load except /buildings (156 kB).
+- **Open:** /buildings sends a 667 kB HTML document (the full building list inline) and /construction a 266 kB one; /construction at 390 wide has CLS 0.14 (not yet traced); blog cards load 250–360 kB Supabase images that could be resized.
+- Score: page speed 88 (new category).

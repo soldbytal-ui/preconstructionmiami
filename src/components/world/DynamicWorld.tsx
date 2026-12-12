@@ -3,9 +3,6 @@
 import dynamic from 'next/dynamic';
 import { loadBuildings } from '@/components/map/mapShared';
 
-// Ask for the towers straight away, while the map code is still downloading, so the two arrive together
-if (typeof window !== 'undefined') loadBuildings();
-
 const MiamiWorld = dynamic(() => import('./MiamiWorld'), {
   ssr: false,
   loading: () => (
@@ -13,4 +10,10 @@ const MiamiWorld = dynamic(() => import('./MiamiWorld'), {
   ),
 });
 
-export default MiamiWorld;
+// Ask for the towers the moment the map is rendered, while the map code is still downloading.
+// This lives in the component, not at module level: Next prefetches linked routes and runs their
+// modules, so a module-level fetch made every page on the site download the 3 MB tower data.
+export default function DynamicWorld(props: Record<string, never>) {
+  if (typeof window !== 'undefined') loadBuildings();
+  return <MiamiWorld {...props} />;
+}
