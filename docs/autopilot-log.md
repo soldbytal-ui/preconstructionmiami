@@ -1267,3 +1267,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Live:** /blog featured image no longer shifts the layout (CLS 0.13 → 0.007) and loads with high priority.
 - Checks: build OK, chk.js no page errors at 1440/390, home and area maps still load.
 - **Next:** /buildings 667 kB HTML and /construction CLS 0.14 at 390; then Miami Beach / Fort Lauderdale permits (Fort Lauderdale ArcGIS was HTTP 500 at 3:13 pm).
+
+## 12 Dec 2026, 9:16 pm round (4:16 pm Miami): tower realism, facing check Broward and Palm Beach
+- Research: found public parcel layers for both counties (Broward: BCPA PARCEL_POLY_BCPA_TAXROLL on ArcGIS Online; Palm Beach: Parcels FeatureServer with PARID). Overpass/OSM and FDOT's statewide parcels are not reachable from here. Also checked the live tower data: 3.2 MB raw is 141 kB with brotli, so no payload work needed.
+- **Built:** facing check of 36 Broward and Palm Beach models against their parcels (docs/facing-check-2026-12-12-broward-palm-beach.json). 23 Broward models all within 7 degrees. Palm Beach: 10 of 13 within 4 degrees.
+- **Fixed:** Nora House (West Palm Beach) was turned 12 degrees off the Nora district's square street grid; now aligned (rotation 102.17 to 90).
+- **Held:** Shorecrest and The Ritz-Carlton Residences West Palm Beach are turned 16 degrees to follow S Flagler Dr, while their parcels follow the grid. Left as is until a site plan shows which way the towers face.
+- Checks: build OK, chk.js no page errors at 1440/390.
+- **Next:** SEO round (/buildings 667 kB HTML, /construction CLS at 390); site plans for Shorecrest and Ritz-Carlton WPB; Fouquet's site plan.
