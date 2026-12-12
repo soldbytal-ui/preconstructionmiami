@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "note": "Big towers under way, approved or proposed across South Florida beyond the condos listed on this site: offices, rental apartments, hotels, mixed-use and residential towers whose tenure is not stated or that we do not yet list. Every fact comes from the sources listed with it. Heights marked estimated are worked out from the storey count for the 3D illustration only.",
  "projects": [
   {
@@ -2276,6 +2276,560 @@
      "label": "Florida YIMBY: 49-Story Tower Proposed to Replace The Wharf at 20 West Las Olas Boulevard in Fort Lauderdale",
      "url": "https://floridayimby.com/2026/12/supertall-49-story-tower-proposed-for-site-of-the-wharf-fort-lauderdale-at-20-w-las-olas-boulevard-fort-lauderdale-florida.html",
      "date": "8 Dec 2026"
+    }
+   ]
+  },
+  {
+   "slug": "246-ne-26th-terrace",
+   "name": "246 NE 26th Terrace",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2023-08-11 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "246 NE 26th Terrace, Miami, FL",
+   "area": "Edgewater",
+   "latitude": 25.801953,
+   "longitude": -80.189829,
+   "floors": 63,
+   "floorsNote": "storeys on the building permit",
+   "units": 449,
+   "unitsNote": "units on the building permit",
+   "summary": "A 63-storey residential building with 449 units at 246 NE 26th Terrace, Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2023065176 (issued 2023-08-11): 63 storeys, 449 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272023065176%27&outFields=%2A&f=html",
+     "date": "2023-08-11"
+    }
+   ]
+  },
+  {
+   "slug": "601-ne-1st-ave",
+   "name": "601 NE 1st Ave",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2021-07-19 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "601 NE 1st Ave, Miami, FL",
+   "area": "Downtown Miami",
+   "latitude": 25.780235,
+   "longitude": -80.191393,
+   "floors": 51,
+   "floorsNote": "storeys on the building permit",
+   "units": 604,
+   "unitsNote": "units on the building permit",
+   "summary": "A 51-storey residential building with 604 units at 601 NE 1st Ave, Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2021066149 (issued 2021-07-19): 51 storeys, 604 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272021066149%27&outFields=%2A&f=html",
+     "date": "2021-07-19"
+    }
+   ]
+  },
+  {
+   "slug": "650-ne-2nd-ave",
+   "name": "650 NE 2nd Ave",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2020-05-14 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "650 NE 2nd Ave, Miami, FL",
+   "area": "Downtown Miami",
+   "latitude": 25.78098,
+   "longitude": -80.190919,
+   "floors": 43,
+   "floorsNote": "storeys on the building permit",
+   "units": 434,
+   "unitsNote": "units on the building permit",
+   "summary": "A 43-storey residential building with 434 units at 650 NE 2nd Ave, Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2020045585 (issued 2020-05-14): 43 storeys, 434 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272020045585%27&outFields=%2A&f=html",
+     "date": "2020-05-14"
+    }
+   ]
+  },
+  {
+   "slug": "230-sw-3rd-st",
+   "name": "230 SW 3rd St",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2023-11-09 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "230 SW 3rd St, Miami, FL",
+   "area": "Brickell",
+   "latitude": 25.771131,
+   "longitude": -80.198396,
+   "floors": 36,
+   "floorsNote": "storeys on the building permit",
+   "units": 428,
+   "unitsNote": "units on the building permit",
+   "summary": "A 36-storey residential building with 428 units at 230 SW 3rd St, Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2024008562 (issued 2023-11-09): 36 storeys, 428 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272024008562%27&outFields=%2A&f=html",
+     "date": "2023-11-09"
+    }
+   ]
+  },
+  {
+   "slug": "unidos-1445-north-miami-avenue",
+   "name": "Unidos, 1445 North Miami Avenue",
+   "use": "mixed",
+   "status": "approved",
+   "statusNote": "Building permit issued 2026-08-05 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "1445 N Miami Ave, Miami, FL",
+   "area": "Overtown",
+   "latitude": 25.78899,
+   "longitude": -80.194405,
+   "floors": 31,
+   "floorsNote": "storeys on the building permit",
+   "units": 398,
+   "unitsNote": "units on the building permit",
+   "summary": "A 31-storey residential building with 398 units, from Miami-Dade County building permit records and Florida YIMBY coverage.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2026063025 (issued 2026-08-05): 31 storeys, 398 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272026063025%27&outFields=%2A&f=html",
+     "date": "2026-08-05"
+    },
+    {
+     "label": "Florida YIMBY: ceremionial groundbreaking set for unidos at 1445 n miami ave miami fl",
+     "url": "https://floridayimby.com/2026/02/ceremionial-groundbreaking-set-for-unidos-at-1445-n-miami-ave-miami-fl.html",
+     "date": "2026-02"
+    },
+    {
+     "label": "Florida YIMBY: nr investments advances with unidos at 1445 n miami ave miami florida",
+     "url": "https://floridayimby.com/2026/12/nr-investments-advances-with-unidos-at-1445-n-miami-ave-miami-florida.html",
+     "date": "2026-12"
+    }
+   ]
+  },
+  {
+   "slug": "soleste-on-the-bay-16375-biscayne-boulevard",
+   "name": "Soleste on the Bay, 16375 Biscayne Boulevard",
+   "use": "residential",
+   "status": "construction",
+   "statusNote": "Under construction as reported by Florida YIMBY; see the sources.",
+   "address": "16375 Biscayne Blvd, North Miami Beach, FL",
+   "area": "North Miami Beach",
+   "latitude": 25.927966,
+   "longitude": -80.152344,
+   "floors": 28,
+   "floorsNote": "storeys on the building permit",
+   "units": 363,
+   "unitsNote": "units on the building permit",
+   "summary": "A 28-storey residential building with 363 units, from Miami-Dade County building permit records and Florida YIMBY coverage.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2024041967 (issued 2024-04-24): 28 storeys, 363 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272024041967%27&outFields=%2A&f=html",
+     "date": "2024-04-24"
+    },
+    {
+     "label": "Florida YIMBY: soleste on the bay undergoes construction at 16375 biscayne boulevard north miami beach florida 33160",
+     "url": "https://floridayimby.com/2023/02/soleste-on-the-bay-undergoes-construction-at-16375-biscayne-boulevard-north-miami-beach-florida-33160.html",
+     "date": "2023-02"
+    }
+   ]
+  },
+  {
+   "slug": "3055-ne-4th-avenue",
+   "name": "3055 NE 4th Avenue",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2026-05-06 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "3055 NE 4th Ave, Miami, FL",
+   "area": "Edgewater",
+   "latitude": 25.806147,
+   "longitude": -80.1883,
+   "floors": 28,
+   "floorsNote": "storeys on the building permit",
+   "units": 165,
+   "unitsNote": "units on the building permit",
+   "summary": "A 28-storey residential building with 165 units, from Miami-Dade County building permit records and Florida YIMBY coverage.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2026043924 (issued 2026-05-06): 28 storeys, 165 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272026043924%27&outFields=%2A&f=html",
+     "date": "2026-05-06"
+    },
+    {
+     "label": "Florida YIMBY: plans filed for 28 story mixed use tower at 3055 northeast 4th avenue in edgewater miami",
+     "url": "https://floridayimby.com/2024/04/plans-filed-for-28-story-mixed-use-tower-at-3055-northeast-4th-avenue-in-edgewater-miami.html",
+     "date": "2024-04"
+    }
+   ]
+  },
+  {
+   "slug": "1428-nw-14th-ave",
+   "name": "1428 NW 14th Ave",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2024-10-25 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "1428 NW 14th Ave, Miami, FL",
+   "area": "Allapattah",
+   "latitude": 25.787975,
+   "longitude": -80.219273,
+   "floors": 21,
+   "floorsNote": "storeys on the building permit",
+   "units": 283,
+   "unitsNote": "units on the building permit",
+   "summary": "A 21-storey residential building with 283 units at 1428 NW 14th Ave, Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2025004927 (issued 2024-10-25): 21 storeys, 283 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272025004927%27&outFields=%2A&f=html",
+     "date": "2024-10-25"
+    }
+   ]
+  },
+  {
+   "slug": "10710-sw-5th-st",
+   "name": "10710 SW 5th St",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2025-05-12 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "10710 SW 5th St, Sweetwater, FL",
+   "area": "Sweetwater",
+   "latitude": 25.763946,
+   "longitude": -80.369654,
+   "floors": 21,
+   "floorsNote": "storeys on the building permit",
+   "units": 200,
+   "unitsNote": "units on the building permit",
+   "summary": "A 21-storey residential building with 200 units at 10710 SW 5th St, Sweetwater, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2025043969 (issued 2025-05-12): 21 storeys, 200 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272025043969%27&outFields=%2A&f=html",
+     "date": "2025-05-12"
+    }
+   ]
+  },
+  {
+   "slug": "5225-nw-85th-ave",
+   "name": "5225 NW 85th Ave",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2021-12-10 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "5225 NW 85th Ave, Doral, FL",
+   "area": "Doral",
+   "latitude": 25.81916,
+   "longitude": -80.33566,
+   "floors": 20,
+   "floorsNote": "storeys on the building permit",
+   "units": 228,
+   "unitsNote": "units on the building permit",
+   "summary": "A 20-storey residential building with 228 units at 5225 NW 85th Ave, Doral, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2022016022 (issued 2021-12-10): 20 storeys, 228 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272022016022%27&outFields=%2A&f=html",
+     "date": "2021-12-10"
+    }
+   ]
+  },
+  {
+   "slug": "16300-ne-19th-ave",
+   "name": "16300 NE 19th Ave",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2022-08-11 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "16300 NE 19th Ave, North Miami Beach, FL",
+   "area": "North Miami Beach",
+   "latitude": 25.926556,
+   "longitude": -80.162382,
+   "floors": 19,
+   "floorsNote": "storeys on the building permit",
+   "units": 341,
+   "unitsNote": "units on the building permit",
+   "summary": "A 19-storey residential building with 341 units at 16300 NE 19th Ave, North Miami Beach, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2022072635 (issued 2022-08-11): 19 storeys, 341 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272022072635%27&outFields=%2A&f=html",
+     "date": "2022-08-11"
+    }
+   ]
+  },
+  {
+   "slug": "1810-ne-146th-st",
+   "name": "1810 NE 146th St",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2022-10-12 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "1810 NE 146th St, North Miami, FL",
+   "area": "North Miami",
+   "latitude": 25.909385,
+   "longitude": -80.162934,
+   "floors": 19,
+   "floorsNote": "storeys on the building permit",
+   "units": 360,
+   "unitsNote": "units on the building permit",
+   "summary": "A 19-storey residential building with 360 units at 1810 NE 146th St, North Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2023002277 (issued 2022-10-12): 19 storeys, 360 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272023002277%27&outFields=%2A&f=html",
+     "date": "2022-10-12"
+    }
+   ]
+  },
+  {
+   "slug": "tower-91-91-ne-36th-street",
+   "name": "Tower 91, 91 NE 36th Street",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2025-07-02 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "91 NE 36th St, Miami, FL",
+   "area": "Wynwood",
+   "latitude": 25.810912,
+   "longitude": -80.193503,
+   "floors": 16,
+   "floorsNote": "storeys on the building permit",
+   "units": 107,
+   "unitsNote": "units on the building permit",
+   "summary": "A 16-storey residential building with 107 units, from Miami-Dade County building permit records and Florida YIMBY coverage.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2025055567 (issued 2025-07-02): 16 storeys, 107 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272025055567%27&outFields=%2A&f=html",
+     "date": "2025-07-02"
+    },
+    {
+     "label": "Florida YIMBY: tower 91 proposed for 91 93 ne 36th street miami florida 33137",
+     "url": "https://floridayimby.com/2023/07/tower-91-proposed-for-91-93-ne-36th-street-miami-florida-33137.html",
+     "date": "2023-07"
+    }
+   ]
+  },
+  {
+   "slug": "1251-sw-7th-st",
+   "name": "1251 SW 7th St",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2025-08-15 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "1251 SW 7th St, Miami, FL",
+   "area": "Little Havana",
+   "latitude": 25.766945,
+   "longitude": -80.215754,
+   "floors": 14,
+   "floorsNote": "storeys on the building permit",
+   "units": 104,
+   "unitsNote": "units on the building permit",
+   "summary": "A 14-storey residential building with 104 units at 1251 SW 7th St, Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2025065834 (issued 2025-08-15): 14 storeys, 104 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272025065834%27&outFields=%2A&f=html",
+     "date": "2025-08-15"
+    }
+   ]
+  },
+  {
+   "slug": "800-nw-15th-st",
+   "name": "800 NW 15th St",
+   "use": "office",
+   "status": "approved",
+   "statusNote": "Building permit issued 2025-10-17 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "800 NW 15th St, Miami, FL",
+   "area": "Overtown",
+   "latitude": 25.788961,
+   "longitude": -80.208986,
+   "floors": 14,
+   "floorsNote": "storeys on the building permit",
+   "summary": "A 14-storey office building at 800 NW 15th St, Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2026003873 (issued 2025-10-17): 14 storeys, 1 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272026003873%27&outFields=%2A&f=html",
+     "date": "2025-10-17"
+    }
+   ]
+  },
+  {
+   "slug": "850-nw-13th-ave",
+   "name": "850 NW 13th Ave",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2021-04-23 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "850 NW 13th Ave, Miami, FL",
+   "area": "Allapattah",
+   "latitude": 25.782596,
+   "longitude": -80.217257,
+   "floors": 13,
+   "floorsNote": "storeys on the building permit",
+   "units": 168,
+   "unitsNote": "units on the building permit",
+   "summary": "A 13-storey residential building with 168 units at 850 NW 13th Ave, Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2021045188 (issued 2021-04-23): 13 storeys, 168 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272021045188%27&outFields=%2A&f=html",
+     "date": "2021-04-23"
+    }
+   ]
+  },
+  {
+   "slug": "2901-nw-2nd-ave",
+   "name": "2901 NW 2nd Ave",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2026-09-04 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "2901 NW 2nd Ave, Miami, FL",
+   "area": "Wynwood",
+   "latitude": 25.804116,
+   "longitude": -80.199037,
+   "floors": 12,
+   "floorsNote": "storeys on the building permit",
+   "units": 116,
+   "unitsNote": "units on the building permit",
+   "summary": "A 12-storey residential building with 116 units at 2901 NW 2nd Ave, Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2026069654 (issued 2026-09-04): 12 storeys, 116 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272026069654%27&outFields=%2A&f=html",
+     "date": "2026-09-04"
+    }
+   ]
+  },
+  {
+   "slug": "hotel-at-6747-collins-avenue",
+   "name": "Hotel at 6747 Collins Avenue",
+   "use": "hotel",
+   "status": "approved",
+   "statusNote": "Building permit issued 2022-04-25 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "6747 Collins Ave, Miami Beach, FL",
+   "area": "Miami Beach",
+   "latitude": 25.851397,
+   "longitude": -80.11975,
+   "floors": 11,
+   "floorsNote": "storeys on the building permit",
+   "units": 198,
+   "unitsNote": "units on the building permit",
+   "summary": "A 11-storey hotel with 198 units, from Miami-Dade County building permit records and Florida YIMBY coverage.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2022046203 (issued 2022-04-25): 11 storeys, 198 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272022046203%27&outFields=%2A&f=html",
+     "date": "2022-04-25"
+    },
+    {
+     "label": "Florida YIMBY: miami historic preservation board considers hotel proposal at 6747 collins ave miami beach florida",
+     "url": "https://floridayimby.com/2023/04/miami-historic-preservation-board-considers-hotel-proposal-at-6747-collins-ave-miami-beach-florida.html",
+     "date": "2023-04"
+    }
+   ]
+  },
+  {
+   "slug": "3180-nw-79th-st",
+   "name": "3180 NW 79th St",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2023-06-30 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "3180 NW 79th St, Miami-Dade County, FL",
+   "area": "West Little River",
+   "latitude": 25.845002,
+   "longitude": -80.248867,
+   "floors": 11,
+   "floorsNote": "storeys on the building permit",
+   "units": 200,
+   "unitsNote": "units on the building permit",
+   "summary": "A 11-storey residential building with 200 units at 3180 NW 79th St, Miami-Dade County, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2023056505 (issued 2023-06-30): 11 storeys, 200 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272023056505%27&outFields=%2A&f=html",
+     "date": "2023-06-30"
+    }
+   ]
+  },
+  {
+   "slug": "urbania-nomi-6-ave-12830-ne-6th-avenue",
+   "name": "Urbania NoMi 6 Ave, 12830 NE 6th Avenue",
+   "use": "residential",
+   "status": "construction",
+   "statusNote": "Under construction as reported by Florida YIMBY; see the sources.",
+   "address": "12830 NE 6th Ave, North Miami, FL",
+   "area": "North Miami",
+   "latitude": 25.892821,
+   "longitude": -80.186939,
+   "floors": 11,
+   "floorsNote": "storeys on the building permit",
+   "units": 240,
+   "unitsNote": "units on the building permit",
+   "summary": "A 11-storey residential building with 240 units, from Miami-Dade County building permit records and Florida YIMBY coverage.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2026042639 (issued 2026-04-30): 11 storeys, 240 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272026042639%27&outFields=%2A&f=html",
+     "date": "2026-04-30"
+    },
+    {
+     "label": "Florida YIMBY: urbania nomi 6th ave proposed for 12830 northeast sixth avenue and 575 northeast 127th street in north miami fl",
+     "url": "https://floridayimby.com/2024/06/urbania-nomi-6th-ave-proposed-for-12830-northeast-sixth-avenue-and-575-northeast-127th-street-in-north-miami-fl.html",
+     "date": "2024-06"
+    },
+    {
+     "label": "Florida YIMBY: construction starts on 240 unit urbania nomi 6ave at 12830 n e 6th ave north miami florida",
+     "url": "https://floridayimby.com/2025/12/construction-starts-on-240-unit-urbania-nomi-6ave-at-12830-n-e-6th-ave-north-miami-florida.html",
+     "date": "2025-12"
+    }
+   ]
+  },
+  {
+   "slug": "dolphin-square-1556-nw-110th-avenue",
+   "name": "Dolphin Square, 1556 NW 110th Avenue",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2023-02-22 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "1556 NW 110th Ave, Sweetwater, FL",
+   "area": "Sweetwater",
+   "latitude": 25.786925,
+   "longitude": -80.374671,
+   "floors": 10,
+   "floorsNote": "storeys on the building permit",
+   "units": 690,
+   "unitsNote": "units on the building permit",
+   "summary": "A 10-storey residential building with 690 units, from Miami-Dade County building permit records and Florida YIMBY coverage.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2023028748 (issued 2023-02-22): 10 storeys, 690 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272023028748%27&outFields=%2A&f=html",
+     "date": "2023-02-22"
+    },
+    {
+     "label": "Florida YIMBY: 690 unit dolphin square planned for 1556 nw 110th avenue miami florida",
+     "url": "https://floridayimby.com/2024/01/690-unit-dolphin-square-planned-for-1556-nw-110th-avenue-miami-florida.html",
+     "date": "2024-01"
+    }
+   ]
+  },
+  {
+   "slug": "edge-at-somi-6075-sunset-drive",
+   "name": "Edge at SoMi, 6075 Sunset Drive",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "Building permit issued 2025-08-13 (Miami-Dade County records). County property records do not yet show a finished building; work may or may not have started.",
+   "address": "6075 Sunset Dr, South Miami, FL",
+   "area": "South Miami",
+   "latitude": 25.704772,
+   "longitude": -80.291509,
+   "floors": 10,
+   "floorsNote": "storeys on the building permit",
+   "units": 316,
+   "unitsNote": "units on the building permit",
+   "summary": "A 10-storey residential building with 316 units, from Miami-Dade County building permit records and Florida YIMBY coverage.",
+   "sources": [
+    {
+     "label": "Miami-Dade County building permit 2025065105 (issued 2025-08-13): 10 storeys, 316 units",
+     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272025065105%27&outFields=%2A&f=html",
+     "date": "2025-08-13"
+    },
+    {
+     "label": "Florida YIMBY: edge at somi to comprise 311 apartments at 6075 sunset drive south miami florida 33143",
+     "url": "https://floridayimby.com/2022/11/edge-at-somi-to-comprise-311-apartments-at-6075-sunset-drive-south-miami-florida-33143.html",
+     "date": "2022-11"
     }
    ]
   }

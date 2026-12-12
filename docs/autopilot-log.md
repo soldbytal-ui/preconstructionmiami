@@ -1230,3 +1230,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Built:** "Other towers by X going up" on architect and developer pages, plus a sentence in the architect summary.
 - **Checked:** 4 pages at 1440 and 390, no page errors.
 - **Next:** permits for Miami Beach, Fort Lauderdale and unincorporated Miami-Dade; Havana Enclave storeys.
+
+## 12 Dec 2026, 3:06 am round (10:06 pm Miami, 11 Dec): county permits with storey counts
+- **Research:** Miami-Dade County publishes its permit records as an open table (miamidade_permit_data, 495,910 rows) with StructureFloors and StructureUnits, covering City of Miami and other cities' folios too. Some rows are column-shifted; kept only rows with a valid 13-digit folio.
+- **Built:** new-building permits since 2020 with 10+ storeys: 156 lots (data/permits/miami-dade-county-10plus.json). Lots whose property-appraiser record shows no finished building and that are not on our map: **22 added to All construction** (total 109), each sourced to its county permit record (and Florida YIMBY where it covers it). Named where YIMBY covers them (Unidos, Soleste on the Bay, Tower 91, Urbania NoMi 6 Ave, Dolphin Square, Edge at SoMi, hotel at 6747 Collins, 3055 NE 4th Ave); the rest are listed by address, e.g. a 63-storey, 449-unit permit at 246 NE 26th Terrace. Status "approved" with the note that the permit is issued and work may or may not have started; two YIMBY-confirmed sites marked under construction.
+- Left out: parking, utility, government and hospital permits (storey fields there look unreliable), two Bal Harbour condo reference folios (existing condos), completed towers.
+- **Checked:** /construction, two new profiles and a map deep link at 1440 and 390, no page errors; 22 new renders.
