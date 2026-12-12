@@ -118,3 +118,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 ## 12 Dec 2026 (7 pm Miami, 11 Dec): thin content, architect and developer pages
 - Architect and developer pages now list the firm's other towers from the All construction list (architects matched on the firm's distinctive words; developers on their full name only, so Related Group never picks up Related Companies or Related Ross). Arquitectonica gains 8 towers, Related Group 3.
 - Architect pages under 300 words: 15 to 11. Developer pages unchanged in count (most developers on the construction list are not listing developers here).
+
+## 12 Dec 2026 (1 am Miami): titles and descriptions, all 893 sitemap pages
+- No duplicate titles or descriptions; no description over 160 characters.
+- Found: 80+ construction pages and several architect pages had titles over 60 characters once the " | PreConstructionMiami" suffix is counted (the 60 limit had been applied before the suffix). Fixed: construction titles now fit 36 characters before the suffix, with short use words (Rental Tower, Office Tower, Hotel); the area is added when it fits. Architect titles likewise. /construction and /architects index titles shortened.
+- Over 60 now: 6 pages (2 long project names, 2 architect names, 2 blog posts). Titles score: 96 (was 94).

@@ -6,7 +6,7 @@ import { DEFAULT_OG, generateBreadcrumbSchema, generateItemListSchema } from '@/
 export const revalidate = 3600;
 
 const URL = 'https://preconstructionmiami.net/architects';
-const TITLE = 'Architects of Miami’s New Condo Towers';
+const TITLE = 'Architects of Miami’s Condo Towers';
 const DESC = 'The architecture firms designing South Florida’s new condo towers, with every new project and completed building each has on record.';
 
 export const metadata: Metadata = {

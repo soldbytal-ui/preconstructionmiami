@@ -22,8 +22,11 @@ const fmtDate = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const p = constructionBySlug(params.slug);
   if (!p) return {};
-  const kind = USE_LABEL[p.use].replace(' (tenure not stated)', '');
-  const title = pickTitle([`${p.name}: ${p.floors}-Storey ${kind}`, `${p.name}: ${kind}`, p.name]);
+  const kind = ({ rental: 'Rental Tower', office: 'Office Tower', residential: 'Tower', hotel: 'Hotel', mixed: 'Mixed-Use Tower' } as Record<string, string>)[p.use] || 'Tower';
+  const where = p.name.includes(p.area) ? '' : `, ${p.area}`;
+  const short = p.name.split(/,| \(/)[0];
+  const title = pickTitle([`${p.name}${where}: ${p.floors}-Storey ${kind}`, `${p.name}: ${p.floors}-Storey ${kind}`, `${p.name}${where}: ${kind}`, `${p.name}: ${kind}`,
+    `${short}${where}: ${p.floors}-Storey ${kind}`, `${short}: ${p.floors}-Storey ${kind}`, `${short}${where}: ${kind}`, `${short}: ${kind}`, short], 36);
   const description = `${STATUS_LABEL[p.status]}: ${p.summary}`.slice(0, 157).replace(/\s+\S*$/, '') + '…';
   const url = `${SITE}/construction/${p.slug}`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: DEFAULT_OG } };

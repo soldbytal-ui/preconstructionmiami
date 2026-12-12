@@ -1236,3 +1236,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Built:** new-building permits since 2020 with 10+ storeys: 156 lots (data/permits/miami-dade-county-10plus.json). Lots whose property-appraiser record shows no finished building and that are not on our map: **22 added to All construction** (total 109), each sourced to its county permit record (and Florida YIMBY where it covers it). Named where YIMBY covers them (Unidos, Soleste on the Bay, Tower 91, Urbania NoMi 6 Ave, Dolphin Square, Edge at SoMi, hotel at 6747 Collins, 3055 NE 4th Ave); the rest are listed by address, e.g. a 63-storey, 449-unit permit at 246 NE 26th Terrace. Status "approved" with the note that the permit is issued and work may or may not have started; two YIMBY-confirmed sites marked under construction.
 - Left out: parking, utility, government and hospital permits (storey fields there look unreliable), two Bal Harbour condo reference folios (existing condos), completed towers.
 - **Checked:** /construction, two new profiles and a map deep link at 1440 and 390, no page errors; 22 new renders.
+
+## 12 Dec 2026, 6:08 am round (1:08 am Miami): SEO (titles and descriptions)
+- **Research (10 min):** title and description check over all 893 sitemap pages after the construction additions; titles were measured without the site-name suffix.
+- **Built:** shorter construction and architect titles (36 characters before the suffix), short use words, area where it fits; index titles shortened.
+- **Checked:** 4 pages at 1440 and 390, no page errors. Over-60 titles: from 100+ to 6.
+- **Next:** tower realism for the tallest construction towers from their renderings (Calle 8, 66 SW 6th, 109 NE 2nd, 1210 NW 2nd, NEMA).

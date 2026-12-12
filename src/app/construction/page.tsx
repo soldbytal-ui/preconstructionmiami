@@ -8,7 +8,7 @@ export const revalidate = 21600;
 const URL = 'https://preconstructionmiami.net/construction';
 
 export const metadata: Metadata = {
-  title: 'All Construction in South Florida: Towers Under Way',
+  title: 'All Construction in South Florida',
   description: 'Every big tower going up or planned in Miami-Dade, Broward and Palm Beach beyond the condos we list: offices, rentals, hotels and mixed-use, with sources.',
   alternates: { canonical: URL },
   openGraph: { title: 'All construction in South Florida', description: 'Offices, rental towers, hotels and mixed-use towers under way or planned, with sources.', url: URL, images: DEFAULT_OG },
