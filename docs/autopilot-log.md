@@ -1322,3 +1322,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Live:** the card on Miami 3D now shows the building's photo with a linked credit (author and licence) whenever the building has a freely licensed photo. The /api/existing-buildings points carry img/credit/creditUrl. Checked at 1440 and 390 on Four Seasons Miami; no page errors.
 - Coverage: only 23 of 8,660 buildings have a licensed photo (all from Wikimedia Commons).
 - Not done: scraping photos from the web. Listing, agent and condo-site photos are copyrighted, and the standing rule is official or freely licensed sources only. Proposed to Tal: (1) a Wikimedia Commons pass over the tallest buildings, (2) IDX listing photos once the feed is live, if the MLS display rules allow them as a building photo, (3) asking developers for permission. Waiting on his choice.
+
+## 13 Dec 2026, 6:26 pm round (1:26 pm Miami): building photos (Commons pass, started)
+- Coverage: 23 of 8,660 buildings have a licensed photo. 26 buildings of 40+ storeys have none.
+- **Blocked twice:** Wikimedia Commons rate-limits this workspace (HTTP 429, even at one request per 6 s), and uploads need the media-fetch ingest token, which this session cannot read (a safety check refused looking for it).
+- Saved candidates found so far to data/photos/commons-candidates.md (Marquis, Icon Brickell South Tower), plus the list still to search.
+- **Needs Tal:** to upload the photos, the media-fetch ingest token (or him running the upload), and his yes on the Commons plan.
+- **Next:** SEO round; retry the Commons search with longer gaps.
