@@ -191,7 +191,7 @@ export default function MiamiWorld() {
   const satHidden = useRef<string[]>([]);
   // Finished towers that have a profile page, and which stage of building the map is showing
   const [existing, setExisting] = useState<GeoJSON.FeatureCollection | null>(null);
-  const [selB, setSelB] = useState<{ name: string; slug: string; floors?: number; yearBuilt?: number; heightM?: number; developer?: string; units?: number } | null>(null);
+  const [selB, setSelB] = useState<{ name: string; slug: string; floors?: number; yearBuilt?: number; heightM?: number; developer?: string; units?: number; img?: string; credit?: string; creditUrl?: string } | null>(null);
   const [stage, setStage] = useState<'all' | 'planned' | 'building' | 'done'>('all');
   // The base-map building under the selected existing tower, painted in the accent colour so it can be told apart
   const [hlId, setHlId] = useState<number | string | null>(null);
@@ -1160,7 +1160,17 @@ export default function MiamiWorld() {
       {/* Existing building card */}
       {selB && !selected && !view && (
         <div className="absolute bottom-3 left-3 right-3 sm:bottom-auto sm:left-auto sm:top-4 sm:right-4 z-10 sm:w-[320px] rounded-2xl bg-white shadow-xl border border-black/5 p-4">
-          <button onClick={() => setSelB(null)} aria-label="Close" className="absolute top-2 right-2 w-8 h-8 rounded-full bg-[#f4f6f8] text-[#1c2530] text-lg leading-none">×</button>
+          {selB.img && (
+            <figure className="-mx-4 -mt-4 mb-3 relative h-28 sm:h-40 overflow-hidden rounded-t-2xl bg-[#dfe6ea]">
+              <img src={selB.img} alt={`${selB.name}, Miami`} className="w-full h-full object-cover" />
+              {selB.credit && (
+                <figcaption className="absolute bottom-0 right-0 max-w-full truncate px-1.5 py-0.5 text-[9px] text-white bg-black/45 rounded-tl">
+                  Photo: {selB.creditUrl ? <a href={selB.creditUrl} target="_blank" rel="noopener nofollow" className="underline">{selB.credit}</a> : selB.credit}
+                </figcaption>
+              )}
+            </figure>
+          )}
+          <button onClick={() => setSelB(null)} aria-label="Close" className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-[#f4f6f8] text-[#1c2530] text-lg leading-none">×</button>
           <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#EEF0F2] text-[#4A515B]">Completed</span>
           <h2 className="text-lg font-semibold mt-1.5 leading-tight pr-8">{selB.name}</h2>
           {selB.developer && <p className="text-xs text-[#5b6770] mt-0.5">by {selB.developer}</p>}
