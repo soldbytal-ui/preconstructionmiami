@@ -1289,3 +1289,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Gap: the rendering's bands are dark; ours read light because the builder plants gardens in sky bands. The podium should be a white box; it is still glass.
 - Checks: build OK, /construction/1836-biscayne-boulevard 200, chk.js no page errors at 1440/390.
 - **Next:** SEO round (blog card image resizing; then rotate to titles/descriptions recheck).
+
+## 13 Dec 2026, 6:21 am round (1:21 am Miami): SEO (titles and descriptions)
+- Research: blog image resizing would need either Vercel or Supabase image transforms (both can cost money) or uploaded resized copies; postponed and noted.
+- **Live:** all 893 sitemap pages now have titles of 60 characters or fewer and descriptions of 70 to 160 characters, with no duplicates (6 long titles and 1 short description fixed). New pickPageTitle helper; fixed the construction descriptions that always lost their last word.
+- Checks: build OK, chk.js no page errors at 1440/390.
+- **Next:** non-SEO round (tower realism: 1836 dark bands and white podium, or 3350 twist; or Miami Beach permits).

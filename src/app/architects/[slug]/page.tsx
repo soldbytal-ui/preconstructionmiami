@@ -6,7 +6,7 @@ import { feet } from '@/lib/buildings';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
 import BuildingsTable from '@/components/projects/BuildingsTable';
 import { constructionProjects, STATUS_LABEL, USE_LABEL, sizeLine } from '@/lib/construction';
-import { DEFAULT_OG, fitDesc, pickTitle, generateBreadcrumbSchema, generateFAQSchema, generateItemListSchema } from '@/lib/seo';
+import { DEFAULT_OG, fitDesc, pickPageTitle, generateBreadcrumbSchema, generateFAQSchema, generateItemListSchema } from '@/lib/seo';
 
 export const revalidate = 3600;
 
@@ -66,12 +66,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return { title: 'Architect not found' };
   const n = a.projects.length + a.buildings.length;
   // Kept to 42 characters so the whole title, with the site name, shows in search results
-  const title = pickTitle([`${a.name}: ${n} Condo Towers in South Florida`, `${a.name}: ${n} Miami Condo Towers`, `${a.name}: Miami Condo Towers`, `${a.name}: Condo Towers`, a.name], 36);
+  const titleOpt = pickPageTitle([`${a.name}: ${n} Condo Towers in South Florida`, `${a.name}: ${n} Miami Condo Towers`, `${a.name}: Miami Condo Towers`, `${a.name}: Condo Towers`, a.name]);
+  const title = titleOpt;
+  const ogTitle = typeof titleOpt === 'string' ? titleOpt : titleOpt.absolute;
   const description = fitDesc(sentences(a).out.join(' '));
   const url = `${BASE}/architects/${a.slug}`;
   return {
     title, description, alternates: { canonical: url }, robots: hasProfile(a) ? undefined : { index: false, follow: true },
-    openGraph: { title, description, url, type: 'profile', images: DEFAULT_OG },
+    openGraph: { title: ogTitle, description, url, type: 'profile', images: DEFAULT_OG },
   };
 }
 

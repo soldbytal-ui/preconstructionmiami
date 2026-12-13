@@ -143,3 +143,11 @@ Measured on a local production build with Playwright at 1440 and 390 wide (LCP, 
 - **Fixed:** /buildings sent the full building rows (notes, sources, photo lists) to the browser. It now sends only the table's columns: HTML 667 kB to 500 kB (uncompressed).
 - Open: blog card images (250–360 kB each from Supabase) could be resized.
 - Score: page speed 88 → 92.
+
+## 13 Dec 2026 (1:21 am Miami): titles and descriptions recheck (893 sitemap URLs)
+- Found: 6 titles over 60 characters (2 construction, 2 architect, 2 blog) and 1 description under 70 characters.
+- **Fixed:** new `pickPageTitle` in src/lib/seo.ts. When no title option fits with the site name, the shortest option is shown on its own (for example "Grand Hyatt Miami Beach Convention Center Hotel"), used by construction and architect pages. `fitTitle` (blog) now keeps the part before a colon when a single title is still over 60.
+- **Fixed, bug:** construction descriptions always dropped their last word and added "…", even when short. Now only long summaries are cut, and short ones gain the address.
+- Result: 0 titles over 60, 0 under 25, 0 duplicate titles; 0 descriptions over 160 or under 70, 0 duplicates.
+- Score: titles and descriptions 96 → 99.
+- Not done: resizing blog card images, because the site deliberately avoids paid image optimisation. It needs resized copies uploaded to our storage, to be planned as its own item.

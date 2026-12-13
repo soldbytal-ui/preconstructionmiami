@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { supabase } from '@/lib/supabase';
-import { DEFAULT_OG, generateBreadcrumbSchema, pickTitle } from '@/lib/seo';
+import { DEFAULT_OG, generateBreadcrumbSchema, pickPageTitle } from '@/lib/seo';
 import RENDERS from '@/lib/construction-renders.json';
 import { stationsNear, distanceText } from '@/lib/transit';
 import { MIAMI_DADE, BROWARD_PALM } from '@/components/layout/Footer';
@@ -26,11 +26,16 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const kind = ({ rental: 'Rental Tower', office: 'Office Tower', residential: 'Tower', hotel: 'Hotel', mixed: 'Mixed-Use Tower' } as Record<string, string>)[p.use] || 'Tower';
   const where = p.name.includes(p.area) ? '' : `, ${p.area}`;
   const short = p.name.split(/,| \(/)[0];
-  const title = pickTitle([`${p.name}${where}: ${p.floors}-Storey ${kind}`, `${p.name}: ${p.floors}-Storey ${kind}`, `${p.name}${where}: ${kind}`, `${p.name}: ${kind}`,
-    `${short}${where}: ${p.floors}-Storey ${kind}`, `${short}: ${p.floors}-Storey ${kind}`, `${short}${where}: ${kind}`, `${short}: ${kind}`, short], 36);
-  const description = `${STATUS_LABEL[p.status]}: ${p.summary}`.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+  const titleOpt = pickPageTitle([`${p.name}${where}: ${p.floors}-Storey ${kind}`, `${p.name}: ${p.floors}-Storey ${kind}`, `${p.name}${where}: ${kind}`, `${p.name}: ${kind}`,
+    `${short}${where}: ${p.floors}-Storey ${kind}`, `${short}: ${p.floors}-Storey ${kind}`, `${short}${where}: ${kind}`, `${short}: ${kind}`, short]);
+  const title = titleOpt;
+  const ogTitle = typeof titleOpt === 'string' ? titleOpt : titleOpt.absolute;
+  // Short summaries keep their last word and gain the address; only long ones are cut
+  let full = `${STATUS_LABEL[p.status]}: ${p.summary}`;
+  if (full.length < 100 && p.address) full += ` ${p.address}.`;
+  const description = full.length <= 158 ? full : full.slice(0, 157).replace(/\s+\S*$/, '') + '…';
   const url = `${SITE}/construction/${p.slug}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: DEFAULT_OG } };
+  return { title, description, alternates: { canonical: url }, openGraph: { title: ogTitle, description, url, images: DEFAULT_OG } };
 }
 
 export default async function Page({ params }: { params: { slug: string } }) {

@@ -28,7 +28,9 @@ export function fitDesc(text: string | null | undefined, max = 155): string {
 export function fitTitle(base: string): string {
   let segs = base.replace(/[*_`]/g, '').trim().split(' | ').map((x) => x.trim()).filter((x) => x && !/preconstructionmiami/i.test(x));
   while (segs.length > 1 && segs.join(' | ').length > 60) segs = segs.slice(0, -1);
-  const core = segs.join(' | ');
+  let core = segs.join(' | ');
+  // One segment still too long for search results: keep the part before the colon when it reads on its own
+  if (core.length > 60 && /: /.test(core) && core.split(': ')[0].length >= 20) core = core.split(': ')[0];
   return core.length + BRAND.length + 3 <= 60 ? `${core} | ${BRAND}` : core;
 }
 
@@ -36,6 +38,15 @@ export function fitTitle(base: string): string {
 /** First option that fits; `max` is for the page's own title, before the site name the layout adds (" | PreConstructionMiami", 23 characters). */
 export function pickTitle(options: string[], max = 60): string {
   return options.find((o) => o.length <= max) || options[options.length - 1];
+}
+
+/** Like pickTitle, for pages whose layout adds the site name: when no option fits with the site name,
+ *  the shortest option is used on its own (without the site name) so the title still fits 60 characters. */
+export function pickPageTitle(options: string[], max = 36): string | { absolute: string } {
+  const fit = options.find((o) => o.length <= max);
+  if (fit) return fit;
+  const alone = [...options].sort((a, b) => a.length - b.length)[0];
+  return { absolute: alone.length <= 60 ? alone : alone.slice(0, 60).replace(/\s+\S*$/, '') };
 }
 
 export function generateLocalBusinessSchema() {
