@@ -157,3 +157,8 @@ Measured on a local production build with Playwright at 1440 and 390 wide (LCP, 
 - Internal links: 2,521 pages crawled. Every sitemap URL has at least one internal link (0 orphans). The 8 "/areas/x" URLs the crawler flagged are fine: they carry a canonical to their /new-condos-x page. One internal link points to a blog URL that redirects (/blog/top-pre-construction-condos-sunny-isles-beach-2026 → /new-condos-sunny-isles-beach). It sits in blog post content in the database, so it is left as is: a 308 passes the link on.
 - **Improved:** construction pages' Place/ApartmentComplex schema now adds `containedInPlace` (area and county), `numberOfAccommodationUnits` for residential and rental towers, and the 3D render as `image`, captioned as an illustrative model and not a photo.
 - Scores: structured data 92 → 94; internal links 90 (unchanged).
+
+## 13 Dec 2026 (4:27 pm Miami): llms.txt and AI crawler rules recheck
+- llms.txt (47 kB) and llms-full.txt (195 kB) are current: 150 condo projects plus 25 completed, 109 construction towers, neighbourhoods, developers and guides.
+- **Fixed:** robots.txt gave 8 AI crawlers (GPTBot, Google-Extended, ClaudeBot, PerplexityBot, Amazonbot, anthropic-ai, Bytespider, CCBot) their own group with only `Allow: /`. A named group replaces the `*` rules, so those bots were allowed into /admin and /api/ (including the 3 MB tower data). Every named group now repeats the /admin and /api/ exclusions. All 18 groups are consistent.
+- Score: AI discoverability 95 (unchanged; this was a crawl-budget and hygiene fix).

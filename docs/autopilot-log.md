@@ -1329,3 +1329,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Saved candidates found so far to data/photos/commons-candidates.md (Marquis, Icon Brickell South Tower), plus the list still to search.
 - **Needs Tal:** to upload the photos, the media-fetch ingest token (or him running the upload), and his yes on the Commons plan.
 - **Next:** SEO round; retry the Commons search with longer gaps.
+
+## 13 Dec 2026, 9:27 pm round (4:27 pm Miami): SEO (llms.txt and AI crawler rules)
+- Research: rechecked robots.txt, llms.txt and llms-full.txt on a local production build.
+- **Live:** robots.txt now keeps AI crawlers out of /admin and /api/ in all 18 named groups (8 groups had only Allow: /, which overrode the * exclusions).
+- Checks: build OK, chk.js no page errors at 1440/390.
+- **Next:** non-SEO round (Commons photo search retry with long gaps; then tower realism).

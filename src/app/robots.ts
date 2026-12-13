@@ -8,16 +8,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/admin', '/admin/', '/api/'],
       },
-      { userAgent: 'GPTBot', allow: '/' },
-      { userAgent: 'Google-Extended', allow: '/' },
-      { userAgent: 'ClaudeBot', allow: '/' },
-      { userAgent: 'PerplexityBot', allow: '/' },
-      { userAgent: 'Amazonbot', allow: '/' },
-      { userAgent: 'anthropic-ai', allow: '/' },
-      { userAgent: 'Bytespider', allow: '/' },
-      { userAgent: 'CCBot', allow: '/' },
+      // AI crawlers are welcome, but a named group replaces the * rules for that bot, so each group repeats the
+      // admin and API exclusions (the map's tower data under /api/ is 3 MB per request and is not content)
+      ...['GPTBot', 'Google-Extended', 'ClaudeBot', 'PerplexityBot', 'Amazonbot', 'anthropic-ai', 'Bytespider', 'CCBot'].map((userAgent) => ({ userAgent, allow: '/', disallow: ['/admin', '/admin/', '/api/'] })),
       // Search and answer crawlers named explicitly, so there is no doubt they are welcome
-      ...['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'Perplexity-User', 'Applebot-Extended', 'meta-externalagent', 'Bingbot', 'Googlebot'].map((userAgent) => ({ userAgent, allow: '/', disallow: ['/admin', '/api/'] })),
+      ...['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'Perplexity-User', 'Applebot-Extended', 'meta-externalagent', 'Bingbot', 'Googlebot'].map((userAgent) => ({ userAgent, allow: '/', disallow: ['/admin', '/admin/', '/api/'] })),
     ],
     sitemap: 'https://preconstructionmiami.net/sitemap.xml',
   };
