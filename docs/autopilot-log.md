@@ -1302,3 +1302,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Live:** 1836 Biscayne now has four dark three-storey bands, matching the Arquitectonica rendering. New render.
 - Checks: build OK, chk.js no page errors at 1440/390.
 - **Next:** SEO round (rotate to structured data or internal links recheck); 3350 Biscayne twist; blog image copies plan.
+
+## 13 Dec 2026, 12:23 pm round (7:23 am Miami): SEO (structured data and internal links)
+- Research: ld.py over 73 sampled pages and a full local crawl (2,521 pages). Clean: no missing required schema fields, 0 orphan sitemap URLs.
+- **Live:** richer construction-page schema: area and county, unit count for residential and rental towers, and the illustrative render as image.
+- Noted: one blog post body links to a redirected blog URL (308). It is in database content, so it is left alone.
+- Checks: build OK, chk.js no page errors at 1440/390.
+- **Next:** non-SEO round (3350 Biscayne twist, or Miami Beach permits source, or building facts).

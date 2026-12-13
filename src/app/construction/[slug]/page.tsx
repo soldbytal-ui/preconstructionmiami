@@ -76,6 +76,9 @@ export default async function Page({ params }: { params: { slug: string } }) {
       { '@type': 'PropertyValue', name: 'Status', value: STATUS_LABEL[p.status] },
     ],
     subjectOf: p.sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })),
+    containedInPlace: { '@type': 'Place', name: `${p.area}, ${regionOf(p)} County, Florida` },
+    ...(p.units && (p.use === 'rental' || p.use === 'residential') ? { numberOfAccommodationUnits: p.units } : {}),
+    ...(render ? { image: { '@type': 'ImageObject', url: `${SITE}/construction/${p.slug}.webp`, caption: `Illustrative 3D model of ${p.name} (not a photo or an official rendering)` } } : {}),
   };
   const crumbs = generateBreadcrumbSchema([
     { name: 'Home', url: SITE }, { name: 'All construction', url: `${SITE}/construction` }, { name: p.name, url },

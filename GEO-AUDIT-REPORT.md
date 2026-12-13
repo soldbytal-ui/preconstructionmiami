@@ -151,3 +151,9 @@ Measured on a local production build with Playwright at 1440 and 390 wide (LCP, 
 - Result: 0 titles over 60, 0 under 25, 0 duplicate titles; 0 descriptions over 160 or under 70, 0 duplicates.
 - Score: titles and descriptions 96 → 99.
 - Not done: resizing blog card images, because the site deliberately avoids paid image optimisation. It needs resized copies uploaded to our storage, to be planned as its own item.
+
+## 13 Dec 2026 (7:23 am Miami): structured data and internal links recheck
+- Structured data: 73 sampled pages across all 43 page groups (893 sitemap URLs). No missing required fields. /terms and /privacy have no JSON-LD, which is acceptable.
+- Internal links: 2,521 pages crawled. Every sitemap URL has at least one internal link (0 orphans). The 8 "/areas/x" URLs the crawler flagged are fine: they carry a canonical to their /new-condos-x page. One internal link points to a blog URL that redirects (/blog/top-pre-construction-condos-sunny-isles-beach-2026 → /new-condos-sunny-isles-beach). It sits in blog post content in the database, so it is left as is: a 308 passes the link on.
+- **Improved:** construction pages' Place/ApartmentComplex schema now adds `containedInPlace` (area and county), `numberOfAccommodationUnits` for residential and rental towers, and the 3D render as `image`, captioned as an illustrative model and not a photo.
+- Scores: structured data 92 → 94; internal links 90 (unchanged).
