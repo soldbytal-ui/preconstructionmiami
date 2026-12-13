@@ -1309,3 +1309,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Noted: one blog post body links to a redirected blog URL (308). It is in database content, so it is left alone.
 - Checks: build OK, chk.js no page errors at 1440/390.
 - **Next:** non-SEO round (3350 Biscayne twist, or Miami Beach permits source, or building facts).
+
+## 13 Dec 2026, 3:24 pm round (10:24 am Miami): tower realism, 3350 Biscayne
+- Research: Tal asked about "The 3D Future" (Skool). Its core offer is towers where buyers pick an apartment from the floor plans. A per-floor "pick your unit" view is a possible later feature for projects that publish floor plans (needs floor plans; see outreach).
+- **Live:** 3350 Biscayne refit to the Kobi Karp rendering: slimmer tower (34 x 27 m from 44 x 30), lighter silver glass, stronger balcony wave (waveAmplitude 0.09), taller 9-storey podium. New render.
+- Gap: the podium's mural cannot be drawn; it stays a plain base.
+- Checks: build OK, page 200, chk.js no page errors at 1440/390.
+- **Next:** SEO round (keyword gaps via market-seo, or thin content recheck).
