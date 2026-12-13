@@ -1282,3 +1282,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Live:** /buildings HTML 667 kB → 500 kB (slim rows to the table).
 - Checks: build OK, chk.js no page errors at 1440/390.
 - **Next:** non-SEO round (building facts or tower realism); then blog image resizing.
+
+## 13 Dec 2026, 3:19 am round (10:19 pm Miami, 12 Dec): tower realism, 1836 Biscayne
+- Research: checked Gmail for outreach replies. None, which is expected because the 12 drafts are still unsent. Re-checked the log: year built still has no usable public source (county parcels give 0).
+- **Live:** 1836 Biscayne refit to the Arquitectonica rendering. It is now a white tower split by a vertical slot into two halves and stacked in blocks with four recessed bands (shared builder `skyBands`), where before it was one uniform dark shaft. New render and model note.
+- Gap: the rendering's bands are dark; ours read light because the builder plants gardens in sky bands. The podium should be a white box; it is still glass.
+- Checks: build OK, /construction/1836-biscayne-boulevard 200, chk.js no page errors at 1440/390.
+- **Next:** SEO round (blog card image resizing; then rotate to titles/descriptions recheck).
