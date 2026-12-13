@@ -2231,10 +2231,18 @@
     "roof": "garden",
     "crownRatio": 0.03,
     "skyBands": [
-     0.2,
-     0.4,
-     0.6,
-     0.8
+     0.19,
+     0.22,
+     0.25,
+     0.43,
+     0.46,
+     0.49,
+     0.66,
+     0.69,
+     0.72,
+     0.88,
+     0.91,
+     0.94
     ],
     "towers": [
      {
@@ -2253,9 +2261,10 @@
       "heightRatio": 0.97,
       "rotation": 0
      }
-    ]
+    ],
+    "bandColor": "#23292f"
    },
-   "modelNote": "The shape follows the Arquitectonica renderings: a white tower split by a vertical slot into two halves, stacked in blocks with recessed bands, rising above the restored church at its base. Illustrative only.",
+   "modelNote": "The shape follows the Arquitectonica renderings: a white tower split by a vertical slot into two halves, stacked in blocks with dark recessed bands, rising above the restored church at its base. Illustrative only.",
    "modelSource": {
     "label": "Florida YIMBY: Revised Plans Reveal 464-Foot-Tall Residential Tower Above Historic First Church Of Christ, Scientist In Edgewater, Miami",
     "url": "https://floridayimby.com/2026/10/revised-plans-reveal-464-foot-tall-residential-tower-above-historic-first-church-of-christ-scientist-in-edgewater-miami.html"

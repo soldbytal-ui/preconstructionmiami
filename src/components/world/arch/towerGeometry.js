@@ -96,8 +96,8 @@ function regularTower(b,p,tower,detail){
     const stepped=p.form==='setbacks'||p.form==='terraced';
     const j=Math.min(bodyFloors,i+stride),outerA=level(i),outerB=stepped?level(i,0,j):level(j),innerA=level(i,balcony),innerB=stepped?level(i,balcony,j):level(j,balcony);
     const slabT=Math.min(.28,fh*.08);innerA.forEach(v=>v[2]+=slabT);innerB.forEach(v=>v[2]-=.07);
-    const skyBand=(p.skyBands||[]).some(t=>Math.abs(i/bodyFloors-t)<.6/bodyFloors);if(!skyBand)b.loft('glass',innerA,innerB,glass,i===0||j===bodyFloors,seed+i*11);else{for(let k=0;k<innerA.length;k+=Math.max(1,Math.round(innerA.length/10)))b.beam('stone',innerA[k],innerB[k],.45,slab);if(detail>1)garden(b,origin.x,origin.y,podiumH+i*fh+.3,w*.45,d*.35,seed+i)}
-    if(i%slabEvery===0){b.loft('stone',outerA,outerA.map(v=>[v[0],v[1],v[2]+slabT]),slab);}
+    const skyBand=(p.skyBands||[]).some(t=>Math.abs(i/bodyFloors-t)<.6/bodyFloors);if(!skyBand)b.loft('glass',innerA,innerB,glass,i===0||j===bodyFloors,seed+i*11);else if(p.bandColor){const rA=level(i,balcony*2.2),rB=level(j,balcony*2.2);rA.forEach(v=>v[2]+=slabT);b.loft('glass',rA,rB,hex(p.bandColor),false,seed+i*11)}else{for(let k=0;k<innerA.length;k+=Math.max(1,Math.round(innerA.length/10)))b.beam('stone',innerA[k],innerB[k],.45,slab);if(detail>1)garden(b,origin.x,origin.y,podiumH+i*fh+.3,w*.45,d*.35,seed+i)}
+    if(i%slabEvery===0&&!(p.bandColor&&skyBand&&(p.skyBands||[]).some(t=>Math.abs((i-1)/bodyFloors-t)<.6/bodyFloors))){b.loft('stone',outerA,outerA.map(v=>[v[0],v[1],v[2]+slabT]),slab);}
     if(detail>1){
       const c=innerA.length;
       for(let k=0;k<c;k++){

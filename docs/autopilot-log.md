@@ -1295,3 +1295,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Live:** all 893 sitemap pages now have titles of 60 characters or fewer and descriptions of 70 to 160 characters, with no duplicates (6 long titles and 1 short description fixed). New pickPageTitle helper; fixed the construction descriptions that always lost their last word.
 - Checks: build OK, chk.js no page errors at 1440/390.
 - **Next:** non-SEO round (tower realism: 1836 dark bands and white podium, or 3350 twist; or Miami Beach permits).
+
+## 13 Dec 2026, 9:22 am round (4:22 am Miami): tower realism, dark sky bands
+- Research: the shared builder's `skyBands` always drew open garden floors, so a tower whose design has dark recessed bands (1836 Biscayne) could not be shown.
+- **Built (opt-in, no other tower changes):** new `bandColor` option in towerGeometry.js. Band floors become a recessed dark glass strip in that colour, with no slab lines inside the band.
+- **Live:** 1836 Biscayne now has four dark three-storey bands, matching the Arquitectonica rendering. New render.
+- Checks: build OK, chk.js no page errors at 1440/390.
+- **Next:** SEO round (rotate to structured data or internal links recheck); 3350 Biscayne twist; blog image copies plan.
