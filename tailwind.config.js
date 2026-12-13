@@ -23,9 +23,9 @@ module.exports = {
         sun: '#D99A22',
       },
       fontFamily: {
-        sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
-        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-        mono: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       backdropBlur: {
         glass: '14px',

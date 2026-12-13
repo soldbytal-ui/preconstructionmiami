@@ -1275,3 +1275,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Held:** Shorecrest and The Ritz-Carlton Residences West Palm Beach are turned 16 degrees to follow S Flagler Dr, while their parcels follow the grid. Left as is until a site plan shows which way the towers face.
 - Checks: build OK, chk.js no page errors at 1440/390.
 - **Next:** SEO round (/buildings 667 kB HTML, /construction CLS at 390); site plans for Shorecrest and Ritz-Carlton WPB; Fouquet's site plan.
+
+## 13 Dec 2026, 12:18 am round (7:18 pm Miami, 12 Dec): SEO (page speed, batch 2)
+- Research: traced the /construction CLS with a layout-shift sources script: the cause was web-font swap from the Google Fonts stylesheet, so it affected every page.
+- **Live:** fonts moved to next/font (self-hosted, size-matched fallbacks); CLS 0 on all five pages tested at both widths. Headline and body fonts confirmed unchanged on screen.
+- **Live:** /buildings HTML 667 kB → 500 kB (slim rows to the table).
+- Checks: build OK, chk.js no page errors at 1440/390.
+- **Next:** non-SEO round (building facts or tower realism); then blog image resizing.

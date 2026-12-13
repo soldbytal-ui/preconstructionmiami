@@ -137,3 +137,9 @@ Measured on a local production build with Playwright at 1440 and 390 wide (LCP, 
 - **Already good:** LCP under 0.7 s locally on every page tested; page JS 96–115 kB first load except /buildings (156 kB).
 - **Open:** /buildings sends a 667 kB HTML document (the full building list inline) and /construction a 266 kB one; /construction at 390 wide has CLS 0.14 (not yet traced); blog cards load 250–360 kB Supabase images that could be resized.
 - Score: page speed 88 (new category).
+
+## 13 Dec 2026 (7:18 pm Miami, 12 Dec): page speed, second batch
+- **Fixed, site-wide:** layout shift from web fonts. The Google Fonts stylesheet (display=swap) made text reflow when Bricolage Grotesque and Instrument Sans arrived, which was the 0.14 CLS on /construction at 390 wide. The fonts now come through next/font (self-hosted on our domain, with size-matched fallback fonts), and the external stylesheet and preconnects are gone. CLS measured 0 on /, /construction, /blog, /areas/brickell and /buildings at 1440 and 390.
+- **Fixed:** /buildings sent the full building rows (notes, sources, photo lists) to the browser. It now sends only the table's columns: HTML 667 kB to 500 kB (uncompressed).
+- Open: blog card images (250–360 kB each from Supabase) could be resized.
+- Score: page speed 88 → 92.

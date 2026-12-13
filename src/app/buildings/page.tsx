@@ -52,7 +52,8 @@ export default async function BuildingsPage() {
         Looking for something not yet built? <Link href="/new-condos" className="link-underline">See every new project</Link>.
       </p>
       <div className="mt-10">
-        <BuildingsBrowser buildings={rows} />
+        {/* Only the fields the table shows go to the browser: the full rows (notes, sources, photos) made this page's HTML about 670 kB. */}
+        <BuildingsBrowser buildings={rows.map((b) => ({ id: b.id, name: b.name, slug: b.slug, address: b.address, floors: b.floors, heightM: b.heightM, totalUnits: b.totalUnits, yearBuilt: b.yearBuilt, tenure: b.tenure, developer: b.developer ? { name: b.developer.name, slug: b.developer.slug } : null, neighborhood: b.neighborhood ? { name: b.neighborhood.name } : null }) as unknown as Building)} />
       </div>
       <p className="mt-3 text-xs text-text-muted">Facts are taken from public sources listed on each building&apos;s page. Blank cells mean we have not confirmed the figure yet.</p>
     </div>

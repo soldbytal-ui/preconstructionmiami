@@ -33,7 +33,7 @@
     @apply bg-bg text-text-primary antialiased font-sans;
   }
   h1, h2, h3 {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--font-display), system-ui, sans-serif;
     letter-spacing: -0.035em;
   }
   h1, h2 { font-weight: 800; }
@@ -68,14 +68,14 @@
     background-position: center top;
   }
   .display-mega {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--font-display), system-ui, sans-serif;
     font-weight: 800;
     font-size: clamp(46px, 8.4vw, 124px);
     line-height: 0.9;
     letter-spacing: -0.055em;
   }
   .display-big {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-family: var(--font-display), system-ui, sans-serif;
     font-weight: 800;
     font-size: clamp(34px, 4.8vw, 66px);
     line-height: 0.95;
