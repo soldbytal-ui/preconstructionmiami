@@ -1396,3 +1396,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Not taken: the handoff's neighbourhood photos credited to Manhattan Miami and Time Out Miami (not ours to use); coast gallery waits for freely licensed photos.
 - Checks: build OK; /, /new-condos, a project page, a neighbourhood page at 1440/390, no overflow, no page errors; map switch tested; chk.js clean; CLS 0.
 - Next: port the remaining page types (Miami 3D panel, tallest, construction, buildings, developers, architects, pipeline, Airbnb, safety law, blog, about, contact, account, terms, privacy, areas index, building search) from the handoff's content/N.html.
+
+## 2026-12-14 15:34 UTC round — Tallest page on the Biscayne design
+- Research: GPT's motion handoff arrived mid-round (PreconMiami-Motion.html: cars, planes, boats, trains on the 3D map); assessed in the next entry.
+- Built: /tallest-buildings rebuilt from handoff page 8 (crumb, intro with Open Miami 3D, line-up in the rounded frame, `datatable` ranking, How we measure). Data and schema unchanged.
+- Checks: 1440/390 no overflow or errors; chk.js clean; LCP 260/172 ms, CLS 0.
+- SEO rotation still overdue (redesign took the last rounds); next round alternates to SEO unless Tal's motion request takes priority.
