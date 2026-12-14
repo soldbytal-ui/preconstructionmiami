@@ -259,7 +259,7 @@ export default async function DeveloperProfilePage({ params }: Props) {
             <h2 className="text-2xl font-semibold text-text-primary mb-6">
               Projects by {developer.name}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
               {allProjects.map((p: any) => (
                 <ProjectCard key={p.id} project={p} />
               ))}

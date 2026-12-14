@@ -451,7 +451,7 @@ export default async function PropertyDetailPage({ params }: Props) {
             <h2 className="text-2xl font-semibold text-text-primary mb-6">
               More in {project.neighborhood?.name || 'This Area'}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-10">
               {(relatedProjects || []).map((p: any) => (
                 <ProjectCard key={p.id} project={p} />
               ))}

@@ -224,7 +224,7 @@ export default async function NeighborhoodPage({ params }: Props) {
               <h2 className="text-2xl font-bold text-text-primary mb-6">
                 All Pre-Construction Projects in {neighborhood.name} ({projectCount})
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10">
                 {projectList.map((project: any) => (
                   <ProjectCard key={project.id} project={project} />
                 ))}

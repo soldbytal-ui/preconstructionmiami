@@ -126,7 +126,7 @@ export default async function HomePage() {
             <h2 className="display-big text-text-primary">On the market now</h2>
             <Link href="/new-condos" className="link-underline self-start md:self-auto">Browse all {totalProjects} projects</Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
             {sortedFeatured.map((project: any) => (
               <ProjectCard key={project.id} project={project} />
             ))}
