@@ -167,6 +167,9 @@ export default function MiamiWorld() {
   // Rail lines and stations (county open data), drawn only when asked for; ?transit=1 opens the map with them on
   // "All construction": offices, rental towers and other big non-condo towers, drawn as their own models
   const [cons, setCons] = useState(false);
+  // Simulated city motion (cars, boats, trains, planes): an illustration, set in the options panel. Off for reduced motion.
+  const [traffic, setTraffic] = useState<'off' | 'light' | 'normal' | 'rush'>('normal');
+  const motionRef = useRef<{ setNight: (v: boolean) => void; setTraffic: (t: 'off' | 'light' | 'normal' | 'rush') => void; setPaused: (p: boolean) => void } | null>(null);
   const [selC, setSelC] = useState<ConstructionProject | null>(null);
   const consRef = useRef<{ pick: (x: number, y: number) => string | null; setActive: (slugs: string[]) => void; setSelected: (slug: string | null) => void; setSun: (s: { alt: number; az: number }, night: boolean) => void } | null>(null);
   const consLinked = useRef<string | null>(null);
@@ -772,6 +775,25 @@ export default function MiamiWorld() {
   useEffect(() => { consRef.current?.setSun(sun, night); }, [sun, night, cons]);
   useEffect(() => { consRef.current?.setSelected(selC ? selC.slug : null); }, [selC]);
   useEffect(() => { if (!cons) setSelC(null); }, [cons]);
+  useEffect(() => {
+    const map = mapRef.current?.getMap();
+    if (!map || !loaded) return;
+    if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) { setTraffic('off'); return; }
+    let cancelled = false;
+    import('./motionLayer').then((mod) => {
+      if (cancelled) return;
+      if (map.getLayer('w-motion')) map.removeLayer('w-motion');
+      const made = mod.createMotionLayer('w-motion', { night, mobile: isTouch || narrow, traffic: isTouch || narrow ? 'light' : 'normal' });
+      map.addLayer(made.layer, map.getLayer('w-ex-pad') ? 'w-ex-pad' : undefined);
+      motionRef.current = made;
+      (window as any).__pcmMotion = made;
+      if (isTouch || narrow) setTraffic('light');
+    }).catch((e) => { console.warn('city motion', e); });
+    return () => { cancelled = true; if (map.getLayer('w-motion')) map.removeLayer('w-motion'); motionRef.current = null; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded]);
+  useEffect(() => { motionRef.current?.setNight(night); }, [night]);
+  useEffect(() => { motionRef.current?.setTraffic(traffic); }, [traffic]);
   // Which models are drawn follows the stage filter; in the window view the tower you are standing in is left out
   useEffect(() => {
     if (!data || !archRef.current) return;
@@ -1120,6 +1142,15 @@ export default function MiamiWorld() {
               <span>All construction: offices, rentals</span>
               <span className={`font-normal ${cons ? 'text-white/80' : 'text-[#5b6770]'}`}>{cons ? 'On' : 'Off'}</span>
             </button>
+            <div className="mt-2 rounded-lg border border-black/10 px-2.5 py-2">
+              <p className="text-xs font-medium text-[#1c2530]">Simulated city</p>
+              <div role="group" aria-label="Simulated traffic" className="mt-1.5 flex gap-1">
+                {([['off', 'Off'], ['light', 'Light'], ['normal', 'Normal'], ['rush', 'Rush hour']] as const).map(([v, label]) => (
+                  <button key={v} type="button" aria-pressed={traffic === v} onClick={() => setTraffic(v)} className={`flex-1 rounded-md px-1.5 py-1 text-[11px] border ${traffic === v ? 'bg-[#1c2530] text-white border-[#1c2530]' : 'bg-white text-[#3d4852] border-black/10'}`}>{label}</button>
+                ))}
+              </div>
+              <p className="mt-1.5 text-[11px] leading-snug text-[#5b6770]">Cars, boats, trains and planes are an illustration, not live traffic or flight data.</p>
+            </div>
             <ul className="mt-2.5 space-y-1 text-[11px] text-[#3d4852]">
               {transit && (
                 <li className="flex flex-wrap items-center gap-x-3 gap-y-1">

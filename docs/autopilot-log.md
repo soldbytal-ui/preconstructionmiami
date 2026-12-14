@@ -1402,3 +1402,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /tallest-buildings rebuilt from handoff page 8 (crumb, intro with Open Miami 3D, line-up in the rounded frame, `datatable` ranking, How we measure). Data and schema unchanged.
 - Checks: 1440/390 no overflow or errors; chk.js clean; LCP 260/172 ms, CLS 0.
 - SEO rotation still overdue (redesign took the last rounds); next round alternates to SEO unless Tal's motion request takes priority.
+
+## 2026-12-14 ~11:30 ET — Simulated city motion on the 3D map (Tal: "make the 3d map look more realistic? cars/traffic/planes")
+- GPT's PreconMiami-Motion.html: its motion is a 2D canvas over the prototype's fixed artwork (README says to rebuild it on real geometry). Rebuilt in three.js as `src/components/world/motionLayer.ts`, a Mapbox custom layer in the same metre world as the towers.
+- Data (public, ours): `public/motion/roads.json` from Miami-Dade County GIS Highways + Major Roads (scripts/motion/roads.py; 10,892 segments, 133 KB gzipped); `public/motion/water.json` boat routes kept inside the county's water boundaries (scripts/motion/water.py; Miami River, Brickell Bay, main channel, north and east bay); Metrorail/Metromover from public/transit.json.
+- What moves: cars (instanced; keep right, turn at junctions, slow and stop, headlights and tail lights at night), boats with wakes, Metrorail (4-car, elevated) and Metromover trains, two aircraft on illustrative MIA approach lines with nav lights and strobe. Vehicles are drawn larger when zoomed out so they read at map scale.
+- Control: options panel "Simulated city" Off / Light / Normal / Rush hour, with "an illustration, not live traffic or flight data". Phones default to Light (1,200 cars), desktop Normal (3,600). Off for reduced-motion users; paused in hidden tabs; not pickable.
+- Checks: /miami-3d 1440/390, no errors or overflow; cars seen on I-95 and major roads; chk.js clean.
+- Next: the same layer on /preconstruction-3d and the home Night map (they use map/DynamicMap, not MiamiWorld); local streets for denser downtown traffic; traffic-signal stops.
