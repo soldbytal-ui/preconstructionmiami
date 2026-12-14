@@ -73,9 +73,9 @@ export default async function HomePage() {
 
       {/* Hero: the live night map, full width, with the headline over its darkest corner */}
       <section className="theme-dark relative mt-14 h-[86vh] min-h-[620px] max-h-[900px] overflow-hidden bg-bg">
-        <div className="absolute inset-0"><DynamicMap /></div>
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#041427_0%,rgba(6,22,42,0.86)_32%,rgba(8,27,48,0.05)_68%)] max-md:bg-[linear-gradient(180deg,rgba(4,20,39,0.92)_0%,rgba(6,22,42,0.7)_45%,rgba(8,27,48,0)_75%)]" />
-        <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 z-0 isolate"><DynamicMap /></div>
+        <div className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,#041427_0%,rgba(6,22,42,0.86)_32%,rgba(8,27,48,0.05)_68%)] max-md:bg-[linear-gradient(180deg,rgba(4,20,39,0.92)_0%,rgba(6,22,42,0.7)_45%,rgba(8,27,48,0)_75%)]" />
+        <div className="pointer-events-none absolute inset-0 z-20">
           <div className="container-main h-full flex flex-col justify-start md:justify-center pt-10 md:pt-0">
             <div className="pointer-events-auto max-w-[620px]">
               <p className="eyebrow !text-mint">South Florida · 3D condo map</p>
@@ -99,7 +99,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-        <p className="pointer-events-none absolute bottom-9 left-4 text-[11px] text-white/60">3D models are illustrations</p>
+        <p className="pointer-events-none absolute z-20 bottom-9 left-4 text-[11px] text-white/60">3D models are illustrations</p>
       </section>
 
       <section className="pb-6">
