@@ -58,7 +58,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
  */
 export function thumbUrl(url: string | null | undefined): string | null {
   if (!url) return null;
-  return /\/listing-media\/projects\/[^/]+\/main(-b)?\.webp$/.test(url) ? url.replace(/\.webp$/, '-720.webp') : url;
+  return /(\/listing-media\/projects\/[^/]+\/main(-b)?|preconstructionmiami\.net\/projects\/[^/]+\/main)\.webp$/.test(url) ? url.replace(/\.webp$/, '-720.webp') : url;
 }
 
 /** How to word a project's completion date. A finished project says so, and a

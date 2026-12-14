@@ -213,7 +213,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <div className="photo" key={img.url} style={collage.length < 3 ? { gridRow: 'auto' } : undefined}>
                   <figure className="art">
                     <img src={img.url} alt={img.alt || `${project.name} rendering ${i + 1}`} {...(i === 0 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />
-                    {projectImages.credit?.confirmed && <figcaption>Rendering courtesy of the developer · Rights reserved</figcaption>}
+                    {projectImages.credit?.confirmed && <figcaption>{i === 0 && projectImages.credit.label ? <>{projectImages.credit.label}{projectImages.credit.site && <> · <a href={projectImages.credit.site} target="_blank" rel="noopener nofollow">Source</a></>}</> : 'Rendering courtesy of the developer · Rights reserved'}</figcaption>}
                   </figure>
                   <a href="#gallery" aria-label={`Enlarge rendering ${i + 1}`} className="zoomphoto"><Expand /></a>
                 </div>
