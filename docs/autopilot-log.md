@@ -1335,3 +1335,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Live:** robots.txt now keeps AI crawlers out of /admin and /api/ in all 18 named groups (8 groups had only Allow: /, which overrode the * exclusions).
 - Checks: build OK, chk.js no page errors at 1440/390.
 - **Next:** non-SEO round (Commons photo search retry with long gaps; then tower realism).
+
+## 14 Dec 2026, 12:28 am round (7:28 pm Miami, 13 Dec): redesign (branch `redesign`)
+- Tal loves GPT's full-site redesign (docs/redesign-design-and-checklist.html on the branch) and asked to build it, making changes as needed. The work happens on the `redesign` branch, with a Vercel preview at preconstructionmiami-git-redesign-tals-projects-3c729629.vercel.app. It merges to main once the main pages are done and Tal has looked.
+- Done on the branch so far: fonts (Manrope, DM Sans, DM Mono), the ink/sea/mint palette, buttons, the logo mark, the home hero on the live night map, and the new project cards. The cards show an honest "Project image unavailable" state where they used to show Unsplash stock photos of other buildings, plus the new stage colours.
+- **Next rounds (redesign, in order):** project page, neighbourhood and listing pages, Miami 3D panel and cards, tallest and construction pages, developer, architect and building profiles, then blog, guides, About, Contact and account. Merge main into the branch at the start of each round.
