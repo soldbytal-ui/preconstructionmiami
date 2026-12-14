@@ -18,6 +18,7 @@ import DynamicMap from '@/components/map/DynamicMap';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
 import { projectFacts, summarySentences, factFaqs } from '@/lib/facts';
 import { lastProjectUpdate, isoDay, longDay } from '@/lib/freshness';
+import RENDERS from '@/lib/construction-renders.json';
 import { constructionProjects, milesBetween, sizeLine, STATUS_LABEL, USE_LABEL } from '@/lib/construction';
 
 type Props = { params: Promise<{ neighborhood: string }> };
@@ -156,6 +157,24 @@ export default async function NeighborhoodPage({ params }: Props) {
   (collectionSchema.about as Record<string, unknown>).geo = { '@type': 'GeoCoordinates', latitude: +mapCenter[0].toFixed(3), longitude: +mapCenter[1].toFixed(3) };
   const mapZoom = spread > 0.05 ? 12.6 : spread > 0.025 ? 13.4 : spread > 0.012 ? 14 : 14.6;
 
+  const activeCount = projectList.filter((p: any) => p.status !== 'COMPLETED').length;
+  const priced = projectList.filter((p: any) => p.priceMin && !p.soldOut).map((p: any) => p.priceMin as number);
+  const lowest = priced.length ? Math.min(...priced) : 0;
+  const tallestFloors = Math.max(0, ...projectList.map((p: any) => p.floors || 0));
+  const devCounts: Record<string, { name: string; slug: string; count: number }> = {};
+  for (const p of projectList) {
+    const dev = (p as any).developer;
+    if (dev?.name && dev?.slug) { devCounts[dev.slug] ||= { name: dev.name, slug: dev.slug, count: 0 }; devCounts[dev.slug].count++; }
+  }
+  const topDevs = Object.values(devCounts).sort((x, y) => y.count - x.count).slice(0, 6);
+  // Other towers going up nearby (offices, rentals, hotels) from the All construction list
+  const nearCon = constructionProjects
+    .map((c) => ({ c, d: milesBetween({ latitude: mapCenter[0], longitude: mapCenter[1] }, c) }))
+    .filter(({ c, d }) => c.area === neighborhood.name || d < 0.9)
+    .sort((x, y) => x.d - y.d)
+    .slice(0, 8);
+  const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
@@ -168,265 +187,115 @@ export default async function NeighborhoodPage({ params }: Props) {
         />
       )}
 
-      {/* Hero */}
-      <section className="bg-surface py-16 md:py-24 border-b border-border">
-        <div className="container-main">
-          <nav className="text-sm text-text-muted mb-6 flex items-center gap-2">
-            <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/new-condos" className="hover:text-accent-green transition-colors">New Condos</Link>
-            <span>/</span>
-            <span className="text-accent-green">{neighborhood.name}</span>
-          </nav>
-          <h1 className="text-3xl md:text-5xl font-bold text-text-primary">
-            New Pre-Construction Condos in <span className="text-accent-green">{neighborhood.name}</span>
-          </h1>
-          <p className="text-text-muted mt-4 text-lg max-w-2xl">
-            {summary[0] || 'No new condo projects listed here yet.'} Updated {updated}.
-          </p>
-        </div>
-      </section>
-
-      {/* The same 3D map as the home page, opened on this neighbourhood */}
-      <section className="container-main mt-8">
-        <div className="theme-dark relative h-[60vh] min-h-[420px] overflow-hidden rounded-[26px] border-2 border-ink bg-bg shadow-[0_30px_60px_-40px_rgba(17,27,51,0.6)]">
-          <DynamicMap focus={{ lat: mapCenter[0], lng: mapCenter[1], zoom: mapZoom, name: neighborhood.name }} />
-        </div>
-      </section>
-
-      <div className="container-main pt-24 pb-10">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-          <div className="lg:col-span-2 space-y-10">
-            {/* The numbers first: what is being built here, stated plainly */}
-            {projectCount > 0 && (
-              <section>
-                <h2 className="text-2xl font-bold text-text-primary mb-4">New condos in {neighborhood.name} at a glance</h2>
-                <p className="text-text-muted leading-relaxed mb-6">{summary.join(' ')}</p>
-                <ProjectFactsTable projects={projectList as any} caption={`New condo projects in ${neighborhood.name}: developer, storeys, residences, starting price, completion and stage`} />
-                <p className="mt-3 text-xs text-text-muted">Figures come from developer announcements and public filings and can change. Last checked {updated}.</p>
-              </section>
-            )}
-
-            {/* About This Neighborhood */}
-            {neighborhood.description && (
-              <section>
-                <h2 className="text-2xl font-bold text-text-primary mb-4">
-                  About {neighborhood.name} Real Estate
-                </h2>
-                <div className="text-text-muted leading-relaxed whitespace-pre-line">
-                  {neighborhood.description}
-                </div>
-              </section>
-            )}
-
-            {/* Projects */}
-            <section>
-              <h2 className="text-2xl font-bold text-text-primary mb-6">
-                All Pre-Construction Projects in {neighborhood.name} ({projectCount})
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10">
-                {projectList.map((project: any) => (
-                  <ProjectCard key={project.id} project={project} />
-                ))}
-              </div>
-              {projectCount === 0 && (
-                <div className="text-center py-16 card">
-                  <p className="text-text-muted mb-4">No projects listed in {neighborhood.name} yet.</p>
-                  <p className="text-sm text-text-muted">
-                    New pre-construction launches are announced regularly.{' '}
-                    <Link href="/contact-us" className="text-accent-green hover:underline">Contact us</Link>
-                    {' '}to be notified of upcoming projects in {neighborhood.name}.
-                  </p>
-                </div>
-              )}
-            </section>
-
-            {/* Lifestyle Section */}
-            {neighborhood.lifestyleDescription && (
-              <section>
-                <h2 className="text-2xl font-bold text-text-primary mb-4">
-                  Living in {neighborhood.name}: Lifestyle & Amenities
-                </h2>
-                <div className="text-text-muted leading-relaxed whitespace-pre-line">
-                  {neighborhood.lifestyleDescription}
-                </div>
-              </section>
-            )}
-
-            {/* FAQ Section */}
-            <section>
-              <h2 className="text-2xl font-bold text-text-primary mb-6">
-                Questions about new condos in {neighborhood.name}
-              </h2>
-              <div className="space-y-4">
-                {faqs.map((faq, i) => (
-                  <details key={i} className="card group" open={i === 0}>
-                    <summary className="p-5 cursor-pointer list-none flex items-center justify-between text-text-primary font-medium hover:text-accent-green transition-colors">
-                      <h3 className="text-base font-medium pr-4">{faq.question}</h3>
-                      <span className="text-accent-green text-xl flex-shrink-0 group-open:rotate-45 transition-transform">+</span>
-                    </summary>
-                    <div className="px-5 pb-5 text-text-muted text-sm leading-relaxed border-t border-border pt-4">
-                      {faq.answer}
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </section>
-
-            {/* Top Developers in this Neighborhood */}
-            {(() => {
-              const devCounts: Record<string, { name: string; slug: string; count: number }> = {};
-              for (const p of projectList) {
-                const dev = (p as any).developer;
-                if (dev?.name && dev?.slug) {
-                  if (!devCounts[dev.slug]) devCounts[dev.slug] = { name: dev.name, slug: dev.slug, count: 0 };
-                  devCounts[dev.slug].count++;
-                }
-              }
-              const topDevs = Object.values(devCounts).sort((a, b) => b.count - a.count).slice(0, 6);
-              if (topDevs.length === 0) return null;
-              return (
-                <section>
-                  <h2 className="text-2xl font-bold text-text-primary mb-6">
-                    Top Developers in {neighborhood.name}
-                  </h2>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                    {topDevs.map((d) => (
-                      <Link
-                        key={d.slug}
-                        href={`/developers/${d.slug}`}
-                        className="card p-4 hover:border-accent-green/30 transition-all group"
-                      >
-                        <div className="text-sm font-medium text-text-primary group-hover:text-accent-green transition-colors line-clamp-1">
-                          {d.name}
-                        </div>
-                        <div className="text-xs text-text-muted mt-1">
-                          {d.count} {d.count === 1 ? 'project' : 'projects'} in {neighborhood.name}
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </section>
-              );
-            })()}
-
-            {/* Other towers going up nearby (offices, rentals, hotels) from the All construction list */}
-            {(() => {
-              const here = { latitude: mapCenter[0], longitude: mapCenter[1] };
-              const near = constructionProjects
-                .map((c) => ({ c, d: milesBetween(here, c) }))
-                .filter(({ c, d }) => c.area === neighborhood.name || d < 0.9)
-                .sort((a, b) => a.d - b.d)
-                .slice(0, 8);
-              if (near.length === 0) return null;
-              return (
-                <section>
-                  <h2 className="text-2xl font-bold text-text-primary mb-2">Other towers going up in and around {neighborhood.name}</h2>
-                  <p className="text-sm text-text-muted mb-5">Rentals, offices, hotels and other towers that are not condos listed here, each with its stage and sources.</p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {near.map(({ c }) => (
-                      <Link key={c.slug} href={`/construction/${c.slug}`} className="card p-4 hover:border-accent-green/30 transition-all group">
-                        <div className="text-xs text-text-muted">{STATUS_LABEL[c.status]} · {USE_LABEL[c.use]}</div>
-                        <div className="text-sm font-medium text-text-primary group-hover:text-accent-green transition-colors line-clamp-1">{c.name}</div>
-                        <div className="text-xs text-text-muted mt-1">{sizeLine(c)}</div>
-                      </Link>
-                    ))}
-                  </div>
-                  <div className="mt-4"><Link href="/construction" className="text-sm text-accent-green hover:underline">All construction in South Florida &rarr;</Link></div>
-                </section>
-              );
-            })()}
-
-            {/* Explore All Neighborhoods — Full Interlinking */}
-            <section>
-              <h2 className="text-2xl font-bold text-text-primary mb-6">
-                Explore More South Florida Neighborhoods
-              </h2>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {bottomNeighborhoods.map((n: any) => (
-                  <Link
-                    key={n.id}
-                    href={`/new-condos-${n.slug}`}
-                    className="card p-4 hover:border-accent-green/30 transition-all group"
-                  >
-                    <div className="text-sm font-medium text-text-primary group-hover:text-accent-green transition-colors">
-                      {n.name}
-                    </div>
-                    <div className="text-xs text-text-muted mt-1">
-                      {n._count.projects} {n._count.projects === 1 ? 'project' : 'projects'}
-                    </div>
-                  </Link>
-                ))}
-              </div>
-              <div className="mt-4 text-center">
-                <Link href="/new-condos" className="text-sm text-accent-green hover:underline">
-                  View all neighborhoods &rarr;
-                </Link>
-              </div>
-            </section>
-
-            {/* CTA — Contextual interlink to homepage */}
-            <section className="bg-accent-green/5 border border-accent-green/20 rounded-2xl p-8 text-center">
-              <h2 className="text-xl font-bold text-text-primary mb-3">
-                Ready to Invest in {neighborhood.name}?
-              </h2>
-              <p className="text-text-muted text-sm mb-6 max-w-lg mx-auto">
-                Our partner agents specialize in {neighborhood.name} pre-construction condos.
-                Get VIP access to new launches, developer pricing, and exclusive floor plans.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link href="/contact-us" className="btn-primary">
-                  Schedule a Consultation
-                </Link>
-                <Link href="/new-condos" className="px-6 py-3 border border-border rounded-xl text-sm text-text-primary hover:border-accent-green/30 transition-colors">
-                  Browse All Projects
-                </Link>
-              </div>
-            </section>
-          </div>
-
-          {/* Sidebar */}
-          <div className="space-y-6">
-            <div className="sticky top-20 space-y-6">
-              <InquiryForm neighborhoodId={neighborhood.id} source="neighborhood" />
-
-              {/* Nearby Neighborhoods */}
-              <div className="card p-6">
-                <h3 className="text-lg font-semibold text-text-primary mb-4">Nearby Neighborhoods</h3>
-                <div className="space-y-3">
-                  {sidebarNeighborhoods.map((n: any) => (
-                    <Link
-                      key={n.id}
-                      href={`/new-condos-${n.slug}`}
-                      className="flex items-center justify-between text-sm text-text-muted hover:text-accent-green transition-colors"
-                    >
-                      <span>{n.name}</span>
-                      <span className="text-text-muted/60">{n._count.projects} projects</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Quick Links */}
-              <div className="card p-6">
-                <h3 className="text-lg font-semibold text-text-primary mb-4">Quick Links</h3>
-                <div className="space-y-2">
-                  <Link href="/" className="block text-sm text-text-muted hover:text-accent-green transition-colors">
-                    &rarr; Home
-                  </Link>
-                  <Link href="/new-condos" className="block text-sm text-text-muted hover:text-accent-green transition-colors">
-                    &rarr; All New Condos
-                  </Link>
-                  <Link href="/blog" className="block text-sm text-text-muted hover:text-accent-green transition-colors">
-                    &rarr; Market Insights Blog
-                  </Link>
-                  <Link href="/contact-us" className="block text-sm text-text-muted hover:text-accent-green transition-colors">
-                    &rarr; Connect with an Agent
-                  </Link>
-                </div>
-              </div>
+      {/* GPT redesign (page 4): its markup and classes, styles in gpt.css */}
+      <div className="g page p4 pt-14 min-[1140px]:pt-[70px]">
+        <div className="wrap">
+          <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / <Link href="/areas">Neighborhoods</Link> / {neighborhood.name}</nav>
+          <header className="intro withart">
+            <div>
+              <div className="eyebrow">{neighborhood.region || 'South Florida'} · Neighborhood guide</div>
+              <h1>New Pre-Construction Condos in {neighborhood.name}</h1>
+              <p>{summary[0] || 'No new condo projects listed here yet.'} Updated {updated}.</p>
+              <Link href="/miami-3d" className="btn"><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5v10m0-10L3 7" /></svg>Open the 3D map<Out /></Link>
             </div>
+          </header>
+
+          {projectCount > 0 && (
+            <dl className="stats">
+              <div><dt>Active projects</dt><dd>{activeCount}</dd></div>
+              <div><dt>Completed</dt><dd>{projectCount - activeCount}</dd></div>
+              <div><dt>From</dt><dd>{lowest ? formatPrice(lowest) : 'Not yet published'}</dd></div>
+              <div><dt>Tallest</dt><dd>{tallestFloors ? `${tallestFloors} storeys` : 'Not yet published'}</dd></div>
+            </dl>
+          )}
+
+          {/* The same 3D map as the home page, opened on this neighbourhood */}
+          <div className="theme-dark relative h-[56vh] min-h-[400px] overflow-hidden rounded-[16px] bg-bg">
+            <DynamicMap focus={{ lat: mapCenter[0], lng: mapCenter[1], zoom: mapZoom, name: neighborhood.name }} />
           </div>
+
+          {projectCount > 0 && (
+            <section className="gblock" id="glance">
+              <div className="sectitle"><div><h2>New condos in {neighborhood.name} at a glance</h2></div></div>
+              <p>{summary.join(' ')}</p>
+              <ProjectFactsTable gpt projects={projectList as any} caption={`New condo projects in ${neighborhood.name}: developer, storeys, residences, starting price, completion and stage`} />
+              <p>Figures come from developer announcements and public filings and can change. Last checked {updated}.</p>
+            </section>
+          )}
+
+          {neighborhood.description && (
+            <section className="gblock" id="about">
+              <div className="sectitle"><div><h2>About {neighborhood.name} Real Estate</h2></div></div>
+              <div className="whitespace-pre-line" style={{ color: 'var(--muted)', lineHeight: 1.65, maxWidth: '78ch' }}>{neighborhood.description}</div>
+            </section>
+          )}
+
+          <section className="gblock" id="prices">
+            <div className="sectitle"><div><h2>Average price by unit type</h2></div></div>
+            <div className="averages">
+              {([['Studio', neighborhood.avgPriceStudio], ['1 bed', neighborhood.avgPrice1br], ['2 beds', neighborhood.avgPrice2br], ['3 beds', neighborhood.avgPrice3br], ['Penthouse', neighborhood.avgPricePenthouse]] as [string, number | null][]).map(([l, v]) => (
+                <div key={l}><b>{l}</b><small>{v ? formatPrice(v) : 'Price not yet published'}</small></div>
+              ))}
+            </div>
+          </section>
+
+          <section className="gblock" id="projects">
+            <div className="sectitle"><div><h2>All Pre-Construction Projects in {neighborhood.name} ({projectCount})</h2></div></div>
+            {projectCount > 0
+              ? <div className="props">{projectList.map((project: any) => <ProjectCard key={project.id} project={project} />)}</div>
+              : <div className="empty"><h3>No projects listed in {neighborhood.name} yet</h3><p>New pre-construction launches are announced regularly. <Link href="/contact-us">Contact us</Link> to be notified of upcoming projects in {neighborhood.name}.</p></div>}
+          </section>
+
+          {neighborhood.lifestyleDescription && (
+            <section className="gblock" id="life">
+              <div className="sectitle"><div><h2>Living in {neighborhood.name}: Lifestyle &amp; Amenities</h2></div></div>
+              <div className="whitespace-pre-line" style={{ color: 'var(--muted)', lineHeight: 1.65, maxWidth: '78ch' }}>{neighborhood.lifestyleDescription}</div>
+            </section>
+          )}
+
+          <section className="gblock" id="faq">
+            <div className="sectitle"><div><h2>Questions about new condos in {neighborhood.name}</h2></div></div>
+            <div className="answers">{faqs.map((f, i) => <div key={i}><h3>{f.question}</h3><div>{f.answer}</div></div>)}</div>
+          </section>
+
+          {topDevs.length > 0 && (
+            <section className="gblock" id="developers">
+              <div className="sectitle"><div><h2>Top Developers in {neighborhood.name}</h2></div></div>
+              <div className="nearby">
+                {topDevs.map((d) => <Link key={d.slug} href={`/developers/${d.slug}`}><span>{d.name}</span><span>{d.count} {d.count === 1 ? 'project' : 'projects'} in {neighborhood.name}</span></Link>)}
+              </div>
+            </section>
+          )}
+
+          {nearCon.length > 0 && (
+            <section className="gblock" id="other">
+              <div className="sectitle"><div><h2>Other towers going up in and around {neighborhood.name}</h2></div></div>
+              <p>Rentals, offices, hotels and other towers that are not condos listed here, each with its stage and sources.</p>
+              <div className="conrows">
+                <small>3D illustrations · PreConstructionMiami.net</small>
+                {nearCon.map(({ c }) => (
+                  <div className="conrow" key={c.slug}>
+                    <div className="thumb">{(RENDERS as Record<string, unknown>)[c.slug] ? <img src={`/construction/${c.slug}.webp`} alt={`${c.name} · illustration`} loading="lazy" /> : null}</div>
+                    <div><strong><Link href={`/construction/${c.slug}`}>{c.name}</Link></strong><p>{sizeLine(c)}</p></div>
+                    <div><span>{STATUS_LABEL[c.status]} · {USE_LABEL[c.use]}</span>{c.sources[0] && <> <a href={c.sources[0].url} target="_blank" rel="noopener nofollow" className="src">Source ↗︎</a></>}</div>
+                    <Out />
+                  </div>
+                ))}
+              </div>
+              <div className="chips"><Link href="/construction">All construction in South Florida →</Link></div>
+            </section>
+          )}
+
+          <section className="gblock" id="more">
+            <div className="sectitle"><div><h2>Explore More South Florida Neighborhoods</h2></div><Link href="/areas" className="textlink">All neighborhoods<Out /></Link></div>
+            <div className="areas">
+              {bottomNeighborhoods.map((n: any) => (
+                <Link key={n.id} href={`/new-condos-${n.slug}`}><strong>{n.name}</strong><span>{n._count.projects} {n._count.projects === 1 ? 'project' : 'projects'}</span><Out /></Link>
+              ))}
+            </div>
+          </section>
+
+          <InquiryForm gpt wide neighborhoodId={neighborhood.id} source="neighborhood" />
         </div>
       </div>
     </>

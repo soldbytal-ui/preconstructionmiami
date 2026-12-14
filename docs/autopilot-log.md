@@ -1371,3 +1371,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Live:** /new-condos rebuilt from GPT's page 2: breadcrumb, eyebrow and title, dark "Open 3D map" button, labelled filter row (search, neighbourhood, category, budget, sort), stage switch with the result count, GPT's cards, empty state and numbered pagination. A category filter is new (the URL already supported ?category=).
 - Checks: build OK, filters change the URL and count (stage=building gives 72), no page errors at 1440/390.
 - **Next:** neighbourhood page (GPT page 4), then Miami 3D panel (page 6).
+
+## 2026-12-14 12:32 UTC — Redesign port: neighbourhood pages (GPT page 4)
+- Rebuilt `src/app/areas/[neighborhood]/page.tsx` with GPT's own markup and stylesheet: crumb, intro, four stats (active, completed, from, tallest), live 3D map, at-a-glance data table, about, average price by unit type, project cards, lifestyle, questions, top developers, other towers going up (with our 3D illustration thumbnails and source links), more neighbourhoods, wide inquiry form.
+- `ProjectFactsTable` has a `gpt` variant (`.datatable`); other pages keep the old one.
+- Left out on purpose: GPT's tower-art figure in the header (we have no artwork for it) and the existing-buildings table (the page has no query for it yet).
+- Checks: build OK; 1440 and 390 wide, no sideways scroll, no page errors on Brickell and Surfside; chk.js and perf.js run.
+- Next: Miami 3D panel and cards (GPT page 6), then tallest, construction, buildings, developers.
