@@ -71,33 +71,39 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
-      {/* Hero */}
-      <section className="gridbg pt-28 md:pt-36 pb-10">
-        <div className="container-main">
-          <h1 className="display-mega max-w-[11ch] text-text-primary">See Miami&apos;s next skyline before it&apos;s built.</h1>
-          <p className="mt-7 max-w-[54ch] text-lg md:text-xl leading-normal text-text-primary/85">
-            {totalProjects} new towers and residences across Miami, Fort Lauderdale and Palm Beach, each one placed on the map and drawn to scale.{' '}
-            {rising} are already rising.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link href="/contact-us" className="btn-primary">Get price lists</Link>
-            <Link href="/miami-3d" className="btn-secondary">Open the 3D map</Link>
+      {/* Hero: the live night map, full width, with the headline over its darkest corner */}
+      <section className="theme-dark relative mt-14 h-[86vh] min-h-[620px] max-h-[900px] overflow-hidden bg-bg">
+        <div className="absolute inset-0"><DynamicMap /></div>
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#041427_0%,rgba(6,22,42,0.86)_32%,rgba(8,27,48,0.05)_68%)] max-md:bg-[linear-gradient(180deg,rgba(4,20,39,0.92)_0%,rgba(6,22,42,0.7)_45%,rgba(8,27,48,0)_75%)]" />
+        <div className="pointer-events-none absolute inset-0">
+          <div className="container-main h-full flex flex-col justify-start md:justify-center pt-10 md:pt-0">
+            <div className="pointer-events-auto max-w-[620px]">
+              <p className="eyebrow !text-mint">South Florida · 3D condo map</p>
+              <h1 className="mt-4 text-[44px] sm:text-[60px] lg:text-[78px] leading-[1.02] tracking-[-0.06em] text-white">
+                See Miami&apos;s <span className="text-mint">next skyline</span> before it&apos;s built.
+              </h1>
+              <p className="mt-6 max-w-[46ch] text-[17px] md:text-lg leading-relaxed text-[#dfebf5]">
+                {totalProjects} new towers and residences across Miami, Fort Lauderdale and Palm Beach, each one placed on the map and drawn to scale.{' '}
+                {rising} are already rising.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link href="/miami-3d" className="btn-primary">Open the 3D map <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></Link>
+                <Link href="/contact-us" className="inline-flex min-h-[44px] items-center rounded-[9px] border border-white/50 bg-[#07193177] px-5 py-3 font-semibold text-white backdrop-blur-md hover:bg-[#173956]">Get price lists</Link>
+              </div>
+              {tallest && (
+                <p className="mt-5 text-[14px] text-[#b9c9d8]">
+                  The tallest with a published height is{' '}
+                  <Link href={`/properties/${tallest.slug}`} className="text-white underline underline-offset-4">{tallest.name}</Link>, at {fmtFt(tallest.heightM)} feet.
+                </p>
+              )}
+            </div>
           </div>
-          {tallest && (
-            <p className="mt-5 text-[15px] text-text-muted">
-              The tallest with a published height is{' '}
-              <Link href={`/properties/${tallest.slug}`} className="text-text-primary underline underline-offset-4">{tallest.name}</Link>, at {fmtFt(tallest.heightM)} feet.
-            </p>
-          )}
         </div>
+        <p className="pointer-events-none absolute bottom-9 left-4 text-[11px] text-white/60">3D models are illustrations</p>
       </section>
 
-      {/* The map */}
       <section className="pb-6">
         <div className="container-main">
-          <div className="theme-dark relative h-[68vh] min-h-[460px] overflow-hidden rounded-[26px] border-2 border-ink bg-bg shadow-[0_30px_60px_-40px_rgba(17,27,51,0.6)]">
-            <DynamicMap />
-          </div>
           <div className="mt-10 grid md:grid-cols-3 border-b border-border">
             {[
               ['Every tower on one map', 'Fly around a 3D model of the city and see where each project stands and what surrounds it.'],
