@@ -1387,3 +1387,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: GPT's builder reproduces its own triangle counts for 279/281 (other two are hand-built). All 281 rendered through our lineup pipeline with no errors; condos compared with their photos on 8 contact sheets. Map and project pages at 1440/390, no page errors.
 - Revert: previous builder and profiles are in git history before this commit.
 - Next: Tal wants 70 towers refined to the Waldorf standard (hand-built). Packs of 10 for GPT, each checked here against renderings.
+
+## 2026-12-14 ~11:00 ET — Biscayne design (GPT handoff PreconMiami-Claude.html), stage 1
+- Handoff: 27 page designs + Next/Tailwind reference source. Its base stylesheet (skyline.css) is our gpt.css (777 of 781 rules identical); the new look is biscayne.css.
+- Added `src/app/biscayne.css` (scoped by `scripts/design/scope-css.mjs`, reusable for future GPT stylesheets), Playfair Display italic as `--font-accent`, Biscayne palette in globals.css/tailwind (ink #07353d, sea #006e70, mint #7aebd7, paper #fcfdfa, new `flame` #c53723 for coral buttons; old `coral` alias stays sea).
+- Header: white bar, sun-towers-water mark, coral "miami." dot, coral Contact pill. Footer: new mark.
+- Home hero: `HomeHero.tsx` — GPT's 24 s 3D-illustration flyover (public/flyover/coast.mp4, labelled as illustration) with three tracked pins (Waldorf, Delano, 130 Biscayne), Flyover/Night map switch; the live map loads only when chosen (?area= still opens the map). Pauses off-screen, when hidden and for reduced motion.
+- Not taken: the handoff's neighbourhood photos credited to Manhattan Miami and Time Out Miami (not ours to use); coast gallery waits for freely licensed photos.
+- Checks: build OK; /, /new-condos, a project page, a neighbourhood page at 1440/390, no overflow, no page errors; map switch tested; chk.js clean; CLS 0.
+- Next: port the remaining page types (Miami 3D panel, tallest, construction, buildings, developers, architects, pipeline, Airbnb, safety law, blog, about, contact, account, terms, privacy, areas index, building search) from the handoff's content/N.html.

@@ -7,7 +7,7 @@ import { CARD_COLUMNS } from '@/lib/queries';
 import { formatPrice } from '@/lib/utils';
 import { generateLocalBusinessSchema, generateWebSiteSchema, generateHowToSchema } from '@/lib/seo';
 import ProjectCard from '@/components/projects/ProjectCard';
-import DynamicMap from '@/components/map/DynamicMap';
+import HomeHero from '@/components/home/HomeHero';
 import SkylineLineup from '@/components/skyline/SkylineLineup';
 import InquiryForm from '@/components/projects/InquiryForm';
 
@@ -76,22 +76,9 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
-      {/* GPT redesign (page 1): its markup and classes, styles in gpt.css. The hero scene is our live night map. */}
+      {/* GPT redesign (page 1), Biscayne palette: markup and classes from the handoff, styles in gpt.css + biscayne.css. Hero: flyover film with a switch to our live night map. */}
       <div className="g page p1 pt-14 min-[1140px]:pt-[70px]">
-        <section className="scene home night theme-dark" aria-label="Interactive 3D map of new towers">
-          <div className="absolute inset-0 z-0"><DynamicMap /></div>
-          <div className="shade" style={{ zIndex: 1 }} />
-          <div className="wrap homecopy" style={{ zIndex: 2 }}>
-            <div className="eyebrow"><i className="pulse" /> South Florida · 3D condo map</div>
-            <h1>See Miami&apos;s<br /> <em>next skyline</em><br /> before it&apos;s built.</h1>
-            <p>Explore {totalProjects} new condo towers across Miami, Fort Lauderdale and Palm Beach. {rising} are already rising.</p>
-            <div className="actions">
-              <Link href="/miami-3d" className="btn"><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5v10m0-10L3 7" /></svg>Open the 3D map<Out /></Link>
-              <a href="#inquire" className="btn glass">Get price lists</a>
-            </div>
-          </div>
-          <small className="absolute bottom-2 right-4 z-[2] pointer-events-none" style={{ color: '#d0dde6', fontSize: 12 }}>3D models are illustrations</small>
-        </section>
+        <HomeHero total={totalProjects} rising={rising} />
 
         <div className="wrap">
           <div className="values">
@@ -100,7 +87,7 @@ export default async function HomePage() {
               ['m3 17 14-14 4 4L7 21zM14 6l4 4M10 10l2 2M7 13l2 2', 'Drawn to scale', 'Each tower is modelled from its lot, storeys and height, so you can compare them side by side.'],
               ['M5 3h14v18l-7-4-7 4z', 'Follow what you like', 'Create a free account to keep a list of towers and ask for prices when you are ready.'],
             ].map(([d, h, p]) => (
-              <div key={h}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true" style={{ width: 28, height: 28, color: 'var(--sea)' }}><path d={d} /></svg><div><h3>{h}</h3><p>{p}</p></div></div>
+              <div key={h}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg><div><h3>{h}</h3><p>{p}</p></div></div>
             ))}
           </div>
 

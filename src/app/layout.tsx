@@ -6,9 +6,10 @@ import PublicOnly from '@/components/layout/PublicOnly';
 import AccountProvider from '@/components/account/AccountProvider';
 import Script from 'next/script';
 import { GA_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION } from '@/lib/tracking';
-import { Manrope, DM_Sans, DM_Mono } from 'next/font/google';
+import { Manrope, DM_Sans, DM_Mono, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import './gpt.css';
+import './biscayne.css';
 
 // Self-hosted by Next with size-matched fallbacks, so text no longer jumps when the web fonts arrive
 // (the Google Fonts stylesheet with display=swap caused layout shift, worst on phones).
@@ -16,6 +17,8 @@ import './gpt.css';
 const display = Manrope({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
 const sans = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans', display: 'swap' });
 const mono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+// Biscayne (Dec 2026): Playfair Display italic for the one accented phrase in the home headline
+const accent = Playfair_Display({ subsets: ['latin'], weight: ['400'], style: ['italic'], variable: '--font-accent', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://preconstructionmiami.net'),
@@ -65,7 +68,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} ${accent.variable}`}>
       <head>
         <link rel="preconnect" href="https://api.mapbox.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://events.mapbox.com" />

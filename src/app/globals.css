@@ -7,14 +7,14 @@
 @layer base {
   :root {
     /* Redesign palette: ink, sea, mint, paper, slate, planned */
-    --c-bg: 246 248 247;     /* paper */
+    --c-bg: 252 253 250;     /* paper (Biscayne) */
     --c-surface: 255 255 255;
     --c-surface2: 234 240 239;
-    --c-border: 211 220 222;
-    --c-text: 8 27 48;       /* ink */
-    --c-muted: 80 97 118;    /* slate */
-    --c-accent: 0 102 92;    /* sea: links and accents on light surfaces */
-    --c-accent2: 0 102 92;
+    --c-border: 205 218 216;
+    --c-text: 7 53 61;       /* ink (Biscayne) */
+    --c-muted: 72 99 106;    /* slate (Biscayne) */
+    --c-accent: 0 110 112;   /* sea (Biscayne): links and accents on light surfaces */
+    --c-accent2: 0 110 112;
     --c-accent3: 176 92 30;  /* planned, darkened for text */
   }
   /* The night palette, for the 3D map and anything that sits on it */
@@ -60,7 +60,7 @@
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgb(var(--c-border));
   }
-  .theme-dark .btn-primary { color: #081B30; }
+  .theme-dark .btn-primary { color: #07353d; }
   .eyebrow { @apply flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.09em] text-accent-green; }
   .eyebrow::before { content: ''; width: 22px; height: 2px; background: currentColor; flex: none; }
   .card {
