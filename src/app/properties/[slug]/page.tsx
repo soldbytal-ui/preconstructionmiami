@@ -185,7 +185,46 @@ export default async function PropertyDetailPage({ params }: Props) {
           <span className="text-text-primary font-medium">{project.name}</span>
         </nav>
 
-        <div className="mb-10">
+        {/* Header: stage, name, address and the four numbers a buyer looks for first */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+              <span className="eyebrow !text-text-muted">{CATEGORY_LABELS[project.category] || project.category}</span>
+              <StatusBadge status={project.status} soldOut={project.soldOut} />
+            </div>
+            <h1 className="mt-3 text-[40px] md:text-[64px] leading-[1.02] tracking-[-0.055em] text-text-primary">{project.name}</h1>
+            {project.address && <p className="mt-3 text-text-muted">{project.address}</p>}
+            {project.developer && (
+              <p className="mt-1 text-text-muted">
+                by <Link href={`/developers/${project.developer.slug}`} className="text-text-primary font-medium underline decoration-border underline-offset-4 hover:text-accent-green">{project.developer.name}</Link>
+              </p>
+            )}
+            {officialSite && (
+              <p className="text-sm mt-1">
+                <a href={officialSite} target="_blank" rel="noopener nofollow" className="text-text-muted underline decoration-border underline-offset-4 hover:text-accent-green hover:decoration-accent-green transition-colors">
+                  Official project website ({new URL(officialSite).hostname.replace(/^www\./, '')})
+                </a>
+              </p>
+            )}
+          </div>
+          <FollowButton projectId={project.id} projectName={project.name} className="self-start md:self-end" />
+        </div>
+        <dl className="mt-6 grid grid-cols-2 md:grid-cols-4 border-y border-border">
+          {[
+            { label: 'Price', value: formatPriceRange(project.priceMin, project.priceMax) },
+            { label: 'Total units', value: project.totalUnits ? `${project.totalUnits} residences` : 'Not yet published' },
+            { label: 'Floors', value: project.floors ? `${project.floors} storeys` : 'Not yet published' },
+            { label: completionInfo(project.estCompletion, project.status).label, value: completionInfo(project.estCompletion, project.status).value },
+          ].map((spec, i) => (
+            <div key={spec.label} className={`py-4 md:py-5 ${i % 2 ? 'pl-4 border-l border-border' : ''} ${i === 2 ? 'max-md:border-t md:pl-6 md:border-l' : ''} ${i === 3 ? 'max-md:border-t md:pl-6' : ''} ${i === 1 ? 'md:pl-6' : ''}`}>
+              <dt className="text-[13px] text-text-muted">{spec.label}</dt>
+              <dd className="mt-1 font-display text-[19px] md:text-[22px] font-bold tracking-[-0.03em] text-text-primary">{spec.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-6 mb-10">
+          <p className="mb-3 text-[12px] text-text-muted">Prices shown are approximate and subject to change. Verify with the developer or a licensed agent.</p>
           <ListingHero slug={project.slug} name={project.name} status={project.status} soldOut={project.soldOut} main={project.mainImageUrl || null} gallery={galleryImages} tower={tower} around={around} />
           {/* Shown only once the photo source has been confirmed as the developer's own */}
           {projectImages.credit?.confirmed && (
@@ -198,46 +237,6 @@ export default async function PropertyDetailPage({ params }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
-            {/* Header */}
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <StatusBadge status={project.status} soldOut={project.soldOut} />
-                <span className="text-xs text-text-muted bg-surface2 border border-border px-2.5 py-1 rounded-full">
-                  {CATEGORY_LABELS[project.category] || project.category}
-                </span>
-              </div>
-              <h1 className="text-4xl md:text-6xl leading-[0.95] tracking-[-0.045em] text-text-primary">{project.name}</h1>
-              {project.address && <p className="text-text-muted mt-2">{project.address}</p>}
-              {project.developer && (
-                <p className="text-text-muted mt-1">
-                  by <Link href={`/developers/${project.developer.slug}`} className="text-text-primary font-medium hover:text-accent-green transition-colors">{project.developer.name}</Link>
-                </p>
-              )}
-              {officialSite && (
-                <p className="text-sm mt-1">
-                  <a href={officialSite} target="_blank" rel="noopener nofollow" className="text-text-muted underline decoration-border underline-offset-4 hover:text-accent-green hover:decoration-accent-green transition-colors">
-                    Official project website ({new URL(officialSite).hostname.replace(/^www\./, '')})
-                  </a>
-                </p>
-              )}
-              <FollowButton projectId={project.id} projectName={project.name} className="mt-4" />
-            </div>
-
-            {/* Key Specs — 4 glass panels */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {[
-                { label: 'Price', value: formatPriceRange(project.priceMin, project.priceMax) },
-                { label: 'Total Units', value: project.totalUnits ? `${project.totalUnits} Residences` : 'TBD' },
-                { label: 'Floors', value: project.floors ? `${project.floors} Stories` : 'TBD' },
-                { label: completionInfo(project.estCompletion, project.status).label, value: completionInfo(project.estCompletion, project.status).value },
-              ].map((spec) => (
-                <div key={spec.label} className="glass-panel rounded-xl p-4">
-                  <div className="text-xs text-text-muted uppercase tracking-wider">{spec.label}</div>
-                  <div className="text-text-primary font-semibold mt-1">{spec.value}</div>
-                </div>
-              ))}
-            </div>
-            <p className="text-[10px] text-text-muted/40 -mt-2">Prices shown are approximate and subject to change. Verify with developer or licensed agent.</p>
 
             {project.unitTypes && (
               <div className="glass-panel rounded-xl p-4">
