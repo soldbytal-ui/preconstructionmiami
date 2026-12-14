@@ -15,3 +15,5 @@
 :where(.g) svg.ic{display:inline-block}
 :where(.g) .amenities li{display:flex;align-items:center;margin:0}
 :where(.g) .lead label small{color:#b3261e}
+/* Home hero on the live map: keep the map's own region chips readable (no bottom fade on desktop) */
+@media(min-width:761px){:where(.g) .home .shade{background:linear-gradient(90deg,#051528fa 0%,#05172bee 19%,#04152dc7 34%,#03142733 54%,#041a2e00 75%)}}

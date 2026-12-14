@@ -1359,3 +1359,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Live:** project page (/properties/[slug]) and the site footer rebuilt from GPT's markup: breadcrumb, stage line, stats row, photo collage, facts list, compare, amenities, gallery, 3D, floor plans, rental, rail, FAQ, inquiry card with labelled fields, nearby buildings. InquiryForm and FollowButton have a `gpt` variant.
 - Extracted GPT pages are in the scratchpad as page1..4.html (re-create with redesign/dump.js from the uploaded PreConstructionMiami.html; page numbers follow its page selector).
 - **Next, same method:** home (page 1), project list (2), neighbourhood (4), Miami 3D (6), then the rest. Then swap ProjectCard for GPT's `.prop` card.
+
+## 14 Dec 2026, 6:30 am round (1:30 am Miami): exact port, home page and project cards
+- **Live:** home page rebuilt from GPT's page 1 markup: hero copy over the live night map, the three values, featured cards, skyline line-up in a rounded panel, neighbourhood rows, numbered steps, developer logo tiles and the dark inquiry panel with a working form (InquiryForm `gpt wide`).
+- **Live:** ProjectCard is now GPT's `.prop` card everywhere it is used (home, list, neighbourhood, developer, building and project pages), with the follow bookmark on the image.
+- Differences kept on purpose: the hero is our real map (GPT's was a drawing), so its region chips and legend are the map's own; neighbourhood rows have no "from $" price (not in the query yet).
+- Checks: build OK, chk.js no page errors at 1440/390, CLS 0.
+- **Next:** project list page (GPT page 2: filter row and chips), then neighbourhood page (page 4), then Miami 3D panel (page 6).

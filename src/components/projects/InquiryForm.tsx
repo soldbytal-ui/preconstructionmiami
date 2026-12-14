@@ -12,12 +12,14 @@ export default function InquiryForm({
   source = 'inquiry',
   projectName,
   gpt = false,
+  wide = false,
 }: {
   projectId?: string;
   neighborhoodId?: string;
   source?: string;
   projectName?: string;
   gpt?: boolean;
+  wide?: boolean;
 }) {
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>();
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -46,6 +48,7 @@ export default function InquiryForm({
   };
 
   if (status === 'success') {
+    if (gpt) return (<section className={`inquiry ${wide ? 'wide' : ''}`}><div><span className="eyebrow">Project inquiries</span><h3>Thank you!</h3><p>Your inquiry has been received. A licensed local real estate professional will be in touch shortly.</p><button className="textlink" onClick={() => setStatus('idle')}>Send another inquiry</button></div></section>);
     return (
       <div className="bg-accent-green/10 border border-accent-green/20 rounded-2xl p-6 text-center">
         <h3 className="text-accent-green font-semibold text-lg mb-2">Thank you!</h3>
@@ -56,13 +59,15 @@ export default function InquiryForm({
   }
 
   if (gpt) return (
-    <section className="inquiry">
+    <section className={`inquiry ${wide ? 'wide' : ''}`} id={wide ? 'inquire' : undefined}>
       <div>
         <span className="eyebrow">Project inquiries</span>
-        <h3>{projectName ? `Inquire About ${projectName}` : 'Get More Information'}</h3>
-        <p>A licensed local agent will follow up, usually within 24 hours. PreConstructionMiami.net is not a brokerage.</p>
+        {wide ? <h2>Get the price list for any tower.</h2> : <h3>{projectName ? `Inquire About ${projectName}` : 'Get More Information'}</h3>}
+        {wide
+          ? <p>Tell us which tower you&rsquo;re interested in. <a href="/contact-us">Contact our team</a> about pricing, floor plans and availability. A licensed local agent will follow up, usually within 24 hours. PreConstructionMiami.net is not a brokerage.</p>
+          : <p>A licensed local agent will follow up, usually within 24 hours. PreConstructionMiami.net is not a brokerage.</p>}
       </div>
-      <form className="lead" onSubmit={handleSubmit(onSubmit)} style={{ gridTemplateColumns: '1fr' }}>
+      <form className="lead" onSubmit={handleSubmit(onSubmit)} style={wide ? undefined : { gridTemplateColumns: '1fr' }}>
         <label hidden>Company<input {...register('company')} type="text" tabIndex={-1} autoComplete="off" /></label>
         <label>Full Name *<input {...register('name', { required: 'Name is required' })} autoComplete="name" />{errors.name && <small role="alert">{errors.name.message}</small>}</label>
         <label>Email Address *<input {...register('email', { required: 'Email is required', pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Invalid email' } })} type="email" autoComplete="email" />{errors.email && <small role="alert">{errors.email.message}</small>}</label>
