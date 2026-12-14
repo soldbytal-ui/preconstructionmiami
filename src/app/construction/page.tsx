@@ -23,24 +23,18 @@ export default function Page() {
   };
   const crumbs = generateBreadcrumbSchema([{ name: 'Home', url: 'https://preconstructionmiami.net' }, { name: 'All construction', url: URL }]);
   const groups = REGIONS.map((r) => [r, list.filter((p) => regionOf(p) === r)] as const).filter(([, items]) => items.length);
-  const card = (p: ConstructionProject) => {
-    const r = (RENDERS as Record<string, number[]>)[p.slug];
+  const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>;
+  const dims = (slug: string) => (RENDERS as Record<string, number[]>)[slug];
+  const row = (p: ConstructionProject) => {
+    const r = dims(p.slug);
     return (
-      <li key={p.slug}>
-        <Link href={`/construction/${p.slug}`} className="flex gap-4 rounded-2xl border border-border bg-surface p-4 hover:border-text-muted">
-          {r && (
-            <span className="flex h-28 w-20 shrink-0 items-end justify-center rounded-xl bg-[#0e131b] p-1.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/construction/${p.slug}.webp`} alt="" aria-hidden loading="lazy" className="max-h-full w-auto" />
-            </span>
-          )}
-          <span className="min-w-0">
-            <span className="block text-xs font-medium text-text-muted">{STATUS_LABEL[p.status]} · {USE_LABEL[p.use]}</span>
-            <span className="mt-0.5 block font-semibold text-text-primary">{p.name}</span>
-            <span className="mt-1 block text-sm text-text-muted">{p.area} · {sizeLine(p)}</span>
-          </span>
-        </Link>
-      </li>
+      <div className="conrow" key={p.slug}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <div className="thumb">{r && <img src={`/construction/${p.slug}.webp`} width={r[0]} height={r[1]} alt={`${p.name} · illustration`} loading="lazy" />}</div>
+        <div><strong><Link href={`/construction/${p.slug}`}>{p.name}</Link></strong><p>{p.area} · {sizeLine(p)}</p></div>
+        <div><span>{STATUS_LABEL[p.status]} · {USE_LABEL[p.use]}</span>{p.sources[0] && <> <a href={p.sources[0].url} target="_blank" rel="noopener nofollow" className="src">Source ↗︎</a></>}</div>
+        <Out />
+      </div>
     );
   };
   const counts = STATUS_ORDER.map((s) => [s, list.filter((p) => p.status === s).length] as const).filter(([, n]) => n);
@@ -49,34 +43,51 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <nav className="text-sm text-text-muted"><Link href="/" className="hover:underline">Home</Link> / All construction</nav>
-        <h1 className="mt-4 text-3xl font-bold leading-tight text-text-primary sm:text-4xl">All construction in South Florida</h1>
-        <p className="mt-3 max-w-2xl leading-relaxed text-text-muted">
-          The rest of the skyline from Homestead to Riviera Beach: office towers, rental apartments, hotels and residential towers
-          going up or planned beside the condos we list. They shape the views, the streets and the neighbourhoods around them.
-          {' '}{list.length} towers: {counts.map(([s, n]) => `${n} ${STATUS_LABEL[s].toLowerCase()}`).join(', ')}.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link href="/miami-3d?construction=all" className="rounded-full bg-[#1c2530] px-5 py-2.5 text-sm font-semibold text-white">Show them on Miami 3D</Link>
-          <Link href="/miami-condo-pipeline" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-text-primary">The condo pipeline</Link>
-        </div>
+      {/* Biscayne redesign (page 9): markup and classes from GPT's handoff, styles in gpt.css + biscayne.css */}
+      <div className="g page p9 pt-14 min-[1140px]:pt-[70px]">
+        <div className="wrap">
+          <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / All construction</nav>
+          <header className="intro withart">
+            <div>
+              <div className="eyebrow">Construction tracker</div>
+              <h1>All construction in South Florida</h1>
+              <p>
+                The rest of the skyline from Homestead to Riviera Beach: office towers, rental apartments, hotels and residential towers
+                going up or planned beside the condos we list. They shape the views, the streets and the neighbourhoods around them.
+                {' '}{list.length} towers: {counts.map(([s, n]) => `${n} ${STATUS_LABEL[s].toLowerCase()}`).join(', ')}.
+              </p>
+              <div className="chips"><Link href="/miami-3d?construction=all">Show them on Miami 3D</Link><Link href="/miami-condo-pipeline">The condo pipeline</Link></div>
+            </div>
+            <figure className="elevation">
+              <div>
+                {list.filter((p) => dims(p.slug)).slice(0, 2).map((p, i) => {
+                  const r = dims(p.slug);
+                  return (
+                    <Link key={p.slug} href={`/construction/${p.slug}`} style={{ height: i ? '72%' : '90%' }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/construction/${p.slug}.webp`} width={r[0]} height={r[1]} alt={`${p.name} · illustration`} fetchPriority="high" />
+                    </Link>
+                  );
+                })}
+              </div>
+              <figcaption>3D illustrations · PreConstructionMiami.net</figcaption>
+            </figure>
+          </header>
 
-        <nav className="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Counties">
+          <div className="chips">
+            {groups.map(([r, items]) => <a key={r} href={`#${r.toLowerCase().replace(/\s+/g, '-')}`}>{r} ({items.length})</a>)}
+          </div>
           {groups.map(([r, items]) => (
-            <a key={r} href={`#${r.toLowerCase().replace(/\s+/g, '-')}`} className="rounded-full border border-border px-3 py-1 text-text-muted hover:text-text-primary">{r} ({items.length})</a>
+            <section key={r} className="gblock" id={r.toLowerCase().replace(/\s+/g, '-')}>
+              <div className="sectitle"><div><h2>{r} ({items.length})</h2></div></div>
+              <div className="conrows"><small>3D illustrations · PreConstructionMiami.net</small>{items.map(row)}</div>
+            </section>
           ))}
-        </nav>
-        {groups.map(([r, items]) => (
-          <section key={r} id={r.toLowerCase().replace(/\s+/g, '-')} className="mt-10 scroll-mt-24">
-            <h2 className="text-xl font-semibold text-text-primary">{r} <span className="font-normal text-text-muted">({items.length})</span></h2>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2">{items.map(card)}</ul>
-          </section>
-        ))}
-        <p className="mt-8 text-xs text-text-muted">
-          Every fact comes from the sources named on each tower&rsquo;s page, checked {new Date(constructionChecked + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.
-          The 3D pictures are generic illustrations at the published height, or the height the storeys suggest.
-        </p>
+          <p style={{ marginTop: 32, fontSize: 13, color: "var(--muted)" }}>
+            Every fact comes from the sources named on each tower&rsquo;s page, checked {new Date(constructionChecked + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.
+            The 3D pictures are generic illustrations at the published height, or the height the storeys suggest.
+          </p>
+        </div>
       </div>
     </>
   );

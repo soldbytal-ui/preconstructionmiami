@@ -1416,3 +1416,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: sitemap/indexation audit (GEO-AUDIT-REPORT.md, 97/100): 893/893 sitemap URLs are 200, indexable, self-canonical; 0 orphans in a 2,733-page crawl. Fixed 11 blog posts' internal links that went to /areas/<slug> duplicates or a retired, redirected post (rewritten at render time).
 - Checks: build OK; blog post at 1440/390 no overflow or errors; chk.js clean.
 - Next: Biscayne page ports continue (construction index and tower page next), motion on /preconstruction-3d and the home Night map.
+
+## 2026-12-14 21:36 UTC round — Construction index on the Biscayne design
+- Research idea: the county's "Highways/Major Roads" layers carry a road name per segment; drawing the names of causeways and the busiest roads as soft labels in the motion layer at night would help orientation on the 3D map. Not started.
+- Built: /construction rebuilt from handoff page 9: crumb, intro with the two tallest illustrations (Citadel, Santander), county chips, `conrows` per county with illustration thumbnails, stage · use and a Source link per tower. ItemList and breadcrumb schema unchanged.
+- Checks: 1440/390 no overflow or errors; chk.js clean.
+- Next: construction tower page (handoff page 10), then buildings index/profile/search, developers, architects.
