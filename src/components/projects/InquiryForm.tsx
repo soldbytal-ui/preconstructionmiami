@@ -11,11 +11,13 @@ export default function InquiryForm({
   neighborhoodId,
   source = 'inquiry',
   projectName,
+  gpt = false,
 }: {
   projectId?: string;
   neighborhoodId?: string;
   source?: string;
   projectName?: string;
+  gpt?: boolean;
 }) {
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>();
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -52,6 +54,26 @@ export default function InquiryForm({
       </div>
     );
   }
+
+  if (gpt) return (
+    <section className="inquiry">
+      <div>
+        <span className="eyebrow">Project inquiries</span>
+        <h3>{projectName ? `Inquire About ${projectName}` : 'Get More Information'}</h3>
+        <p>A licensed local agent will follow up, usually within 24 hours. PreConstructionMiami.net is not a brokerage.</p>
+      </div>
+      <form className="lead" onSubmit={handleSubmit(onSubmit)} style={{ gridTemplateColumns: '1fr' }}>
+        <label hidden>Company<input {...register('company')} type="text" tabIndex={-1} autoComplete="off" /></label>
+        <label>Full Name *<input {...register('name', { required: 'Name is required' })} autoComplete="name" />{errors.name && <small role="alert">{errors.name.message}</small>}</label>
+        <label>Email Address *<input {...register('email', { required: 'Email is required', pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Invalid email' } })} type="email" autoComplete="email" />{errors.email && <small role="alert">{errors.email.message}</small>}</label>
+        <label>Phone Number<input {...register('phone')} type="tel" autoComplete="tel" /></label>
+        <label>Message (optional)<textarea {...register('message')} rows={3} /></label>
+        <small>By sending this inquiry, you agree to be contacted about your request. No marketing subscription. You can opt out at any time. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></small>
+        <button className="btn" type="submit" disabled={status === 'loading'}>{status === 'loading' ? 'Sending...' : 'Send Inquiry'} <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg></button>
+        {status === 'error' && <small role="status">We could not record your request just now. Please try again, or <a href={mailto}>send it to us by email</a>.</small>}
+      </form>
+    </section>
+  );
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="card p-6 space-y-4">

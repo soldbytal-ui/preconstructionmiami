@@ -7,15 +7,23 @@ export default function FollowButton({
   projectName,
   source = 'listing',
   className = '',
+  gpt = false,
 }: {
   projectId: string;
   projectName: string;
   source?: string;
   className?: string;
+  gpt?: boolean;
 }) {
   const { ready, follows, toggleFollow } = useAccount();
   if (!ready) return null;
   const on = follows.has(projectId);
+  if (gpt) return (
+    <button type="button" aria-pressed={on} onClick={() => toggleFollow(projectId, projectName, source)} className={`follow full ${on ? 'on' : ''} ${className}`}>
+      <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" style={on ? { fill: 'currentColor' } : undefined}><path d="M5 3h14v18l-7-4-7 4z" /></svg>
+      <span>{on ? 'Following' : 'Follow this project'}</span>
+    </button>
+  );
   return (
     <button
       type="button"

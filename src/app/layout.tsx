@@ -8,6 +8,7 @@ import Script from 'next/script';
 import { GA_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION } from '@/lib/tracking';
 import { Manrope, DM_Sans, DM_Mono } from 'next/font/google';
 import './globals.css';
+import './gpt.css';
 
 // Self-hosted by Next with size-matched fallbacks, so text no longer jumps when the web fonts arrive
 // (the Google Fonts stylesheet with display=swap caused layout shift, worst on phones).

@@ -30,87 +30,69 @@ export const BROWARD_PALM = [
   { name: 'West Palm Beach', slug: 'west-palm-beach' },
 ];
 
+const Arrow = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>;
+
+// GPT redesign footer (styles in gpt.css, scoped by the .g wrapper)
 export default function Footer() {
   return (
-    <footer className="bg-surface border-t border-border">
-      <div className="container-main py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div className="md:col-span-1">
-            <Link href="/" className="inline-block mb-4">
-              <span className="font-display font-extrabold text-[22px] tracking-[-0.035em] text-text-primary">preconstruction miami<span className="text-coral">.</span></span>
-            </Link>
-            <p className="text-sm text-text-muted leading-relaxed">
-              South Florida&apos;s premier marketplace for pre-construction condos. Access 150+ new developments across 24 neighborhoods from Brickell to West Palm Beach.
-            </p>
-          </div>
-          <div>
-            <h4 className="text-text-primary font-semibold text-sm uppercase tracking-wider mb-4">Miami-Dade</h4>
-            <ul className="space-y-1.5">
-              {MIAMI_DADE.map((n) => (
-                <li key={n.slug}>
-                  <Link href={`/new-condos-${n.slug}`} className="text-sm text-text-muted hover:text-accent-green transition-colors">{n.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-text-primary font-semibold text-sm uppercase tracking-wider mb-4">Broward & Palm Beach</h4>
-            <ul className="space-y-1.5">
-              {BROWARD_PALM.map((n) => (
-                <li key={n.slug}>
-                  <Link href={`/new-condos-${n.slug}`} className="text-sm text-text-muted hover:text-accent-green transition-colors">{n.name}</Link>
-                </li>
-              ))}
-            </ul>
-            <h4 className="text-text-primary font-semibold text-sm uppercase tracking-wider mt-8 mb-4">Resources</h4>
-            <ul className="space-y-1.5">
-              <li><Link href="/new-condos" className="text-sm text-text-muted hover:text-accent-green transition-colors">All Properties</Link></li>
-              <li><Link href="/buildings" className="text-sm text-text-muted hover:text-accent-green transition-colors">Existing Buildings</Link></li>
-              <li><Link href="/miami-condos-that-allow-airbnb" className="text-sm text-text-muted hover:text-accent-green transition-colors">Condos That Allow Airbnb</Link></li>
-              <li><Link href="/miami-condo-pipeline" className="text-sm text-text-muted hover:text-accent-green transition-colors">Condo Pipeline Data</Link></li>
-              <li><Link href="/construction" className="text-sm text-text-muted hover:text-accent-green transition-colors">All Construction</Link></li>
-              <li><Link href="/architects" className="text-sm text-text-muted hover:text-accent-green transition-colors">Architects</Link></li>
-              <li><a href="https://www.youtube.com/@PreconstructionMiami" target="_blank" rel="noopener noreferrer me" className="text-sm text-text-muted hover:text-accent-green transition-colors">YouTube</a></li>
-              <li><Link href="/developers" className="text-sm text-text-muted hover:text-accent-green transition-colors">Developers</Link></li>
-              <li><Link href="/blog" className="text-sm text-text-muted hover:text-accent-green transition-colors">Market Insights Blog</Link></li>
-              <li><Link href="/about" className="text-sm text-text-muted hover:text-accent-green transition-colors">About Us</Link></li>
-              <li><Link href="/terms" className="text-sm text-text-muted hover:text-accent-green transition-colors">Terms of Service</Link></li>
-              <li><Link href="/privacy" className="text-sm text-text-muted hover:text-accent-green transition-colors">Privacy Policy</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-text-primary font-semibold text-sm uppercase tracking-wider mb-4">Contact</h4>
-            <ul className="space-y-2 text-sm">
-              <li className="text-text-muted">3250 NE 1st Ave Unit 305, Miami, FL 33137, United States</li>
-              <li><Link href="/contact-us" className="text-accent-green hover:underline transition-colors">Get in Touch &rarr;</Link></li>
-            </ul>
-            <div className="mt-8">
-              <h4 className="text-text-primary font-semibold text-sm uppercase tracking-wider mb-4">Popular Searches</h4>
-              <ul className="space-y-1.5">
-                <li><Link href="/new-condos?category=ULTRA_LUXURY" className="text-sm text-text-muted hover:text-accent-green transition-colors">Ultra-Luxury Condos</Link></li>
-                <li><Link href="/new-condos?stage=planned" className="text-sm text-text-muted hover:text-accent-green transition-colors">Planned Projects</Link></li>
-                <li><Link href="/new-condos?stage=building" className="text-sm text-text-muted hover:text-accent-green transition-colors">Under Construction</Link></li>
-                <li><Link href="/new-condos?sort=price_asc" className="text-sm text-text-muted hover:text-accent-green transition-colors">Most Affordable</Link></li>
-              </ul>
+    <div className="g">
+      <footer>
+        <div className="wrap">
+          <div className="footgrid">
+            <div>
+              <Link href="/" className="logo">
+                <svg className="mark" viewBox="0 0 42 42" aria-hidden="true"><path d="m2 36 0-19 9-5v24zm13 0V7l10-5v34zm14 0V12l9 5v19Z" /></svg>
+                <span>preconstruction<br />miami<span>.</span></span>
+              </Link>
+              <p>New condos and the buildings around them across South Florida.</p>
+              <Link href="/contact-us" className="textlink">Contact<Arrow /></Link>
+            </div>
+            <div>
+              <b>Miami-Dade</b>
+              {MIAMI_DADE.map((n) => <Link key={n.slug} href={`/new-condos-${n.slug}`}>{n.name}</Link>)}
+            </div>
+            <div>
+              <b>Broward &amp; Palm Beach</b>
+              {BROWARD_PALM.map((n) => <Link key={n.slug} href={`/new-condos-${n.slug}`}>{n.name}</Link>)}
+              <b>Quick filters</b>
+              <Link href="/new-condos?category=ULTRA_LUXURY">Ultra luxury</Link>
+              <Link href="/new-condos?stage=planned">Planned</Link>
+              <Link href="/new-condos?stage=building">Being built</Link>
+              <Link href="/new-condos?sort=price_asc">Lowest price</Link>
+            </div>
+            <div>
+              <b>Explore</b>
+              <Link href="/new-condos">New condos</Link>
+              <Link href="/miami-3d">Miami 3D</Link>
+              <Link href="/preconstruction-3d">Precon 3D</Link>
+              <Link href="/tallest-buildings">Tallest</Link>
+              <Link href="/areas">Neighborhoods</Link>
+              <Link href="/buildings">Existing buildings</Link>
+              <Link href="/buildings/search">Building search</Link>
+              <Link href="/miami-condos-that-allow-airbnb">Condos that allow Airbnb</Link>
+              <Link href="/miami-condo-pipeline">Condo pipeline</Link>
+              <Link href="/construction">All construction</Link>
+              <Link href="/architects">Architects</Link>
+              <Link href="/developers">Developers</Link>
+              <Link href="/florida-condo-safety-law">Condo safety law</Link>
+            </div>
+            <div>
+              <b>Resources</b>
+              <Link href="/blog">Blog</Link>
+              <Link href="/about">About</Link>
+              <Link href="/contact-us">Contact</Link>
+              <Link href="/account">Sign in</Link>
+              <Link href="/terms">Terms</Link>
+              <Link href="/privacy">Privacy</Link>
+              <a href="https://www.youtube.com/@PreconstructionMiami" target="_blank" rel="noopener">YouTube channel</a>
             </div>
           </div>
-        </div>
-        {/* Copyright + Legal Links */}
-        <div className="border-t border-border mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div>
-            <p className="text-xs text-text-muted">&copy; {new Date().getFullYear()} PreConstructionMiami.net. All rights reserved.</p>
-            <p className="text-xs text-text-muted/60 mt-1 max-w-2xl">PreConstructionMiami is an informational platform that partners with licensed local real estate professionals. We are not licensed real estate brokers. All pricing and project details are approximate and subject to change.</p>
-          </div>
-          <div className="flex flex-wrap gap-4 text-xs">
-            <Link href="/about" className="text-text-muted hover:text-accent-green transition-colors">About</Link>
-            <Link href="/contact-us" className="text-text-muted hover:text-accent-green transition-colors">Contact</Link>
-            <Link href="/blog" className="text-text-muted hover:text-accent-green transition-colors">Blog</Link>
-            <span className="text-text-muted/30">|</span>
-            <Link href="/terms" className="text-text-muted hover:text-accent-green transition-colors">Terms of Service</Link>
-            <Link href="/privacy" className="text-text-muted hover:text-accent-green transition-colors">Privacy Policy</Link>
+          <div className="fine">
+            © {new Date().getFullYear()} PreConstructionMiami.net · All rights reserved. <br />
+            PreConstructionMiami.net is an informational platform, not a brokerage. Inquiries go to licensed local agents. Prices and project details are approximate and subject to change.
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }
