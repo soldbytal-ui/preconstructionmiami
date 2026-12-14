@@ -1340,3 +1340,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Tal loves GPT's full-site redesign (docs/redesign-design-and-checklist.html on the branch) and asked to build it, making changes as needed. The work happens on the `redesign` branch, with a Vercel preview at preconstructionmiami-git-redesign-tals-projects-3c729629.vercel.app. It merges to main once the main pages are done and Tal has looked.
 - Done on the branch so far: fonts (Manrope, DM Sans, DM Mono), the ink/sea/mint palette, buttons, the logo mark, the home hero on the live night map, and the new project cards. The cards show an honest "Project image unavailable" state where they used to show Unsplash stock photos of other buildings, plus the new stage colours.
 - **Next rounds (redesign, in order):** project page, neighbourhood and listing pages, Miami 3D panel and cards, tallest and construction pages, developer, architect and building profiles, then blog, guides, About, Contact and account. Merge main into the branch at the start of each round.
+
+## 14 Dec 2026, 3:29 am round (10:29 pm Miami, 13 Dec): redesign, project page (branch)
+- Project page now opens with the category eyebrow, stage badge, large name, address, developer and Follow, then a ruled row of the four key numbers (price, units, floors, completion), then the gallery. Missing values read "Not yet published".
+- Checks: build OK, no page errors at 1440/390.
+- **Next:** facts table and inquiry card styling on the project page, then neighbourhood pages.
