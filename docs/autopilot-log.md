@@ -1345,3 +1345,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Project page now opens with the category eyebrow, stage badge, large name, address, developer and Follow, then a ruled row of the four key numbers (price, units, floors, completion), then the gallery. Missing values read "Not yet published".
 - Checks: build OK, no page errors at 1440/390.
 - **Next:** facts table and inquiry card styling on the project page, then neighbourhood pages.
+
+## 14 Dec 2026, 12:08 am Miami: redesign went live (Tal's call)
+- Tal: "just update the live site, I'm good with everything and we'll change it along the way". He asked for a record of the old site in case he wants to revert.
+- **Revert point:** branch `pre-redesign-2026-12-14` (commit 74d6790), the live site just before the merge. To restore it, deploy that branch or revert the merge commit on main. A visual record of every page type before the redesign (27 page types, desktop and mobile screenshots, features, SEO rules) is in docs/pre-redesign-snapshot-2026-12-13.html.
+- Merged `redesign` into main: fonts, palette, buttons, logo, home night-map hero, project cards, project page header.
+- Checks: build OK, chk.js no page errors at 1440/390, CLS 0.
+- **Next rounds:** keep building the rest of the design straight on main (project facts and inquiry card, neighbourhood pages, Miami 3D panel, tallest, construction, profiles, blog, about, contact, account).
