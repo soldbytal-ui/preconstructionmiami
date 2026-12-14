@@ -1352,3 +1352,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Merged `redesign` into main: fonts, palette, buttons, logo, home night-map hero, project cards, project page header.
 - Checks: build OK, chk.js no page errors at 1440/390, CLS 0.
 - **Next rounds:** keep building the rest of the design straight on main (project facts and inquiry card, neighbourhood pages, Miami 3D panel, tallest, construction, profiles, blog, about, contact, account).
+
+## 14 Dec 2026, 12:45 am Miami: exact port of GPT's design starts (Tal: "do the one it gave us")
+- Tal compared the live pages with GPT's file and they did not match. From now on each page uses GPT's own markup and stylesheet.
+- New `src/app/gpt.css`: GPT's stylesheet, scoped under `:where(.g)` (zero specificity, so Tailwind utilities on older components still win) and with `.block` renamed `.gblock` (Tailwind clash). A page opts in with a `g` class on its root.
+- **Live:** project page (/properties/[slug]) and the site footer rebuilt from GPT's markup: breadcrumb, stage line, stats row, photo collage, facts list, compare, amenities, gallery, 3D, floor plans, rental, rail, FAQ, inquiry card with labelled fields, nearby buildings. InquiryForm and FollowButton have a `gpt` variant.
+- Extracted GPT pages are in the scratchpad as page1..4.html (re-create with redesign/dump.js from the uploaded PreConstructionMiami.html; page numbers follow its page selector).
+- **Next, same method:** home (page 1), project list (2), neighbourhood (4), Miami 3D (6), then the rest. Then swap ProjectCard for GPT's `.prop` card.

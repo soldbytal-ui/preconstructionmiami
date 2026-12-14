@@ -45,6 +45,7 @@ export default function Footer() {
                 <span>preconstruction<br />miami<span>.</span></span>
               </Link>
               <p>New condos and the buildings around them across South Florida.</p>
+              <p>3250 NE 1st Ave Unit 305<br />Miami, FL 33137, United States</p>
               <Link href="/contact-us" className="textlink">Contact<Arrow /></Link>
             </div>
             <div>
