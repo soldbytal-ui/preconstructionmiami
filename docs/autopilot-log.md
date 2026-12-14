@@ -1410,3 +1410,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Control: options panel "Simulated city" Off / Light / Normal / Rush hour, with "an illustration, not live traffic or flight data". Phones default to Light (1,200 cars), desktop Normal (3,600). Off for reduced-motion users; paused in hidden tabs; not pickable.
 - Checks: /miami-3d 1440/390, no errors or overflow; cars seen on I-95 and major roads; chk.js clean.
 - Next: the same layer on /preconstruction-3d and the home Night map (they use map/DynamicMap, not MiamiWorld); local streets for denser downtown traffic; traffic-signal stops.
+
+## 2026-12-14 18:35 UTC round — SEO: sitemap and indexation
+- Research idea: FDOT publishes annual average daily traffic (AADT) counts per road segment (public open data). Weighting the simulated cars by AADT would put heavy traffic where it really is (I-95, US-1, the causeways) instead of spreading it by road class. Candidate for a motion round.
+- Built: sitemap/indexation audit (GEO-AUDIT-REPORT.md, 97/100): 893/893 sitemap URLs are 200, indexable, self-canonical; 0 orphans in a 2,733-page crawl. Fixed 11 blog posts' internal links that went to /areas/<slug> duplicates or a retired, redirected post (rewritten at render time).
+- Checks: build OK; blog post at 1440/390 no overflow or errors; chk.js clean.
+- Next: Biscayne page ports continue (construction index and tower page next), motion on /preconstruction-3d and the home Night map.

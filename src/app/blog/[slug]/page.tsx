@@ -27,6 +27,15 @@ function getReadingTime(content: string | null) {
   return `${Math.max(1, Math.round(words / 250))} min read`;
 }
 
+/** Point links in older posts at the canonical URLs, so readers and crawlers skip a redirect or duplicate.
+ *  /areas/<slug> pages canonicalise to /new-condos-<slug>; retired post slugs redirect (next.config.js). */
+const RETIRED_LINKS: Record<string, string> = { '/blog/top-pre-construction-condos-sunny-isles-beach-2026': '/new-condos-sunny-isles-beach' };
+function canonicalLinks(md: string) {
+  return md
+    .replace(/\]\((?:https:\/\/preconstructionmiami\.net)?\/areas\/([a-z0-9-]+)\)/g, '](/new-condos-$1)')
+    .replace(/\]\((?:https:\/\/preconstructionmiami\.net)?(\/blog\/[a-z0-9-]+)\)/g, (m, path) => (RETIRED_LINKS[path] ? `](${RETIRED_LINKS[path]})` : m));
+}
+
 /** Strip embedded frontmatter lines from markdown content */
 function cleanContent(content: string) {
   return content
@@ -212,7 +221,7 @@ export default async function BlogPostPage({ params }: Props) {
                   ),
                 }}
               >
-                {cleanContent(post.content)}
+                {canonicalLinks(cleanContent(post.content))}
               </Markdown>
             </div>
           </div>

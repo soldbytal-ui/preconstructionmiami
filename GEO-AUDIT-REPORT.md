@@ -162,3 +162,11 @@ Measured on a local production build with Playwright at 1440 and 390 wide (LCP, 
 - llms.txt (47 kB) and llms-full.txt (195 kB) are current: 150 condo projects plus 25 completed, 109 construction towers, neighbourhoods, developers and guides.
 - **Fixed:** robots.txt gave 8 AI crawlers (GPTBot, Google-Extended, ClaudeBot, PerplexityBot, Amazonbot, anthropic-ai, Bytespider, CCBot) their own group with only `Allow: /`. A named group replaces the `*` rules, so those bots were allowed into /admin and /api/ (including the 3 MB tower data). Every named group now repeats the /admin and /api/ exclusions. All 18 groups are consistent.
 - Score: AI discoverability 95 (unchanged; this was a crawl-budget and hygiene fix).
+
+## Sitemap and indexation — 14 Dec 2026 (autopilot)
+**Score: 97/100** (was not scored separately before)
+- Live sitemap.xml: 893 URLs (383 building profiles, 175 projects, 135 developers, 110 construction towers, 32 blog posts, 25 neighbourhoods, 21 architects, hubs). No duplicates, no http, no trailing slashes, lastmod on 889 of 893 (static pages about/contact/terms/privacy have none, which is fine).
+- Every sitemap URL checked on a production build: 893/893 return 200, none carry noindex, all have a self-referencing canonical.
+- Full internal crawl (2,733 pages): every sitemap URL has at least one internal link (0 orphans). Register-only building profiles stay out of the sitemap and noindex, as intended.
+- Indexable pages missing from the sitemap: 9, none a real gap. 7 were `/areas/<slug>` links inside 7 "best new condos" blog posts (those pages canonicalise to `/new-condos-<slug>`), 1 was a retired blog slug linked from 4 posts (308 to `/new-condos-sunny-isles-beach`), 1 is the pipeline CSV download.
+- **Fixed:** the blog renderer now rewrites those links to the canonical URLs (`canonicalLinks` in src/app/blog/[slug]/page.tsx), so readers and crawlers no longer hop through a duplicate or a redirect. Stored articles unchanged.
