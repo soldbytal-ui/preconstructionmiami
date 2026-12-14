@@ -125,9 +125,46 @@ export default function MiamiMap({ focus }: { focus?: { lng: number; lat: number
     if (map && data && map.isStyleLoaded()) hideBaseBuildings(map, '3d-buildings', data.hiddenBaseIds);
   }, [data]);
 
+  // Retain extrusions while geometry is pending, at wide zoom or if WebGL
+  // construction fails. Suppress only IDs reported visible by the live layer.
+  const [drawn, setDrawn] = useState<string[]>([]);
+  const archRef = useRef<ReturnType<typeof import('../world/archLayer').createArchLayer>|null>(null);
+  const selection = useRef<string|null>(null);
+  useEffect(() => {
+    selection.current = selected?.slug ?? null;
+    archRef.current?.setSelected(selection.current);
+  }, [selected]);
+  useEffect(() => {
+    const map=mapRef.current?.getMap();
+    if (!map || !ready || !data) return;
+    let stopped=false;
+    const key='precon-architecture';
+    Promise.all([
+      import('../world/archLayer'),
+      fetch('/tower-models.json').then(r=>r.ok?r.json():null),
+      fetch('/api/tower-detail').then(r=>r.ok?r.json():{}).catch(()=>({})),
+    ]).then(([mod,json,filed])=>{
+      if(stopped || !json?.projects || !map.getLayer('towers'))return;
+      const profiles=mod.mappedProfiles(json.projects,data,filed||{});
+      const arch=mod.createArchLayer(key,profiles,{
+        night:look==='night',sun:{alt:38,az:135},mobile:isTouch,
+        onShown:ids=>{if(!stopped)setDrawn(ids);}
+      });
+      map.addLayer(arch.layer,'towers');
+      archRef.current=arch;
+      arch.setSelected(selection.current);
+    }).catch(()=>{ if(!stopped)setDrawn([]); });
+    return ()=>{
+      stopped=true;
+      if(map.getLayer(key))map.removeLayer(key);
+      archRef.current=null;
+      setDrawn([]);
+    };
+  }, [ready,data,isTouch,look]);
+
   const projectAt = useCallback(
     (e: MapMouseEvent): MapProject | null => {
-      const id = e.features?.[0]?.properties?.id;
+      const id = archRef.current?.pick(e.point.x, e.point.y) || e.features?.[0]?.properties?.id;
       return (id && data?.projects[id]) || null;
     },
     [data]
@@ -294,6 +331,7 @@ export default function MiamiMap({ focus }: { focus?: { lng: number; lat: number
           <Source id="towers-src" type="geojson" data={towersData as any} tolerance={0} buffer={64}>
             <Layer
               id="towers"
+              filter={drawn.length ? ['!', ['in', ['get', 'id'], ['literal', drawn]]] : ['has','id']}
               type="fill-extrusion"
               paint={{
                 'fill-extrusion-color': towerColor,

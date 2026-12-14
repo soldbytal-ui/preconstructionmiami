@@ -47,6 +47,7 @@ export function fitToFiled<T extends Record<string, any>>(profile: T, filed: { c
     const tall = pods.reduce((p, q) => ((q.x1 - q.x0) * (q.y1 - q.y0) * q.top > (p.x1 - p.x0) * (p.y1 - p.y0) * p.top ? q : p));
     const pb = pods.filter((p) => p.top >= tall.top * 0.6).reduce(join, all.base < 1 ? all : tall);
     const [px, py] = mid(pb), floorH = H / Math.max(2, profile.floors || Math.round(H / 3.5));
+    out.podiumH = tall.top;
     out.podiumFloors = Math.max(1, Math.round(tall.top / floorH));
     out.podiumWidthM = +(pb.x1 - pb.x0).toFixed(1); out.podiumDepthM = +(pb.y1 - pb.y0).toFixed(1);
     out.podiumX = +(px - ox).toFixed(1); out.podiumY = +(py - oy).toFixed(1);

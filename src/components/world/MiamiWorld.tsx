@@ -707,33 +707,7 @@ export default function MiamiWorld() {
     let cancelled = false;
     Promise.all([import('./archLayer'), fetch('/tower-models.json').then((r) => (r.ok ? r.json() : null))]).then(([mod, json]) => {
       if (cancelled || !json?.projects) return;
-      const bySlug: Record<string, MapProject> = {};
-      for (const p of Object.values(data.projects)) bySlug[p.slug] = p;
-      // Towers that already have a model from filed drawings keep it
-      // Each model stands on the middle of the footprint we already draw for that project (when there is one close to
-      // the listing's point), so it sits inside its own lot outline instead of beside it
-      const box: Record<string, [number, number, number, number]> = {};
-      for (const f of data.features as any[]) {
-        const id = f.properties?.id, g = f.geometry;
-        if (!id || !g) continue;
-        const rings: number[][][] = g.type === 'Polygon' ? [g.coordinates[0]] : g.type === 'MultiPolygon' ? g.coordinates.map((c: number[][][]) => c[0]) : [];
-        const bb = box[id] || (box[id] = [180, 90, -180, -90]);
-        for (const r of rings) for (const [x, y] of r) { if (x < bb[0]) bb[0] = x; if (y < bb[1]) bb[1] = y; if (x > bb[2]) bb[2] = x; if (y > bb[3]) bb[3] = y; }
-      }
-      const seat = (pr: MapProject) => {
-        const bb = box[pr.id];
-        if (!bb || bb[0] > bb[2]) return { latitude: pr.latitude, longitude: pr.longitude };
-        const lng = (bb[0] + bb[2]) / 2, lat = (bb[1] + bb[3]) / 2;
-        const metres = Math.hypot((lng - pr.longitude) * 100200, (lat - pr.latitude) * 110900);
-        return metres < 150 ? { latitude: lat, longitude: lng } : { latitude: pr.latitude, longitude: pr.longitude };
-      };
-      const selfStacking = ['waldorf-astoria-residences-miami', 'alchemy-wynwood-residences'];     // the builder stacks and shifts these itself
-      const profiles = (json.projects as any[]).filter((m) => bySlug[m.slug] && !detail[bySlug[m.slug].id])
-        .map((m) => {
-          const id = bySlug[m.slug].id;
-          if (filed[id]) return { ...mod.fitToFiled(m, filed[id], { baseOnly: selfStacking.includes(m.slug) }), id };
-          return { ...m, id, ...seat(bySlug[m.slug]) };
-        });
+      const profiles = mod.mappedProfiles(json.projects, data, filed, detail);
       if (map.getLayer('w-arch')) map.removeLayer('w-arch');
       const made = mod.createArchLayer('w-arch', profiles, { night, sun, mobile: isTouch || narrow, onShown: setArchShown });
       map.addLayer(made.layer, map.getLayer('w-ex-pad') ? 'w-ex-pad' : undefined);

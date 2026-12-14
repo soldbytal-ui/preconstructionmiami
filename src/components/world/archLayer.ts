@@ -8,6 +8,7 @@
  */
 import * as THREE from 'three';
 import mapboxgl from 'mapbox-gl';
+import { finishes } from './arch/finishes';
 import { buildTower } from './arch/towerGeometry';
 import { HERO_MODELS, HERO_FACING } from './arch/heroModels';
 
@@ -26,6 +27,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
   const uEye = { value: new THREE.Vector3(0, 0, 2000) };
   // The camera object stays at the origin (the map supplies one combined matrix), so materials are told the real eye position
   const eyed = <T extends THREE.Material>(m: T): T => {
+    m.side = THREE.DoubleSide;
     m.onBeforeCompile = (sh) => {
       sh.uniforms.uEye = uEye;
       sh.vertexShader = 'uniform vec3 uEye;\n' + sh.vertexShader.replace('vViewPosition = - mvPosition.xyz;', 'vViewPosition = uEye - (modelMatrix * vec4( transformed, 1.0 )).xyz;');
@@ -33,19 +35,9 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     return m;
   };
   const plain = typeof location !== 'undefined' && /[?&]contrast=0/.test(location.search);
-  const materials: Record<string, THREE.MeshStandardMaterial> = {
-    // The profiles' glass colours are pale, which reads as washed out against the light map; the material colour
-    // multiplies them into a deeper, slightly bluer glass. ?contrast=0 on the map's address shows the plain colours.
-    glass: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, color: plain ? 0xffffff : new THREE.Color(0.68, 0.74, 0.85), metalness: 0.42, roughness: 0.22 })),
-    stone: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.03, roughness: 0.78 })),
-    metal: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.3 })),
-    accent: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.45, roughness: 0.4 })),
-    railing: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: plain ? 0.48 : 0.24, depthWrite: false, side: THREE.DoubleSide })),
-    // warm glass with the lights on: lobbies and amenity levels
-    lit: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.3, emissive: 0xffb469, emissiveIntensity: 0.22 })),
-    pool: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.1, roughness: 0.1, emissive: 0x1d8fb5, emissiveIntensity: 0.22 })),
-    landscape: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1 })),
-  };
+  const materials = finishes(THREE) as Record<string, THREE.MeshStandardMaterial>;
+  for (const m of Object.values(materials)) eyed(m);
+  if(!plain) materials.glass.color.setRGB(.85,.91,.98);
   const hemi = new THREE.HemisphereLight(0xd8ecff, 0x9c9078, 1.15); hemi.position.set(0, 0, 1);
   const sunLight = new THREE.DirectionalLight(0xffedd3, 2.9);
   const fill = new THREE.DirectionalLight(0xa9d4ef, 0.45);
@@ -64,8 +56,8 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     hemi.intensity = night ? 0.3 : 1.15; sunLight.intensity = night ? 0.35 : 2.9; fill.intensity = night ? 0.5 : 0.45;
     sunLight.color.set(night ? 0x92b9e5 : sun.alt < 14 ? 0xffd2a0 : 0xffedd3);
     for (const [k, m] of Object.entries(materials)) {
-      if (k === 'lit') { m.emissive.set(0xffb469); m.emissiveIntensity = night ? 1.1 : 0.22; }         // lobbies and amenity levels glow, more at night
-      else if (k === 'pool') { m.emissive.set(0x1d8fb5); m.emissiveIntensity = night ? 0.7 : 0.22; }
+      if (k === 'lobby') { m.emissive.set(0xffb469); m.emissiveIntensity = night ? 1.1 : 0.22; }         // lobbies and amenity levels glow, more at night
+
       else { m.emissive.set(k === 'glass' && night ? 0x18384b : 0x000000); m.emissiveIntensity = night ? 0.22 : 0; }
     }
   }
@@ -88,7 +80,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     worker.onmessage = (e: MessageEvent) => {
       const job = inFlight.get(e.data.id); inFlight.delete(e.data.id);
       if (!job || !map) return;
-      if (e.data.error) { console.warn('tower model', job.p.slug, e.data.error); active.delete(job.p.slug); return; }
+      if (e.data.error) { console.warn('tower model', job.p.slug, e.data.error); active.delete(job.p.slug); pump(); return; }
       place(job.p, job.detail, e.data.groups);
       pump();
     };
@@ -156,7 +148,10 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     group.updateMatrixWorld(true);
     return group;
   }
-  function drop(slug: string) { const r = cache.get(slug); if (!r) return; scene.remove(r.group); r.group.traverse((o: any) => o.geometry?.dispose()); cache.delete(slug); }
+  function drop(slug: string) { const r = cache.get(slug); if (!r) return; scene.remove(r.group); r.group.traverse((o: any) => {
+    o.geometry?.dispose();
+    if(o.userData?.kind==='hero'){o.material?.dispose(); if(o.isInstancedMesh)o.dispose();}
+  }); cache.delete(slug); }
 
   function report() {
     const ids: string[] = [];
@@ -181,7 +176,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
         .slice(0, opts.mobile ? 50 : 110);
       const fine = zoom >= 15.6 ? (opts.mobile ? 2 : 6) : zoom >= 14.7 ? (opts.mobile ? 1 : 3) : 0;
       near.forEach(({ p }, i) => {
-        const detail: 1 | 2 = p.slug === selected && zoom >= 14 ? 2 : i < fine ? 2 : 1;
+        const detail: 1 | 2 = (heroOn && HERO_MODELS[p.slug]) || (p.slug === selected && zoom >= 14) || i < fine ? 2 : 1;
         desired.set(p.slug, detail);
         const r = cache.get(p.slug);
         if (r && r.detail === detail) r.group.visible = true;
@@ -262,8 +257,8 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     const a = new THREE.Vector3(nx, ny, -1).applyMatrix4(i), b = new THREE.Vector3(nx, ny, 1).applyMatrix4(i);
     const ray = new THREE.Raycaster(a, b.sub(a).normalize());
     const meshes: THREE.Object3D[] = [];
-    for (const r of cache.values()) if (r.group.visible) for (const m of r.group.children) if (m.userData.kind !== 'railing') meshes.push(m);
-    const hit = ray.intersectObjects(meshes, true).find((h) => h.object.userData.kind !== 'railing');   // hand-built models nest their meshes one level down
+    for (const r of cache.values()) if (r.group.visible) for (const m of r.group.children) meshes.push(m);
+    const hit = ray.intersectObjects(meshes, true)[0];   // hand-built models nest their meshes one level down
     const id = hit ? bySlug.get(hit.object.userData.slug)?.id || null : null;
     lastPick = { t: now, x, y, id };
     return id;
@@ -297,4 +292,4 @@ function skyEnvironment(): THREE.DataTexture {
   return tex;
 }
 
-export { fitToFiled } from './arch/fitFiled';
+export { mappedProfiles } from './arch/profiles';
