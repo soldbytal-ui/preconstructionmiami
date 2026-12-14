@@ -39,6 +39,9 @@ export default function Navbar() {
   const hoodTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const isHome = pathname === '/';
+  const isActive = (href: string) => href === '/new-condos-' ? !!pathname?.startsWith('/new-condos-') || !!pathname?.startsWith('/areas') : pathname === href || !!pathname?.startsWith(href + '/') || (href === '/new-condos' && !!pathname?.startsWith('/properties/'));
+  // GPT redesign: ink links, the current section in sea with an underline
+  const navCls = (href: string) => `relative py-2 text-[15px] font-medium transition-colors ${isActive(href) ? 'text-accent-green after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[2px] after:bg-accent-green' : 'text-text-primary hover:text-accent-green'}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -53,28 +56,28 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 h-14 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 h-14 min-[1140px]:h-[70px] transition-all duration-300 ${
         'glass-panel !border-x-0 !border-t-0'
       }`}
     >
       <div className="container-main h-full flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-1.5">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="PreConstructionMiami home">
           {/* Three-slab mark: towers of different heights, as on the skyline comparison */}
-          <svg viewBox="0 0 24 24" className="w-7 h-7 text-sea" aria-hidden="true"><path fill="currentColor" d="M3 9h5v12H3zM9.5 4h5v17h-5zM16 12h5v9h-5z"/></svg>
-          <span className="font-display font-bold text-[15px] leading-[1.05] tracking-[-0.03em] text-text-primary whitespace-nowrap">preconstruction<br />miami<span className="text-sea">.</span></span>
+          <svg viewBox="0 0 42 42" className="w-[30px] h-[32px] min-[1140px]:w-[36px] min-[1140px]:h-[38px] text-sea" aria-hidden="true"><path fill="currentColor" d="m2 36 0-19 9-5v24zm13 0V7l10-5v34zm14 0V12l9 5v19Z"/></svg>
+          <span className="font-display font-extrabold text-[16px] min-[1140px]:text-[18px] leading-[0.99] tracking-[-0.06em] text-text-primary whitespace-nowrap">preconstruction<br />miami<span className="text-sea">.</span></span>
         </Link>
 
-        <div className="hidden min-[1140px]:flex items-center gap-0.5 whitespace-nowrap">
-          <Link href="/new-condos" className="btn-ghost text-sm">Properties</Link>
-          <Link href="/miami-3d" className="btn-ghost text-sm">Miami 3D</Link>
-          <Link href="/preconstruction-3d" className="btn-ghost text-sm">Precon 3D</Link>
-          <Link href="/tallest-buildings" className="btn-ghost text-sm">Tallest</Link>
+        <div className="hidden min-[1140px]:flex flex-1 items-center gap-7 whitespace-nowrap pl-12 justify-end">
+          <Link href="/new-condos" className={navCls("/new-condos")} aria-current={isActive("/new-condos") ? 'page' : undefined}>Properties</Link>
+          <Link href="/miami-3d" className={navCls("/miami-3d")} aria-current={isActive("/miami-3d") ? 'page' : undefined}>Miami 3D</Link>
+          <Link href="/preconstruction-3d" className={navCls("/preconstruction-3d")} aria-current={isActive("/preconstruction-3d") ? 'page' : undefined}>Precon 3D</Link>
+          <Link href="/tallest-buildings" className={navCls("/tallest-buildings")} aria-current={isActive("/tallest-buildings") ? 'page' : undefined}>Tallest</Link>
           <div
             className="relative flex items-center"
             onMouseEnter={() => { if (hoodTimeoutRef.current) clearTimeout(hoodTimeoutRef.current); setHoodOpen(true); }}
             onMouseLeave={() => { hoodTimeoutRef.current = setTimeout(() => setHoodOpen(false), 150); }}
           >
-            <button className="btn-ghost text-sm inline-flex items-center gap-1" aria-expanded={hoodOpen} aria-haspopup="true">
+            <button className={`${navCls('/new-condos-')} inline-flex items-center gap-1`} aria-expanded={hoodOpen} aria-haspopup="true">
               Neighborhoods
               <svg className={`w-3.5 h-3.5 transition-transform ${hoodOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -94,11 +97,11 @@ export default function Navbar() {
               </div>
             )}
           </div>
-          <Link href="/developers" className="btn-ghost text-sm">Developers</Link>
-          <Link href="/blog" className="btn-ghost text-sm">Blog</Link>
-          <Link href="/about" className="btn-ghost text-sm">About</Link>
-          <AccountLink className="btn-ghost text-sm" />
-          <Link href="/contact-us" className="btn-primary text-sm !py-2 !px-4 !min-h-[38px] ml-2">Contact Us <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></Link>
+          <Link href="/developers" className={navCls("/developers")} aria-current={isActive("/developers") ? 'page' : undefined}>Developers</Link>
+          <Link href="/blog" className={navCls("/blog")} aria-current={isActive("/blog") ? 'page' : undefined}>Blog</Link>
+          <Link href="/about" className={navCls("/about")} aria-current={isActive("/about") ? 'page' : undefined}>About</Link>
+          <span className="ml-auto" /><AccountLink className="text-[15px] font-medium text-text-primary hover:text-accent-green px-2 ml-6" />
+          <Link href="/contact-us" className="btn-primary text-[15px] !py-2 !px-[18px] !min-h-[44px] ml-4">Contact Us <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></Link>
         </div>
 
         <button className="min-[1140px]:hidden text-text-primary" onClick={() => setMobileOpen(!mobileOpen)}>

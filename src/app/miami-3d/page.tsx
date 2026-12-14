@@ -45,11 +45,11 @@ export default function Miami3DPage() {
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
   };
   return (
-    <div className="pt-14">
+    <div className="pt-14 min-[1140px]:pt-[70px]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <h1 className="sr-only">Miami 3D: pre-construction towers on a 3D map of Miami</h1>
-      <div className="relative h-[calc(100vh-56px)] min-h-[520px] w-full">
+      <div className="relative h-[calc(100vh-56px)] min-[1140px]:h-[calc(100vh-70px)] min-h-[520px] w-full">
         <DynamicWorld />
       </div>
 

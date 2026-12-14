@@ -1222,7 +1222,8 @@ export default function MiamiWorld() {
                 <span>View from</span>
                 <span className="font-semibold text-[#1c2530]">Floor {floor} <span className="font-normal text-[#7a8791]">· about {eyeM} m up</span></span>
               </div>
-              <input type="range" min={1} max={Math.max(2, selFloors)} value={Math.min(floor, selFloors)} onChange={(e) => setFloor(Number(e.target.value))} className="w-full mt-2 accent-[#00A886]" aria-label="Floor" />
+              <input type="range" min={1} max={Math.max(2, selFloors)} value={Math.min(floor, selFloors)} onChange={(e) => { setFloor(Number(e.target.value)); if (!view) setView({ bearing: 90 }); }} className="w-full mt-2 accent-[#00A886]" aria-label="Floor to see the view from" />
+              <p className="mt-1 text-[11px] text-[#7a8791]">Move the slider to see the view from that floor.</p>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button onClick={closer} className="rounded-xl border border-black/10 py-2.5 text-sm font-medium hover:bg-[#f4f6f8]">Closer look</button>
