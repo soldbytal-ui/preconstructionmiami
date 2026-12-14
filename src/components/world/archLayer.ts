@@ -34,12 +34,16 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
   };
   const plain = typeof location !== 'undefined' && /[?&]contrast=0/.test(location.search);
   const materials: Record<string, THREE.MeshStandardMaterial> = {
-    // The profiles' glass colours are pale, which reads as washed out against the light map; the material colour
-    // multiplies them into a deeper, slightly bluer glass. ?contrast=0 on the map's address shows the plain colours.
-    glass: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, color: plain ? 0xffffff : new THREE.Color(0.68, 0.74, 0.85), metalness: 0.42, roughness: 0.22 })),
+    // Materials follow GPT's tower builder (Dec 2026): its profiles already carry deep glass colours, so the glass is no
+    // longer tinted here. Groups: glass, slab, frame, accent, stone, lobby, ground (older names kept for hand-built parts).
+    glass: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.22, roughness: 0.25 })),
+    slab: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.06, roughness: 0.65 })),
+    frame: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.33, roughness: 0.38 })),
+    lobby: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.08, roughness: 0.34, emissive: 0xffc078, emissiveIntensity: 0.29 })),
+    ground: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 0.92 })),
     stone: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.03, roughness: 0.78 })),
     metal: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.3 })),
-    accent: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.45, roughness: 0.4 })),
+    accent: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.35 })),
     railing: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: plain ? 0.48 : 0.24, depthWrite: false, side: THREE.DoubleSide })),
     // warm glass with the lights on: lobbies and amenity levels
     lit: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.3, emissive: 0xffb469, emissiveIntensity: 0.22 })),
@@ -64,6 +68,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     hemi.intensity = night ? 0.3 : 1.15; sunLight.intensity = night ? 0.35 : 2.9; fill.intensity = night ? 0.5 : 0.45;
     sunLight.color.set(night ? 0x92b9e5 : sun.alt < 14 ? 0xffd2a0 : 0xffedd3);
     for (const [k, m] of Object.entries(materials)) {
+      if (k === 'lobby') { m.emissive.set(0xffc078); m.emissiveIntensity = night ? 1.05 : 0.29; }   // lobbies glow, more at night
       if (k === 'lit') { m.emissive.set(0xffb469); m.emissiveIntensity = night ? 1.1 : 0.22; }         // lobbies and amenity levels glow, more at night
       else if (k === 'pool') { m.emissive.set(0x1d8fb5); m.emissiveIntensity = night ? 0.7 : 0.22; }
       else { m.emissive.set(k === 'glass' && night ? 0x18384b : 0x000000); m.emissiveIntensity = night ? 0.22 : 0; }

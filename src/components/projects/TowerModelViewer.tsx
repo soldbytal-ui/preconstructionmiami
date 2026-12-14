@@ -42,10 +42,15 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
           const model = new THREE.Group();
           model.rotation.x = -Math.PI / 2;            // the builder's z is up; this scene's y is up
           const mats: Record<string, any> = {
-            glass: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.4, roughness: 0.28 }),
+            // GPT's builder groups (Dec 2026): glass, slab, frame, accent, stone, lobby, ground
+            glass: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.22, roughness: 0.25 }),
+            slab: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.06, roughness: 0.65 }),
+            frame: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.33, roughness: 0.38 }),
+            lobby: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.08, roughness: 0.34, emissive: 0xffc078, emissiveIntensity: 0.29 }),
+            ground: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 0.92 }),
             stone: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.03, roughness: 0.78 }),
             metal: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.3 }),
-            accent: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.45, roughness: 0.4 }),
+            accent: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.35 }),
             railing: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: 0.48, depthWrite: false, side: THREE.DoubleSide }),
             lit: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.3, emissive: 0xffb469, emissiveIntensity: 0.22 }),
             pool: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.1, roughness: 0.1, emissive: 0x1d8fb5, emissiveIntensity: 0.22 }),

@@ -3,6 +3,7 @@
 // rendering and published descriptions, then checked against the rendering from a matched camera.
 // Metres, y up, front facing +z. Illustrations, not surveyed geometry.
 import * as THREE from 'three';
+import { createWaldorfAstra } from './waldorfAstra';
 import { roundCorners, mirrorX, offsetPlan, walls, cap, slab, newBuf, toGeometry, facadeTexture } from './heroKit';
 
 /* ------------------------------------------------------------------------------------------------------------
@@ -131,6 +132,13 @@ export function createFaenaModel({ night = false } = {}) {
   return group;
 }
 
-export const HERO_MODELS: Record<string, (o?: { night?: boolean }) => THREE.Group> = { 'faena-residences-miami': createFaenaModel };
+/* Waldorf Astoria Residences Miami: nine offset glass cubes on a stone plinth, hand-built by GPT (see waldorfAstra.js). */
+function createWaldorfModel({ night = false } = {}) {
+  const g = createWaldorfAstra(THREE);
+  if (night) g.traverse((o: any) => { if (o.material?.name === 'lobby') o.material.emissiveIntensity = 1.65; });
+  return g;
+}
+
+export const HERO_MODELS: Record<string, (o?: { night?: boolean }) => THREE.Group> = { 'faena-residences-miami': createFaenaModel, 'waldorf-astoria-residences-miami': createWaldorfModel };
 // Compass bearing each model's front looks toward. Faena's V opens onto the Miami River, to the south-south-east of the site.
-export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 165 };
+export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 165, 'waldorf-astoria-residences-miami': 180 };
