@@ -20,6 +20,7 @@ export default async function HomePage() {
     .from('projects')
     .select(CARD_COLUMNS)
     .eq('featured', true)
+    .not('mainImageUrl', 'is', null) // home cards only show projects that have a photo
     .order('priceMin', { ascending: false })
     .limit(6);
 
