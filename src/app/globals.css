@@ -6,27 +6,28 @@
 
 @layer base {
   :root {
-    --c-bg: 243 242 237;
+    /* Redesign palette: ink, sea, mint, paper, slate, planned */
+    --c-bg: 246 248 247;     /* paper */
     --c-surface: 255 255 255;
-    --c-surface2: 233 232 226;
-    --c-border: 216 215 208;
-    --c-text: 17 27 51;
-    --c-muted: 91 99 119;
-    --c-accent: 207 65 41;   /* coral, deep enough for text and buttons on paper */
-    --c-accent2: 30 122 114; /* bay */
-    --c-accent3: 168 116 15; /* sun */
+    --c-surface2: 234 240 239;
+    --c-border: 211 220 222;
+    --c-text: 8 27 48;       /* ink */
+    --c-muted: 80 97 118;    /* slate */
+    --c-accent: 0 102 92;    /* sea: links and accents on light surfaces */
+    --c-accent2: 0 102 92;
+    --c-accent3: 176 92 30;  /* planned, darkened for text */
   }
   /* The night palette, for the 3D map and anything that sits on it */
   .theme-dark {
-    --c-bg: 10 12 15;
-    --c-surface: 17 19 23;
-    --c-surface2: 24 27 32;
-    --c-border: 38 41 47;
-    --c-text: 240 237 232;
-    --c-muted: 143 141 138;
-    --c-accent: 0 229 180;
-    --c-accent2: 56 182 255;
-    --c-accent3: 255 122 61;
+    --c-bg: 5 18 33;
+    --c-surface: 9 28 48;
+    --c-surface2: 16 38 61;
+    --c-border: 33 58 84;
+    --c-text: 238 244 247;
+    --c-muted: 158 176 192;
+    --c-accent: 100 244 208;  /* mint */
+    --c-accent2: 100 244 208;
+    --c-accent3: 255 170 112; /* planned */
     color: rgb(var(--c-text));
   }
   body {
@@ -34,19 +35,21 @@
   }
   h1, h2, h3 {
     font-family: var(--font-display), system-ui, sans-serif;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
-  h1, h2 { font-weight: 800; }
+  h1, h2 { font-weight: 750; line-height: 1.1; }
+  h3 { font-weight: 700; letter-spacing: -0.03em; }
   .font-mono { font-variant-numeric: tabular-nums; }
-  :focus-visible { outline: 2px solid rgb(var(--c-accent)); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid #075cd2; outline-offset: 3px; }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-accent-green text-white font-semibold px-6 py-3 rounded-full hover:brightness-110 transition-all inline-flex items-center justify-center;
+    @apply bg-mint text-ink font-semibold px-5 py-3 rounded-[9px] min-h-[44px] gap-2 hover:bg-[#98ffe5] hover:shadow-md transition-all inline-flex items-center justify-center;
   }
   .btn-secondary {
-    @apply border-2 border-text-primary text-text-primary font-semibold px-6 py-3 rounded-full hover:bg-surface2 transition-all inline-flex items-center justify-center;
+    @apply bg-surface border border-[#9dabb6] text-text-primary font-semibold px-5 py-3 rounded-[9px] min-h-[44px] gap-2 hover:border-accent-green transition-all inline-flex items-center justify-center;
   }
   .btn-ghost {
     @apply text-text-primary/80 font-medium px-3 py-2 rounded-full hover:text-accent-green transition-all inline-flex items-center justify-center;
@@ -57,7 +60,9 @@
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgb(var(--c-border));
   }
-  .theme-dark .btn-primary { color: rgb(var(--c-bg)); }
+  .theme-dark .btn-primary { color: #081B30; }
+  .eyebrow { @apply flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.09em] text-accent-green; }
+  .eyebrow::before { content: ''; width: 22px; height: 2px; background: currentColor; flex: none; }
   .card {
     @apply bg-surface rounded-[20px] border border-border overflow-hidden transition-colors;
   }

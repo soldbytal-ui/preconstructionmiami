@@ -59,7 +59,9 @@ export default function Navbar() {
     >
       <div className="container-main h-full flex items-center justify-between">
         <Link href="/" className="flex items-center gap-1.5">
-          <span className="font-display font-extrabold text-[19px] sm:text-[21px] tracking-[-0.035em] text-text-primary whitespace-nowrap">preconstruction miami<span className="text-coral">.</span></span>
+          {/* Three-slab mark: towers of different heights, as on the skyline comparison */}
+          <svg viewBox="0 0 24 24" className="w-7 h-7 text-sea" aria-hidden="true"><path fill="currentColor" d="M3 9h5v12H3zM9.5 4h5v17h-5zM16 12h5v9h-5z"/></svg>
+          <span className="font-display font-bold text-[15px] leading-[1.05] tracking-[-0.03em] text-text-primary whitespace-nowrap">preconstruction<br />miami<span className="text-sea">.</span></span>
         </Link>
 
         <div className="hidden min-[1140px]:flex items-center gap-0.5 whitespace-nowrap">
@@ -96,7 +98,7 @@ export default function Navbar() {
           <Link href="/blog" className="btn-ghost text-sm">Blog</Link>
           <Link href="/about" className="btn-ghost text-sm">About</Link>
           <AccountLink className="btn-ghost text-sm" />
-          <Link href="/contact-us" className="btn-primary text-sm !py-2 !px-4 ml-2">Contact Us</Link>
+          <Link href="/contact-us" className="btn-primary text-sm !py-2 !px-4 !min-h-[38px] ml-2">Contact Us <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></Link>
         </div>
 
         <button className="min-[1140px]:hidden text-text-primary" onClick={() => setMobileOpen(!mobileOpen)}>
