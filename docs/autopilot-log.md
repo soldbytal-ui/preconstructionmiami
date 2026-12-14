@@ -1366,3 +1366,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Differences kept on purpose: the hero is our real map (GPT's was a drawing), so its region chips and legend are the map's own; neighbourhood rows have no "from $" price (not in the query yet).
 - Checks: build OK, chk.js no page errors at 1440/390, CLS 0.
 - **Next:** project list page (GPT page 2: filter row and chips), then neighbourhood page (page 4), then Miami 3D panel (page 6).
+
+## 14 Dec 2026, 9:31 am round (4:31 am Miami): exact port, project list page
+- **Live:** /new-condos rebuilt from GPT's page 2: breadcrumb, eyebrow and title, dark "Open 3D map" button, labelled filter row (search, neighbourhood, category, budget, sort), stage switch with the result count, GPT's cards, empty state and numbered pagination. A category filter is new (the URL already supported ?category=).
+- Checks: build OK, filters change the URL and count (stage=building gives 72), no page errors at 1440/390.
+- **Next:** neighbourhood page (GPT page 4), then Miami 3D panel (page 6).

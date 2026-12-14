@@ -7,6 +7,7 @@ import { CARD_COLUMNS } from '@/lib/queries';
 import type { Metadata } from 'next';
 import ProjectCard from '@/components/projects/ProjectCard';
 import ProjectFilters from '@/components/projects/ProjectFilters';
+import { CATEGORY_LABELS } from '@/lib/utils';
 import { generateBreadcrumbSchema, DEFAULT_OG, generateProjectListSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -60,6 +61,7 @@ export default async function NewCondosPage({ searchParams }: Props) {
   for (const p of live) if (p.neighborhood?.slug) counts[p.neighborhood.slug] = (counts[p.neighborhood.slug] || 0) + 1;
   const areaOptions = (neighborhoods || []).filter((n: any) => counts[n.slug]).map((n: any) => ({ ...n, count: counts[n.slug] }));
 
+  const categoryOptions = Object.entries(CATEGORY_LABELS).filter(([k]) => live.some((p) => p.category === k)) as [string, string][];
   const needle = (q || '').trim().toLowerCase();
   const maxPrice = Number(budget) || 0;
   let projects = (stage === 'completed' ? everything : live).filter((p) => {
@@ -105,73 +107,50 @@ export default async function NewCondosPage({ searchParams }: Props) {
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(generateProjectListSchema('New pre-construction condos in Miami and South Florida', pageProjects as any)) }}
     />
-    <div className="container-main pt-28 md:pt-32 pb-10">
-      <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h1 className="display-big max-w-[16ch] text-text-primary">Every project, in one list</h1>
-          <p className="mt-5 max-w-[60ch] text-lg text-text-primary/85">
-            {live.length} pre-construction towers and residences across Miami-Dade, Broward and Palm Beach. Filter by area, stage and budget.
-          </p>
+    {/* GPT redesign (page 2): its markup and classes, styles in gpt.css */}
+    <div className="g page p2 pt-14 min-[1140px]:pt-[70px]">
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / All new condos</nav>
+        <header className="intro">
+          <div>
+            <div className="eyebrow">Project directory</div>
+            <h1>Every project, in one list</h1>
+            <p>{live.length} pre-construction towers and residences across Miami-Dade, Broward and Palm Beach. Filter by area, stage and budget.</p>
+          </div>
+          <Link href="/miami-3d" className="btn">
+            <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5v10m0-10L3 7" /></svg>Open 3D map
+            <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </Link>
+        </header>
+
+        <div className="browser">
+          <Suspense fallback={<div className="h-28" />}>
+            <ProjectFilters neighborhoods={areaOptions} categories={categoryOptions} total={total} />
+          </Suspense>
+
+          {projects.length > 0 ? (
+            <div className="props results">
+              {pageProjects.map((project: any) => <ProjectCard key={project.id} project={project} />)}
+            </div>
+          ) : (
+            <div className="empty">
+              <h3>No matches</h3>
+              <p>Try a shorter name or broaden your filters.</p>
+              <Link href="/new-condos" className="btn">Clear filters</Link>
+            </div>
+          )}
+
+          {pageCount > 1 && (
+            <nav className="pagination" aria-label="Project pages">
+              {page > 1 && <Link href={pageHref(page - 1)} rel="prev">← Previous</Link>}
+              {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
+                <Link key={n} href={pageHref(n)} aria-current={n === page ? 'page' : undefined}>{n}</Link>
+              ))}
+              {page < pageCount && <Link href={pageHref(page + 1)} rel="next">Next →</Link>}
+            </nav>
+          )}
         </div>
-        <Link
-          href="/miami-3d"
-          className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full bg-[#111B33] py-3 pl-3 pr-6 text-base font-semibold text-white transition-colors hover:bg-[#1d2a4a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111B33] lg:self-auto"
-        >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8563F]" aria-hidden>
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
-              <path d="M4 20V9l5-2v13M9 20V4l6 2.5V20M15 20v-9l5 2v7M3 20h18" />
-            </svg>
-          </span>
-          Open 3D map
-        </Link>
       </div>
-
-      <Suspense fallback={<div className="h-16" />}>
-        <ProjectFilters neighborhoods={areaOptions} />
-      </Suspense>
-
-      <p className="mb-6 text-[15px] text-text-muted" aria-live="polite">
-        {total} {total === 1 ? 'project' : 'projects'}{filtered ? ' match' + (total === 1 ? 'es' : '') : ''}
-        {filtered && <> · <Link href="/new-condos" className="underline underline-offset-4 hover:text-text-primary">Clear filters</Link></>}
-      </p>
-
-      {projects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-          {pageProjects.map((project: any) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-      ) : (
-        <div className="rounded-[20px] border border-border bg-surface px-6 py-16 text-center">
-          <h2 className="text-2xl text-text-primary">Nothing matches those filters</h2>
-          <p className="mt-2 text-text-muted">Widen the budget, pick another area, or <Link href="/new-condos" className="underline underline-offset-4">clear the filters</Link>.</p>
-        </div>
-      )}
-
-      {pageCount > 1 && (
-        <nav aria-label="Pagination" className="mt-10 flex items-center justify-center gap-2 flex-wrap">
-          {page > 1 && (
-            <Link href={pageHref(page - 1)} className="btn-secondary text-sm" rel="prev">&larr; Previous</Link>
-          )}
-          {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
-            <Link
-              key={n}
-              href={pageHref(n)}
-              aria-current={n === page ? 'page' : undefined}
-              className={`w-10 h-10 flex items-center justify-center rounded-full text-sm border transition-colors ${
-                n === page
-                  ? 'bg-ink text-white border-ink font-semibold'
-                  : 'border-border text-text-muted hover:text-text-primary hover:border-text-primary'
-              }`}
-            >
-              {n}
-            </Link>
-          ))}
-          {page < pageCount && (
-            <Link href={pageHref(page + 1)} className="btn-secondary text-sm" rel="next">Next &rarr;</Link>
-          )}
-        </nav>
-      )}
     </div>
     </>
   );
