@@ -136,7 +136,7 @@ export default async function NewCondosPage({ searchParams }: Props) {
       </p>
 
       {projects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
           {pageProjects.map((project: any) => (
             <ProjectCard key={project.id} project={project} />
           ))}
