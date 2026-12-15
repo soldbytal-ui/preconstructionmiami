@@ -1428,3 +1428,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /construction/[slug] (110 pages) rebuilt from handoff page 10: crumb, intro, `split visual` with summary, status note with Source link, `facts` list and chips beside the illustration figure, then the `story` sections (stage, comparison, rail nearby, condos nearby, sources, other construction). Schema unchanged.
 - Checks: Citadel and 1775 Biscayne at 1440/390, no overflow or errors; chk.js clean.
 - Next: buildings index, building profile and building search (handoff pages 11–13).
+
+## 2026-12-15 03:38 UTC round — Existing buildings index on the Biscayne design
+- Research idea: the State of Florida condominium register we already load (8,660 condos) carries the association's filing year; a "built in" decade filter on /buildings/search would come straight from that public field. Not started.
+- Built: /buildings rebuilt from handoff page 11: crumb, intro, `registry` search form for all 8,660 registered condos, GPT's `.browser` with filterrow (search, area, sort), live count and `.datatable.buildings` (building, address, area, storeys, height, residences, built, developer), `.empty` state. BuildingsBrowser rewritten in GPT markup (used only here). Skipped GPT's header art: it showed pre-construction towers, not standing ones.
+- Checks: 1440/390 no overflow or errors; filter "brickell" → 50 of 382; chk.js clean.
+- Next: building profile and building search (handoff pages 12–13), then developers and architects.
