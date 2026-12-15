@@ -37,6 +37,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Tallest buildings](${SITE}/tallest-buildings): the tallest towers planned or under construction in South Florida, drawn to scale and ranked by height`);
   L.push(`- [All construction in South Florida](${SITE}/construction): ${constructionProjects.length} office, rental, hotel and residential towers under way, approved or proposed across Miami-Dade, Broward and Palm Beach beyond the condos listed, each with storeys, status and sources`);
   L.push(`- [Florida condo safety law](${SITE}/florida-condo-safety-law): milestone inspections and structural integrity reserve studies (SIRS) explained for condo buyers, with deadlines and state sources`);
+  L.push(`- [Florida condo buyer rights](${SITE}/florida-condo-buyer-rights): the 15-day right to cancel a developer contract and how pre-construction deposits must be held in escrow, from Florida Statutes 718.503 and 718.202`);
   L.push(`- [Condo pipeline](${SITE}/miami-condo-pipeline): new condo residences planned and under construction, counted by completion year, stage, neighborhood and developer`);
   L.push(`- [Condos that allow Airbnb](${SITE}/miami-condos-that-allow-airbnb): short-term rental rules by building, each with its published source`);
   L.push(`- [Architects](${SITE}/architects): the firms behind Miami's new towers and their projects`);

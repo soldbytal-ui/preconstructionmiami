@@ -1458,3 +1458,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /buildings/[slug] rebuilt from handoff page 13: crumb, intro with "Open in 3D", stats, split with photo figure, gblock sections (about with sources and chips, units, rental rule, safety, nearby, same developer, FAQ), gpt inquiry aside, new projects nearby as props. Schema, noindex rules and data unchanged.
 - Checks: 4 profiles (photo, rental rule, no rule) at 1440/390: all sections present, no overflow, no page errors; register-only Icon Brickell One still noindex; chk.js clean.
 - Next: developers index and profile (handoff pages 14–15), then architects.
+
+## 2026-12-15 18:45 UTC round — SEO: keyword gap (buyer rights and deposits)
+- Research: Florida Statutes 718.503 (15-day voidability legend) and 718.202 (deposit escrow) read in full on flsenate.gov (2026 edition). No page on the site covered the right to cancel or deposit protection; competitors' deposit posts rarely cite the statute.
+- Built: /florida-condo-buyer-rights, statute-sourced guide with Article/FAQ/Breadcrumb schema; footer link, "How Florida protects deposits" link beside the deposit structure on project pages, sitemap and llms.txt entries.
+- Checks: build OK; page 200 at 1440/390, one h1, 3 JSON-LD blocks, no overflow; link present on a project page; no page errors.
+- Next: developers index and profile (handoff pages 14–15), then architects.

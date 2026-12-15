@@ -81,6 +81,7 @@ export default function Footer() {
               <Link href="/architects">Architects</Link>
               <Link href="/developers">Developers</Link>
               <Link href="/florida-condo-safety-law">Condo safety law</Link>
+              <Link href="/florida-condo-buyer-rights">Buyer rights &amp; deposits</Link>
             </div>
             <div>
               <b>Resources</b>

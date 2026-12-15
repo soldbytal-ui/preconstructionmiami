@@ -246,7 +246,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                   <div><dt>Price per sq ft</dt><dd>{project.pricePerSqft ? `$${Number(project.pricePerSqft).toLocaleString('en-US')}` : 'Price not yet published'}</dd></div>
                   <div><dt>Residence sizes</dt><dd>{sizes || 'Not yet published'}</dd></div>
                   {project.unitTypes && <div><dt>Unit types</dt><dd>{project.unitTypes}</dd></div>}
-                  <div><dt>Deposit structure</dt><dd>{project.depositStructure || 'Not yet published'}</dd></div>
+                  <div><dt>Deposit structure</dt><dd>{project.depositStructure || 'Not yet published'}{project.depositStructure && <> <Link href="/florida-condo-buyer-rights">How Florida protects deposits</Link></>}</dd></div>
                   <div><dt>{ci.label === 'Est. Completion' ? 'Estimated completion' : ci.label}</dt><dd>{ci.value}</dd></div>
                   {project.architect && <div><dt>Architect</dt><dd><ArchitectLinks field={project.architect} profiles={architectProfiles} /></dd></div>}
                   {project.developer && <div><dt>Developer</dt><dd><Link href={`/developers/${project.developer.slug}`}>{project.developer.name}</Link></dd></div>}

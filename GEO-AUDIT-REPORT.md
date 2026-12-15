@@ -186,3 +186,9 @@ Checked 33 pages (two of every template in the sitemap) on a local production bu
 - **Fixed:** /miami-3d and /preconstruction-3d had no BreadcrumbList; both now have one.
 - Open: post dates are stored without a time zone (same on the post pages); /privacy and /terms carry no schema (fine).
 - Score: structured data 95 → 96.
+
+## Keyword gap filled — 15 Dec 2026 (autopilot, market-seo)
+- Gap: searches like "cancel pre-construction condo contract Florida", "Florida condo 15 day right to cancel" and "is my pre-construction deposit protected" had no page on the site; the deposit-structure blog post explains payment schedules but not the law behind them.
+- New page /florida-condo-buyer-rights (about 1,100 words): the 15-day right to cancel from s. 718.503, deposit escrow rules from s. 718.202 (10% escrow, the bold construction-use legend, what developers may never spend deposits on, who can be escrow agent, refunds), reservation deposits, a pre-signing checklist. Every statement from the 2026 Florida Statutes on flsenate.gov; Article (with citations), BreadcrumbList and FAQPage schema; "checked on" date.
+- Linked from the footer on every page, from every project page that shows a deposit structure, from llms.txt and the sitemap; it links to the deposit-structure post and the safety-law guide.
+- Content quality score: 85 → 86; AI discoverability 94 → 95.
