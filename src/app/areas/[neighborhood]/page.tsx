@@ -211,7 +211,7 @@ export default async function NeighborhoodPage({ params }: Props) {
 
           {/* The same 3D map as the home page, opened on this neighbourhood */}
           <div className="theme-dark relative h-[56vh] min-h-[400px] overflow-hidden rounded-[16px] bg-bg">
-            <DynamicMap focus={{ lat: mapCenter[0], lng: mapCenter[1], zoom: mapZoom, name: neighborhood.name }} />
+            <DynamicMap lazy focus={{ lat: mapCenter[0], lng: mapCenter[1], zoom: mapZoom, name: neighborhood.name }} />
           </div>
 
           {projectCount > 0 && (

@@ -68,7 +68,9 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
         <div className="film-inner">
           <video ref={video} id="fly" poster="/flyover/cover.webp" muted loop playsInline disablePictureInPicture preload="metadata" width={1728} height={864}
             aria-label="Illustrated orbit around the Waldorf Astoria and nearby towers in Downtown Miami, looking across Biscayne Bay">
-            <source src="/flyover/coast.mp4" type="video/mp4" />
+            {/* Phones get a 720-wide encode; browsers that ignore media= keep the full file */}
+            <source src="/flyover/coast.mp4" type="video/mp4" media="(min-width: 761px)" />
+            <source src="/flyover/coast-720.mp4" type="video/mp4" />
           </video>
           <div className="anchors">
             {PINS.map((p, i) => (

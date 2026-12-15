@@ -1434,3 +1434,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /buildings rebuilt from handoff page 11: crumb, intro, `registry` search form for all 8,660 registered condos, GPT's `.browser` with filterrow (search, area, sort), live count and `.datatable.buildings` (building, address, area, storeys, height, residences, built, developer), `.empty` state. BuildingsBrowser rewritten in GPT markup (used only here). Skipped GPT's header art: it showed pre-construction towers, not standing ones.
 - Checks: 1440/390 no overflow or errors; filter "brickell" → 50 of 382; chk.js clean.
 - Next: building profile and building search (handoff pages 12–13), then developers and architects.
+
+## 2026-12-15 06:40 UTC round — SEO: page speed after the redesign
+- Research idea: Google Photorealistic 3D Tiles (CesiumJS) could give a real-photogrammetry "context" view around a project on its page; costs per session beyond the free allowance, so it would need Tal's go. Noted only.
+- Built: page-speed audit of 9 page types after the Biscayne port (GEO-AUDIT-REPORT.md, 93/100). Phones now get a 720-wide flyover film (1.4 MB) instead of the full file: home video bytes at 390 wide 6.1 MB → 1.7 MB. `DynamicMap lazy` option, used on area pages.
+- Checks: build OK; CLS 0 everywhere; home, area, project, 3D pages at 1440/390, no page errors; area-page map still renders.
+- Next: building profile and building search (handoff pages 12–13), then developers and architects.

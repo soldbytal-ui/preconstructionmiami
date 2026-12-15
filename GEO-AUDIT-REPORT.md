@@ -170,3 +170,11 @@ Measured on a local production build with Playwright at 1440 and 390 wide (LCP, 
 - Full internal crawl (2,733 pages): every sitemap URL has at least one internal link (0 orphans). Register-only building profiles stay out of the sitemap and noindex, as intended.
 - Indexable pages missing from the sitemap: 9, none a real gap. 7 were `/areas/<slug>` links inside 7 "best new condos" blog posts (those pages canonicalise to `/new-condos-<slug>`), 1 was a retired blog slug linked from 4 posts (308 to `/new-condos-sunny-isles-beach`), 1 is the pipeline CSV download.
 - **Fixed:** the blog renderer now rewrites those links to the canonical URLs (`canonicalLinks` in src/app/blog/[slug]/page.tsx), so readers and crawlers no longer hop through a duplicate or a redirect. Stored articles unchanged.
+
+## Page speed after the Biscayne redesign — 15 Dec 2026 (autopilot)
+Local production build, Playwright at 1440 and 390 wide, 9 page types (home, /new-condos, an area page, a project page, tallest, construction, buildings, blog).
+- CLS 0 on every page at both widths; LCP under 0.9 s locally everywhere (the new Playfair font and biscayne.css cause no shift).
+- **Fixed:** phones downloaded the full 1152-wide flyover film on the home page (about 6 MB of video on a 390-wide screen). Phones now get a 720-wide encode (`/flyover/coast-720.mp4`, 1.4 MB); measured video bytes at 390 wide fell from 6.1 MB to 1.7 MB. Desktop is unchanged.
+- **Small fix:** the area-page map can now wait until it nears the screen (`DynamicMap lazy`). On a 390×844 phone it already sits in the first screen (top at 656 px), so it still loads there; this only saves data on shorter screens.
+- **Open:** blog index card images are full-size Supabase files (250–360 kB each, 4.1 MB on /blog at 1440); resizing needs either pre-made thumbnails on our storage or an image service (Supabase image transforms and Vercel image optimisation are paid features, so not started). Stylesheets are 190 kB uncompressed (gpt.css plus biscayne.css); worth trimming unused rules once all pages are ported.
+- Score: page speed 92 → 93.
