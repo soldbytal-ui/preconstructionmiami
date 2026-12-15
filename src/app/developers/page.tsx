@@ -5,7 +5,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { supabase } from '@/lib/supabase';
 import { generateBreadcrumbSchema, generateItemListSchema, DEFAULT_OG } from '@/lib/seo';
-import DevLogo from '@/components/ui/DevLogo';
+import FirmDirectory from '@/components/developers/FirmDirectory';
 
 export const metadata: Metadata = {
   title: { absolute: 'Miami Pre-Construction Developers | PreConstructionMiami' },
@@ -54,96 +54,33 @@ export default async function DevelopersPage() {
     }))
   );
 
+  const firms = devsWithProjects.map((d: any) => ({
+    slug: d.slug,
+    name: d.name,
+    logoUrl: d.logoUrl,
+    description: d.description,
+    hoods: [...new Set((d.projects || []).map((p: any) => p.neighborhood?.name).filter(Boolean))] as string[],
+    count: d.projects.length,
+    base: '/developers',
+  }));
+
+  // Biscayne redesign (handoff page 14): crumb / intro / browser / directory of .firm rows
   return (
-    <>
+    <div className="g page p14 pt-14 min-[1140px]:pt-[70px]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
-      <div className="max-w-7xl mx-auto px-6 pt-28 pb-16">
-        {/* Breadcrumb */}
-        <nav className="text-sm text-text-muted mb-8 flex items-center gap-2">
-          <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-          <span className="text-text-muted/40">/</span>
-          <span className="text-text-primary font-medium">Developers</span>
-        </nav>
-
-        {/* Header */}
-        <div className="mb-10">
-          <h1 className="display-big text-text-primary">
-            Who is building South Florida
-          </h1>
-          <p className="text-text-muted mt-3 max-w-2xl">
-            {devsWithProjects.length} developers are behind the {projectTotal} projects on this site. They are listed
-            with the most active first. Open one to see everything it is building.
-          </p>
-        </div>
-
-        {/* Developer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {devsWithProjects.map((dev: any) => {
-            const projectCount = dev.projects?.length || 0;
-            const initials = dev.name
-              .split(/[\s,&]+/)
-              .filter((w: string) => w.length > 0)
-              .slice(0, 2)
-              .map((w: string) => w[0].toUpperCase())
-              .join('');
-
-            const neighborhoods = [
-              ...new Set(
-                (dev.projects || [])
-                  .map((p: any) => p.neighborhood?.name)
-                  .filter(Boolean)
-              ),
-            ];
-
-            return (
-              <Link
-                key={dev.id}
-                href={`/developers/${dev.slug}`}
-                className="card p-6 group hover:border-accent-green/30 transition-all"
-              >
-                {/* Logo / Initials */}
-                <div className="flex items-center gap-4 mb-4">
-                  <DevLogo src={dev.logoUrl} name={dev.name} size={(dev.logoUrl || '').includes(',') ? 48 : 64} />
-                  <div className="min-w-0">
-                    <h2 className="text-text-primary font-semibold group-hover:text-accent-green transition-colors line-clamp-1">
-                      {dev.name}
-                    </h2>
-                    <div className="text-xs text-text-muted mt-0.5">
-                      {projectCount} project{projectCount !== 1 ? 's' : ''}
-                      {dev.headquarters && ` · ${dev.headquarters}`}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bio excerpt */}
-                {dev.description && (
-                  <p className="text-sm text-text-muted leading-relaxed line-clamp-3 mb-4">
-                    {dev.description}
-                  </p>
-                )}
-
-                {/* Neighborhood tags */}
-                {neighborhoods.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {(neighborhoods as string[]).slice(0, 4).map((n) => (
-                      <span
-                        key={n}
-                        className="text-xs bg-surface2 border border-border text-text-muted px-2 py-0.5 rounded-full"
-                      >
-                        {n}
-                      </span>
-                    ))}
-                    {neighborhoods.length > 4 && (
-                      <span className="text-xs text-text-muted">+{neighborhoods.length - 4} more</span>
-                    )}
-                  </div>
-                )}
-              </Link>
-            );
-          })}
-        </div>
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / Developers</nav>
+        <header className="intro">
+          <div>
+            <div className="eyebrow">People shaping the skyline</div>
+            <h1>Who is building South Florida</h1>
+            <p>{devsWithProjects.length} developers are behind the {projectTotal} projects on this site. They are listed with the most active first. Open one to see everything it is building.</p>
+            <Link href="/architects" className="textlink">View architects<svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg></Link>
+          </div>
+        </header>
+        <FirmDirectory firms={firms} />
       </div>
-    </>
+    </div>
   );
 }

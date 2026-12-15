@@ -1464,3 +1464,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /florida-condo-buyer-rights, statute-sourced guide with Article/FAQ/Breadcrumb schema; footer link, "How Florida protects deposits" link beside the deposit structure on project pages, sitemap and llms.txt entries.
 - Checks: build OK; page 200 at 1440/390, one h1, 3 JSON-LD blocks, no overflow; link present on a project page; no page errors.
 - Next: developers index and profile (handoff pages 14–15), then architects.
+
+## 2026-12-15 21:47 UTC round — Developers index on the Biscayne design
+- Research idea: the handoff's developer index puts the developers' tallest towers as an elevation beside the intro; we have no per-project tower cut-outs yet (only the 87 construction renders). Rendering one transparent elevation per active project from the 3D models (the same pipeline as construction-renders) would feed the developer, architect and area intros. Candidate for a map/realism round.
+- Built: /developers rebuilt from handoff page 14: crumb, intro with "View architects", a live search box (name or neighbourhood) and `.directory` of `.firm` rows (logo, bio, neighbourhoods, project count), empty state with "Clear search". New shared client component FirmDirectory (reusable for architects). Schema unchanged.
+- Checks: 134 rows; "brickell" → 24; no-match shows empty state, clear restores; 1440/390 no overflow, no page errors; chk.js clean.
+- Next: developer profile (handoff page 15), then architects (16–17).
