@@ -115,127 +115,122 @@ export default async function BuildingPage({ params }: Props) {
     ] }),
   };
 
+  const cube = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12l9-5m-9 5L3 7" /></svg>;
+  const out = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>;
+  const listed = idx.forSale + idx.forLease + idx.sold + idx.leased;
+  // Biscayne redesign (handoff page 13): GPT's crumb / intro / stats / split / gblock / facts / nearby / props markup, styles in gpt.css + biscayne.css
   return (
-    <div className="container-main pt-28 pb-20">
+    <div className="g page p13 pt-14 min-[1140px]:pt-[70px]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbSchema([{ name: 'Home', url: 'https://preconstructionmiami.net' }, { name: 'Existing buildings', url: 'https://preconstructionmiami.net/buildings' }, { name: b.name, url }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }} />
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / <Link href="/buildings">Existing buildings</Link> / {b.name}</nav>
+        <header className="intro">
+          <div>
+            <div className="eyebrow">{b.tenure === 'rental' ? 'Existing rental building' : 'Existing condominium'}</div>
+            <h1>{b.name}</h1>
+            <p>{[[b.address, (b as any).zip].filter(Boolean).join(' '), b.neighborhood && b.neighborhood.name !== cityOf(b.address) ? b.neighborhood.name : null].filter(Boolean).join(' \u00b7 ')}</p>
+            {b.developer && <p>by <Link href={`/developers/${b.developer.slug}`}>{b.developer.name}</Link></p>}
+          </div>
+          {b.latitude && b.longitude && <Link href={`/miami-3d?building=${b.slug}`} className="btn">{cube}Open in 3D{out}</Link>}
+        </header>
 
-      <nav className="text-sm text-text-muted mb-8 flex items-center gap-2 flex-wrap">
-        <Link href="/" className="hover:text-accent-green">Home</Link><span className="text-text-muted/40">/</span>
-        <Link href="/buildings" className="hover:text-accent-green">Existing buildings</Link><span className="text-text-muted/40">/</span>
-        <span className="text-text-primary font-medium">{b.name}</span>
-      </nav>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-        <div className="lg:col-span-2 space-y-10">
-          <header>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-semibold text-text-primary">
-              <span className="h-2 w-2 rounded-full bg-[#8A9098]" aria-hidden />{b.tenure === 'rental' ? 'Existing rental building' : 'Existing condominium'}
-            </span>
-            <h1 className="display-big mt-3 text-text-primary">{b.name}</h1>
-            <p className="mt-2 text-text-muted">{[[b.address, (b as any).zip].filter(Boolean).join(' '), b.neighborhood && b.neighborhood.name !== cityOf(b.address) ? b.neighborhood.name : null].filter(Boolean).join(' · ')}</p>
-            {b.developer && <p className="mt-1 text-text-muted">by <Link href={`/developers/${b.developer.slug}`} className="font-medium text-text-primary hover:text-accent-green">{b.developer.name}</Link></p>}
-          </header>
-
-          <dl className="flex flex-wrap gap-x-10 gap-y-4 border-y border-border py-5">
-            {facts.map(([k, v]) => (
-              <div key={k}><dt className="text-sm text-text-muted">{k}</dt><dd className="mt-0.5 text-2xl font-semibold text-text-primary">{v}</dd></div>
-            ))}
+        {facts.length > 0 && (
+          <dl className="stats">
+            {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
+        )}
 
-          <section>
+        <div className="split">
+          <div>
             {b.mainImageUrl && (
-              <figure className="mb-10">
+              <figure className="art">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={b.mainImageUrl} alt={`${b.name}, exterior`} className="w-full max-h-[560px] object-cover rounded-2xl border border-border" loading="eager" />
+                <img src={b.mainImageUrl} alt={`${b.name}, exterior`} loading="eager" />
                 {b.images?.credit && (
-                  <figcaption className="mt-2 text-xs text-text-muted">
-                    Photo: {b.images.credit.author}, <a href={b.images.credit.source} target="_blank" rel="noopener noreferrer nofollow" className="underline">Wikimedia Commons</a>, {b.images.credit.license}.
-                  </figcaption>
+                  <figcaption>Photo: {b.images.credit.author}, <a href={b.images.credit.source} target="_blank" rel="noopener noreferrer nofollow">Wikimedia Commons</a>, {b.images.credit.license}.</figcaption>
                 )}
               </figure>
             )}
-            <h2 className="text-2xl font-semibold text-text-primary mb-4">About {b.name}</h2>
-            <p className="text-text-muted leading-relaxed">{text.join(' ')}</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              {b.latitude && b.longitude && <Link href={`/miami-3d?building=${b.slug}`} className="btn-secondary">See it on the 3D map</Link>}
-              {b.neighborhood && <Link href={`/new-condos-${b.neighborhood.slug}`} className="btn-secondary">New projects in {area}</Link>}
+
+            <section className="gblock" id="about">
+              <div className="sectitle"><div><h2>About {b.name}</h2></div></div>
+              <p>{text.join(' ')}</p>
+              {b.sources?.length > 0 && (
+                <p>Sources: {b.sources.map((s, i) => (<span key={s}>{i > 0 && ', '}<a href={s} target="_blank" rel="noopener noreferrer nofollow">{new globalThis.URL(s).hostname.replace('www.', '')}</a></span>))}. Tell us if something here is out of date.</p>
+              )}
+              <div className="chips">
+                {b.latitude && b.longitude && <Link href={`/miami-3d?building=${b.slug}`}>See it on the 3D map</Link>}
+                {b.neighborhood && <Link href={`/new-condos-${b.neighborhood.slug}`}>New projects in {area}</Link>}
+              </div>
+            </section>
+
+            {listed > 0 && (
+              <section className="gblock" id="idx"><BuildingListings name={b.name} byBucket={listings.byBucket} updatedAt={listings.updatedAt} disclaimer={IDX_DISCLAIMER} /></section>
+            )}
+
+            {b.tenure !== 'rental' && listed === 0 && (
+              <section className="gblock" id="idx">
+                <div className="sectitle"><div><h2>Units for sale in {b.name}</h2></div></div>
+                <p>We do not show live resale listings yet. Send the form and a licensed local agent will reply with the units currently for sale or rent in this building.</p>
+              </section>
+            )}
+
+            {rental && <section className="gblock" id="rental"><RentalRuleCard name={b.name} rental={rental} /></section>}
+
+            {b.tenure !== 'rental' && !(b.floors && b.floors < 3) && (
+              <section className="gblock" id="safety">
+                <div className="sectitle"><div><h2>Safety inspections and reserves</h2></div></div>
+                <p>Florida law requires condominium buildings of three storeys or more to pass milestone structural inspections and to keep a structural integrity reserve study (SIRS). Before you buy in {b.name}, ask the association for both, and check the public filings:</p>
+                <ul>
+                  <li><a href="https://www2.myfloridalicense.com/condominiums/condominiums-and-cooperatives-sirs-reporting/" target="_blank" rel="noopener noreferrer nofollow">Reserve studies (SIRS) filed with the State of Florida</a></li>
+                  {isMiamiDadeZip((b as any).zip) && (
+                    <li><a href="https://www.miamidade.gov/Apps/RER/carbr/Home/Recert" target="_blank" rel="noopener noreferrer nofollow">Miami-Dade County building recertification search</a></li>
+                  )}
+                </ul>
+                <p>We do not check these filings ourselves. Some cities run their own recertification records. <Link href="/florida-condo-safety-law">What the law requires, explained</Link>.</p>
+              </section>
+            )}
+
+            {neighbours.length > 0 && (
+              <section className="gblock" id="nearby">
+                <div className="sectitle"><div><h2>Nearby condo buildings</h2></div></div>
+                <div className="nearby">
+                  {neighbours.map((n: any) => <Link key={n.slug} href={`/buildings/${n.slug}`}><span>{n.name}</span>{n.floors ? <span>{n.floors} storeys</span> : null}</Link>)}
+                </div>
+              </section>
+            )}
+
+            {(sameDev || []).length > 0 && b.developer && (
+              <section className="gblock" id="developer">
+                <div className="sectitle"><div><h2>More finished buildings by {b.developer.name}</h2></div></div>
+                <div className="chips">{(sameDev as any[]).map((n) => <Link key={n.slug} href={`/buildings/${n.slug}`}>{n.name}</Link>)}</div>
+              </section>
+            )}
+
+            <section className="gblock" id="faq">
+              <div className="sectitle"><div><h2>Questions about {b.name}</h2></div></div>
+              <dl>
+                {faqs.map((q) => <div key={q.question}><dt>{q.question}</dt><dd>{q.answer}</dd></div>)}
+              </dl>
+            </section>
+          </div>
+
+          <aside id="inquire" className="scroll-mt-24">
+            <div className="lg:sticky lg:top-24">
+              <InquiryForm gpt projectName={b.name} neighborhoodId={(b as any).neighborhoodId || undefined} source={`resale:${b.slug}`} />
             </div>
-          </section>
-
-          {idx.forSale + idx.forLease + idx.sold + idx.leased > 0 && (
-            <BuildingListings name={b.name} byBucket={listings.byBucket} updatedAt={listings.updatedAt} disclaimer={IDX_DISCLAIMER} />
-          )}
-
-          {b.tenure !== 'rental' && idx.forSale + idx.forLease + idx.sold + idx.leased === 0 && (
-            <section className="rounded-2xl border border-border bg-surface p-6">
-              <h2 className="text-xl font-semibold text-text-primary">Units for sale in {b.name}</h2>
-              <p className="mt-2 text-text-muted">We do not show live resale listings yet. Send the form and a licensed local agent will reply with the units currently for sale or rent in this building.</p>
-            </section>
-          )}
-
-          {rental && <RentalRuleCard name={b.name} rental={rental} />}
-
-          {b.tenure !== 'rental' && !(b.floors && b.floors < 3) && (
-            <section className="rounded-2xl border border-border bg-surface p-6">
-              <h2 className="text-xl font-semibold text-text-primary">Safety inspections and reserves</h2>
-              <p className="mt-2 text-text-muted">Florida law requires condominium buildings of three storeys or more to pass milestone structural inspections and to keep a structural integrity reserve study (SIRS). Before you buy in {b.name}, ask the association for both, and check the public filings:</p>
-              <ul className="mt-3 space-y-1 text-sm">
-                <li><a href="https://www2.myfloridalicense.com/condominiums/condominiums-and-cooperatives-sirs-reporting/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-accent-green">Reserve studies (SIRS) filed with the State of Florida</a></li>
-                {isMiamiDadeZip((b as any).zip) && (
-                  <li><a href="https://www.miamidade.gov/Apps/RER/carbr/Home/Recert" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-accent-green">Miami-Dade County building recertification search</a></li>
-                )}
-              </ul>
-              <p className="mt-3 text-xs text-text-muted">We do not check these filings ourselves. Some cities run their own recertification records. <Link href="/florida-condo-safety-law" className="underline hover:text-accent-green">What the law requires, explained</Link>.</p>
-            </section>
-          )}
-
-          {neighbours.length > 0 && (
-            <section>
-              <h2 className="text-2xl font-semibold text-text-primary mb-4">Nearby condo buildings</h2>
-              <ul className="grid gap-2 sm:grid-cols-2">
-                {neighbours.map((n: any) => (
-                  <li key={n.slug}><Link href={`/buildings/${n.slug}`} className="flex items-baseline justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 hover:border-accent-green/40"><span className="font-medium text-text-primary">{n.name}</span><span className="text-sm text-text-muted">{n.floors ? `${n.floors} storeys` : ''}</span></Link></li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {(sameDev || []).length > 0 && b.developer && (
-            <section>
-              <h2 className="text-2xl font-semibold text-text-primary mb-4">More finished buildings by {b.developer.name}</h2>
-              <ul className="flex flex-wrap gap-2">
-                {(sameDev as any[]).map((n) => <li key={n.slug}><Link href={`/buildings/${n.slug}`} className="inline-block rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-text-primary hover:border-accent-green/40">{n.name}</Link></li>)}
-              </ul>
-            </section>
-          )}
-
-          <section>
-            <h2 className="text-2xl font-semibold text-text-primary mb-4">Questions about {b.name}</h2>
-            <dl className="space-y-5">
-              {faqs.map((q) => (<div key={q.question}><dt className="font-semibold text-text-primary">{q.question}</dt><dd className="mt-1 text-text-muted leading-relaxed">{q.answer}</dd></div>))}
-            </dl>
-          </section>
-
-          {b.sources?.length > 0 && (
-            <p className="text-xs text-text-muted">Sources: {b.sources.map((s, i) => (<span key={s}>{i > 0 && ', '}<a href={s} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-text-primary">{new globalThis.URL(s).hostname.replace('www.', '')}</a></span>))}. Tell us if something here is out of date.</p>
-          )}
+          </aside>
         </div>
 
-        <aside>
-          <div className="sticky top-24">
-            <InquiryForm projectName={b.name} neighborhoodId={(b as any).neighborhoodId || undefined} source={`resale:${b.slug}`} />
-          </div>
-        </aside>
+        {newNear.length > 0 && (
+          <section className="gblock" id="new">
+            <div className="sectitle"><div><h2>New projects near {b.name}</h2></div></div>
+            <div className="props">{newNear.map((p: any) => <ProjectCard key={p.id} project={p} />)}</div>
+          </section>
+        )}
       </div>
-
-      {newNear.length > 0 && (
-        <section className="mt-16">
-          <h2 className="text-2xl font-semibold text-text-primary mb-6">New projects near {b.name}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-10">{newNear.map((p: any) => <ProjectCard key={p.id} project={p} />)}</div>
-        </section>
-      )}
     </div>
   );
 }

@@ -1452,3 +1452,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: structured-data recheck on 33 pages (2 per template): all valid, one h1, self-canonical. Added `Blog` + 31 `BlogPosting` items to /blog, BreadcrumbList to /miami-3d and /preconstruction-3d. GEO-AUDIT-REPORT.md 96/100.
 - Checks: build OK; JSON-LD parsed; chk.js clean.
 - Next: building profile (handoff page 13), then developers and architects.
+
+## 2026-12-15 15:44 UTC round — Building profile on the Biscayne design
+- Research idea: the handoff's building profile shows four IDX tiles (For sale / Sold / For lease / Leased, "coming soon"); once the resale IDX is approved those tiles can carry live counts per building, which no Miami competitor shows on a building page with 3D. Parked until IDX is live.
+- Built: /buildings/[slug] rebuilt from handoff page 13: crumb, intro with "Open in 3D", stats, split with photo figure, gblock sections (about with sources and chips, units, rental rule, safety, nearby, same developer, FAQ), gpt inquiry aside, new projects nearby as props. Schema, noindex rules and data unchanged.
+- Checks: 4 profiles (photo, rental rule, no rule) at 1440/390: all sections present, no overflow, no page errors; register-only Icon Brickell One still noindex; chk.js clean.
+- Next: developers index and profile (handoff pages 14–15), then architects.
