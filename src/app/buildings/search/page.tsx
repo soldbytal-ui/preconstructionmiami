@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { supabase } from '@/lib/supabase';
-import { BUILDING_COLUMNS, type Building } from '@/lib/buildings';
-import BuildingsTable from '@/components/projects/BuildingsTable';
+import { BUILDING_COLUMNS, feet, cityOf, type Building } from '@/lib/buildings';
 
 // Search across every condominium profile: name, street address or ZIP code. Results pages are not for search engines.
 export const dynamic = 'force-dynamic';
@@ -24,26 +23,55 @@ export default async function BuildingSearch({ searchParams }: Props) {
       : await base.or(`name.ilike.%${term}%,address.ilike.%${term}%`).order('totalUnits', { ascending: false, nullsFirst: false }).limit(limit);
     rows = (data || []) as unknown as Building[];
   }
+  const searchIcon = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0" /></svg>;
+  const arrow = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>;
+  // Biscayne redesign (handoff page 12): GPT's crumb / intro / registry / datatable markup, styles in gpt.css + biscayne.css
   return (
-    <div className="container-main pt-28 md:pt-32 pb-24">
-      <nav className="text-sm text-text-muted mb-6"><Link href="/buildings" className="hover:text-accent-green">Existing buildings</Link></nav>
-      <h1 className="text-3xl font-semibold text-text-primary">Find a condo building</h1>
-      <form action="/buildings/search" className="mt-5 flex max-w-xl flex-col gap-2 sm:flex-row">
-        <label htmlFor="bq" className="sr-only">Name, street address or ZIP code</label>
-        <input id="bq" name="q" type="search" defaultValue={q} required minLength={3} placeholder="Name, street address or ZIP code" className="flex-1 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted" />
-        <button type="submit" className="btn-primary">Search</button>
-      </form>
-      <div className="mt-8">
-        {q.length < 3 ? (
-          <p className="text-text-muted">Type at least three letters of a building name or street, or a five-digit ZIP code.</p>
-        ) : rows.length ? (
-          <>
-            <p className="mb-3 text-sm text-text-muted" aria-live="polite">{rows.length >= limit ? `The first ${rows.length} matches` : `${rows.length} ${rows.length === 1 ? 'building' : 'buildings'}`} for &ldquo;{q}&rdquo;</p>
-            <BuildingsTable buildings={rows} caption={`Condo buildings matching ${q}`} />
-          </>
-        ) : (
-          <p className="text-text-muted">No condo building matches &ldquo;{q}&rdquo;. Try part of the name, or the street number and name.</p>
-        )}
+    <div className="g page p12 pt-14 min-[1140px]:pt-[70px]">
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / <Link href="/buildings">Existing buildings</Link> / Find a condo building</nav>
+        <header className="intro">
+          <div>
+            <div className="eyebrow">Existing buildings</div>
+            <h1>Find a condo building</h1>
+            <p>Type at least three letters of a building name or street, or a five-digit ZIP code. The search covers every registered condominium in Miami-Dade, Broward and Palm Beach, from the State of Florida&apos;s condominium register.</p>
+          </div>
+        </header>
+        <div className="browser" data-browser="search">
+          <form className="registry" action="/buildings/search">
+            <label className="field find">Search<span>{searchIcon}<input type="search" name="q" defaultValue={q} required minLength={3} placeholder="Name, street address or ZIP code" autoComplete="off" /></span></label>
+            <button type="submit" className="btn">Search{arrow}</button>
+          </form>
+          {q.length >= 3 && (
+            <output aria-live="polite">{rows.length >= limit ? `The first ${rows.length} matches` : `${rows.length} ${rows.length === 1 ? 'building' : 'buildings'}`} for “{q}”</output>
+          )}
+          {q.length >= 3 && !rows.length && (
+            <div className="empty"><h3>No matches</h3><p>No condo building matches “{q}”. Try part of the name, or the street number and name.</p><Link href="/buildings" className="btn">Browse researched towers</Link></div>
+          )}
+          {rows.length > 0 && (
+            <div className="overflow" tabIndex={0} role="region" aria-label="Building search results">
+              <table className="datatable buildings">
+                <caption className="sr-only">Condo buildings matching {q}</caption>
+                <thead><tr><th scope="col">Building</th><th scope="col">Address</th><th scope="col">Area</th><th scope="col">Storeys</th><th scope="col">Height</th><th scope="col">Residences</th><th scope="col">Built</th><th scope="col">Developer</th></tr></thead>
+                <tbody>
+                  {rows.map((b) => (
+                    <tr key={b.slug}>
+                      <th scope="row"><Link href={`/buildings/${b.slug}`}>{b.name}</Link>{b.tenure === 'rental' && <small> rental</small>}</th>
+                      <td>{b.address || '—'}</td>
+                      <td>{b.neighborhood?.name || cityOf(b.address) || '—'}</td>
+                      <td>{b.floors || '—'}</td>
+                      <td>{b.heightM ? `${feet(b.heightM)?.toLocaleString()} ft` : '—'}</td>
+                      <td>{b.totalUnits ? b.totalUnits.toLocaleString() : '—'}</td>
+                      <td>{b.yearBuilt || '—'}</td>
+                      <td>{b.developer ? <Link href={`/developers/${b.developer.slug}`}>{b.developer.name}</Link> : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+        <p>Looking for something not yet built? <Link href="/new-condos">See every new project</Link>.</p>
       </div>
     </div>
   );

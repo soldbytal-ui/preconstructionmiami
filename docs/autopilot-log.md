@@ -1440,3 +1440,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: page-speed audit of 9 page types after the Biscayne port (GEO-AUDIT-REPORT.md, 93/100). Phones now get a 720-wide flyover film (1.4 MB) instead of the full file: home video bytes at 390 wide 6.1 MB → 1.7 MB. `DynamicMap lazy` option, used on area pages.
 - Checks: build OK; CLS 0 everywhere; home, area, project, 3D pages at 1440/390, no page errors; area-page map still renders.
 - Next: building profile and building search (handoff pages 12–13), then developers and architects.
+
+## 2026-12-15 09:41 UTC round — Building search on the Biscayne design
+- Research idea: search results come back by name/address only; the register's large towers in the results (e.g. The Plaza 901 Brickell, Icon Brickell One) often lack storeys and height, so a batch that adds CTBUH/Emporis-free public heights for the 50 largest register-only Brickell towers would fill the most-seen blank cells and lift them out of noindex. Candidate for a building-facts round.
+- Built: /buildings/search rebuilt from handoff page 12: crumb, intro, `registry` search form, `output` count, `.datatable.buildings` results (same columns as /buildings), `.empty` state with a link back. Still noindex; query logic unchanged.
+- Checks: "", "brickell" (60), "33131" (65), no-match at 1440/390; no overflow, no page errors; chk.js clean.
+- Next: building profile (handoff page 13), then developers and architects.
