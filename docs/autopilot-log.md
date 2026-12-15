@@ -1422,3 +1422,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /construction rebuilt from handoff page 9: crumb, intro with the two tallest illustrations (Citadel, Santander), county chips, `conrows` per county with illustration thumbnails, stage · use and a Source link per tower. ItemList and breadcrumb schema unchanged.
 - Checks: 1440/390 no overflow or errors; chk.js clean.
 - Next: construction tower page (handoff page 10), then buildings index/profile/search, developers, architects.
+
+## 2026-12-15 00:37 UTC round — Construction tower pages on the Biscayne design
+- Research idea: the CTBUH Skyscraper Center lists completed Miami towers with heights and year built; a "how it compares with today's skyline" line on each construction page (e.g. "would be the 3rd tallest in Miami today") would need only public CTBUH figures we already cite for several towers. Not started.
+- Built: /construction/[slug] (110 pages) rebuilt from handoff page 10: crumb, intro, `split visual` with summary, status note with Source link, `facts` list and chips beside the illustration figure, then the `story` sections (stage, comparison, rail nearby, condos nearby, sources, other construction). Schema unchanged.
+- Checks: Citadel and 1775 Biscayne at 1440/390, no overflow or errors; chk.js clean.
+- Next: buildings index, building profile and building search (handoff pages 11–13).

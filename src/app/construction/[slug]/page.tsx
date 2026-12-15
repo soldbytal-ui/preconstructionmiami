@@ -88,32 +88,41 @@ export default async function Page({ params }: { params: { slug: string } }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <nav className="text-sm text-text-muted">
-          <Link href="/" className="hover:underline">Home</Link> / <Link href="/construction" className="hover:underline">All construction</Link> / {p.name}
-        </nav>
-        <div className="mt-6 grid gap-8 md:grid-cols-[1fr_260px]">
-          <div>
-            <p className="text-sm font-medium text-text-muted">{USE_LABEL[p.use]} · {p.area}</p>
-            <h1 className="mt-1 text-3xl font-bold leading-tight text-text-primary sm:text-4xl">{p.name}</h1>
-            <p className="mt-2 text-text-muted">{sizeLine(p)}</p>
-            <p className="mt-5 leading-relaxed text-text-primary">{p.summary}</p>
-            {p.statusNote && <p className="mt-3 leading-relaxed text-text-muted"><span className="font-semibold text-text-primary">{STATUS_LABEL[p.status]}.</span> {p.statusNote}</p>}
-
-            <dl className="mt-6 divide-y divide-border rounded-2xl border border-border bg-surface">
-              {facts.map(([k, v]) => (
-                <div key={k} className="flex gap-4 px-5 py-3 text-sm">
-                  <dt className="w-40 shrink-0 text-text-muted">{k}</dt>
-                  <dd className="text-text-primary">{v}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/miami-3d?construction=${p.slug}`} className="rounded-full bg-[#1c2530] px-5 py-2.5 text-sm font-semibold text-white">See it on Miami 3D</Link>
-              <Link href="/construction" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-text-primary">All construction</Link>
+      {/* Biscayne redesign (page 10): markup and classes from GPT's handoff, styles in gpt.css + biscayne.css */}
+      <div className="g page p10 pt-14 min-[1140px]:pt-[70px]">
+        <div className="wrap">
+          <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / <Link href="/construction">All construction</Link> / {p.name}</nav>
+          <header className="intro">
+            <div>
+              <div className="eyebrow">{USE_LABEL[p.use]} · {p.area}</div>
+              <h1>{p.name}</h1>
+              <p>{sizeLine(p)}</p>
             </div>
-
+          </header>
+          <div className="split visual">
+            <div>
+              <p>{p.summary}</p>
+              {p.statusNote && <p>{STATUS_LABEL[p.status]}. {p.statusNote}{p.sources[0] && <> <a href={p.sources[0].url} target="_blank" rel="noopener nofollow" className="src">Source ↗︎</a></>}</p>}
+              <dl className="facts">
+                {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              </dl>
+              <div className="chips"><Link href={`/miami-3d?construction=${p.slug}`}>See it on Miami 3D</Link><Link href="/construction">All construction</Link></div>
+            </div>
+            {render && (
+              <figure className="render">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/construction/${p.slug}.webp`} alt={`${p.name} · illustration`} width={Math.round(render[0] * 3)} height={Math.round(render[1] * 3)} fetchPriority="high" />
+                <figcaption>
+                  {p.modelNote ? (
+                    <>Illustration from our 3D map. {p.modelNote}{p.modelSource && <> <a href={p.modelSource.url} rel="nofollow noopener" target="_blank">Rendering source</a>.</>}</>
+                  ) : (
+                    <>Illustration from our 3D map: a generic shape at the {p.heightFt ? 'published height' : 'height its storeys suggest'}, not the architect&rsquo;s design.</>
+                  )}
+                </figcaption>
+              </figure>
+            )}
+          </div>
+          <div className="story">
             {(() => {
               const stage: Record<string, string> = {
                 proposed: 'Plans have been filed or announced, but the project still needs its city or county approvals. Heights, unit counts and designs often change at this stage, and some proposed towers are never built.',
@@ -126,83 +135,46 @@ export default async function Page({ params }: { params: { slug: string } }) {
               const region = regionOf(p);
               const inRegion = all.filter((o) => regionOf(o) === region);
               const stations = stationsNear(p.latitude, p.longitude);
+              const n = [...MIAMI_DADE, ...BROWARD_PALM].find((x) => x.name === p.area);
               return (
-                <section className="mt-10 space-y-4">
-                  <h2 className="text-xl font-semibold text-text-primary">What the stage means</h2>
-                  <p className="leading-relaxed text-text-muted"><span className="font-semibold text-text-primary">{STATUS_LABEL[p.status]}:</span> {stage[p.status]}{' '}
-                    <Link href="/miami-condo-pipeline" className="text-accent-green hover:underline">How the approval pipeline works</Link>.</p>
-                  <h2 className="pt-2 text-xl font-semibold text-text-primary">How it compares</h2>
-                  {(() => { const n = [...MIAMI_DADE, ...BROWARD_PALM].find((x) => x.name === p.area); return n ? (
-                    <p className="leading-relaxed text-text-muted">Buying in {n.name}? See the <Link href={`/new-condos-${n.slug}`} className="text-accent-green hover:underline">new condos in {n.name}</Link>.</p>
-                  ) : null; })()}
-                  <p className="leading-relaxed text-text-muted">
+                <section>
+                  <h2>What the stage means</h2>
+                  <p><span>{STATUS_LABEL[p.status]}{p.sources[0] && <> <a href={p.sources[0].url} target="_blank" rel="noopener nofollow" className="src">Source ↗︎</a></>} </span> {stage[p.status]} <Link href="/miami-condo-pipeline">How the approval pipeline works</Link>.</p>
+                  <h2>How it compares</h2>
+                  {n && <p>Buying in {n.name}? See the <Link href={`/new-condos-${n.slug}`}>new condos in {n.name}</Link>.</p>}
+                  <p>
                     At {p.floors} storeys, {taller === 0 ? 'it is the tallest' : `it ranks ${ordinal(taller + 1)} by storeys`} of the {all.length} towers on our South Florida construction list,
-                    and one of {inRegion.length} in {region} County.{' '}
-                    <Link href="/construction" className="text-accent-green hover:underline">See the full list</Link>.
+                    and one of {inRegion.length} in {region} County. <Link href="/construction">See the full list</Link>.
                   </p>
                   {stations.length > 0 && (
                     <>
-                      <h2 className="pt-2 text-xl font-semibold text-text-primary">Rail nearby</h2>
-                      <ul className="leading-relaxed text-text-muted">
-                        {stations.map((st) => <li key={st.system}>{st.name} station ({st.system}), {distanceText(st.miles)} away in a straight line</li>)}
-                      </ul>
-                      <p className="text-xs text-text-muted">Station data: Miami-Dade County. The walk is longer than the straight-line distance.</p>
+                      <h2>Rail nearby</h2>
+                      <ul>{stations.map((st) => <li key={st.system}>{st.name} station ({st.system}), {distanceText(st.miles)} away in a straight line</li>)}</ul>
+                      <p>Station data: Miami-Dade County. The walk is longer than the straight-line distance.</p>
                     </>
                   )}
                 </section>
               );
             })()}
-
             {near.length > 0 && (
-              <section className="mt-10">
-                <h2 className="text-xl font-semibold text-text-primary">Condos for sale nearby</h2>
-                <p className="mt-1 text-sm text-text-muted">New condo projects within about half a mile, which this tower will sit beside.</p>
-                <ul className="mt-3 space-y-1.5">
-                  {near.map((r) => (
-                    <li key={r.slug} className="text-text-primary">
-                      <Link href={`/properties/${r.slug}`} className="underline underline-offset-2 hover:text-accent-green">{r.name}</Link>
-                      <span className="text-sm text-text-muted"> · {r.mi < 0.1 ? 'next door' : `${r.mi.toFixed(1)} mi`}{r.floors ? ` · ${r.floors} storeys` : ''}</span>
-                    </li>
-                  ))}
-                </ul>
+              <section>
+                <h2>Condos for sale nearby</h2>
+                <p>New condo projects within about half a mile, which this tower will sit beside.</p>
+                <ul>{near.map((r) => <li key={r.slug}><Link href={`/properties/${r.slug}`}>{r.name}</Link><span> · {r.mi < 0.1 ? 'next door' : `${r.mi.toFixed(1)} mi`}{r.floors ? ` · ${r.floors} storeys` : ''}</span></li>)}</ul>
               </section>
             )}
-
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold text-text-primary">Sources</h2>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-text-muted">
-                {p.sources.map((s) => (
-                  <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-accent-green">{s.label}</a>{s.date ? ` (${s.date})` : ''}</li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs text-text-muted">
-                Facts checked against these sources on {fmtDate(constructionChecked)}. Plans change; this tower is not for sale through us.
-              </p>
+            <section>
+              <h2>Sources</h2>
+              <ul>{p.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.label}</a>{s.date ? ` (${s.date})` : ''}</li>)}</ul>
+              <p>Facts checked against these sources on {fmtDate(constructionChecked)}. Plans change; this tower is not for sale through us.</p>
             </section>
-
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold text-text-primary">Other construction nearby</h2>
-              <ul className="mt-2 space-y-1.5">
-                {others.map((o) => (
-                  <li key={o.slug}><Link href={`/construction/${o.slug}`} className="underline underline-offset-2 hover:text-accent-green">{o.name}</Link><span className="text-sm text-text-muted"> · {USE_LABEL[o.use]} · {o.mi.toFixed(1)} mi</span></li>
-                ))}
-              </ul>
-            </section>
+            {others.length > 0 && (
+              <section>
+                <h2>Other construction nearby</h2>
+                <ul>{others.map((o) => <li key={o.slug}><Link href={`/construction/${o.slug}`}>{o.name}</Link><span> · {USE_LABEL[o.use]} · {o.mi.toFixed(1)} mi</span></li>)}</ul>
+              </section>
+            )}
           </div>
-
-          {render && (
-            <figure className="self-start rounded-2xl bg-[#0e131b] p-4 md:sticky md:top-24">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/construction/${p.slug}.webp`} alt={`Illustrative 3D model of ${p.name}`} className="mx-auto max-h-[420px] w-auto" width={Math.round(render[0] * 3)} height={Math.round(render[1] * 3)} />
-              <figcaption className="mt-3 text-xs leading-relaxed text-[#9aa4ae]">
-                {p.modelNote ? (
-                  <>Illustration from our 3D map. {p.modelNote}{p.modelSource && <> <a href={p.modelSource.url} rel="nofollow noopener" target="_blank" className="underline">Rendering source</a>.</>}</>
-                ) : (
-                  <>Illustration from our 3D map: a generic shape at the {p.heightFt ? 'published height' : 'height its storeys suggest'}, not the architect&rsquo;s design.</>
-                )}
-              </figcaption>
-            </figure>
-          )}
         </div>
       </div>
     </>
