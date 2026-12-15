@@ -111,9 +111,28 @@ export default async function BlogPage() {
     { name: 'Blog', url: 'https://preconstructionmiami.net/blog' },
   ]);
 
+  // Blog + list of posts, so search and AI engines see the whole archive from the index page
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'PreConstructionMiami.net blog',
+    url: 'https://preconstructionmiami.net/blog',
+    publisher: { '@type': 'Organization', name: 'PreConstructionMiami.net', url: 'https://preconstructionmiami.net' },
+    blogPost: allPosts.slice(0, 50).map((p: any) => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      url: `https://preconstructionmiami.net/blog/${p.slug}`,
+      ...(p.publishedAt ? { datePublished: p.publishedAt } : {}),
+      ...(p.updatedAt ? { dateModified: p.updatedAt } : {}),
+      ...(p.featuredImage ? { image: p.featuredImage } : {}),
+      ...(p.author ? { author: { '@type': 'Person', name: p.author } } : {}),
+    })),
+  };
+
   return (
     <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
     <div className="container-main pt-24 pb-16">
       {/* Hero Header */}
       <div className="mb-12 max-w-2xl">

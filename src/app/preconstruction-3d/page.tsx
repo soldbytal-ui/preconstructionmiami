@@ -18,6 +18,7 @@ export default function Preconstruction3DPage() {
   return (
     <div className="pt-14 min-[1140px]:pt-[70px]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Pre-construction 3D map of Miami', url: URL, description: DESC, applicationCategory: 'MapApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://preconstructionmiami.net' }, { '@type': 'ListItem', position: 2, name: 'Precon 3D', item: 'https://preconstructionmiami.net/preconstruction-3d' }] }) }} />
       <h1 className="sr-only">Pre-construction 3D map of Miami</h1>
       <div className="theme-dark relative h-[calc(100vh-56px)] min-[1140px]:h-[calc(100vh-70px)] min-h-[520px] w-full bg-bg">
         <DynamicMap />

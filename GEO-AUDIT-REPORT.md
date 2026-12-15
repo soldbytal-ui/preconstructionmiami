@@ -178,3 +178,11 @@ Local production build, Playwright at 1440 and 390 wide, 9 page types (home, /ne
 - **Small fix:** the area-page map can now wait until it nears the screen (`DynamicMap lazy`). On a 390×844 phone it already sits in the first screen (top at 656 px), so it still loads there; this only saves data on shorter screens.
 - **Open:** blog index card images are full-size Supabase files (250–360 kB each, 4.1 MB on /blog at 1440); resizing needs either pre-made thumbnails on our storage or an image service (Supabase image transforms and Vercel image optimisation are paid features, so not started). Stylesheets are 190 kB uncompressed (gpt.css plus biscayne.css); worth trimming unused rules once all pages are ported.
 - Score: page speed 92 → 93.
+
+## Structured data after the Biscayne redesign — 15 Dec 2026 (autopilot)
+Checked 33 pages (two of every template in the sitemap) on a local production build: JSON-LD types, parse errors, one h1, self-canonical.
+- All 33 parse cleanly, have exactly one h1 and a self-referencing canonical; the redesigned pages (tallest, construction index and towers, buildings, area pages) kept their schema through the port.
+- **Fixed:** /blog only had a BreadcrumbList. It now also has a `Blog` with its 31 posts as `BlogPosting` items (headline, URL, dates, image, author), so the whole archive is visible from the index page.
+- **Fixed:** /miami-3d and /preconstruction-3d had no BreadcrumbList; both now have one.
+- Open: post dates are stored without a time zone (same on the post pages); /privacy and /terms carry no schema (fine).
+- Score: structured data 95 → 96.

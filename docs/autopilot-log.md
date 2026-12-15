@@ -1446,3 +1446,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /buildings/search rebuilt from handoff page 12: crumb, intro, `registry` search form, `output` count, `.datatable.buildings` results (same columns as /buildings), `.empty` state with a link back. Still noindex; query logic unchanged.
 - Checks: "", "brickell" (60), "33131" (65), no-match at 1440/390; no overflow, no page errors; chk.js clean.
 - Next: building profile (handoff page 13), then developers and architects.
+
+## 2026-12-15 12:43 UTC round — SEO: structured data after the redesign
+- Research idea: Mapbox Standard exposes basemap config (colour themes, landmark icons, 3D trees in v3.x "show3dObjects"/"show3dTrees"-style options); checking which of those our style version supports could give real trees on the 3D map without our own palm layer. To verify against the Mapbox v3 changelog in a map round.
+- Built: structured-data recheck on 33 pages (2 per template): all valid, one h1, self-canonical. Added `Blog` + 31 `BlogPosting` items to /blog, BreadcrumbList to /miami-3d and /preconstruction-3d. GEO-AUDIT-REPORT.md 96/100.
+- Checks: build OK; JSON-LD parsed; chk.js clean.
+- Next: building profile (handoff page 13), then developers and architects.
