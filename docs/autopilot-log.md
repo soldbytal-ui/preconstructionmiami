@@ -1504,3 +1504,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: word-count audit of all sitemap URLs; shared thin-developer rule (src/lib/developerIndex.ts) used by the page's robots tag and the sitemap. 74 thin developer pages noindex and out of the sitemap, 60 indexed. GEO-AUDIT-REPORT.md content 87.
 - Checks: build OK; sitemap and robots agree for all 134 developer pages; developer profiles render at 1440/390; chk.js clean.
 - Next: architect profile (handoff page 17), then pipeline (18).
+
+## 2026-12-16 15:53 UTC round — Architect profile on the Biscayne design
+- Note: the cloud workspace was reset between rounds (scratchpad, /home/claude/work with the i2t renderer, yt films and GPT export are gone; node_modules reinstalled with npm ci). The repo itself and Tal's attachments survived; the handoff was unpacked again from the attachment. Local builds read Supabase with the public anon key (no .env needed). The i2t tower-check tools need rebuilding before the next realism round.
+- Research idea: Arquitectonica's profile lists 55 works; a small "skyline by this architect" lineup from our tower models (all its towers side by side at true height) would make the architect pages distinctive. Same idea as for developers; build once, use on both.
+- Built: /architects/[slug] rebuilt from handoff page 17: crumb, intro with "All architects", stats, gblock sections (new projects in the gpt facts table, completed buildings datatable with developer column, developers it works with, other towers as chips, FAQ with the data note). Schema unchanged.
+- Checks: Arquitectonica (38 + 17 rows) and OMA at 1440/390, no overflow, no page errors; chk.js on 10 key templates clean.
+- Next: pipeline (handoff page 18), then Airbnb (19).

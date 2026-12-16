@@ -4,8 +4,7 @@ import type { Metadata } from 'next';
 import { architectBySlug, hasProfile, type Architect } from '@/lib/architects';
 import { feet } from '@/lib/buildings';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
-import BuildingsTable from '@/components/projects/BuildingsTable';
-import { constructionProjects, STATUS_LABEL, USE_LABEL, sizeLine } from '@/lib/construction';
+import { constructionProjects, STATUS_LABEL } from '@/lib/construction';
 import { DEFAULT_OG, fitDesc, pickPageTitle, generateBreadcrumbSchema, generateFAQSchema, generateItemListSchema } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -89,67 +88,88 @@ export default async function ArchitectPage({ params }: Props) {
   ].filter(Boolean) as { question: string; answer: string }[];
   const org = { '@context': 'https://schema.org', '@type': 'Organization', name: a.name, url, knowsAbout: 'Architecture' };
 
+  // Biscayne redesign (handoff page 17): crumb / intro / stats / gblock sections
   return (
-    <div className="container-main pt-28 pb-20">
+    <div className="g page p17 pt-14 min-[1140px]:pt-[70px]">
       {[org, generateFAQSchema(faqs), generateItemListSchema(f.works.map((w, i) => ({ name: w.name, url: `${BASE}${w.href}`, position: i + 1 }))),
         generateBreadcrumbSchema([{ name: 'Home', url: BASE }, { name: 'Architects', url: `${BASE}/architects` }, { name: a.name, url }])].map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
-      <nav className="text-sm text-text-muted"><Link href="/architects" className="underline">Architects</Link></nav>
-      <h1 className="mt-4 text-4xl md:text-6xl leading-[0.98] tracking-[-0.045em] text-text-primary">{a.name}</h1>
-      <p className="mt-6 max-w-3xl text-lg leading-relaxed text-text-primary">{out.join(' ')}</p>
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / <Link href="/architects">Architects index</Link> / {a.name}</nav>
+        <header className="intro">
+          <div>
+            <div className="eyebrow">Architect profile</div>
+            <h1>{a.name}</h1>
+            <p>{out.join(' ')}</p>
+            <Link href="/architects" className="textlink">All architects<svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg></Link>
+          </div>
+        </header>
 
-      <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4">
-        {[['New projects', String(a.projects.length)], ['Completed buildings', String(a.buildings.length)], ['Tallest', f.tallest?.floors ? `${f.tallest.floors} storeys` : 'n/a'], ['Areas', String(f.areas.length)]].map(([k, v]) => (
-          <div key={k} className="bg-surface p-5"><dt className="text-xs uppercase tracking-wider text-text-muted">{k}</dt><dd className="mt-1 text-2xl tracking-[-0.03em] text-text-primary">{v}</dd></div>
-        ))}
-      </dl>
-
-      {a.projects.length > 0 && (
-        <section className="mt-14">
-          <h2 className="text-2xl md:text-3xl tracking-[-0.03em] text-text-primary">New projects designed by {a.name}</h2>
-          <div className="mt-5"><ProjectFactsTable projects={a.projects as any} showArea caption={`New condo projects designed by ${a.name}: area, developer, storeys, residences, starting price, completion and stage`} /></div>
-        </section>
-      )}
-
-      {a.buildings.length > 0 && (
-        <section className="mt-14">
-          <h2 className="text-2xl md:text-3xl tracking-[-0.03em] text-text-primary">Completed buildings by {a.name}</h2>
-          <p className="mt-2 max-w-2xl text-text-muted">Finished towers with a profile on this site. This is not the firm’s full portfolio.</p>
-          <div className="mt-5"><BuildingsTable buildings={a.buildings} showDeveloper caption={`Completed buildings designed by ${a.name}: developer, area, year built, storeys, height and residences`} /></div>
-        </section>
-      )}
-
-      {f.developers.length > 0 && (
-        <section className="mt-14 max-w-3xl">
-          <h2 className="text-2xl md:text-3xl tracking-[-0.03em] text-text-primary">Developers it works with</h2>
-          <p className="mt-3 leading-relaxed text-text-primary">{list(f.developers.slice(0, 12).map(([n, c]) => (c > 1 ? `${n} (${c})` : n)))}.</p>
-        </section>
-      )}
-
-      {constructionFor(a).length > 0 && (
-        <section className="mt-14">
-          <h2 className="text-2xl md:text-3xl tracking-[-0.03em] text-text-primary">Other towers by {a.name} going up</h2>
-          <p className="mt-3 max-w-3xl text-text-muted">From our list of rental, office, hotel and mixed-use towers under way or planned in South Florida, each with its sources.</p>
-          <ul className="mt-6 grid gap-3 md:grid-cols-2">
-            {constructionFor(a).map((c) => (
-              <li key={c.slug}><Link href={`/construction/${c.slug}`} className="block rounded-2xl border border-border bg-surface p-4 hover:border-text-muted">
-                <span className="block text-xs text-text-muted">{STATUS_LABEL[c.status]} · {USE_LABEL[c.use]} · {c.area}</span>
-                <span className="mt-0.5 block font-semibold text-text-primary">{c.name}</span>
-                <span className="mt-1 block text-sm text-text-muted">{sizeLine(c)}</span>
-              </Link></li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section className="mt-14 max-w-3xl">
-        <h2 className="text-2xl md:text-3xl tracking-[-0.03em] text-text-primary">Common questions</h2>
-        <dl className="mt-4 divide-y divide-border border-y border-border">
-          {faqs.map((q) => (<div key={q.question} className="py-5"><dt className="font-semibold text-text-primary">{q.question}</dt><dd className="mt-2 leading-relaxed text-text-muted">{q.answer}</dd></div>))}
+        <dl className="stats">
+          {[['New projects', String(a.projects.length)], ['Completed buildings', String(a.buildings.length)], ['Tallest', f.tallest?.floors ? `${f.tallest.floors} storeys` : 'n/a'], ['Areas', String(f.areas.length)]].map(([k, v]) => (
+            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
         </dl>
-        <p className="mt-6 text-sm text-text-muted">Counts come from the listings and building profiles on this site, as named by each developer or public record. They are not a complete list of the firm’s work.</p>
-      </section>
+
+        {a.projects.length > 0 && (
+          <section className="gblock" id="new">
+            <div className="sectitle"><div><h2>New projects designed by {a.name}</h2></div></div>
+            <ProjectFactsTable gpt projects={a.projects as any} showArea caption={`New condo projects designed by ${a.name}: area, developer, storeys, residences, starting price, completion and stage`} />
+          </section>
+        )}
+
+        {a.buildings.length > 0 && (
+          <section className="gblock" id="completed">
+            <div className="sectitle"><div><h2>Completed buildings by {a.name}</h2></div></div>
+            <p>Finished towers with a profile on this site. This is not the firm’s full portfolio.</p>
+            <div className="overflow" tabIndex={0} role="region" aria-label={`Completed buildings by ${a.name}`}>
+              <table className="datatable">
+                <caption>Completed buildings designed by {a.name}: developer, area, year built, storeys, height and residences</caption>
+                <thead><tr><th scope="col">Building</th><th scope="col">Developer</th><th scope="col">Area</th><th scope="col">Built</th><th scope="col">Storeys</th><th scope="col">Height</th><th scope="col">Residences</th></tr></thead>
+                <tbody>
+                  {a.buildings.map((b: any) => (
+                    <tr key={b.slug}>
+                      <th scope="row"><Link href={`/buildings/${b.slug}`}>{b.name}</Link></th>
+                      <td>{b.developer ? <Link href={`/developers/${b.developer.slug}`}>{b.developer.name}</Link> : ''}</td>
+                      <td>{b.neighborhood?.name || ''}</td>
+                      <td>{b.yearBuilt || ''}</td>
+                      <td>{b.floors || ''}</td>
+                      <td>{feet(b.heightM) ? `${feet(b.heightM)!.toLocaleString()} ft` : ''}</td>
+                      <td>{b.totalUnits ? b.totalUnits.toLocaleString() : ''}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {f.developers.length > 0 && (
+          <section className="gblock" id="developers">
+            <div className="sectitle"><div><h2>Developers it works with</h2></div></div>
+            <p>{list(f.developers.slice(0, 12).map(([n, c]) => (c > 1 ? `${n} (${c})` : n)))}.</p>
+          </section>
+        )}
+
+        {constructionFor(a).length > 0 && (
+          <section className="gblock" id="other">
+            <div className="sectitle"><div><h2>Other towers by {a.name} going up</h2></div></div>
+            <p>From our list of rental, office, hotel and mixed-use towers under way or planned in South Florida, each with its sources.</p>
+            <div className="chips">
+              {constructionFor(a).map((c) => (
+                <Link key={c.slug} href={`/construction/${c.slug}`}>{c.name}<small> · {STATUS_LABEL[c.status]} · {c.area}</small></Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="gblock" id="faq">
+          <div className="sectitle"><div><h2>Common questions</h2></div></div>
+          <dl>{faqs.map((q) => <div key={q.question}><dt>{q.question}</dt><dd>{q.answer}</dd></div>)}</dl>
+          <p>Counts come from the listings and building profiles on this site, as named by each developer or public record. They are not a complete list of the firm’s work.</p>
+        </section>
+      </div>
     </div>
   );
 }
