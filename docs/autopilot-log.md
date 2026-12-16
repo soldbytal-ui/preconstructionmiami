@@ -1511,3 +1511,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /architects/[slug] rebuilt from handoff page 17: crumb, intro with "All architects", stats, gblock sections (new projects in the gpt facts table, completed buildings datatable with developer column, developers it works with, other towers as chips, FAQ with the data note). Schema unchanged.
 - Checks: Arquitectonica (38 + 17 rows) and OMA at 1440/390, no overflow, no page errors; chk.js on 10 key templates clean.
 - Next: pipeline (handoff page 18), then Airbnb (19).
+
+## 2026-12-16 18:54 UTC round — SEO: internal links and orphans
+- Research idea: the guides that rank best are the "best new condos in <area> 2027" posts; only Brickell, Fort Lauderdale and West Palm Beach have one. Edgewater, Downtown, Sunny Isles and Miami Beach area pages would each gain a guide link once those posts exist (written only from our listing data).
+- Built: crawl of 2,726 internal URLs (0 orphans, 11 single-inlink pages); RelatedGuides block on /new-condos, area pages, /tallest-buildings and /construction. GEO-AUDIT-REPORT.md internal links 96.
+- Checks: build OK; guide links present on all six hub types; 1440/390 no overflow; chk.js clean.
+- Next: pipeline (handoff page 18), then Airbnb (19).

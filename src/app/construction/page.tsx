@@ -1,3 +1,4 @@
+import RelatedGuides from '@/components/blog/RelatedGuides';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
@@ -87,6 +88,7 @@ export default function Page() {
             Every fact comes from the sources named on each tower&rsquo;s page, checked {new Date(constructionChecked + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.
             The 3D pictures are generic illustrations at the published height, or the height the storeys suggest.
           </p>
+          <RelatedGuides title="Further reading" slugs={['new-miami-condos-completing-2026', 'tallest-new-towers-miami-2027']} />
         </div>
       </div>
     </>

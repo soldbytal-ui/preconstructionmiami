@@ -1,3 +1,4 @@
+import RelatedGuides from '@/components/blog/RelatedGuides';
 // Cached and refreshed in the background every 5 minutes.
 export const revalidate = 21600;
 // Pages are generated on first visit, then cached (ISR).
@@ -252,6 +253,8 @@ export default async function NeighborhoodPage({ params }: Props) {
               <div className="whitespace-pre-line" style={{ color: 'var(--muted)', lineHeight: 1.65, maxWidth: '78ch' }}>{neighborhood.lifestyleDescription}</div>
             </section>
           )}
+
+          <RelatedGuides title={`Guides to ${neighborhood.name}`} match={slug} limit={4} />
 
           <section className="gblock" id="faq">
             <div className="sectitle"><div><h2>Questions about new condos in {neighborhood.name}</h2></div></div>

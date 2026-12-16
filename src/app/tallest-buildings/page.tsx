@@ -1,3 +1,4 @@
+import RelatedGuides from '@/components/blog/RelatedGuides';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getSkyline, fmtFt, fmtM } from '@/lib/skyline';
@@ -128,6 +129,7 @@ export default async function TallestBuildingsPage() {
             </p>
             <p>A supertall is a building of 300 metres (984 feet) or more. Florida does not have one yet.</p>
           </section>
+          <RelatedGuides title="Further reading" slugs={['tallest-new-towers-miami-2027', 'branded-residences-miami-2027', 'most-expensive-new-condos-miami']} />
         </div>
       </div>
     </main>

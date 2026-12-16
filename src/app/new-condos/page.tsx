@@ -1,3 +1,4 @@
+import RelatedGuides from '@/components/blog/RelatedGuides';
 export const dynamic = 'force-dynamic';
 
 import { Suspense } from 'react';
@@ -149,6 +150,7 @@ export default async function NewCondosPage({ searchParams }: Props) {
               {page < pageCount && <Link href={pageHref(page + 1)} rel="next">Next →</Link>}
             </nav>
           )}
+          <RelatedGuides title="Guides to new Miami condos" slugs={['new-miami-condos-under-500k', 'new-miami-condos-under-1-million', 'most-expensive-new-condos-miami', 'new-miami-condos-completing-2026', 'branded-residences-miami-2027', 'tallest-new-towers-miami-2027']} />
         </div>
       </div>
     </div>

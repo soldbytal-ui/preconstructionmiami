@@ -214,3 +214,11 @@ Main-content word count for every URL in the sitemap (local production build).
 - Result: 60 developer pages indexed, 74 noindex; sitemap and robots tags checked to agree for all 134 pages.
 - Left as is: building profiles (median 383 words, every indexed one carries at least one sourced fact), construction towers (median 322 words with sources), the two map tools (/miami-3d, /preconstruction-3d), whose value is the map.
 - Score: content quality 86 → 87.
+
+## Internal links and orphans — 16 Dec 2026 (autopilot)
+Full crawl from the home page (2,726 internal URLs) against the 820-URL sitemap.
+- Orphans: none.
+- Weakly linked: 11 sitemap URLs had a single internal link, eight of them buyer guides reachable only from /blog (under $500K, under $1M, most expensive, finishing in 2026, branded residences, tallest new towers, best of Fort Lauderdale, best of West Palm Beach).
+- Fixed: new RelatedGuides block (src/components/blog/RelatedGuides.tsx) links published guides from the hubs that match them: /new-condos (six city-wide guides), every area page (guides whose slug names the area, e.g. Fort Lauderdale, West Palm Beach, Brickell), /tallest-buildings and /construction. Each of the eight guides now has 2 or more inlinks plus links from every relevant area page.
+- Left: one architect and two construction towers with a single inlink (reached from their index pages; fine).
+- Score: internal linking 95 → 96.
