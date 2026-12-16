@@ -1,3 +1,4 @@
+import { allArchitects, hasProfile } from '@/lib/architects';
 import { constructionProjects } from './construction';
 import { supabase } from '@/lib/supabase';
 import { STATUS_LABELS } from '@/lib/utils';
@@ -42,7 +43,9 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Condos that allow Airbnb](${SITE}/miami-condos-that-allow-airbnb): short-term rental rules by building, each with its published source`);
   L.push(`- [Architects](${SITE}/architects): the firms behind Miami's new towers and their projects`);
   L.push(`- [Pre-construction 3D](${SITE}/preconstruction-3d): a night 3D map of only the new towers, coloured by stage`);
-  L.push(`- [Blog](${SITE}/blog): buyer guides and market reports`, '');
+  L.push(`- [Neighborhood guides](${SITE}/areas): every South Florida neighborhood with new condos, with project counts and links to each area's page`);
+  L.push(`- [Blog](${SITE}/blog): buyer guides and market reports`);
+  L.push(`- [About and methodology](${SITE}/about): how the data is collected (developer-published facts and public filings), how the 3D towers are modelled to scale, and how to report a correction`, '');
 
   L.push('## Neighborhoods', '');
   for (const n of (hoods as any[]) || []) {
@@ -84,6 +87,13 @@ export async function buildLlms(full: boolean): Promise<string> {
     L.push('## Developers', '');
     for (const d of (devs as any[]) || []) if (d.projects?.[0]?.count) L.push(`- [${d.name}](${SITE}/developers/${d.slug}): ${d.projects[0].count} listed`);
     L.push('');
+    // Architects with a profile page (two or more projects or completed buildings on record)
+    const firms = (await allArchitects()).filter(hasProfile);
+    if (firms.length) {
+      L.push('## Architects', '');
+      for (const a of firms) L.push(`- [${a.name}](${SITE}/architects/${a.slug}): ${a.projects.length} new ${a.projects.length === 1 ? 'project' : 'projects'}${a.buildings.length ? `, ${a.buildings.length} completed ${a.buildings.length === 1 ? 'building' : 'buildings'}` : ''}`);
+      L.push('');
+    }
   }
 
   L.push('## Guides', '');

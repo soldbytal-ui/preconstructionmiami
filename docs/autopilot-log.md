@@ -1486,3 +1486,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /developers/[slug] rebuilt from handoff page 15: crumb, intro with logo (identity), stats, gblock sections (about, at a glance with the gpt facts table, completed buildings datatable, project cards, other towers as conrows, FAQ, other developers as nearby). Schema unchanged.
 - Checks: Related Group, Terra, OKO at 1440/390: all sections, no overflow, no page errors; chk.js clean.
 - Next: architects index and profile (handoff pages 16–17).
+
+## 2026-12-16 06:50 UTC round — SEO: llms.txt and AI crawler rules
+- Research idea: llms.txt readers (Perplexity, ChatGPT search) favour pages that state methodology; our /about already explains sourcing and corrections, so it is now listed in llms.txt. A short "How we check each fact" block on project pages linking to /about could carry the same signal into every listing.
+- Built: llms.txt key pages + /areas and /about; llms-full.txt new Architects section (20 firms). robots rules re-checked (complete). GEO-AUDIT-REPORT.md 96.
+- Checks: build OK; both files render; chk.js clean.
+- Next: architects index and profile (handoff pages 16–17).

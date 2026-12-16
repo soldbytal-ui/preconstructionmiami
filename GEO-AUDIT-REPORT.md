@@ -200,3 +200,9 @@ Every URL in the sitemap (894) fetched from a local production build.
 - Open Graph and Twitter: every page has og:title, og:image, og:url equal to its canonical, and a twitter:card.
 - Headings: every page has exactly one h1 and no two pages share one (short h1s are building names, with the context carried in the title).
 - Score: titles and descriptions 97 → 98.
+
+## llms.txt and AI crawler rules — 16 Dec 2026 (autopilot)
+- robots: every AI search and training crawler we know of is named and allowed (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended, meta-externalagent, Amazonbot, Bytespider, CCBot), each with the admin and API exclusions. No change needed.
+- llms.txt "Key pages" was missing two indexable hub pages: /areas (neighborhood guides) and /about (methodology and corrections). Both added; /about is the page AI engines need to judge how the data is sourced.
+- llms-full.txt had developers but no architects: added an "Architects" section with the 20 firms that have a profile page and their counts of new projects and completed buildings.
+- Score: AI discoverability 95 → 96.
