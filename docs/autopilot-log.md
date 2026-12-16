@@ -1517,3 +1517,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: crawl of 2,726 internal URLs (0 orphans, 11 single-inlink pages); RelatedGuides block on /new-condos, area pages, /tallest-buildings and /construction. GEO-AUDIT-REPORT.md internal links 96.
 - Checks: build OK; guide links present on all six hub types; 1440/390 no overflow; chk.js clean.
 - Next: pipeline (handoff page 18), then Airbnb (19).
+
+## 2026-12-16 21:55 UTC round — Condo pipeline on the Biscayne design
+- Research idea: the pipeline CSV is the site's most citable asset (Dataset schema, CC BY); listing it on data portals that accept open real-estate datasets (e.g. Kaggle, data.world) with a link back would earn citations without outreach email. Needs Tal's OK since it means creating accounts.
+- Built: /miami-condo-pipeline rebuilt from handoff page 18: crumb, intro with Download CSV, stats, jump chips, gblock sections with the handoff's bar datatables (year, stage, area, developer), largest projects table, FAQ, method and citation. Data, schema and CSV unchanged.
+- Checks: 7 sections, 50 bars, 60 rows at 1440/390, no page overflow (tables scroll inside their box on phones), CSV 200; chk.js clean.
+- Next: Airbnb-friendly condos (handoff page 19), then safety law (20).

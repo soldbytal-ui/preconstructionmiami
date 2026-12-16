@@ -37,29 +37,17 @@ function tally(rows: PipeRow[], keyOf: (p: PipeRow) => { key: string; href?: str
 function BarTable({ caption, head, groups }: { caption: string; head: string; groups: Group[] }) {
   const max = Math.max(...groups.map((g) => g.units), 1);
   return (
-    <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
-      <table className="w-full min-w-[560px] text-sm">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="border-b border-border text-left text-text-muted">
-            <th scope="col" className="px-4 py-3 font-medium">{head}</th>
-            <th scope="col" className="px-4 py-3 text-right font-medium">Projects</th>
-            <th scope="col" className="px-4 py-3 text-right font-medium">Residences</th>
-            <th scope="col" className="w-[42%] px-4 py-3 font-medium"><span className="sr-only">Share of residences</span></th>
-          </tr>
-        </thead>
+    <div className="overflow" tabIndex={0} role="region" aria-label={caption}>
+      <table className="datatable">
+        <caption>{caption}</caption>
+        <thead><tr><th scope="col">{head}</th><th scope="col">Projects</th><th scope="col">Residences</th><th scope="col"><span>Share of residences</span></th></tr></thead>
         <tbody>
           {groups.map((g) => (
-            <tr key={g.key} className="border-b border-border last:border-0">
-              <th scope="row" className="px-4 py-3 text-left font-semibold text-text-primary">
-                {g.href ? <Link href={g.href} className="hover:text-accent-green">{g.key}</Link> : g.key}
-                {g.note && <span className="ml-2 text-xs font-normal text-text-muted">{g.note}</span>}
-              </th>
-              <td className="px-4 py-3 text-right tabular-nums text-text-primary">{g.projects}</td>
-              <td className="px-4 py-3 text-right tabular-nums text-text-primary">{num(g.units)}</td>
-              <td className="px-4 py-3" aria-hidden>
-                <div className="h-3 rounded-r-[4px] bg-[#1F4E79]" style={{ width: `${Math.max(1.5, (g.units / max) * 100)}%` }} title={`${g.key}: ${num(g.units)} residences`} />
-              </td>
+            <tr key={g.key}>
+              <th scope="row">{g.href ? <Link href={g.href}>{g.key}</Link> : g.key}{g.note && <span>{g.note}</span>}</th>
+              <td>{g.projects}</td>
+              <td>{num(g.units)}</td>
+              <td aria-hidden><div className="bar" title={`${g.key}: ${num(g.units)} residences`} style={{ width: `${Math.max(1.5, (g.units / max) * 100)}%` }} /></td>
             </tr>
           ))}
         </tbody>
@@ -107,87 +95,76 @@ export default async function PipelinePage() {
     distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${URL}/data.csv` }],
   };
 
+  // Biscayne redesign (handoff page 18): crumb / intro / stats / chips / gblock sections with bar datatables
+  const sec = (id: string, title: string, body: React.ReactNode, lead?: string) => (
+    <section className="gblock" id={id}>
+      <div className="sectitle"><div><h2>{title}</h2></div></div>
+      {lead && <p>{lead}</p>}
+      {body}
+    </section>
+  );
   return (
-    <div className="container-main pt-28 md:pt-32 pb-24">
+    <div className="g page p18 pt-14 min-[1140px]:pt-[70px]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbSchema([{ name: 'Home', url: 'https://preconstructionmiami.net' }, { name: 'Condo pipeline', url: URL }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }} />
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / Condo pipeline</nav>
+        <header className="intro">
+          <div>
+            <div className="eyebrow">Open data · South Florida</div>
+            <h1>Miami&apos;s condo pipeline, counted</h1>
+            <p>
+              {rows.length} new condo projects are planned or under construction across South Florida, with about {num(units)} residences between them.
+              {peak && ` The busiest year for completions is ${peak.key}, when about ${num(peak.units)} residences are due.`}
+            </p>
+            <p>Updated {updated}. Counts come from the projects listed on this site and change as listings are corrected.</p>
+            <a href="/miami-condo-pipeline/data.csv" className="btn">Download CSV<svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
+          </div>
+        </header>
 
-      <h1 className="display-big max-w-[18ch] text-text-primary">Miami&apos;s condo pipeline, counted</h1>
-      <p className="mt-5 max-w-[64ch] text-lg text-text-primary/85">
-        {rows.length} new condo projects are planned or under construction across South Florida, with about {num(units)} residences between them.
-        {peak && ` The busiest year for completions is ${peak.key}, when about ${num(peak.units)} residences are due.`}
-      </p>
-      <p className="mt-3 text-sm text-text-muted">Updated {updated}. Counts come from the projects listed on this site and change as listings are corrected.</p>
-
-      <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-5 border-y border-border py-6">
-        {[['Projects', String(rows.length)], ['Residences', num(units)], ['Already under construction', `${num(building)} residences`], ['600 ft or taller', `${tall.length} towers`]].map(([k, v]) => (
-          <div key={k}><dt className="text-sm text-text-muted">{k}</dt><dd className="mt-0.5 text-3xl font-semibold text-text-primary">{v}</dd></div>
-        ))}
-      </dl>
-
-      <section className="mt-14">
-        <h2 className="text-2xl font-semibold text-text-primary">Residences by expected completion year</h2>
-        <p className="mt-2 mb-5 max-w-[64ch] text-text-muted">Each project is counted in the year its developer expects to finish. Projects scheduled for a year that has passed are still open and are marked.</p>
-        <BarTable caption="New condo projects and residences by expected completion year" head="Year" groups={byYear} />
-      </section>
-
-      <section className="mt-14">
-        <h2 className="text-2xl font-semibold text-text-primary">By construction stage</h2>
-        <p className="mt-2 mb-5 max-w-[64ch] text-text-muted">Planned projects have been announced or approved but have not broken ground.</p>
-        <BarTable caption="New condo projects and residences by construction stage" head="Stage" groups={byStage} />
-      </section>
-
-      <section className="mt-14">
-        <h2 className="text-2xl font-semibold text-text-primary">By neighborhood</h2>
-        <p className="mt-2 mb-5 max-w-[64ch] text-text-muted">Every area with at least one project, largest first. Each name opens that area&apos;s full project table.</p>
-        <BarTable caption="New condo projects and residences by neighborhood" head="Neighborhood" groups={byArea} />
-      </section>
-
-      <section className="mt-14">
-        <h2 className="text-2xl font-semibold text-text-primary">The 15 developers with the most residences on the way</h2>
-        <p className="mt-2 mb-5 max-w-[64ch] text-text-muted">Joint ventures are counted as their own entry, so a firm that builds with partners appears more than once.</p>
-        <BarTable caption="Developers ranked by residences planned or under construction" head="Developer" groups={byDev} />
-      </section>
-
-      <section className="mt-14">
-        <h2 className="text-2xl font-semibold text-text-primary">The ten largest projects by residences</h2>
-        <div className="mt-5 overflow-x-auto rounded-2xl border border-border bg-surface">
-          <table className="w-full min-w-[560px] text-sm">
-            <thead><tr className="border-b border-border text-left text-text-muted"><th scope="col" className="px-4 py-3 font-medium">Project</th><th scope="col" className="px-4 py-3 font-medium">Area</th><th scope="col" className="px-4 py-3 text-right font-medium">Residences</th><th scope="col" className="px-4 py-3 text-right font-medium">Storeys</th><th scope="col" className="px-4 py-3 text-right font-medium">Due</th></tr></thead>
-            <tbody>
-              {biggest.map((p) => (
-                <tr key={p.slug} className="border-b border-border last:border-0">
-                  <th scope="row" className="px-4 py-3 text-left font-semibold text-text-primary"><Link href={`/properties/${p.slug}`} className="hover:text-accent-green">{p.name}</Link></th>
-                  <td className="px-4 py-3 text-text-muted">{p.neighborhood?.name || ''}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-text-primary">{p.totalUnits ? num(p.totalUnits) : ''}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-text-primary">{p.floors || ''}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-text-primary">{p.estCompletion || ''}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-text-muted">For height, see <Link href="/tallest-buildings" className="link-underline">the tallest towers coming to Miami</Link>, drawn to scale.</p>
-      </section>
-
-      <section className="mt-14 max-w-3xl">
-        <h2 className="text-2xl font-semibold text-text-primary mb-6">Questions this data answers</h2>
-        <dl className="space-y-5">
-          {faqs.map((q) => (<div key={q.question}><dt className="font-semibold text-text-primary">{q.question}</dt><dd className="mt-1 text-text-muted leading-relaxed">{q.answer}</dd></div>))}
+        <dl className="stats">
+          {[['Projects', String(rows.length)], ['Residences', num(units)], ['Already under construction', `${num(building)} residences`], ['600 ft or taller', `${tall.length} towers`]].map(([k, v]) => (
+            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
         </dl>
-      </section>
+        <div className="chips"><a href="#year">By year</a><a href="#stage">By stage</a><a href="#area">By area</a><a href="#developer">By developer</a><a href="#largest">Largest projects</a></div>
 
-      <section className="mt-14 max-w-3xl rounded-2xl border border-border bg-surface p-6">
-        <h2 className="text-xl font-semibold text-text-primary">How this is counted, and how to cite it</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-text-muted">
-          <li>It covers condo projects listed on PreConstructionMiami in Miami-Dade, Broward and Palm Beach counties. It is not a census: projects we have not listed are not counted, and rental buildings are left out.</li>
-          <li>Residence counts, storeys and completion dates come from developer announcements, city approvals and press reports, checked project by project.</li>
-          <li>Finished buildings are excluded. Completion years are developer estimates.</li>
-        </ul>
-        <p className="mt-4 text-text-muted">Free to use with credit: <span className="text-text-primary">PreConstructionMiami, &ldquo;Miami condo pipeline,&rdquo; {updated}, preconstructionmiami.net/miami-condo-pipeline</span>.</p>
-        <a href="/miami-condo-pipeline/data.csv" className="btn-secondary mt-5 inline-flex">Download the project list (CSV)</a>
-      </section>
+        {sec('year', 'Residences by expected completion year', <BarTable caption="New condo projects and residences by expected completion year" head="Year" groups={byYear} />, 'Each project is counted in the year its developer expects to finish. Projects scheduled for a year that has passed are still open and are marked.')}
+        {sec('stage', 'By construction stage', <BarTable caption="New condo projects and residences by construction stage" head="Stage" groups={byStage} />, 'Planned projects have been announced or approved but have not broken ground.')}
+        {sec('area', 'By neighborhood', <BarTable caption="New condo projects and residences by neighborhood" head="Neighborhood" groups={byArea} />, 'Every area with at least one project, largest first. Each name opens that area’s full project table.')}
+        {sec('developer', 'The 15 developers with the most residences on the way', <BarTable caption="Developers ranked by residences planned or under construction" head="Developer" groups={byDev} />, 'Joint ventures are counted as their own entry, so a firm that builds with partners appears more than once.')}
+        {sec('largest', 'The ten largest projects by residences', <>
+          <div className="overflow" tabIndex={0} role="region" aria-label="The ten largest projects">
+            <table className="datatable">
+              <caption>The ten largest new condo projects by number of residences</caption>
+              <thead><tr><th scope="col">Project</th><th scope="col">Area</th><th scope="col">Residences</th><th scope="col">Storeys</th><th scope="col">Due</th></tr></thead>
+              <tbody>
+                {biggest.map((p) => (
+                  <tr key={p.slug}>
+                    <th scope="row"><Link href={`/properties/${p.slug}`}>{p.name}</Link></th>
+                    <td>{p.neighborhood?.name || ''}</td>
+                    <td>{p.totalUnits ? num(p.totalUnits) : ''}</td>
+                    <td>{p.floors || ''}</td>
+                    <td>{p.estCompletion || ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>For height, see <Link href="/tallest-buildings">the tallest towers coming to Miami</Link>, drawn to scale.</p>
+        </>)}
+        {sec('faq', 'Questions this data answers', <dl>{faqs.map((q) => <div key={q.question}><dt>{q.question}</dt><dd>{q.answer}</dd></div>)}</dl>)}
+        {sec('method', 'How this is counted, and how to cite it', <>
+          <ul>
+            <li>It covers condo projects listed on PreConstructionMiami in Miami-Dade, Broward and Palm Beach counties. It is not a census: projects we have not listed are not counted, and rental buildings are left out.</li>
+            <li>Residence counts, storeys and completion dates come from developer announcements, city approvals and press reports, checked project by project.</li>
+            <li>Finished buildings are excluded. Completion years are developer estimates.</li>
+          </ul>
+          <p>Free to use with credit: <strong>PreConstructionMiami, &ldquo;Miami condo pipeline,&rdquo; {updated}, preconstructionmiami.net/miami-condo-pipeline</strong>.</p>
+          <a href="/miami-condo-pipeline/data.csv" className="btn">Download the project list (CSV)</a>
+        </>)}
+      </div>
     </div>
   );
 }
