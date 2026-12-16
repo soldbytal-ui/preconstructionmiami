@@ -1482,7 +1482,7 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: live at 1440/390, no errors, no overflow, footer height unchanged on load.
 
 ## 2026-12-16 03:49 UTC round — Developer profile on the Biscayne design
-- Research idea: three of Related Group's "other towers" (8000 East Drive, Gallery at Little Havana, 12350 Biscayne) have no 3D render, so their thumbs are empty squares here and on /construction. Rendering the missing construction-list towers with the existing pipeline would fill both pages. Candidate for a realism round.
+- Research idea: the developer profile is a natural place for a small "skyline by this developer" elevation built from our tower models (all of a developer's projects side by side at true height); the tallest-buildings lineup code could be reused. Candidate for a later round.
 - Built: /developers/[slug] rebuilt from handoff page 15: crumb, intro with logo (identity), stats, gblock sections (about, at a glance with the gpt facts table, completed buildings datatable, project cards, other towers as conrows, FAQ, other developers as nearby). Schema unchanged.
 - Checks: Related Group, Terra, OKO at 1440/390: all sections, no overflow, no page errors; chk.js clean.
 - Next: architects index and profile (handoff pages 16–17).
