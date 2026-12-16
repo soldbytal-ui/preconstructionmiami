@@ -1476,3 +1476,7 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: full-sitemap check of 894 URLs: titles (1 too long, fixed), descriptions (clean), OG/Twitter (clean), one unique h1 per page (clean). GEO-AUDIT-REPORT.md 98.
 - Checks: tsc clean; change is metadata only.
 - Next: developer profile (handoff page 15), then architects (16–17).
+
+## 2026-12-16 01:50 UTC — Zekal footer signature (Tal's request, approved live)
+- ZekalFooterSignature (src/components/zekal) in the footer of every public page: particle brain from zekal.ai's v14 signature, regroups into the Z every 13 s, hover message, pause button, reduced-motion static logo, lazy start and offscreen/hidden-tab pause. Label "Built by" ("powered by" not used: leads stay in the site's own admin). Link to zekal.ai with utm_source=preconstructionmiami.net, rel noopener nofollow. Tal approved: "Yes, put it on live site".
+- Checks: live at 1440/390, no errors, no overflow, footer height unchanged on load.
