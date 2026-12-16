@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import DevLogo from '@/components/ui/DevLogo';
 
-export type Firm = { slug: string; name: string; logoUrl?: string | null; description?: string | null; hoods: string[]; count: number; base: string };
+export type Firm = { slug: string; name: string; logoUrl?: string | null; description?: string | null; hoods: string[]; count: number; base: string; countText?: string };
 
 export default function FirmDirectory({ firms, placeholder = 'Find a developer or neighborhood', unit = 'project' }: { firms: Firm[]; placeholder?: string; unit?: string }) {
   const [q, setQ] = useState('');
@@ -23,7 +23,7 @@ export default function FirmDirectory({ firms, placeholder = 'Find a developer o
       </label>
       {q && <output aria-live="polite">{shown.length} of {firms.length}</output>}
       {shown.length === 0 && (
-        <div className="empty"><h3>No matches</h3><p>Try a shorter name or another neighbourhood.</p><button type="button" className="btn" onClick={() => setQ('')}>Clear search</button></div>
+        <div className="empty"><h3>No matches</h3><p>Try a shorter name{firms.some((f) => f.hoods.length) ? ' or another neighbourhood' : ''}.</p><button type="button" className="btn" onClick={() => setQ('')}>Clear search</button></div>
       )}
       <div className="directory">
         {shown.map((f) => (
@@ -34,7 +34,7 @@ export default function FirmDirectory({ firms, placeholder = 'Find a developer o
               {f.description && <p>{f.description.length > 260 ? f.description.slice(0, f.description.lastIndexOf(' ', 250)) + '…' : f.description}</p>}
               {f.hoods.length > 0 && <small>{f.hoods.slice(0, 4).join(' · ')}{f.hoods.length > 4 ? ` +${f.hoods.length - 4} more` : ''}</small>}
             </div>
-            <b>{f.count} {unit}{f.count === 1 ? '' : 's'}</b>
+            <b>{f.countText || `${f.count} ${unit}${f.count === 1 ? '' : 's'}`}</b>
             <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
           </Link>
         ))}

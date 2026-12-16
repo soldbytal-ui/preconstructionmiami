@@ -1492,3 +1492,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: llms.txt key pages + /areas and /about; llms-full.txt new Architects section (20 firms). robots rules re-checked (complete). GEO-AUDIT-REPORT.md 96.
 - Checks: build OK; both files render; chk.js clean.
 - Next: architects index and profile (handoff pages 16–17).
+
+## 2026-12-16 09:51 UTC round — Architects index on the Biscayne design
+- Research idea: architect names come from developer materials; several firms appear under slight variants (e.g. "ACPV Architects (Antonio Citterio Patricia Viel)"). Cross-checking firm names against the Florida DBPR architect business licence register would give each firm an official name and licence number to cite on its profile. Candidate for a building-facts round.
+- Built: /architects rebuilt from handoff page 16: crumb, intro with "View developers", the shared FirmDirectory with live search (now takes a custom count line, e.g. "38 new projects · 17 completed buildings", and neighbourhoods), and "Firms with one project" as a gblock list. Schema unchanged.
+- Checks: 20 firms + 50 single-project firms; "kobi" → 1; /developers still 134 rows; 1440/390 no overflow, no page errors; chk.js clean.
+- Next: architect profile (handoff page 17), then pipeline (18).
