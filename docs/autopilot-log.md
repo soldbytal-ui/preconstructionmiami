@@ -1470,3 +1470,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /developers rebuilt from handoff page 14: crumb, intro with "View architects", a live search box (name or neighbourhood) and `.directory` of `.firm` rows (logo, bio, neighbourhoods, project count), empty state with "Clear search". New shared client component FirmDirectory (reusable for architects). Schema unchanged.
 - Checks: 134 rows; "brickell" → 24; no-match shows empty state, clear restores; 1440/390 no overflow, no page errors; chk.js clean.
 - Next: developer profile (handoff page 15), then architects (16–17).
+
+## 2026-12-16 00:48 UTC round — SEO: titles, descriptions, social tags, h1s
+- Research idea: with titles, descriptions and schema clean site-wide, the biggest remaining SEO lever is external: the backlink outreach is on hold while 12 drafts wait in Tal's Gmail. Worth a reminder to Tal when he is next active rather than more drafts.
+- Built: full-sitemap check of 894 URLs: titles (1 too long, fixed), descriptions (clean), OG/Twitter (clean), one unique h1 per page (clean). GEO-AUDIT-REPORT.md 98.
+- Checks: tsc clean; change is metadata only.
+- Next: developer profile (handoff page 15), then architects (16–17).

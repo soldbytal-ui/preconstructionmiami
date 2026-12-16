@@ -192,3 +192,11 @@ Checked 33 pages (two of every template in the sitemap) on a local production bu
 - New page /florida-condo-buyer-rights (about 1,100 words): the 15-day right to cancel from s. 718.503, deposit escrow rules from s. 718.202 (10% escrow, the bold construction-use legend, what developers may never spend deposits on, who can be escrow agent, refunds), reservation deposits, a pre-signing checklist. Every statement from the 2026 Florida Statutes on flsenate.gov; Article (with citations), BreadcrumbList and FAQPage schema; "checked on" date.
 - Linked from the footer on every page, from every project page that shows a deposit structure, from llms.txt and the sitemap; it links to the deposit-structure post and the safety-law guide.
 - Content quality score: 85 → 86; AI discoverability 94 → 95.
+
+## Titles, descriptions and social tags — 16 Dec 2026 (autopilot)
+Every URL in the sitemap (894) fetched from a local production build.
+- Titles: none duplicated; one over 65 characters (the new buyer-rights guide at 75 with the site suffix), now set as an absolute 53-character title.
+- Meta descriptions: none duplicated, none under 70 or over 165 characters.
+- Open Graph and Twitter: every page has og:title, og:image, og:url equal to its canonical, and a twitter:card.
+- Headings: every page has exactly one h1 and no two pages share one (short h1s are building names, with the context carried in the title).
+- Score: titles and descriptions 97 → 98.

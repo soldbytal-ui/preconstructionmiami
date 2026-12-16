@@ -32,7 +32,7 @@ const FAQS = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Florida Condo Buyer Rights: 15-Day Cancel & Deposits',
+  title: { absolute: 'Florida Condo Buyer Rights: 15-Day Cancel & Deposits' },
   description: 'The 15-day right to cancel a new Florida condo contract and how deposits must be held in escrow, explained from Florida Statutes 718.503 and 718.202.',
   alternates: { canonical: URL },
   openGraph: {
