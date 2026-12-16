@@ -1498,3 +1498,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /architects rebuilt from handoff page 16: crumb, intro with "View developers", the shared FirmDirectory with live search (now takes a custom count line, e.g. "38 new projects · 17 completed buildings", and neighbourhoods), and "Firms with one project" as a gblock list. Schema unchanged.
 - Checks: 20 firms + 50 single-project firms; "kobi" → 1; /developers still 134 rows; 1440/390 no overflow, no page errors; chk.js clean.
 - Next: architect profile (handoff page 17), then pipeline (18).
+
+## 2026-12-16 12:52 UTC round — SEO: thin and template content
+- Research idea: the 74 developer pages now out of the index could come back in when the firm has a sourced one-line description (founding year, headquarters) from its own website; a later building-facts round could add those for the busiest firms first.
+- Built: word-count audit of all sitemap URLs; shared thin-developer rule (src/lib/developerIndex.ts) used by the page's robots tag and the sitemap. 74 thin developer pages noindex and out of the sitemap, 60 indexed. GEO-AUDIT-REPORT.md content 87.
+- Checks: build OK; sitemap and robots agree for all 134 developer pages; developer profiles render at 1440/390; chk.js clean.
+- Next: architect profile (handoff page 17), then pipeline (18).

@@ -206,3 +206,11 @@ Every URL in the sitemap (894) fetched from a local production build.
 - llms.txt "Key pages" was missing two indexable hub pages: /areas (neighborhood guides) and /about (methodology and corrections). Both added; /about is the page AI engines need to judge how the data is sourced.
 - llms-full.txt had developers but no architects: added an "Architects" section with the 20 firms that have a profile page and their counts of new projects and completed buildings.
 - Score: AI discoverability 95 → 96.
+
+## Thin and template content — 16 Dec 2026 (autopilot)
+Main-content word count for every URL in the sitemap (local production build).
+- Healthy: project pages median 703 words (min 486), area pages median 935 (min 640), blog posts median 1,507, guides 1,000+.
+- Thinnest indexable template was developer profiles: 83 firms have a single project and no description, so their page (about 190–230 words) only repeated the project's own page. Rule added in src/lib/developerIndex.ts: a developer page is noindex (follow) and left out of the sitemap when it has a single project, no description of the firm, no finished buildings and no other towers going up (joint-venture projects count toward each partner). The page stays reachable from the directory and its project.
+- Result: 60 developer pages indexed, 74 noindex; sitemap and robots tags checked to agree for all 134 pages.
+- Left as is: building profiles (median 383 words, every indexed one carries at least one sourced fact), construction towers (median 322 words with sources), the two map tools (/miami-3d, /preconstruction-3d), whose value is the map.
+- Score: content quality 86 → 87.

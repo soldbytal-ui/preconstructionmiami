@@ -1,3 +1,4 @@
+import { isThinDeveloper, jvPartnersOf } from '@/lib/developerIndex';
 import { allArchitects, hasProfile } from '@/lib/architects';
 export const revalidate = 3600;
 
@@ -24,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     supabase.from('projects').select('slug, updatedAt, neighborhoodId'),
     supabase.from('neighborhoods').select('id, slug, updatedAt, projects(count)'),
     supabase.from('blog_posts').select('slug, updatedAt').not('publishedAt', 'is', null),
-    supabase.from('developers').select('slug, updatedAt, projects(count), buildings(count)'),
+    supabase.from('developers').select('id, name, description, slug, updatedAt, projects(count), buildings(count)'),
   ]);
   // Building profiles made only from the state register stay out until they carry listings or a confirmed fact
   const allBuildings = await allRows<any>((from, to) => supabase.from('buildings').select('id, slug, updatedAt, sources, floors, heightM, yearBuilt, mainImageUrl, developerId').order('id').range(from, to));
@@ -81,8 +82,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
-    // Developer pages need a new project or at least two finished buildings; thinner ones are noindex and left out
-    ...(developers || []).filter((d: any) => (d.projects?.[0]?.count || 0) > 0 || (d.buildings?.[0]?.count || 0) >= 2).map((d: any) => ({
+    // Developer pages that are noindex as thin (lib/developerIndex) are left out; joint-venture projects count toward each partner
+    ...(developers || []).filter((d: any) => {
+      const jv = jvPartnersOf(d, (developers || []) as any[]);
+      const sum = (k: 'projects' | 'buildings') => [d, ...jv].reduce((n, x: any) => n + (x[k]?.[0]?.count || 0), 0);
+      return !isThinDeveloper({ name: d.name, description: d.description, projects: sum('projects'), buildings: sum('buildings') });
+    }).map((d: any) => ({
       url: `${baseUrl}/developers/${d.slug}`,
       lastModified: toW3CDate(d.updatedAt),
       changeFrequency: 'monthly' as const,

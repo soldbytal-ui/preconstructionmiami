@@ -18,15 +18,9 @@ import DevLogo from '@/components/ui/DevLogo';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
 import { buildingsByDeveloper, feet } from '@/lib/buildings';
 import RENDERS from '@/lib/construction-renders.json';
-import { constructionProjects, STATUS_LABEL, USE_LABEL, sizeLine } from '@/lib/construction';
+import { STATUS_LABEL, USE_LABEL, sizeLine } from '@/lib/construction';
 
-/** Towers on the All construction list that name this developer, matched on its full name (so "Related Group" never picks up Related Companies or Related Ross) */
-const nameKey = (n: string) => ' ' + n.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(inc|llc|lp|the)\b/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
-function constructionByDeveloper(name: string) {
-  const k = nameKey(name);
-  if (k.trim().length < 4) return [];
-  return constructionProjects.filter((c) => c.developer && nameKey(c.developer).includes(k));
-}
+import { constructionByDeveloper, isThinDeveloper } from '@/lib/developerIndex';
 import { projectFacts, summarySentences, factFaqs } from '@/lib/facts';
 import { generateFAQSchema, generateProjectListSchema, fitDesc, pickTitle } from '@/lib/seo';
 
@@ -47,8 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const jvIds = (jv || []).filter((v) => v.name.split(/\s*[,&/]\s*/).some((part: string) => part.trim().toLowerCase() === dev.name.toLowerCase())).map((v) => v.id);
   const { data: ps } = await supabase.from('projects').select(CARD_COLUMNS).in('developerId', [dev.id, ...jvIds]);
   const f = projectFacts((ps || []) as any);
-  // A firm with no new projects and at most one finished building has a near-empty page; keep it out of search (the building's own page covers it)
-  const thin = f.total === 0 && (await buildingsByDeveloper([dev.id, ...jvIds])).length <= 1;
+  // Near-empty pages stay out of search (the project's or building's own page covers them); rule in lib/developerIndex
+  const thin = isThinDeveloper({ name: dev.name, description: dev.description, projects: f.total, buildings: (await buildingsByDeveloper([dev.id, ...jvIds])).length });
   // Counts in titles and descriptions are projects still being sold or built; finished ones are not "new"
   const live = f.live.length;
   const title = pickTitle([
