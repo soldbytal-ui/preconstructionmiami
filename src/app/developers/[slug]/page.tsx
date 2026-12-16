@@ -16,8 +16,8 @@ import ProjectCard from '@/components/projects/ProjectCard';
 import DevLogo from '@/components/ui/DevLogo';
 
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
-import BuildingsTable from '@/components/projects/BuildingsTable';
-import { buildingsByDeveloper } from '@/lib/buildings';
+import { buildingsByDeveloper, feet } from '@/lib/buildings';
+import RENDERS from '@/lib/construction-renders.json';
 import { constructionProjects, STATUS_LABEL, USE_LABEL, sizeLine } from '@/lib/construction';
 
 /** Towers on the All construction list that name this developer, matched on its full name (so "Related Group" never picks up Related Companies or Related Ross) */
@@ -168,162 +168,117 @@ export default async function DeveloperProfilePage({ params }: Props) {
       {allProjects.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateProjectListSchema(`New condo projects by ${developer.name}`, allProjects as any)) }} />}
       {faqs.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }} />}
 
-      <div className="max-w-7xl mx-auto px-6 pt-28 pb-16">
-        {/* Breadcrumb */}
-        <nav className="text-sm text-text-muted mb-8 flex items-center gap-2 flex-wrap">
-          <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-          <span className="text-text-muted/40">/</span>
-          <Link href="/developers" className="hover:text-accent-green transition-colors">Developers</Link>
-          <span className="text-text-muted/40">/</span>
-          <span className="text-text-primary font-medium">{developer.name}</span>
-        </nav>
-
-        {/* Header */}
-        <div className="flex items-start gap-6 mb-8">
-          <DevLogo src={developer.logoUrl} name={developer.name} size={80} initialsClassName="text-accent-green font-bold text-2xl" />
+      {/* Biscayne redesign (handoff page 15): crumb / intro with identity / stats / gblock sections */}
+      <div className="g page p15 pt-14 min-[1140px]:pt-[70px]">
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / <Link href="/developers">Developers index</Link> / {developer.name}</nav>
+        <header className="intro">
           <div>
-            <h1 className="display-big text-text-primary">{developer.name}</h1>
-            <div className="flex items-center gap-4 mt-2 text-sm text-text-muted flex-wrap">
-              {developer.headquarters && <span>{developer.headquarters}</span>}
-              {developer.foundedYear && <span>Est. {developer.foundedYear}</span>}
-              {developer.websiteUrl && (
-                <a
-                  href={developer.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent-green hover:underline"
-                >
-                  Website &rarr;
-                </a>
-              )}
-            </div>
+            <div className="eyebrow">Developer profile</div>
+            <h1>{developer.name}</h1>
+            <p>
+              {[developer.headquarters, developer.foundedYear ? `Est. ${developer.foundedYear}` : null].filter(Boolean).join(' \u00b7 ')}
+              {developer.websiteUrl && <>{(developer.headquarters || developer.foundedYear) ? ' \u00b7 ' : ''}<a href={developer.websiteUrl} target="_blank" rel="noopener noreferrer">Website ↗︎</a></>}
+            </p>
           </div>
-        </div>
+          <div className="identity [&_img]:!h-auto [&_img]:!w-full [&_img]:!rounded-[22px] [&>div]:!w-full"><DevLogo src={developer.logoUrl} name={developer.name} size={120} /></div>
+        </header>
 
-        {/* Facts */}
-        <dl className="flex flex-wrap gap-x-10 gap-y-4 border-y border-border py-5 mb-10">
-          <div>
-            <dt className="text-sm text-text-muted">Projects on this site</dt>
-            <dd className="text-text-primary font-semibold text-2xl mt-0.5">{allProjects.length}</dd>
-          </div>
-          {neighborhoods.length > 0 && (
-            <div>
-              <dt className="text-sm text-text-muted">Neighbourhoods</dt>
-              <dd className="text-text-primary font-semibold text-2xl mt-0.5">{neighborhoods.length}</dd>
-            </div>
-          )}
-          {isFinite(priceMinAll) && (
-            <div>
-              <dt className="text-sm text-text-muted">Price range</dt>
-              <dd className="text-text-primary font-semibold text-2xl mt-0.5">{formatPriceRange(priceMinAll, priceMaxAll)}</dd>
-            </div>
-          )}
-          {yearsActive && (
-            <div>
-              <dt className="text-sm text-text-muted">Founded</dt>
-              <dd className="text-text-primary font-semibold text-2xl mt-0.5">{developer.foundedYear}</dd>
-            </div>
-          )}
+        <dl className="stats">
+          <div><dt>Projects on this site</dt><dd>{allProjects.length}</dd></div>
+          {neighborhoods.length > 0 && <div><dt>Neighbourhoods</dt><dd>{neighborhoods.length}</dd></div>}
+          {isFinite(priceMinAll) && <div><dt>Price range</dt><dd>{formatPriceRange(priceMinAll, priceMaxAll)}</dd></div>}
+          {yearsActive && <div><dt>Founded</dt><dd>{developer.foundedYear}</dd></div>}
         </dl>
 
-        {/* Bio */}
         {developer.description && (
-          <div className="mb-12">
-            <h2 className="text-2xl font-semibold text-text-primary mb-4">About {developer.name}</h2>
-            <p className="text-text-muted leading-relaxed max-w-3xl">{developer.description}</p>
-          </div>
+          <section className="gblock" id="about">
+            <div className="sectitle"><div><h2>About {developer.name}</h2></div></div>
+            <p>{developer.description}</p>
+          </section>
         )}
 
-        {/* The numbers, stated plainly, then every project in one comparable table */}
         {allProjects.length > 0 && (
-          <div className="mb-12">
-            <h2 className="text-2xl font-semibold text-text-primary mb-4">{developer.name} projects at a glance</h2>
-            <p className="text-text-muted leading-relaxed max-w-3xl mb-6">{summary.join(' ')}</p>
-            <ProjectFactsTable projects={allProjects as any} showArea caption={`New condo projects by ${developer.name}: area, storeys, residences, starting price, completion and stage`} />
-          </div>
+          <section className="gblock" id="glance">
+            <div className="sectitle"><div><h2>{developer.name} projects at a glance</h2></div></div>
+            <p>{summary.join(' ')}</p>
+            <ProjectFactsTable gpt projects={allProjects as any} showArea caption={`New condo projects by ${developer.name}: area, storeys, residences, starting price, completion and stage`} />
+          </section>
         )}
 
         {completedBuildings.length > 0 && (
-          <div className="mb-12">
-            <h2 className="text-2xl font-semibold text-text-primary mb-4">Completed buildings by {developer.name}</h2>
-            <p className="text-text-muted leading-relaxed max-w-3xl mb-6">
-              {completedBuildings.length === 1 ? 'One finished building' : `${completedBuildings.length} finished buildings`} by {developer.name} that we have profiled so far. Units in these are sold by their owners on the resale market.
-            </p>
-            <BuildingsTable buildings={completedBuildings} caption={`Completed buildings by ${developer.name}: area, year built, storeys, height and residences`} />
-          </div>
+          <section className="gblock" id="completed">
+            <div className="sectitle"><div><h2>Completed buildings by {developer.name}</h2></div></div>
+            <p>{completedBuildings.length === 1 ? 'One finished building' : `${completedBuildings.length} finished buildings`} by {developer.name} that we have profiled so far. Units in these are sold by their owners on the resale market.</p>
+            <div className="overflow" tabIndex={0} role="region" aria-label={`Completed buildings by ${developer.name}`}>
+              <table className="datatable">
+                <caption>Completed buildings by {developer.name}: area, year built, storeys, height and residences</caption>
+                <thead><tr><th scope="col">Building</th><th scope="col">Area</th><th scope="col">Built</th><th scope="col">Storeys</th><th scope="col">Height</th><th scope="col">Residences</th></tr></thead>
+                <tbody>
+                  {completedBuildings.map((b: any) => (
+                    <tr key={b.slug}>
+                      <th scope="row"><Link href={`/buildings/${b.slug}`}>{b.name}</Link></th>
+                      <td>{b.neighborhood?.name || ''}</td>
+                      <td>{b.yearBuilt || ''}</td>
+                      <td>{b.floors || ''}</td>
+                      <td>{b.heightM ? `${feet(b.heightM)} ft` : ''}</td>
+                      <td>{b.totalUnits ? b.totalUnits.toLocaleString() : ''}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
         )}
 
-        {/* Projects Grid */}
         {allProjects.length > 0 && (
-          <div className="mb-16">
-            <h2 className="text-2xl font-semibold text-text-primary mb-6">
-              Projects by {developer.name}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-              {allProjects.map((p: any) => (
-                <ProjectCard key={p.id} project={p} />
-              ))}
-            </div>
-          </div>
+          <section className="gblock" id="projects">
+            <div className="sectitle"><div><h2>Projects by {developer.name}</h2></div></div>
+            <div className="props">{allProjects.map((p: any) => <ProjectCard key={p.id} project={p} />)}</div>
+          </section>
         )}
 
         {constructionByDeveloper(developer.name).length > 0 && (
-          <div className="mb-16">
-            <h2 className="text-2xl font-semibold text-text-primary mb-2">Other towers by {developer.name} going up</h2>
-            <p className="text-text-muted leading-relaxed max-w-3xl mb-6">Rentals, offices, hotels and other towers from our South Florida construction list, each with its stage and sources.</p>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {constructionByDeveloper(developer.name).map((c) => (
-                <li key={c.slug}><Link href={`/construction/${c.slug}`} className="block card p-4 hover:border-accent-green/30 transition-all">
-                  <span className="block text-xs text-text-muted">{STATUS_LABEL[c.status]} · {USE_LABEL[c.use]} · {c.area}</span>
-                  <span className="mt-0.5 block font-semibold text-text-primary">{c.name}</span>
-                  <span className="mt-1 block text-sm text-text-muted">{sizeLine(c)}</span>
-                </Link></li>
-              ))}
-            </ul>
-          </div>
+          <section className="gblock" id="other">
+            <div className="sectitle"><div><h2>Other towers by {developer.name} going up</h2></div></div>
+            <p>Rentals, offices, hotels and other towers from our South Florida construction list, each with its stage and sources.</p>
+            <div className="conrows"><small>3D illustrations · PreConstructionMiami.net</small>
+              {constructionByDeveloper(developer.name).map((c) => {
+                const r = (RENDERS as Record<string, number[]>)[c.slug];
+                return (
+                  <div className="conrow" key={c.slug}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <div className="thumb">{r && <img src={`/construction/${c.slug}.webp`} width={r[0]} height={r[1]} alt={`${c.name} · illustration`} loading="lazy" />}</div>
+                    <div><strong><Link href={`/construction/${c.slug}`}>{c.name}</Link></strong><p>{sizeLine(c)}</p></div>
+                    <div><span>{STATUS_LABEL[c.status]} · {USE_LABEL[c.use]} · {c.area}</span>{c.sources[0] && <> <a href={c.sources[0].url} target="_blank" rel="noopener nofollow" className="src">Source ↗︎</a></>}</div>
+                    <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
         )}
 
         {faqs.length > 0 && (
-          <div className="mb-16 max-w-3xl">
-            <h2 className="text-2xl font-semibold text-text-primary mb-6">Questions about {developer.name}</h2>
-            <dl className="space-y-5">
-              {faqs.map((q) => (
-                <div key={q.question}>
-                  <dt className="font-semibold text-text-primary">{q.question}</dt>
-                  <dd className="mt-1 text-text-muted leading-relaxed">{q.answer}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <section className="gblock" id="faq">
+            <div className="sectitle"><div><h2>Questions about {developer.name}</h2></div></div>
+            <dl>{faqs.map((q) => <div key={q.question}><dt>{q.question}</dt><dd>{q.answer}</dd></div>)}</dl>
+          </section>
         )}
 
-        {/* Other Developers */}
         {relatedDevs.length > 0 && (
-          <div className="border-t border-border pt-10">
-            <h2 className="text-2xl font-semibold text-text-primary mb-6">Other active developers</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <section className="gblock" id="developers">
+            <div className="sectitle"><div><h2>Other active developers</h2></div></div>
+            <div className="nearby">
               {relatedDevs.map((d: any) => (
-                <Link
-                  key={d.id}
-                  href={`/developers/${d.slug}`}
-                  className="card p-4 group hover:border-accent-green/30 transition-all"
-                >
-                  <div className="flex items-center gap-3">
-                    <DevLogo src={d.logoUrl} name={d.name} size={40} />
-                    <div className="min-w-0">
-                      <h3 className="text-text-primary font-medium group-hover:text-accent-green transition-colors line-clamp-1">
-                        {d.name}
-                      </h3>
-                      <div className="text-xs text-text-muted mt-0.5">
-                        {d.projects?.length || 0} project{(d.projects?.length || 0) !== 1 ? 's' : ''}
-                      </div>
-                    </div>
-                  </div>
+                <Link key={d.id} href={`/developers/${d.slug}`}>
+                  <div><DevLogo src={d.logoUrl} name={d.name} size={40} /><div><h3>{d.name}</h3><div>{d.projects?.length || 0} project{(d.projects?.length || 0) !== 1 ? 's' : ''}</div></div></div>
                 </Link>
               ))}
             </div>
-          </div>
+          </section>
         )}
+      </div>
       </div>
     </>
   );

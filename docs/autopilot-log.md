@@ -1480,3 +1480,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 ## 2026-12-16 01:50 UTC — Zekal footer signature (Tal's request, approved live)
 - ZekalFooterSignature (src/components/zekal) in the footer of every public page: particle brain from zekal.ai's v14 signature, regroups into the Z every 13 s, hover message, pause button, reduced-motion static logo, lazy start and offscreen/hidden-tab pause. Label "Built by" ("powered by" not used: leads stay in the site's own admin). Link to zekal.ai with utm_source=preconstructionmiami.net, rel noopener nofollow. Tal approved: "Yes, put it on live site".
 - Checks: live at 1440/390, no errors, no overflow, footer height unchanged on load.
+
+## 2026-12-16 03:49 UTC round — Developer profile on the Biscayne design
+- Research idea: three of Related Group's "other towers" (8000 East Drive, Gallery at Little Havana, 12350 Biscayne) have no 3D render, so their thumbs are empty squares here and on /construction. Rendering the missing construction-list towers with the existing pipeline would fill both pages. Candidate for a realism round.
+- Built: /developers/[slug] rebuilt from handoff page 15: crumb, intro with logo (identity), stats, gblock sections (about, at a glance with the gpt facts table, completed buildings datatable, project cards, other towers as conrows, FAQ, other developers as nearby). Schema unchanged.
+- Checks: Related Group, Terra, OKO at 1440/390: all sections, no overflow, no page errors; chk.js clean.
+- Next: architects index and profile (handoff pages 16–17).
