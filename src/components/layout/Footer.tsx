@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ZekalFooterSignature from '@/components/zekal/ZekalFooterSignature';
 
 export const MIAMI_DADE = [
   { name: 'Brickell', slug: 'brickell' },
@@ -94,9 +95,12 @@ export default function Footer() {
               <a href="https://www.youtube.com/@PreconstructionMiami" target="_blank" rel="noopener">YouTube channel</a>
             </div>
           </div>
-          <div className="fine">
-            © {new Date().getFullYear()} PreConstructionMiami.net · All rights reserved. <br />
-            PreConstructionMiami.net is an informational platform, not a brokerage. Inquiries go to licensed local agents. Prices and project details are approximate and subject to change.
+          <div className="mt-[42px] flex flex-col items-center gap-5 border-t border-white/20 pt-5 min-[900px]:flex-row min-[900px]:items-center min-[900px]:justify-between min-[900px]:gap-12">
+            <div className="fine !mt-0 !border-0 !pt-0">
+              © {new Date().getFullYear()} PreConstructionMiami.net · All rights reserved. <br />
+              PreConstructionMiami.net is an informational platform, not a brokerage. Inquiries go to licensed local agents. Prices and project details are approximate and subject to change.
+            </div>
+            <ZekalFooterSignature role="built" clientDomain="preconstructionmiami.net" theme="dark" className="mb-16 min-[900px]:mb-0" />
           </div>
         </div>
       </footer>
