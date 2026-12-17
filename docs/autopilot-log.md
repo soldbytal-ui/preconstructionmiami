@@ -1553,3 +1553,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: keyword pass on hub headings: /new-condos h1 and the home lead now carry "pre-construction". GEO-AUDIT-REPORT.md keyword coverage 91.
 - Checks: build OK; home and /new-condos at 1440/390, no overflow, no page errors.
 - Next: blog index and post (handoff pages 21–22), then about/contact/account/terms/privacy (23–27).
+
+## 2026-12-17 16:02 UTC round — Blog index on the Biscayne design
+- Research idea: the handoff's blog cards credit each cover image ("Property Markets Group · Rendering"); our posts reuse project images whose credit lives on the project (images.credit). Looking the cover up by URL against projects.images would let each card carry the same credit line as the project page. Small follow-up.
+- Built: /blog rebuilt from handoff page 21: crumb, intro, feature blogcard (full image, eyebrow with author, date and reading time), posts grid of blogcards with 720-wide thumbs and "Read article" links, closing chips. Dropped the old gradient placeholders and keyword badges. Blog and breadcrumb schema unchanged.
+- Checks: 31 cards at 1440/390, feature image loads, no overflow, no page errors; image weight still ~1.8 MB; chk.js clean.
+- Next: blog post (handoff page 22), then about/contact/account/terms/privacy (23–27).
