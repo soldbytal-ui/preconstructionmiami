@@ -54,60 +54,45 @@ export default function RentalPolicyPage() {
     itemListElement: rows.filter((r) => r.category === 'short-term').slice(0, 50).map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, ...(r.href ? { url: `https://preconstructionmiami.net${r.href}` } : {}) })),
   };
 
+  // Biscayne redesign (handoff page 19): crumb / intro / chips / notice / browser / gblock sections
   return (
-    <main className="pt-24 pb-24">
+    <div className="g page p19 pt-14 min-[1140px]:pt-[70px]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbSchema([{ name: 'Home', url: 'https://preconstructionmiami.net' }, { name: 'Condos that allow Airbnb', url: URL }])) }} />
-
-      <header className="container-main mb-8">
-        <h1 className="max-w-4xl text-4xl md:text-6xl font-semibold tracking-tight leading-[1.04] text-text-primary">Miami condos by the shortest lease they allow</h1>
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-text-muted">
-          {count['short-term']} buildings allow nightly stays, {count['monthly']} set a 30-day minimum and {count['six-month']} set a 6-month minimum.
-          A further {count['three-month']} sit at three to four months. Each building is listed with where its rule was published. Last checked {checked}.
-        </p>
-        <nav aria-label="Jump to a group" className="mt-6 flex flex-wrap gap-2">
-          {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="rounded-full border border-border bg-surface px-4 py-2 text-sm text-text-primary hover:bg-border/40">
-              {s.nav} <span className="text-text-muted">{count[s.id] || 0}</span>
-            </a>
-          ))}
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / Condos that allow Airbnb</nav>
+        <header className="intro">
+          <div>
+            <div className="eyebrow">Rental policy directory</div>
+            <h1>Miami condos by the shortest lease they allow</h1>
+            <p>
+              {count['short-term']} buildings allow nightly stays, {count['monthly']} set a 30-day minimum and {count['six-month']} set a 6-month minimum.
+              A further {count['three-month']} sit at three to four months. Each building is listed with where its rule was published. Last checked {checked}.
+            </p>
+          </div>
+        </header>
+        <nav aria-label="Jump to a group" className="chips">
+          {SECTIONS.map((s) => <a key={s.id} href={`#${s.id}`}>{s.nav} {count[s.id] || 0}</a>)}
         </nav>
-        <p className="mt-6 max-w-3xl rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-text-muted">
-          <strong className="text-text-primary">Before you rely on this:</strong> these rules come from published lists and building profiles, not from each association&rsquo;s documents, and associations can change them. A building allowing short stays does not by itself make them legal there; city zoning and licensing rules also apply. Confirm the current rule with the association and the city before buying.
-        </p>
-      </header>
+        <div className="notice"><p><strong>Before you rely on this:</strong> these rules come from published lists and building profiles, not from each association&rsquo;s documents, and associations can change them. A building allowing short stays does not by itself make them legal there; city zoning and licensing rules also apply. Confirm the current rule with the association and the city before buying.</p></div>
 
-      <div className="container-main">
         <RentalPolicyTables rows={rows} sections={SECTIONS} sources={rentalSources} />
 
-        <section className="mt-20 max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-text-primary">Questions buyers ask</h2>
-          <dl className="mt-6 space-y-6">
-            {faq.map((f) => (
-              <div key={f.q}>
-                <dt className="font-medium text-text-primary">{f.q}</dt>
-                <dd className="mt-1.5 leading-relaxed text-text-muted">{f.a}</dd>
-              </div>
-            ))}
-          </dl>
+        <section className="gblock" id="faq">
+          <div className="sectitle"><div><h2>Questions buyers ask</h2></div></div>
+          <dl>{faq.map((f) => <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
         </section>
 
-        <section className="mt-16 max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-text-primary">How this list was put together</h2>
-          <p className="mt-3 leading-relaxed text-text-muted">
-            We compared building-by-building rental rules published by the sources below and kept Miami-Dade buildings only. A building is placed in a group when every source that covers it gives the same minimum stay; where they differ it is listed under &ldquo;Sources disagree&rdquo; with each claim. Buildings with a 12-month minimum, and buildings the sources mark as unconfirmed, are left out.
-          </p>
-          <ul className="mt-4 space-y-2 text-text-muted">
-            {Object.values(rentalSources).map((s) => (
-              <li key={s.url}><a href={s.url} target="_blank" rel="noopener nofollow" className="text-text-primary underline underline-offset-4">{s.name}</a> <span>({s.date})</span></li>
-            ))}
+        <section className="gblock" id="method">
+          <div className="sectitle"><div><h2>How this list was put together</h2></div></div>
+          <p>We compared building-by-building rental rules published by the sources below and kept Miami-Dade buildings only. A building is placed in a group when every source that covers it gives the same minimum stay; where they differ it is listed under &ldquo;Sources disagree&rdquo; with each claim. Buildings with a 12-month minimum, and buildings the sources mark as unconfirmed, are left out.</p>
+          <ul>
+            {Object.values(rentalSources).map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener nofollow">{s.name}</a> ({s.date})</li>)}
           </ul>
-          <p className="mt-6 leading-relaxed text-text-muted">
-            Looking at a new tower to rent out? See <Link href="/new-condos" className="text-text-primary underline underline-offset-4">every new project</Link> or <Link href="/contact-us" className="text-text-primary underline underline-offset-4">ask us about a building</Link>.
-          </p>
+          <p>Looking at a new tower to rent out? See <Link href="/new-condos">every new project</Link> or <Link href="/contact-us">ask us about a building</Link>.</p>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

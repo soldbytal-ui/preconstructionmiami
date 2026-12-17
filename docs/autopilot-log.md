@@ -1529,3 +1529,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: full sitemap/indexation check (820 URLs: all 200, indexable, self-canonical; crawl finds no indexable page missing). Added lastmod to the four static pages. GEO-AUDIT-REPORT.md 98.
 - Checks: build OK; every sitemap entry has a lastmod; chk.js clean.
 - Next: Airbnb-friendly condos (handoff page 19), then safety law (20).
+
+## 2026-12-17 03:58 UTC round — Airbnb / rental-policy directory on the Biscayne design
+- Research idea: Miami Beach's short-term rental rules are set by zoning district (the city publishes a map of where STRs are allowed); tagging each Miami Beach building in the directory with whether its zoning allows STRs would answer the question the notice tells buyers to check. Needs the city's GIS layer; candidate for a data round.
+- Built: /miami-condos-that-allow-airbnb rebuilt from handoff page 19: crumb, intro, jump chips, notice, GPT browser (search, area select, seg buttons for All / New projects / Finished, live count, empty state with "Clear filters"), rentalgroup gblock datatables, FAQ and method. Groups with no match hide while filtering. Data, schema and counts unchanged.
+- Checks: 382 buildings in 5 groups; Brickell → 84; Brickell + new → 13; no-match → empty state, clear restores; 1440/390 no overflow, no page errors; chk.js clean.
+- Next: Florida condo safety law (handoff page 20), then blog index and post (21–22).
