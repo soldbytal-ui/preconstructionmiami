@@ -1535,3 +1535,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /miami-condos-that-allow-airbnb rebuilt from handoff page 19: crumb, intro, jump chips, notice, GPT browser (search, area select, seg buttons for All / New projects / Finished, live count, empty state with "Clear filters"), rentalgroup gblock datatables, FAQ and method. Groups with no match hide while filtering. Data, schema and counts unchanged.
 - Checks: 382 buildings in 5 groups; Brickell → 84; Brickell + new → 13; no-match → empty state, clear restores; 1440/390 no overflow, no page errors; chk.js clean.
 - Next: Florida condo safety law (handoff page 20), then blog index and post (21–22).
+
+## 2026-12-17 06:59 UTC round — SEO: page speed (blog images)
+- Research idea: five blog covers use gallery images (g-N) with no 720 version; generating -720 copies for gallery images during the next media round (same script as main-720) would finish the job and also speed up project galleries.
+- Built: blog cards use thumbUrl (existing 720-wide copies). /blog image weight 5.5 MB → 1.8 MB. GEO-AUDIT-REPORT.md page speed 94.
+- Checks: build OK; /blog, a post and home clean at 1440/390.
+- Next: Florida condo safety law (handoff page 20), then blog index and post (21–22).

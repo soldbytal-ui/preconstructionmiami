@@ -2,6 +2,7 @@
 export const revalidate = 21600;
 
 import Link from 'next/link';
+import { thumbUrl } from '@/lib/utils';
 import type { Metadata } from 'next';
 import { supabase } from '@/lib/supabase';
 import { generateBreadcrumbSchema, DEFAULT_OG } from '@/lib/seo';
@@ -203,7 +204,7 @@ export default async function BlogPage() {
             {/* Image */}
             <div className="h-48 overflow-hidden">
               {post.featuredImage ? (
-                <img src={post.featuredImage} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <img src={thumbUrl(post.featuredImage) || post.featuredImage} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
               ) : (
                 <div className={`w-full h-full bg-gradient-to-br ${GRADIENTS[(i + 1) % GRADIENTS.length]} flex items-center justify-center`}>
                   <svg className="w-14 h-14 text-white/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">

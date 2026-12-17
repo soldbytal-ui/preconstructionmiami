@@ -229,3 +229,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - No indexable, self-canonical page reachable by crawling is missing from the sitemap.
 - Fixed: /about, /contact-us, /terms and /privacy had no lastmod; they now carry their last change date (12 Dec 2026), so every sitemap entry has one.
 - Score: sitemap and indexation 97 → 98.
+
+## Page speed: blog images — 17 Dec 2026 (autopilot)
+- The 15 Dec open item: /blog card images were the full-size project photos (about 180 kB each).
+- Fixed without any paid image service: blog cards now use the 720-wide versions that already sit beside each project's main image on our storage (the same `thumbUrl` helper the project cards use). The large featured post keeps its full image. Posts whose cover is a gallery image (g-N) have no 720 version yet and stay full size.
+- Measured, all images after scrolling the whole page: 5.5 MB → 1.8 MB. LCP unchanged or better (local 0.5 s desktop, 0.3 s phone).
+- Score: page speed 93 → 94.
