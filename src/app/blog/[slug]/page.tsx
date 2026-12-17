@@ -12,13 +12,42 @@ import blogRedirects from '@/lib/blog-redirects.json';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { supabase, throwIfOutage } from '@/lib/supabase';
+import { thumbUrl } from '@/lib/utils';
 import { generateArticleSchema, generateBreadcrumbSchema, fitTitle, fitDesc, DEFAULT_OG } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
-function cleanKeyword(kw: string | null) {
-  if (!kw) return null;
-  return kw.replace(/^\*+\s*/, '').trim();
+/** Heading text -> anchor id, shared by the "On this page" list and the rendered headings. */
+function slugify(t: string) {
+  return t.toLowerCase().replace(/[*_`]/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+}
+function textOf(node: any): string {
+  if (node == null || typeof node === 'boolean') return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  return textOf(node.props?.children);
+}
+/** Top-level headings (markdown # and ##, both rendered as h2) for the reading list. */
+function tocOf(md: string) {
+  const out: { id: string; label: string }[] = [];
+  let fence = false;
+  for (const line of md.split('\n')) {
+    if (line.trim().startsWith('```')) fence = !fence;
+    const m = !fence && line.match(/^#{1,2}\s+(.+?)\s*#*\s*$/);
+    if (m) {
+      const label = m[1].replace(/\*\*/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim();
+      out.push({ id: slugify(label), label });
+    }
+  }
+  return out;
+}
+/** Projects the article links to, for the chips under it. */
+function projectsOf(md: string) {
+  const seen = new Map<string, string>();
+  for (const m of Array.from(md.matchAll(/\[([^\]]+)\]\((?:https:\/\/preconstructionmiami\.net)?\/properties\/([a-z0-9-]+)\)/g))) {
+    if (!seen.has(m[2])) seen.set(m[2], m[1].replace(/\*\*/g, ''));
+  }
+  return Array.from(seen, ([slug, name]) => ({ slug, name })).slice(0, 8);
 }
 
 function getReadingTime(content: string | null) {
@@ -135,180 +164,134 @@ export default async function BlogPostPage({ params }: Props) {
     { name: post.title, url: `https://preconstructionmiami.net/blog/${post.slug}` },
   ]);
 
-  const keyword = cleanKeyword(post.targetKeyword);
   const readTime = getReadingTime(post.content);
+  const md = canonicalLinks(cleanContent(post.content || ''));
+  const toc = tocOf(md);
+  const mentioned = projectsOf(md);
+  const date = post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : null;
+  const H2 = ({ children }: { children?: React.ReactNode }) => <h2 id={slugify(textOf(children))}>{children}</h2>;
+  const arrow = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>;
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-
-      {/* Hero Banner */}
-      <div className="bg-gradient-to-b from-accent-green/5 to-transparent border-b border-border">
-        <div className="container-main max-w-4xl pt-24 pb-12">
-          <nav className="text-sm text-text-muted mb-6 flex items-center gap-2">
-            <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-            <span className="text-text-muted/30">/</span>
-            <Link href="/blog" className="hover:text-accent-green transition-colors">Blog</Link>
-            <span className="text-text-muted/30">/</span>
-            <span className="text-text-muted truncate max-w-[200px]">{post.title}</span>
-          </nav>
-
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            {keyword && (
-              <span className="text-xs text-accent-green font-medium uppercase tracking-wider bg-accent-green/10 px-3 py-1 rounded-full">
-                {keyword}
-              </span>
-            )}
-            <span className="text-xs text-text-muted/50 bg-surface2 px-3 py-1 rounded-full">
-              {readTime}
-            </span>
-          </div>
-
-          <h1 className="text-3xl md:text-5xl font-bold text-text-primary leading-[1.15] tracking-tight">
-            {post.title}
-          </h1>
-
-          <div className="flex items-center gap-4 mt-6">
-            {/* Author avatar */}
-            <div className="w-10 h-10 rounded-full bg-accent-green/20 flex items-center justify-center flex-shrink-0">
-              <span className="text-accent-green font-semibold text-sm">
-                {post.author?.split(' ').map((w: string) => w[0]).join('').slice(0, 2) || 'PM'}
-              </span>
-            </div>
+      {/* Biscayne redesign (handoff page 22): crumb / intro / cover / reading grid / continue reading */}
+      <div className="g page p22 pt-14 min-[1140px]:pt-[70px]">
+        <div className="wrap">
+          <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / <Link href="/blog">Blog</Link> / {post.title}</nav>
+          <header className="intro">
             <div>
-              <p className="text-sm text-text-primary font-medium">{post.author}</p>
-              <div className="flex items-center gap-2 text-xs text-text-muted/60">
-                {post.publishedAt && (
-                  <span>{new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+              <div className="eyebrow">{readTime}</div>
+              <h1>{post.title}</h1>
+              <p>{post.author || 'PreConstructionMiami.net'}{date ? ` · ${date}` : ''}</p>
+            </div>
+          </header>
+
+          {post.featuredImage && (
+            <figure className="art cover">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={post.featuredImage} alt={post.title} fetchPriority="high" />
+            </figure>
+          )}
+
+          <div className="readgrid">
+            <aside aria-label="On this page">
+              <b>On this page</b>
+              {toc.length > 0 ? toc.map((t) => <a key={t.id} href={`#${t.id}`}>{t.label}</a>) : <Link href="/new-condos">Browse all condos</Link>}
+            </aside>
+            <article className="story">
+              <div>
+                <div>
+                  <Markdown
+                    remarkPlugins={[remarkGfm]}
+                    components={{
+                      // The page already has its H1; a heading-1 inside the article becomes an H2
+                      h1: H2,
+                      h2: H2,
+                      a: ({ href, children }) => {
+                        if (href?.startsWith('/')) {
+                          // Older articles link to short addresses; point straight at the real page
+                          const short = href.match(/^\/blog\/([^/?#]+)/)?.[1];
+                          const fixed = short && (blogRedirects as Record<string, string>)[short] ? `/blog/${(blogRedirects as Record<string, string>)[short]}` : href === '/contact' ? '/contact-us' : href;
+                          return <Link href={fixed}>{children}</Link>;
+                        }
+                        if (href?.startsWith('#')) return <a href={href}>{children}</a>;
+                        return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+                      },
+                      table: ({ children }) => (
+                        <div className="overflow" role="region" aria-label="Table" tabIndex={0}>
+                          <table className="datatable">{children}</table>
+                        </div>
+                      ),
+                    }}
+                  >
+                    {md}
+                  </Markdown>
+                </div>
+                <div className="callout">
+                  <div>
+                    <div>
+                      <h3>Ready to explore pre-construction?</h3>
+                      <p>Browse every new development across South Florida, with stage, height and completion for each.</p>
+                    </div>
+                    <div><Link href="/new-condos">Browse projects</Link><Link href="/contact-us">Contact us</Link></div>
+                  </div>
+                </div>
+                <aside>
+                  <div>
+                    <div>
+                      <h4>Quick links</h4>
+                      <div>
+                        <Link href="/new-condos">Browse all condos</Link>
+                        <Link href="/new-condos-brickell">Brickell condos</Link>
+                        <Link href="/new-condos-miami-beach">Miami Beach condos</Link>
+                        <Link href="/new-condos-downtown-miami">Downtown Miami</Link>
+                        <Link href="/florida-condo-buyer-rights">Florida buyer rights</Link>
+                      </div>
+                    </div>
+                    <div>
+                      <h4>Need expert guidance?</h4>
+                      <p>Our partner agents specialize in Miami pre-construction. Get personalized recommendations.</p>
+                      <Link href="/contact-us">Talk to an expert</Link>
+                    </div>
+                  </div>
+                </aside>
+                {mentioned.length > 0 && (
+                  <div className="chips" aria-label="Projects in this article">
+                    {mentioned.map((m) => <Link key={m.slug} href={`/properties/${m.slug}`}>{m.name}</Link>)}
+                  </div>
                 )}
               </div>
-            </div>
+            </article>
           </div>
+
+          {(relatedPosts || []).length > 0 && (
+            <section className="block" id="continue">
+              <div className="sectitle"><div><h2>Continue reading</h2></div></div>
+              <div className="posts">
+                {(relatedPosts || []).map((rp: any) => (
+                  <article className="blogcard" key={rp.id}>
+                    {rp.featuredImage && (
+                      <figure className="art">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={thumbUrl(rp.featuredImage) || rp.featuredImage} alt={rp.title} loading="lazy" decoding="async" />
+                      </figure>
+                    )}
+                    <div>
+                      <span className="eyebrow">{rp.publishedAt ? new Date(rp.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · ' : ''}{getReadingTime(rp.content)}</span>
+                      <h3><Link href={`/blog/${rp.slug}`}>{rp.title}</Link></h3>
+                      <p>{getExcerpt(rp)}</p>
+                      <Link href={`/blog/${rp.slug}`} className="textlink">Read article{arrow}</Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div><Link href="/blog">← Back to all articles</Link></div>
+            </section>
+          )}
         </div>
       </div>
-
-      {/* Article Body */}
-      <article className="container-main max-w-4xl py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-10">
-          {/* Content */}
-          <div className="min-w-0">
-            <div className="article-body">
-              <Markdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  // The page already has its H1; a heading-1 inside the article becomes an H2
-                  h1: ({ children }) => <h2>{children}</h2>,
-                  a: ({ href, children }) => {
-                    if (href?.startsWith('/')) {
-                      // Older articles link to short addresses; point straight at the real page
-                      const short = href.match(/^\/blog\/([^/?#]+)/)?.[1];
-                      const fixed = short && (blogRedirects as Record<string, string>)[short] ? `/blog/${(blogRedirects as Record<string, string>)[short]}` : href === '/contact' ? '/contact-us' : href;
-                      return <Link href={fixed}>{children}</Link>;
-                    }
-                    return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
-                  },
-                  // Add visual treatment to blockquotes with > **Quick Answer:** pattern
-                  blockquote: ({ children }) => (
-                    <blockquote className="border-l-4 border-accent-green/40 bg-accent-green/5 rounded-r-xl py-4 px-5 my-6 not-italic">
-                      {children}
-                    </blockquote>
-                  ),
-                  table: ({ children }) => (
-                    <div className="article-table">
-                      <table>{children}</table>
-                    </div>
-                  ),
-                }}
-              >
-                {canonicalLinks(cleanContent(post.content))}
-              </Markdown>
-            </div>
-          </div>
-
-          {/* Sidebar — sticky table of contents / quick links */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-20 space-y-6">
-              <div className="card p-5">
-                <h4 className="text-sm font-semibold text-text-primary mb-3 uppercase tracking-wider">Quick Links</h4>
-                <div className="space-y-2">
-                  <Link href="/new-condos" className="block text-sm text-text-muted hover:text-accent-green transition-colors">
-                    Browse All Condos
-                  </Link>
-                  <Link href="/new-condos-brickell" className="block text-sm text-text-muted hover:text-accent-green transition-colors">
-                    Brickell Condos
-                  </Link>
-                  <Link href="/new-condos-miami-beach" className="block text-sm text-text-muted hover:text-accent-green transition-colors">
-                    Miami Beach Condos
-                  </Link>
-                  <Link href="/new-condos-downtown-miami" className="block text-sm text-text-muted hover:text-accent-green transition-colors">
-                    Downtown Miami
-                  </Link>
-                  <Link href="/contact-us" className="block text-sm text-text-muted hover:text-accent-green transition-colors">
-                    Contact an Agent
-                  </Link>
-                </div>
-              </div>
-
-              {/* Share / Bookmark CTA */}
-              <div className="card p-5 bg-accent-green/5 border-accent-green/20">
-                <h4 className="text-sm font-semibold text-text-primary mb-2">Need Expert Guidance?</h4>
-                <p className="text-xs text-text-muted mb-3">Our partner agents specialize in Miami pre-construction. Get personalized recommendations.</p>
-                <Link href="/contact-us" className="btn-primary text-xs !py-2 !px-4 w-full">
-                  Talk to an Expert
-                </Link>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="mt-16 bg-gradient-to-r from-accent-green/10 to-transparent border border-accent-green/20 rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center gap-6">
-          <div className="flex-1">
-            <h3 className="text-2xl font-bold text-text-primary">Ready to Explore Pre-Construction?</h3>
-            <p className="text-text-muted mt-2">Browse 150+ new developments across 24 South Florida neighborhoods.</p>
-          </div>
-          <div className="flex gap-3 flex-shrink-0">
-            <Link href="/new-condos" className="btn-primary">Browse Projects</Link>
-            <Link href="/contact-us" className="btn-secondary">Contact Us</Link>
-          </div>
-        </div>
-
-        {/* Related Articles */}
-        {(relatedPosts || []).length > 0 && (
-          <div className="mt-16 pt-12 border-t border-border">
-            <h2 className="text-2xl font-bold text-text-primary mb-8">Continue Reading</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {(relatedPosts || []).map((rp: any) => (
-                <Link key={rp.id} href={`/blog/${rp.slug}`} className="card group p-6 hover:border-accent-green/30 transition-all flex flex-col">
-                  {cleanKeyword(rp.targetKeyword) && (
-                    <span className="text-xs text-accent-green font-medium uppercase tracking-wider mb-2 self-start">
-                      {cleanKeyword(rp.targetKeyword)}
-                    </span>
-                  )}
-                  <h3 className="font-semibold text-text-primary group-hover:text-accent-green transition-colors leading-tight flex-1">
-                    {rp.title}
-                  </h3>
-                  <div className="flex items-center gap-2 mt-4 text-xs text-text-muted/60">
-                    {rp.publishedAt && (
-                      <span>{new Date(rp.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                    )}
-                    <span className="w-1 h-1 rounded-full bg-text-muted/30" />
-                    <span>{getReadingTime(rp.content)}</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Back to blog */}
-        <div className="mt-10 text-center">
-          <Link href="/blog" className="text-sm text-accent-green hover:underline">
-            &larr; Back to all articles
-          </Link>
-        </div>
-      </article>
     </>
   );
 }
