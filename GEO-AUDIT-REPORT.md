@@ -222,3 +222,10 @@ Full crawl from the home page (2,726 internal URLs) against the 820-URL sitemap.
 - Fixed: new RelatedGuides block (src/components/blog/RelatedGuides.tsx) links published guides from the hubs that match them: /new-condos (six city-wide guides), every area page (guides whose slug names the area, e.g. Fort Lauderdale, West Palm Beach, Brickell), /tallest-buildings and /construction. Each of the eight guides now has 2 or more inlinks plus links from every relevant area page.
 - Left: one architect and two construction towers with a single inlink (reached from their index pages; fine).
 - Score: internal linking 95 → 96.
+
+## Sitemap and indexation — 17 Dec 2026 (autopilot)
+Local production build; every sitemap URL fetched, plus a full crawl from the home page (2,725 URLs).
+- 820 sitemap URLs, no duplicates, none returning an error, none noindex, every one self-canonical (the 74 thin developer pages taken out on 16 Dec are correctly absent).
+- No indexable, self-canonical page reachable by crawling is missing from the sitemap.
+- Fixed: /about, /contact-us, /terms and /privacy had no lastmod; they now carry their last change date (12 Dec 2026), so every sitemap entry has one.
+- Score: sitemap and indexation 97 → 98.

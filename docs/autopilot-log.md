@@ -1523,3 +1523,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /miami-condo-pipeline rebuilt from handoff page 18: crumb, intro with Download CSV, stats, jump chips, gblock sections with the handoff's bar datatables (year, stage, area, developer), largest projects table, FAQ, method and citation. Data, schema and CSV unchanged.
 - Checks: 7 sections, 50 bars, 60 rows at 1440/390, no page overflow (tables scroll inside their box on phones), CSV 200; chk.js clean.
 - Next: Airbnb-friendly condos (handoff page 19), then safety law (20).
+
+## 2026-12-17 00:56 UTC round — SEO: sitemap and indexation
+- Research idea: Google's sitemap lastmod is only trusted when it tracks real content changes; project lastmods come from updatedAt, which also moves on non-content edits (e.g. image link swaps). A contentUpdatedAt column (migration, needs Tal's OK) would keep lastmod honest. Noted only.
+- Built: full sitemap/indexation check (820 URLs: all 200, indexable, self-canonical; crawl finds no indexable page missing). Added lastmod to the four static pages. GEO-AUDIT-REPORT.md 98.
+- Checks: build OK; every sitemap entry has a lastmod; chk.js clean.
+- Next: Airbnb-friendly condos (handoff page 19), then safety law (20).
