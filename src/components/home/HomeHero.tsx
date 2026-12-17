@@ -88,7 +88,7 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
           South Florida · New condos
         </div>
         <h1>See Miami&apos;s<br /> <em>next skyline</em><br /> before it&apos;s built.</h1>
-        <p>Explore {total} new condo towers across Miami, Fort Lauderdale and Palm Beach. {rising} are already rising.</p>
+        <p>Explore {total} new pre-construction condo towers across Miami, Fort Lauderdale and Palm Beach. {rising} are already rising.</p>
         <div className="actions">
           <Link href="/miami-3d" className="btn"><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12l9-5m-9 5L3 7" /></svg>Open the 3D map</Link>
           <a href="#inquire" className="btn glass">Get price lists</a>

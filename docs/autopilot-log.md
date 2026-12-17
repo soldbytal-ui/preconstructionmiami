@@ -1547,3 +1547,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: shared Guide layout (src/components/ui/Guide.tsx: crumb, intro, readgrid with sticky "On this page", article.story) from handoff page 20. /florida-condo-safety-law and /florida-condo-buyer-rights both moved onto it; text, sources and schema unchanged.
 - Checks: both guides at 1440/390: one h1, TOC links match section ids, 3 JSON-LD blocks, no overflow, no page errors; chk.js clean.
 - Next: blog index and post (handoff pages 21–22), then about/contact/account/terms/privacy (23–27).
+
+## 2026-12-17 13:01 UTC round — SEO: keyword coverage after the redesign
+- Research idea: neighbourhoods with 4+ active projects but no guide post (Midtown/Wynwood 7, North Bay Village 5, Pompano Beach 5, Surfside 4). Posts would be written only from our listing data, but blog posts live in the database, so they need Tal's OK first.
+- Built: keyword pass on hub headings: /new-condos h1 and the home lead now carry "pre-construction". GEO-AUDIT-REPORT.md keyword coverage 91.
+- Checks: build OK; home and /new-condos at 1440/390, no overflow, no page errors.
+- Next: blog index and post (handoff pages 21–22), then about/contact/account/terms/privacy (23–27).

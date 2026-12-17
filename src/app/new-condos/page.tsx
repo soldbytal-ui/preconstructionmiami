@@ -115,7 +115,7 @@ export default async function NewCondosPage({ searchParams }: Props) {
         <header className="intro">
           <div>
             <div className="eyebrow">Project directory</div>
-            <h1>Every project, in one list</h1>
+            <h1>Every pre-construction condo, in one list</h1>
             <p>{live.length} pre-construction towers and residences across Miami-Dade, Broward and Palm Beach. Filter by area, stage and budget.</p>
           </div>
           <Link href="/miami-3d" className="btn">

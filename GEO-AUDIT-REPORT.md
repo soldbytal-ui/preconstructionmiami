@@ -235,3 +235,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Fixed without any paid image service: blog cards now use the 720-wide versions that already sit beside each project's main image on our storage (the same `thumbUrl` helper the project cards use). The large featured post keeps its full image. Posts whose cover is a gallery image (g-N) have no 720 version yet and stay full size.
 - Measured, all images after scrolling the whole page: 5.5 MB → 1.8 MB. LCP unchanged or better (local 0.5 s desktop, 0.3 s phone).
 - Score: page speed 93 → 94.
+
+## Keyword coverage after the redesign — 17 Dec 2026 (autopilot, market-seo)
+- Area pages keep the primary terms in title and h1 ("New Condos in Brickell: 25 Pre-Construction Projects" / "New Pre-Construction Condos in Brickell"), and use "pre-construction" 14–59 times in the body.
+- Gap from the redesign: two hub headings had lost the main term. /new-condos h1 was "Every project, in one list" (now "Every pre-construction condo, in one list"); the home lead said "new condo towers" (now "new pre-construction condo towers"). The home h1 tagline stays as designed; the title already reads "Pre-Construction Condos in Miami".
+- Content gap noted, not built: Midtown/Wynwood (7 active projects), North Bay Village, Pompano Beach, Surfside have no buyer guide post. New posts are database content, so they wait for Tal's go under the "don't touch production data" rule.
+- Score: keyword coverage 90 → 91.
