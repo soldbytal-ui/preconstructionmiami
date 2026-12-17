@@ -1559,3 +1559,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /blog rebuilt from handoff page 21: crumb, intro, feature blogcard (full image, eyebrow with author, date and reading time), posts grid of blogcards with 720-wide thumbs and "Read article" links, closing chips. Dropped the old gradient placeholders and keyword badges. Blog and breadcrumb schema unchanged.
 - Checks: 31 cards at 1440/390, feature image loads, no overflow, no page errors; image weight still ~1.8 MB; chk.js clean.
 - Next: blog post (handoff page 22), then about/contact/account/terms/privacy (23–27).
+
+## 2026-12-17 19:03 UTC round — Blog post template on the Biscayne design
+- Research idea: posts that compare projects ("All 8 compared") link to each project; the chips under the article now list those links, so the same list could feed an ItemList schema on comparison posts, helping AI answers cite each project. Small SEO follow-up.
+- Built: /blog/[slug] rebuilt from handoff page 22: crumb, intro (reading time, author, date), cover image, readgrid with "On this page" built from the article's own headings (ids match), article.story with tables in scrollable .overflow regions, dark callout, quick links (now includes Florida buyer rights), chips for projects the article links to, "Continue reading" blogcards with 720 thumbs. canonicalLinks and redirect-link rewriting kept; Article and breadcrumb schema unchanged.
+- Checks: market report and Edgewater posts at 1440/390: one h1, all TOC anchors resolve (8 and 5), cover loads, 3 related cards, 2 JSON-LD, no overflow, no page errors; chk.js clean.
+- Next: about/contact/account/terms/privacy (handoff pages 23–27); next round is SEO.
