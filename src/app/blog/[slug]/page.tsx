@@ -47,7 +47,7 @@ function projectsOf(md: string) {
   for (const m of Array.from(md.matchAll(/\[([^\]]+)\]\((?:https:\/\/preconstructionmiami\.net)?\/properties\/([a-z0-9-]+)\)/g))) {
     if (!seen.has(m[2])) seen.set(m[2], m[1].replace(/\*\*/g, ''));
   }
-  return Array.from(seen, ([slug, name]) => ({ slug, name })).slice(0, 8);
+  return Array.from(seen, ([slug, name]) => ({ slug, name }));
 }
 
 function getReadingTime(content: string | null) {
@@ -168,6 +168,15 @@ export default async function BlogPostPage({ params }: Props) {
   const md = canonicalLinks(cleanContent(post.content || ''));
   const toc = tocOf(md);
   const mentioned = projectsOf(md);
+  // Comparison posts ("All 8 compared") get an ItemList of the projects they cover, in article order.
+  const itemList = mentioned.length >= 3 ? {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: post.title,
+    numberOfItems: mentioned.length,
+    itemListOrder: 'https://schema.org/ItemListUnordered',
+    itemListElement: mentioned.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.name, url: `https://preconstructionmiami.net/properties/${m.slug}` })),
+  } : null;
   const date = post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : null;
   const H2 = ({ children }: { children?: React.ReactNode }) => <h2 id={slugify(textOf(children))}>{children}</h2>;
   const arrow = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>;
@@ -176,6 +185,7 @@ export default async function BlogPostPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      {itemList && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />}
       {/* Biscayne redesign (handoff page 22): crumb / intro / cover / reading grid / continue reading */}
       <div className="g page p22 pt-14 min-[1140px]:pt-[70px]">
         <div className="wrap">
@@ -259,7 +269,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </aside>
                 {mentioned.length > 0 && (
                   <div className="chips" aria-label="Projects in this article">
-                    {mentioned.map((m) => <Link key={m.slug} href={`/properties/${m.slug}`}>{m.name}</Link>)}
+                    {mentioned.slice(0, 12).map((m) => <Link key={m.slug} href={`/properties/${m.slug}`}>{m.name}</Link>)}
                   </div>
                 )}
               </div>

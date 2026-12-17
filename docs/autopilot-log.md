@@ -1565,3 +1565,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /blog/[slug] rebuilt from handoff page 22: crumb, intro (reading time, author, date), cover image, readgrid with "On this page" built from the article's own headings (ids match), article.story with tables in scrollable .overflow regions, dark callout, quick links (now includes Florida buyer rights), chips for projects the article links to, "Continue reading" blogcards with 720 thumbs. canonicalLinks and redirect-link rewriting kept; Article and breadcrumb schema unchanged.
 - Checks: market report and Edgewater posts at 1440/390: one h1, all TOC anchors resolve (8 and 5), cover loads, 3 related cards, 2 JSON-LD, no overflow, no page errors; chk.js clean.
 - Next: about/contact/account/terms/privacy (handoff pages 23–27); next round is SEO.
+
+## 2026-12-17 22:04 UTC round — SEO: ItemList schema on comparison posts
+- Research idea: the "under $1 million" and "under $500k" posts list prices that change; a "prices checked on" line per row, drawn from each project's own price-updated date, would keep them citable. Needs a check of what date field the projects carry.
+- Built: blog posts that link 3+ projects emit an ItemList JSON-LD of those projects in article order (15 posts). Chips capped at 12. GEO-AUDIT-REPORT.md structured data 97.
+- Checks: 73 / 8 / 0 items on three posts, link names real; 1440/390 no overflow, no page errors; chk.js clean.
+- Next: about/contact/account/terms/privacy (handoff pages 23–27).

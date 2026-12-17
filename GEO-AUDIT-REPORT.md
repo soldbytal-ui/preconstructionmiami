@@ -241,3 +241,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Gap from the redesign: two hub headings had lost the main term. /new-condos h1 was "Every project, in one list" (now "Every pre-construction condo, in one list"); the home lead said "new condo towers" (now "new pre-construction condo towers"). The home h1 tagline stays as designed; the title already reads "Pre-Construction Condos in Miami".
 - Content gap noted, not built: Midtown/Wynwood (7 active projects), North Bay Village, Pompano Beach, Surfside have no buyer guide post. New posts are database content, so they wait for Tal's go under the "don't touch production data" rule.
 - Score: keyword coverage 90 → 91.
+
+## Structured data: comparison posts — 17 Dec 2026 (autopilot)
+- Found: 15 blog posts compare or list projects (8 to 73 linked projects each) but only carried BlogPosting and BreadcrumbList, so AI engines had to infer the list from prose.
+- Fixed: posts linking 3+ project pages now also emit an ItemList (name, position, project URL, in article order) built from the article's own links; no new facts. Chips under the article list the first 12.
+- Checked: under-1-million (73 items), Edgewater (8), market report (none, as expected); 1440/390 clean.
+- Score: structured data 96 → 97.
