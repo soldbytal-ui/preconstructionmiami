@@ -1541,3 +1541,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: blog cards use thumbUrl (existing 720-wide copies). /blog image weight 5.5 MB → 1.8 MB. GEO-AUDIT-REPORT.md page speed 94.
 - Checks: build OK; /blog, a post and home clean at 1440/390.
 - Next: Florida condo safety law (handoff page 20), then blog index and post (21–22).
+
+## 2026-12-17 10:00 UTC round — Legal guides on the Biscayne design
+- Research idea: both legal guides carry a "checked on" date; a monthly check of the flsenate.gov statute pages (718.503, 718.202, 553.899) for amendments, with the date bumped only when re-read, would keep them trustworthy for AI citation. Candidate standing item.
+- Built: shared Guide layout (src/components/ui/Guide.tsx: crumb, intro, readgrid with sticky "On this page", article.story) from handoff page 20. /florida-condo-safety-law and /florida-condo-buyer-rights both moved onto it; text, sources and schema unchanged.
+- Checks: both guides at 1440/390: one h1, TOC links match section ids, 3 JSON-LD blocks, no overflow, no page errors; chk.js clean.
+- Next: blog index and post (handoff pages 21–22), then about/contact/account/terms/privacy (23–27).
