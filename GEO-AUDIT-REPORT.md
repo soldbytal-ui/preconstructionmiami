@@ -247,3 +247,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Fixed: posts linking 3+ project pages now also emit an ItemList (name, position, project URL, in article order) built from the article's own links; no new facts. Chips under the article list the first 12.
 - Checked: under-1-million (73 items), Edgewater (8), market report (none, as expected); 1440/390 clean.
 - Score: structured data 96 → 97.
+
+## Titles, descriptions, headings and image alt text — 18 Dec 2026 (autopilot)
+- Checked all 820 sitemap URLs live: 0 titles over 60 characters, 0 descriptions over 160 or under 70, 0 duplicate titles or descriptions, exactly one h1 on every page. Nothing to fix after the redesign.
+- Found: developer logos (61 indexable pages: /developers and developer profiles) rendered with an empty alt inside a labelled wrapper, so search engines saw no text for 59+ logos.
+- Fixed: a single logo now carries alt "<Developer> logo" on the image; joint-venture tile groups keep one labelled wrapper. 0 unlabelled content images on the checked templates.
+- Score: titles and descriptions 98 (unchanged); image alt text 95 → 98.

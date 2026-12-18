@@ -1577,3 +1577,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /terms and /privacy moved onto the shared Guide layout (handoff pages 26–27): crumb, intro with "Last updated", sticky "On this page" (13 and 11 sections), article.story; the orange notice box is now the design's .notice. Wording unchanged (story word counts match live minus header).
 - Checks: both at 1440/390: one h1, all TOC anchors resolve, canonical unchanged, no overflow, no page errors; chk.js clean.
 - Next: about (23), contact (24), account (25); next round is SEO.
+
+## 2026-12-18 04:07 UTC round — SEO: titles, descriptions, h1 and alt text recheck
+- Research idea: the 820-URL meta crawl now runs in about a minute with 4 workers; keeping it as scripts/audit-meta.py with a fixed set of checks (title, description, h1, alt, canonical) would make each SEO round's first pass repeatable and comparable.
+- Built: all 820 sitemap pages pass title/description/h1 checks. Fixed developer logo alt text (DevLogo: alt "<name> logo" on single logos). GEO-AUDIT-REPORT.md updated.
+- Checks: /developers 59 logos labelled, related-group profile 4; no unlabelled images, no overflow, no page errors at 1440/390; chk.js clean.
+- Next: about (23), contact (24), account (25).

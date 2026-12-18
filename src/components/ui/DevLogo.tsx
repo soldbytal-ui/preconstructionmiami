@@ -27,13 +27,14 @@ export default function DevLogo({
   }
 
   return (
-    <div className="flex flex-shrink-0 items-center" role="img" aria-label={`${name} logo`}>
+    // One logo: the image itself carries the alt text (read by search engines too). Joint ventures: the group is one labelled image.
+    <div className="flex flex-shrink-0 items-center" {...(urls.length > 1 ? { role: 'img', 'aria-label': `${name} logo` } : {})}>
       {urls.map((u, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={u}
           src={u}
-          alt=""
+          alt={urls.length > 1 ? '' : `${name} logo`}
           width={size}
           height={size}
           loading="lazy"
