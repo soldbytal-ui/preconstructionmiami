@@ -3,6 +3,7 @@ import { constructionProjects } from './construction';
 import { supabase } from '@/lib/supabase';
 import { STATUS_LABELS } from '@/lib/utils';
 import { plainText } from '@/lib/seo';
+import { indexableDevelopers } from '@/lib/developerIndex';
 
 const SITE = 'https://preconstructionmiami.net';
 const money = (n: number | null) => (n ? (n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M` : `$${Math.round(n / 1000)}K`) : null);
@@ -16,7 +17,7 @@ export async function buildLlms(full: boolean): Promise<string> {
       .order('name'),
     supabase.from('neighborhoods').select('name, slug, projects(status)').order('name'),
     supabase.from('blog_posts').select('title, slug, excerpt').not('publishedAt', 'is', null).order('publishedAt', { ascending: false }),
-    supabase.from('developers').select('name, slug, projects(count)').order('name'),
+    supabase.from('developers').select('id, name, slug, description, projects(count), buildings(count)').order('name'),
   ]);
   const P: any[] = projects || [];
   // Counts are projects still selling or being built; finished buildings are listed but not counted as new
@@ -85,7 +86,8 @@ export async function buildLlms(full: boolean): Promise<string> {
     }
     L.push('');
     L.push('## Developers', '');
-    for (const d of (devs as any[]) || []) if (d.projects?.[0]?.count) L.push(`- [${d.name}](${SITE}/developers/${d.slug}): ${d.projects[0].count} listed`);
+    // Thin developer pages are noindex, so they stay out here too
+    for (const d of indexableDevelopers((devs as any[]) || [])) if (d.projects?.[0]?.count) L.push(`- [${d.name}](${SITE}/developers/${d.slug}): ${d.projects[0].count} listed`);
     L.push('');
     // Architects with a profile page (two or more projects or completed buildings on record)
     const firms = (await allArchitects()).filter(hasProfile);

@@ -25,3 +25,12 @@ export function jvPartnersOf<T extends { id: string; name: string }>(dev: { id: 
   const me = dev.name.toLowerCase();
   return all.filter((v) => v.id !== dev.id && v.name.split(/\s*[,&/]\s*/).some((part) => part.trim().toLowerCase() === me));
 }
+
+/** Rows from `developers` (with projects(count), buildings(count)) whose pages are indexable; joint-venture projects count toward each partner. Shared by the sitemap and llms-full.txt. */
+export function indexableDevelopers<T extends { id: string; name: string; description?: string | null }>(devs: T[]): T[] {
+  return devs.filter((d) => {
+    const jv = jvPartnersOf(d, devs);
+    const sum = (k: 'projects' | 'buildings') => [d, ...jv].reduce((n, x: any) => n + (x[k]?.[0]?.count || 0), 0);
+    return !isThinDeveloper({ name: d.name, description: d.description, projects: sum('projects'), buildings: sum('buildings') });
+  });
+}

@@ -1,4 +1,4 @@
-import { isThinDeveloper, jvPartnersOf } from '@/lib/developerIndex';
+import { indexableDevelopers } from '@/lib/developerIndex';
 import { allArchitects, hasProfile } from '@/lib/architects';
 export const revalidate = 3600;
 
@@ -83,11 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     })),
     // Developer pages that are noindex as thin (lib/developerIndex) are left out; joint-venture projects count toward each partner
-    ...(developers || []).filter((d: any) => {
-      const jv = jvPartnersOf(d, (developers || []) as any[]);
-      const sum = (k: 'projects' | 'buildings') => [d, ...jv].reduce((n, x: any) => n + (x[k]?.[0]?.count || 0), 0);
-      return !isThinDeveloper({ name: d.name, description: d.description, projects: sum('projects'), buildings: sum('buildings') });
-    }).map((d: any) => ({
+    ...indexableDevelopers((developers || []) as any[]).map((d: any) => ({
       url: `${baseUrl}/developers/${d.slug}`,
       lastModified: toW3CDate(d.updatedAt),
       changeFrequency: 'monthly' as const,

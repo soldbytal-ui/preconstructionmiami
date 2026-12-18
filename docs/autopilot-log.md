@@ -1595,3 +1595,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: nothing (the planned llms.txt / AI-crawler audit needs the live files). No changes to firewall settings.
 - Idea: a small uptime check each round (home, robots.txt, sitemap.xml return 200 without a challenge header) logged here, so any future challenge window is caught and timed.
 - Next: SEO round (llms.txt and AI crawler rules), then contact (24) and account (25).
+
+## 2026-12-18 13:10 UTC round — SEO: llms.txt and AI crawler rules
+- Uptime check: home, robots.txt, sitemap.xml, llms.txt, llms-full.txt all 200 with no challenge header (the 10:10 checkpoint is gone).
+- Research idea: llms.txt covers 245 of 820 sitemap URLs; the area pages and tallest list are in, but the 15 comparison posts are not. Listing those posts with one line each (projects compared, from the ItemList added yesterday) would point AI answers at our most citable pages.
+- Built: shared indexableDevelopers() rule used by the sitemap and llms-full.txt; llms-full.txt drops 74 noindex developer links (508 → 434), all remaining links in the sitemap. GEO-AUDIT-REPORT.md updated.
+- Checks: local sitemap still 820 (60 developers); llms.txt 245 links and llms-full.txt 434, 0 outside the sitemap; chk.js clean.
+- Next: contact (24), account (25).

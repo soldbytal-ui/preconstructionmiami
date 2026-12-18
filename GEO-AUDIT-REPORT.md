@@ -253,3 +253,11 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Found: developer logos (61 indexable pages: /developers and developer profiles) rendered with an empty alt inside a labelled wrapper, so search engines saw no text for 59+ logos.
 - Fixed: a single logo now carries alt "<Developer> logo" on the image; joint-venture tile groups keep one labelled wrapper. 0 unlabelled content images on the checked templates.
 - Score: titles and descriptions 98 (unchanged); image alt text 95 → 98.
+
+## llms.txt and AI crawler rules — 18 Dec 2026 (autopilot)
+- robots.txt: 17 named crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended, Amazonbot, meta-externalagent, CCBot, Bytespider, Bingbot, Googlebot, anthropic-ai) plus *, each allowed with /admin and /api/ blocked; sitemap listed. No change.
+- llms.txt: 245 links, all in the sitemap. No change.
+- Found: llms-full.txt linked 74 thin developer pages that are noindex and out of the sitemap, pointing AI crawlers at pages we tell search engines to skip.
+- Fixed: one shared rule (indexableDevelopers in lib/developerIndex) now feeds both the sitemap and llms-full.txt. llms-full.txt: 508 → 434 links, all in the sitemap; 60 developer links match the sitemap's 60.
+- Note: 10:10–13:03 UTC on 18 Dec every URL returned a Vercel security challenge to the audit workspace (see autopilot log); worth confirming in the Vercel firewall that verified AI and search crawlers are not challenged.
+- Score: AI discoverability 96 → 97.
