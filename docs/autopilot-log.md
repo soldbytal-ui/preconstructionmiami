@@ -1602,3 +1602,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: shared indexableDevelopers() rule used by the sitemap and llms-full.txt; llms-full.txt drops 74 noindex developer links (508 → 434), all remaining links in the sitemap. GEO-AUDIT-REPORT.md updated.
 - Checks: local sitemap still 820 (60 developers); llms.txt 245 links and llms-full.txt 434, 0 outside the sitemap; chk.js clean.
 - Next: contact (24), account (25).
+
+## 2026-12-18 16:11 UTC round — Contact page on the Biscayne design
+- Uptime check: home 200, no challenge header; Supabase up.
+- Research idea: the contact page lists the office address but has no LocalBusiness/RealEstateAgent schema; since the site is not a brokerage, an Organization "contactPoint" (email, hours) is the honest fit and would let AI answers quote how to reach us. Small SEO follow-up.
+- Built: /contact-us rebuilt from handoff page 24: crumb, intro, the existing InquiryForm in its Biscayne variant (same lead route, source "contact") beside the office card (labels muted, five "what we can help with" items), location block with address and Google Maps directions link. The Mapbox static image is gone (one less third-party request and no token in the page).
+- Checks: 1440/390: one h1, form present, submit with the lead API intercepted (no real lead created) posts source "contact" and shows the thank-you state; no overflow, no page errors; chk.js clean.
+- Next: account (25); next round is SEO.
