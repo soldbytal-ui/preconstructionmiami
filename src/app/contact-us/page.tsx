@@ -4,7 +4,7 @@ export const revalidate = 21600;
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import InquiryForm from '@/components/projects/InquiryForm';
-import { generateBreadcrumbSchema, DEFAULT_OG } from '@/lib/seo';
+import { generateBreadcrumbSchema, generateOrganizationSchema, DEFAULT_OG } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -38,6 +38,7 @@ export default function ContactPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact PreConstructionMiami.net', url: 'https://preconstructionmiami.net/contact-us', mainEntity: (({ '@context': _c, ...org }) => org)(generateOrganizationSchema()) }) }} />
       {/* Biscayne redesign (handoff page 24): crumb / intro / inquiry form beside office details / location */}
       <div className="g page p24 pt-14 min-[1140px]:pt-[70px]">
         <div className="wrap">

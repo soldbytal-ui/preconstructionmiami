@@ -261,3 +261,8 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Fixed: one shared rule (indexableDevelopers in lib/developerIndex) now feeds both the sitemap and llms-full.txt. llms-full.txt: 508 → 434 links, all in the sitemap; 60 developer links match the sitemap's 60.
 - Note: 10:10–13:03 UTC on 18 Dec every URL returned a Vercel security challenge to the audit workspace (see autopilot log); worth confirming in the Vercel firewall that verified AI and search crawlers are not challenged.
 - Score: AI discoverability 96 → 97.
+
+## Structured data: contact — 18 Dec 2026 (autopilot)
+- Found: /contact-us carried only a BreadcrumbList; the Organization schema (on /about) had a contactPoint without hours.
+- Fixed: /contact-us now emits a ContactPage whose mainEntity is the Organization; contactPoint gains hoursAvailable (Mon–Fri 09:00–18:00, as published on the page). Kept as Organization, not RealEstateAgent or LocalBusiness, because the site is not a brokerage.
+- Score: structured data 97 → 98.

@@ -111,6 +111,8 @@ export function generateOrganizationSchema() {
       email: 'contact@preconstructionmiami.net',
       contactType: 'customer service',
       availableLanguage: ['English', 'Spanish'],
+      // As published on /contact-us
+      hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
     },
     sameAs: ['https://www.youtube.com/@PreconstructionMiami'],
   };

@@ -1609,3 +1609,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /contact-us rebuilt from handoff page 24: crumb, intro, the existing InquiryForm in its Biscayne variant (same lead route, source "contact") beside the office card (labels muted, five "what we can help with" items), location block with address and Google Maps directions link. The Mapbox static image is gone (one less third-party request and no token in the page).
 - Checks: 1440/390: one h1, form present, submit with the lead API intercepted (no real lead created) posts source "contact" and shows the thank-you state; no overflow, no page errors; chk.js clean.
 - Next: account (25); next round is SEO.
+
+## 2026-12-18 19:12 UTC round — SEO: ContactPage schema
+- Uptime check: home 200, no challenge header; Supabase up.
+- Research idea: the 13:10 idea (list comparison posts in llms.txt) turned out to be done already: llms.txt lists every published post. Next keyword-gap round could check which area pages lack a matching buyer-guide post (Midtown/Wynwood, North Bay Village, Pompano Beach, Surfside are already waiting on Tal).
+- Built: ContactPage JSON-LD on /contact-us with the Organization as mainEntity; contactPoint hours added from the page's published hours (seo.ts, so /about's Organization gets them too). GEO-AUDIT-REPORT.md structured data 98.
+- Checks: JSON-LD parses on /contact-us and /about; contact form test (intercepted, no real lead) still shows thanks at 1440/390; chk.js clean.
+- Next: account (25).
