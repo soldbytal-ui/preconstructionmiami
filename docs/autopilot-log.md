@@ -1583,3 +1583,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: all 820 sitemap pages pass title/description/h1 checks. Fixed developer logo alt text (DevLogo: alt "<name> logo" on single logos). GEO-AUDIT-REPORT.md updated.
 - Checks: /developers 59 logos labelled, related-group profile 4; no unlabelled images, no overflow, no page errors at 1440/390; chk.js clean.
 - Next: about (23), contact (24), account (25).
+
+## 2026-12-18 07:08 UTC round — About page on the Biscayne design
+- Research idea: the About page's "Why Miami?" and "Why pre-construction?" sections carry unsourced claims (over 1,000 people moving to Florida daily; "below-market pricing"). They predate the sourcing rule; a sourced rewrite (Census/BEBR population figures, statute-backed deposit terms) or trimming them would bring the page in line. Wording change, so flag to Tal rather than edit.
+- Built: /about rebuilt from handoff page 23: crumb, intro.withart with the elevation figure (five Brickell-area towers drawn from the map's own 3D models in /skyline, scaled by model height, linked to their pages), readgrid with "On this page", story with live counts dl, the six "how we build" items, building-next list (now linking the two published buyer guides), callout. Breadcrumb and Organization schema unchanged. H1 gets a break point so "PreConstructionMiami.net" wraps cleanly on phones.
+- Checks: 1440/390: one h1, TOC anchors resolve, 5 tower images load, counts 150/149/70/8,660, no overflow, no page errors; chk.js clean.
+- Next: contact (24), account (25); next round is SEO.
