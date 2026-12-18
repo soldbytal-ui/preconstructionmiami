@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import Link from 'next/link';
 import AccountDashboard from '@/components/account/AccountDashboard';
 
 export const metadata: Metadata = {
@@ -10,9 +11,10 @@ export const metadata: Metadata = {
 
 export default function AccountPage() {
   return (
-    <div className="pt-24 pb-24">
-      <div className="container-main">
-        <Suspense fallback={<p className="text-text-muted">Loading your account…</p>}>
+    <div className="g page p25 pt-14 min-[1140px]:pt-[70px]">
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / Account</nav>
+        <Suspense fallback={<p>Loading your account…</p>}>
           <AccountDashboard />
         </Suspense>
       </div>

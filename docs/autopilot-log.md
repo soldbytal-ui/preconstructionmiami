@@ -1616,3 +1616,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: ContactPage JSON-LD on /contact-us with the Organization as mainEntity; contactPoint hours added from the page's published hours (seo.ts, so /about's Organization gets them too). GEO-AUDIT-REPORT.md structured data 98.
 - Checks: JSON-LD parses on /contact-us and /about; contact form test (intercepted, no real lead) still shows thanks at 1440/390; chk.js clean.
 - Next: account (25).
+
+## 2026-12-18 22:13 UTC round — Account page on the Biscayne design
+- Uptime check: home 200, no challenge header; Supabase up.
+- Research idea: the account page lists followed towers but nothing tells a follower what changed since their last visit. Our projects already carry updatedAt; a "changed since you last looked" marker per followed tower (stored as a last-seen time per account) would give the account a reason to come back to. Needs a column, so it would be a migration for Tal to approve.
+- Built: /account rebuilt from handoff page 25 (crumb, .account grid of .login and .bookmarks) with the real account logic unchanged: not-ready, signed-out (sign-up button plus "How it works" rows) and signed-in (greeting, email-confirm notice, calls-and-texts consent form, sign out; followed towers as .saved rows with area, stage, price, height, due year, Ask for prices, Unfollow). Still noindex.
+- Checks: all three states with the account API mocked by a fictional user and two "(test)" towers (no real data touched), 1440/390: one h1, no overflow, no page errors; chk.js clean.
+- Next: areas index (handoff 5), Miami 3D panel (6/7); next round is SEO.
