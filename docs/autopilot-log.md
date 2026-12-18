@@ -1571,3 +1571,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: blog posts that link 3+ projects emit an ItemList JSON-LD of those projects in article order (15 posts). Chips capped at 12. GEO-AUDIT-REPORT.md structured data 97.
 - Checks: 73 / 8 / 0 items on three posts, link names real; 1440/390 no overflow, no page errors; chk.js clean.
 - Next: about/contact/account/terms/privacy (handoff pages 23–27).
+
+## 2026-12-18 01:05 UTC round — Terms and Privacy on the Biscayne design
+- Research idea: the privacy policy is dated April 2026 and predates the tower-follow preview and the Zekal footer link (which carries UTM tags, no cookies). A review of what the site actually collects today (forms, analytics, local storage) against the policy text would tell Tal whether it needs an update; legal wording is his call, so this would be a list for him, not an edit.
+- Built: /terms and /privacy moved onto the shared Guide layout (handoff pages 26–27): crumb, intro with "Last updated", sticky "On this page" (13 and 11 sections), article.story; the orange notice box is now the design's .notice. Wording unchanged (story word counts match live minus header).
+- Checks: both at 1440/390: one h1, all TOC anchors resolve, canonical unchanged, no overflow, no page errors; chk.js clean.
+- Next: about (23), contact (24), account (25); next round is SEO.
