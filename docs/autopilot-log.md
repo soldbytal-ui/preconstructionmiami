@@ -1589,3 +1589,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /about rebuilt from handoff page 23: crumb, intro.withart with the elevation figure (five Brickell-area towers drawn from the map's own 3D models in /skyline, scaled by model height, linked to their pages), readgrid with "On this page", story with live counts dl, the six "how we build" items, building-next list (now linking the two published buyer guides), callout. Breadcrumb and Organization schema unchanged. H1 gets a break point so "PreConstructionMiami.net" wraps cleanly on phones.
 - Checks: 1440/390: one h1, TOC anchors resolve, 5 tower images load, counts 150/149/70/8,660, no overflow, no page errors; chk.js clean.
 - Next: contact (24), account (25); next round is SEO.
+
+## 2026-12-18 10:09 UTC round — held: Vercel security checkpoint
+- At 10:10 every page on preconstructionmiami.net (home, robots.txt, sitemap, llms.txt, /about) returned 403 with x-vercel-mitigated: challenge to this workspace, including with a Googlebot user agent. The firewall API is not available to this connection (404 "Seawall Config not found"), so the cause could not be checked. By 13:03 all pages returned 200 again with no mitigation header.
+- Built: nothing (the planned llms.txt / AI-crawler audit needs the live files). No changes to firewall settings.
+- Idea: a small uptime check each round (home, robots.txt, sitemap.xml return 200 without a challenge header) logged here, so any future challenge window is caught and timed.
+- Next: SEO round (llms.txt and AI crawler rules), then contact (24) and account (25).
