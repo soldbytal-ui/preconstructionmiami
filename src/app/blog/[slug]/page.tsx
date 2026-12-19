@@ -201,7 +201,13 @@ export default async function BlogPostPage({ params }: Props) {
           {post.featuredImage && (
             <figure className="art cover">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={post.featuredImage} alt={post.title} fetchPriority="high" />
+              <img
+                src={post.featuredImage}
+                // Phones get the 720 px copy where one exists
+                {...(thumbUrl(post.featuredImage) !== post.featuredImage ? { srcSet: `${thumbUrl(post.featuredImage)} 720w, ${post.featuredImage} 1600w`, sizes: '100vw' } : {})}
+                alt={post.title}
+                fetchPriority="high"
+              />
             </figure>
           )}
 
@@ -228,6 +234,22 @@ export default async function BlogPostPage({ params }: Props) {
                         }
                         if (href?.startsWith('#')) return <a href={href}>{children}</a>;
                         return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+                      },
+                      img: ({ src, alt }) => {
+                        const full = typeof src === 'string' ? src : '';
+                        const small = thumbUrl(full);
+                        // Same picture as the cover: same choice of copies, so the browser reuses the one it already has
+                        const sizes = full === post.featuredImage ? '100vw' : '(min-width: 900px) 720px, 100vw';
+                        return (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={small || full}
+                            {...(small && small !== full ? { srcSet: `${small} 720w, ${full} 1600w`, sizes } : {})}
+                            alt={alt || ''}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        );
                       },
                       table: ({ children }) => (
                         <div className="overflow" role="region" aria-label="Table" tabIndex={0}>

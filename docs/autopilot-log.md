@@ -1638,3 +1638,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /areas rebuilt from handoff page 5: crumb, intro with the 3D elevation figure (five tall towers from the map's models), one section per county (Miami-Dade 18, Broward 4, Palm Beach 2 areas) with project counts and starting prices, tallest-per-area table in a scrollable region. Breadcrumb and ItemList schema unchanged.
 - Checks: 1440/390: one h1, 5 tower images, 24 table rows, no overflow, no page errors; chk.js clean.
 - Next: Miami 3D panel (handoff 6/7); next round is SEO. The redesign port is then complete.
+
+## 2026-12-19 07:16 UTC round — SEO: page speed of the newly ported pages
+- Uptime check: home 200, no challenge header; Supabase up.
+- Research idea: blog cover images are project renders reused from listings; posts without a featured image fall back to no cover. A per-post Open Graph image built from the 3D skyline renders (as on /about) would give every post a share image we own outright.
+- Built: blog article images use srcset (720 px copy on phones) and lazy loading; phone image weight down 18–41% on the two biggest posts. GEO-AUDIT-REPORT.md page speed 95.
+- Checks: blog posts 1440/390: one h1, TOC anchors, cover loads, chips and continue cards present, no overflow, no page errors; chk.js clean.
+- Next: Miami 3D panel (handoff 6/7), the last page of the redesign.

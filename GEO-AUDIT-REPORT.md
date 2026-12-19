@@ -273,3 +273,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Fixed: every tower filed in an area now stays listed on that area's page; nearby towers from other areas still fill up to 8. Brickell 10, Edgewater 11, West Palm Beach 9 construction links.
 - Left: The Waterway (Riviera Beach, no area page) and J. Scott Architecture (one project) keep one inlink each from their index pages.
 - Score: internal linking 96 → 97.
+
+## Page speed: pages ported 17–19 Dec — 19 Dec 2026 (autopilot)
+- Live check (image bytes after scrolling, LCP): /areas and /about 114 KB (five 3D tower renders), LCP 0.24–1.2 s; /contact-us, /account, /terms no images, LCP under 0.6 s.
+- Found: blog articles loaded the full-size cover (about 365 KB) on phones, and images inside the article text were full size and not lazy.
+- Fixed: cover and article images offer the 720 px copy where one exists (srcset), article images load lazily; an article image identical to the cover uses the same choice so the browser reuses it. Phone image weight: Edgewater post 703 → 416 KB, under-$1M post 548 → 429 KB; desktop unchanged.
+- Score: page speed 94 → 95.
