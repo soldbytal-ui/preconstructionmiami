@@ -1652,3 +1652,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: map control panel restyled to the handoff (300 px card, ink #081B30 / muted #506176 / sea #00665C, grey-track segmented controls for Map/Satellite, Day/Night, Construction stage with its heading, and Simulated city); all controls and behaviour unchanged (MiamiWorld UI class colours only; map paint untouched). The guide under /miami-3d now uses Biscayne sections: intro, "Questions about the map" (same four FAQs, FAQPage schema unchanged), chips to Precon 3D, Tallest, All construction and Neighbourhoods.
 - Checks: /miami-3d and /preconstruction-3d at 1440/390: canvas present, panel and stage group present, phone Options sheet opens, no overflow, no page errors, load time unchanged (about 6.5 s headless, software GL); chk.js clean.
 - Redesign port: all handoff pages done. Next: back to tower realism and building facts in rotation; next round is SEO.
+
+## 2026-12-19 13:18 UTC round — SEO: sitemap and indexation
+- Uptime check: home 200, no challenge header; Supabase up.
+- Research idea: 554 of 820 sitemap entries still carry November lastmods (mostly blog posts and register-backed pages whose data has not changed). Accurate as they are; an "updated" line shown on blog posts when a post's figures are refreshed would let the date move honestly.
+- Built: sitemap lastmod for /areas and /miami-3d (19 Dec) and /about and /contact-us (18 Dec) reflects their rebuilds; data-driven dates still win when newer. Live audit: 820/820 return 200, indexable, self-canonical.
+- Checks: local sitemap 820 URLs with the new dates; chk.js clean.
+- Next: tower realism (the i2t compare tools need rebuilding after the workspace reset) or building facts.

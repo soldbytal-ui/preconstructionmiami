@@ -279,3 +279,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Found: blog articles loaded the full-size cover (about 365 KB) on phones, and images inside the article text were full size and not lazy.
 - Fixed: cover and article images offer the 720 px copy where one exists (srcset), article images load lazily; an article image identical to the cover uses the same choice so the browser reuses it. Phone image weight: Edgewater post 703 → 416 KB, under-$1M post 548 → 429 KB; desktop unchanged.
 - Score: page speed 94 → 95.
+
+## Sitemap and indexation — 19 Dec 2026 (autopilot)
+- Live check of all 820 sitemap URLs: every one returns 200 with no redirect, is indexable (no noindex) and self-canonical; all carry a lastmod (554 from November, 266 from December).
+- Found: /areas, /miami-3d, /about and /contact-us were rebuilt 18–19 Dec with new content (county sections, map guide, live counts, contact hours) but their lastmod still showed the 11–12 Dec data dates.
+- Fixed: those four use the later of their data date and their rebuild date. Terms and Privacy keep 12 Dec (wording unchanged).
+- Score: sitemap and indexation 98 (unchanged; freshness signals corrected).

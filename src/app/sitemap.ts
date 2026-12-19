@@ -38,13 +38,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const buildingsDate = latest(buildings);
   const blogDate = latest(blogPosts);
   const developersDate = latest([...(developers || []), ...(projects || [])]);
+  // A page rebuilt with new content counts as changed on that day, whichever is later than its data
+  const atLeast = (d: string, rebuilt: string) => (d > rebuilt ? d : rebuilt);
   const areaDate = (n: any) => latest([n, ...(projects || []).filter((p: any) => p.neighborhoodId === n.id)]);
 
   return [
     { url: baseUrl, lastModified: projectsDate, changeFrequency: 'daily', priority: 1 },
     { url: `${baseUrl}/new-condos`, lastModified: projectsDate, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/miami-3d`, lastModified: projectsDate > buildingsDate ? projectsDate : buildingsDate, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${baseUrl}/areas`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/miami-3d`, lastModified: atLeast(projectsDate > buildingsDate ? projectsDate : buildingsDate, '2026-12-19'), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/areas`, lastModified: atLeast(projectsDate, '2026-12-19'), changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/preconstruction-3d`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/tallest-buildings`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/florida-condo-safety-law`, lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.6 },
@@ -59,8 +61,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/architects`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.6 },
     ...(await allArchitects()).filter(hasProfile).map((a) => ({ url: `${baseUrl}/architects/${a.slug}`, lastModified: projectsDate, changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: `${baseUrl}/blog`, lastModified: blogDate, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/about`, lastModified: '2026-12-12', changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${baseUrl}/contact-us`, lastModified: '2026-12-12', changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/about`, lastModified: '2026-12-18', changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/contact-us`, lastModified: '2026-12-18', changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/terms`, lastModified: '2026-12-12', changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/privacy`, lastModified: '2026-12-12', changeFrequency: 'yearly', priority: 0.3 },
     ...(projects || []).map((p: any) => ({
