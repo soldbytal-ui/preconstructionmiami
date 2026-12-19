@@ -1659,3 +1659,15 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: sitemap lastmod for /areas and /miami-3d (19 Dec) and /about and /contact-us (18 Dec) reflects their rebuilds; data-driven dates still win when newer. Live audit: 820/820 return 200, indexable, self-canonical.
 - Checks: local sitemap 820 URLs with the new dates; chk.js clean.
 - Next: tower realism (the i2t compare tools need rebuilding after the workspace reset) or building facts.
+
+## 2026-12-19 16:19 UTC round — site health: official-website audit, part 6
+- Uptime check: home 200, no challenge header; Supabase up.
+- Correction to the 18 Dec 10:09 note: the Vercel checkpoint that morning followed my own 820-URL live crawls (04:07 round, 4 parallel workers, twice), the same pattern as 10 Dec. Not a firewall setting to fix. Rule from now: no live sweeps; big sweeps run against a local build, live checks one request every 2 s or more. (The 13:18 sitemap audit was also a live sweep and is not repeated.)
+- Checked 22 project websites, 3 s apart (jem-private-residences to okan-tower), for the developer credit, 718.503 disclaimer and "official" wording:
+  - Official: JEM (© 1000 NE 2nd Ave Condo LLC), Kempinski Design District (developer Biscayne Residences Holdings, 718.503 text), LILLI (OKO Group, Fortune exclusive sales), Lofty Brickell, Mandarin Oriental West Palm Beach (© Great Gulf, 718.503), Mercedes-Benz Places (JDS's own page), Midtown Park ("Official Developer Site"), Millux Place (Habitat Group), Mr. C WPB (© Terra Group), NoBe PARC ("Official developer site"), Nomad Wynwood ("Official Developer Website"), Ocean Terrace (Witkoff's own page).
+  - Agent look-alike: legacymiamiworldcenter.com ("© 2024 Miami Residential Group. This website is an independent site"). It was already not in data/verified-websites.json, so no "Official website" button shows; nothing to change.
+  - Behind a bot check, left as last checked: La Baia (both towers), Mandarin Oriental North Tower, Miami Design Residences, Nora House, Ocean House, Okan Tower. Oasis Hallandale skipped (do-not-retry list).
+- Audit total: 89 of 117 checked; 4 switched, 2 hidden, 0 new changes. Next: after "okan-tower".
+- No site change, so no build or deploy.
+- Research idea: Royal Palm Companies' own site may carry a Legacy page; if it does, that becomes the official link for Legacy Hotel & Residences (none found in a first search).
+- Next: SEO round.
