@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { architectBySlug, hasProfile, type Architect } from '@/lib/architects';
+import { allArchitects, architectBySlug, hasProfile, type Architect } from '@/lib/architects';
 import { feet } from '@/lib/buildings';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
 import { constructionProjects, STATUS_LABEL } from '@/lib/construction';
@@ -25,13 +25,19 @@ function facts(a: Architect) {
   const areaCount = new Map<string, number>();
   for (const w of works) if (w.area) areaCount.set(w.area, (areaCount.get(w.area) || 0) + 1);
   const areas = [...areaCount.entries()].sort((x, y) => y[1] - x[1]).map(([n]) => n);
+  // Joint ventures are stored as one name ("Mast Capital, Starwood Capital"): count each partner once per project
   const devCount = new Map<string, number>();
-  for (const p of a.projects as any[]) if (p.developer?.name) devCount.set(p.developer.name, (devCount.get(p.developer.name) || 0) + 1);
-  for (const b of a.buildings) if (b.developer?.name) devCount.set(b.developer.name, (devCount.get(b.developer.name) || 0) + 1);
+  const devSlug = new Map<string, string>();
+  for (const d of [...(a.projects as any[]).map((p) => p.developer), ...a.buildings.map((b) => b.developer)]) {
+    if (!d?.name) continue;
+    const parts = Array.from(new Set(String(d.name).split(/\s*,\s*/).filter(Boolean)));
+    if (parts.length === 1 && d.slug) devSlug.set(parts[0], d.slug);
+    for (const n of parts) devCount.set(n, (devCount.get(n) || 0) + 1);
+  }
   const developers = [...devCount.entries()].sort((x, y) => y[1] - x[1]);
   const years = a.buildings.map((b) => b.yearBuilt).filter(Boolean) as number[];
   const building = a.projects.filter((p: any) => p.status === 'UNDER_CONSTRUCTION').length;
-  return { works, tallest, areas, developers, years, building };
+  return { works, tallest, areas, developers, devSlug, years, building };
 }
 
 const GENERIC = /\b(architects?|architecture|architectural|design|designs|studio|interiors?|interior|planning|planners|partners|group|inc|llc|pa|and|the|of|international|associates)\b/g;
@@ -80,6 +86,17 @@ export default async function ArchitectPage({ params }: Props) {
   const a = await architectBySlug((await params).slug);
   if (!a) notFound();
   const { f, out } = sentences(a);
+  // Other firms with work in the same areas (profiles only), most shared areas first
+  const mine = new Set(f.areas);
+  const peers = (await allArchitects())
+    .filter((o) => o.slug !== a.slug && hasProfile(o))
+    .map((o) => {
+      const theirs = new Set([...o.projects.map((p: any) => p.neighborhood?.name), ...o.buildings.map((b) => b.neighborhood?.name)].filter(Boolean));
+      return { o, shared: [...mine].filter((x) => theirs.has(x)) };
+    })
+    .filter((x) => x.shared.length)
+    .sort((x, y) => y.shared.length - x.shared.length || y.o.projects.length + y.o.buildings.length - (x.o.projects.length + x.o.buildings.length))
+    .slice(0, 8);
   const url = `${BASE}/architects/${a.slug}`;
   const faqs = [
     { question: `What has ${a.name} designed in Miami and South Florida?`, answer: `On our records: ${list(f.works.slice(0, 12).map((w) => w.name))}${f.works.length > 12 ? `, and ${f.works.length - 12} more` : ''}.` },
@@ -148,7 +165,13 @@ export default async function ArchitectPage({ params }: Props) {
         {f.developers.length > 0 && (
           <section className="gblock" id="developers">
             <div className="sectitle"><div><h2>Developers it works with</h2></div></div>
-            <p>{list(f.developers.slice(0, 12).map(([n, c]) => (c > 1 ? `${n} (${c})` : n)))}.</p>
+            <div className="chips">
+              {f.developers.slice(0, 12).map(([n, c]) => {
+                const label = c > 1 ? `${n} (${c})` : n;
+                const slug = f.devSlug.get(n);
+                return slug ? <Link key={n} href={`/developers/${slug}`}>{label}</Link> : <span key={n}>{label}</span>;
+              })}
+            </div>
           </section>
         )}
 
@@ -159,6 +182,18 @@ export default async function ArchitectPage({ params }: Props) {
             <div className="chips">
               {constructionFor(a).map((c) => (
                 <Link key={c.slug} href={`/construction/${c.slug}`}>{c.name}<small> · {STATUS_LABEL[c.status]} · {c.area}</small></Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {peers.length > 0 && (
+          <section className="gblock" id="peers">
+            <div className="sectitle"><div><h2>Other architects in {list(f.areas.slice(0, 2))}</h2></div></div>
+            <p>Firms with projects or completed towers in the same areas, on our records.</p>
+            <div className="chips">
+              {peers.map(({ o, shared }) => (
+                <Link key={o.slug} href={`/architects/${o.slug}`}>{o.name}<small> · {shared.slice(0, 2).join(', ')}</small></Link>
               ))}
             </div>
           </section>

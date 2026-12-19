@@ -1671,3 +1671,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - No site change, so no build or deploy.
 - Research idea: Royal Palm Companies' own site may carry a Legacy page; if it does, that becomes the official link for Legacy Hotel & Residences (none found in a first search).
 - Next: SEO round.
+
+## 2026-12-19 23:06 UTC round — SEO: thin content (architect profiles)
+- Uptime check: home 200, no challenge header; Supabase up. Sweep ran on a local build only.
+- 20:04 (Tal's request): wrote the MRG brief (MRG-new-developments-brief.md) with a 175-project data export (JSON and CSV) for his MRG tab: rules on re-hosting images on MRG storage, no outbound image links, own copy (no duplicate text), matching slugs for later 301s, SEO, Florida 718.503 line. Flagged 13 Onda Residences images that point to the developer's site rather than our storage.
+- Research idea: Onda Residences' gallery is the only project whose images are hotlinked from the developer's site (ondaresidences.com, Webflow). Re-hosting those 13 on our storage, as for every other project, would close the last hotlink.
+- Built: architect profiles split joint-venture developers (no more "Mast Capital ... and Mast Capital"), link developers, and list other firms working in the same areas. Thinnest profiles up about 100 words with real facts.
+- Checks: oma and arquitectonica at 1440/390 no overflow, no page errors; chk.js clean.
+- Next: non-SEO round: re-host the Onda images (site health), or tower realism.

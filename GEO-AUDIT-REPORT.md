@@ -285,3 +285,10 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Found: /areas, /miami-3d, /about and /contact-us were rebuilt 18–19 Dec with new content (county sections, map guide, live counts, contact hours) but their lastmod still showed the 11–12 Dec data dates.
 - Fixed: those four use the later of their data date and their rebuild date. Terms and Privacy keep 12 Dec (wording unchanged).
 - Score: sitemap and indexation 98 (unchanged; freshness signals corrected).
+
+## Thin content — 19 Dec 2026 (autopilot, local build)
+- Word count of the main content on all 820 sitemap pages (local build, not live): 57 under 300 words. 35 are All-construction tower pages (factual records with sources, around 250–265 words), 14 architect profiles, 5 developer profiles, plus /contact-us and the two 3D map pages, which are tools rather than articles.
+- Found on architect profiles: joint-venture developers were listed twice ("Mast Capital, Starwood Capital and Mast Capital"), and the developer list was plain text with no links.
+- Fixed: joint ventures split into partners, each counted once per project; developers shown as chips linking to their profiles where one exists; new "Other architects in {areas}" block linking up to 8 firms with work in the same areas (facts from our own records, no new claims). OMA 167 → 284 words, Zyscovich 162 → 284, J. Scott 136 → 253.
+- Left: construction tower pages stay as short sourced records; padding them would add nothing true.
+- Score: content quality 84 → 85.
