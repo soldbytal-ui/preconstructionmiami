@@ -3,6 +3,17 @@ import type { Metadata } from 'next';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { formatPrice } from '@/lib/utils';
 import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
+import { REGIONS, regionOf } from '@/lib/construction';
+import RENDERS from '@/lib/skyline-renders.json';
+
+// The intro figure: five of the tallest new towers, drawn from the map's own 3D models (public/skyline)
+const LINEUP: [string, string][] = [
+  ['delano-residences-miami', 'Delano Residences Miami'],
+  ['ora-by-casa-tua', 'ORA by Casa Tua'],
+  ['waldorf-astoria-residences-miami', 'Waldorf Astoria Residences Miami'],
+  ['the-residences-at-1428-brickell', 'The Residences at 1428 Brickell'],
+  ['cipriani-residences-miami', 'Cipriani Residences Miami'],
+];
 
 export const revalidate = 21600;
 
@@ -39,55 +50,73 @@ export default async function AreasPage() {
     .filter((h) => h.count > 0)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
+  const R = RENDERS as Record<string, number[]>;
+  const tallest = Math.max(...LINEUP.map(([sl]) => R[sl]?.[2] || 0));
+  const counties = REGIONS.map((r) => ({ region: r, rows: rows.filter((h) => regionOf({ area: h.name }) === r) })).filter((c) => c.rows.length);
+
   return (
-    <div className="container-main pt-28 md:pt-32 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbSchema([{ name: 'Home', url: 'https://preconstructionmiami.net' }, { name: 'Neighborhoods', url: URL }])) }}
-      />
-      <h1 className="display-big max-w-[14ch] text-text-primary">Where it&apos;s being built</h1>
-      <p className="mt-5 max-w-[60ch] text-lg text-text-primary/85">
-        {rows.length} neighborhoods from Coral Gables to West Palm Beach have new projects planned or under construction. Pick one to see every project in it.
-      </p>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'South Florida neighborhoods with new condo projects', numberOfItems: rows.length, itemListElement: rows.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: `New condos in ${h.name}`, url: `https://preconstructionmiami.net/new-condos-${h.slug}` })) }) }}
-      />
-      <p className="mt-4 max-w-[60ch] text-text-muted">
-        {rows[0] && `${rows[0].name} has the most, with ${rows[0].count} projects.`} Counts leave out towers that are already finished. Starting prices are the lowest published by a developer in that area.
-      </p>
-      <div className="mt-10 grid md:grid-cols-2 md:gap-x-14 border-t-2 border-ink">
-        {rows.map((h) => (
-          <Link key={h.id} href={`/new-condos-${h.slug}`} className="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_auto_110px] items-baseline gap-4 border-b border-border py-[18px]">
-            <span className="font-display text-[26px] md:text-[32px] font-bold leading-tight tracking-[-0.035em] transition-all group-hover:translate-x-1.5 group-hover:text-accent-green">{h.name}</span>
-            <span className="text-[15px] tabular-nums text-text-muted">{h.count} {h.count === 1 ? 'project' : 'projects'}</span>
-            <span className="hidden sm:block text-right text-[15px] font-medium tabular-nums">{h.from ? `from ${formatPrice(h.from)}` : ''}</span>
-          </Link>
-        ))}
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbSchema([{ name: 'Home', url: 'https://preconstructionmiami.net' }, { name: 'Neighborhoods', url: URL }])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'South Florida neighborhoods with new condo projects', numberOfItems: rows.length, itemListElement: rows.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: `New condos in ${h.name}`, url: `https://preconstructionmiami.net/new-condos-${h.slug}` })) }) }} />
+      {/* Biscayne redesign (handoff page 5): crumb / intro with elevation / one section per county / tallest table */}
+      <div className="g page p5 pt-14 min-[1140px]:pt-[70px]">
+        <div className="wrap">
+          <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / Neighbourhoods index</nav>
+          <header className="intro withart">
+            <div>
+              <div className="eyebrow">Neighborhood directory</div>
+              <h1>Where it&apos;s being built</h1>
+              <p>{rows.length} neighborhoods from Coral Gables to West Palm Beach have new projects planned or under construction. Pick one to see every project in it.</p>
+              <p>{rows[0] && `${rows[0].name} has the most, with ${rows[0].count} projects. `}Counts leave out towers that are already finished. Starting prices are the lowest published by a developer in that area.</p>
+            </div>
+            <figure className="elevation">
+              <div>
+                {LINEUP.filter(([sl]) => R[sl]).map(([slug, name]) => (
+                  <Link key={slug} href={`/properties/${slug}`} style={{ height: `${Math.round((R[slug][2] / tallest) * 98)}%` }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/skyline/${slug}.webp`} alt={`${name} · illustration`} width={Math.round(R[slug][0])} height={Math.round(R[slug][1])} />
+                  </Link>
+                ))}
+              </div>
+              <figcaption>3D illustrations · PreConstructionMiami.net</figcaption>
+            </figure>
+          </header>
+
+          {counties.map(({ region, rows: list }) => (
+            <section key={region} className="block !mt-14" id={region.toLowerCase().replace(/\s+/g, '-')}>
+              <div className="sectitle"><div><h2>{region}</h2></div></div>
+              <div className="areas">
+                {list.map((h) => (
+                  <Link key={h.id} href={`/new-condos-${h.slug}`}>
+                    <strong>{h.name}</strong>
+                    <span>{h.count} {h.count === 1 ? 'project' : 'projects'}</span>
+                    {h.from ? <small>from {formatPrice(h.from)}</small> : null}
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
+
+          <section className="block !mt-16" id="highest">
+            <div className="sectitle"><div><h2>Tallest new tower in each neighborhood</h2></div></div>
+            <div className="overflow" tabIndex={0} role="region" aria-label="Scrollable data table">
+              <table className="datatable">
+                <thead><tr><th scope="col">Neighborhood</th><th scope="col">Projects</th><th scope="col">From</th><th scope="col">Tallest</th></tr></thead>
+                <tbody>
+                  {rows.map((h) => (
+                    <tr key={h.id}>
+                      <th scope="row"><Link href={`/new-condos-${h.slug}`}>{h.name}</Link></th>
+                      <td>{h.count}</td>
+                      <td>{h.from ? formatPrice(h.from) : ''}</td>
+                      <td>{h.tall ? `${h.tallName}, ${h.tall} storeys` : ''}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
       </div>
-      <h2 className="mt-16 text-2xl font-semibold text-text-primary">Tallest new tower in each neighborhood</h2>
-      <div className="mt-5 overflow-x-auto rounded-2xl border border-border bg-surface">
-        <table className="w-full min-w-[520px] text-sm">
-          <thead>
-            <tr className="border-b border-border text-left text-text-muted">
-              <th scope="col" className="px-4 py-3 font-medium">Neighborhood</th>
-              <th scope="col" className="px-4 py-3 text-right font-medium">Projects</th>
-              <th scope="col" className="px-4 py-3 text-right font-medium">From</th>
-              <th scope="col" className="px-4 py-3 font-medium">Tallest</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((h) => (
-              <tr key={h.id} className="border-b border-border last:border-0">
-                <th scope="row" className="px-4 py-3 text-left font-semibold text-text-primary"><Link href={`/new-condos-${h.slug}`} className="hover:text-accent-green">{h.name}</Link></th>
-                <td className="px-4 py-3 text-right tabular-nums">{h.count}</td>
-                <td className="px-4 py-3 text-right tabular-nums">{h.from ? formatPrice(h.from) : ''}</td>
-                <td className="px-4 py-3 text-text-muted">{h.tall ? `${h.tallName}, ${h.tall} storeys` : ''}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    </>
   );
 }

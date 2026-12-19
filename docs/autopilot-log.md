@@ -1630,3 +1630,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: area pages keep every construction tower filed in their area (nearby ones still fill to 8). Crawl: 0 orphans, single-inlink pages 3 (Flagler House now on the West Palm Beach page).
 - Checks: area pages at 1440/390 no overflow, no page errors; chk.js clean.
 - Next: areas index (handoff 5), Miami 3D panel (6/7).
+
+## 2026-12-19 04:15 UTC round — Neighbourhoods index on the Biscayne design
+- Uptime check: home 200, no challenge header; Supabase up.
+- Tal asked (20:22 ET) whether every Miami condo has a profile: answered from the 6 Dec log (8,278 register profiles plus 382 researched; 744 register entries without street numbers uncovered; register-only profiles noindex; 29 duplicates waiting on his delete OK; IDX tables empty). Offered: delete the 29 duplicates, or look into connecting a feed.
+- Research idea: the handoff's area photo strip used third-party photos (a brokerage's skyline image, Time Out); left out under the photo rule. Freely licensed Commons photos per area, stored on our storage, could fill it later.
+- Built: /areas rebuilt from handoff page 5: crumb, intro with the 3D elevation figure (five tall towers from the map's models), one section per county (Miami-Dade 18, Broward 4, Palm Beach 2 areas) with project counts and starting prices, tallest-per-area table in a scrollable region. Breadcrumb and ItemList schema unchanged.
+- Checks: 1440/390: one h1, 5 tower images, 24 table rows, no overflow, no page errors; chk.js clean.
+- Next: Miami 3D panel (handoff 6/7); next round is SEO. The redesign port is then complete.
