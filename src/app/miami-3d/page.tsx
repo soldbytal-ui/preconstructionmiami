@@ -54,26 +54,43 @@ export default function Miami3DPage() {
         <DynamicWorld />
       </div>
 
-      <section className="max-w-4xl mx-auto px-6 py-16">
-        <h2 className="text-2xl md:text-3xl font-semibold text-text-primary">Miami&apos;s new skyline, in 3D</h2>
-        <p className="text-text-muted mt-4 leading-relaxed">
-          This map places every pre-construction and under-construction condo development we track into a 3D model of Miami, so you can see where each
-          tower stands, what surrounds it and what the outlook is from any floor. Use it to compare locations in{' '}
-          <Link href="/new-condos-brickell" className="text-accent-green hover:underline">Brickell</Link>,{' '}
-          <Link href="/new-condos-downtown-miami" className="text-accent-green hover:underline">Downtown Miami</Link>,{' '}
-          <Link href="/new-condos-edgewater" className="text-accent-green hover:underline">Edgewater</Link> and{' '}
-          <Link href="/new-condos-miami-beach" className="text-accent-green hover:underline">Miami Beach</Link>, or browse the full list of{' '}
-          <Link href="/new-condos" className="text-accent-green hover:underline">new condos in Miami</Link>.
-        </p>
-        <div className="mt-10 space-y-3">
-          {FAQ.map(([q, a]) => (
-            <details key={q} className="glass-panel rounded-xl group">
-              <summary className="cursor-pointer p-4 text-text-primary font-medium hover:text-accent-green transition-colors">{q}</summary>
-              <p className="px-4 pb-4 text-text-muted leading-relaxed">{a}</p>
-            </details>
-          ))}
+      {/* Biscayne redesign: the guide under the map */}
+      <div className="g">
+        <div className="wrap py-14">
+          <section className="block !mt-0">
+            <div className="sectitle"><div><h2>Miami&apos;s new skyline, in 3D</h2></div></div>
+            <div className="story max-w-[72ch]">
+              <p>
+                This map places every pre-construction and under-construction condo development we track into a 3D model of Miami, so you can see where each
+                tower stands, what surrounds it and what the outlook is from any floor. Use it to compare locations in{' '}
+                <Link href="/new-condos-brickell">Brickell</Link>, <Link href="/new-condos-downtown-miami">Downtown Miami</Link>,{' '}
+                <Link href="/new-condos-edgewater">Edgewater</Link> and <Link href="/new-condos-miami-beach">Miami Beach</Link>, or browse the full list of{' '}
+                <Link href="/new-condos">new condos in Miami</Link>.
+              </p>
+            </div>
+          </section>
+          <section className="block !mt-12">
+            <div className="sectitle"><div><h2>Questions about the map</h2></div></div>
+            <div className="max-w-[72ch] border-t border-[#081B30]/15">
+              {FAQ.map(([q, a]) => (
+                <details key={q} className="group border-b border-[#081B30]/15">
+                  <summary className="cursor-pointer list-none py-4 pr-8 text-[17px] font-semibold text-[#081B30] relative">
+                    {q}
+                    <span aria-hidden="true" className="absolute right-1 top-4 text-[#506176] transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="pb-5 text-[#506176] leading-relaxed">{a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+          <div className="chips mt-10">
+            <Link href="/preconstruction-3d">Pre-construction 3D</Link>
+            <Link href="/tallest-buildings">Tallest buildings</Link>
+            <Link href="/construction">All construction</Link>
+            <Link href="/areas">Neighbourhoods</Link>
+          </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

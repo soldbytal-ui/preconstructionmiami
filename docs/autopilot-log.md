@@ -1645,3 +1645,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: blog article images use srcset (720 px copy on phones) and lazy loading; phone image weight down 18–41% on the two biggest posts. GEO-AUDIT-REPORT.md page speed 95.
 - Checks: blog posts 1440/390: one h1, TOC anchors, cover loads, chips and continue cards present, no overflow, no page errors; chk.js clean.
 - Next: Miami 3D panel (handoff 6/7), the last page of the redesign.
+
+## 2026-12-19 10:17 UTC round — Miami 3D: panel and guide in the Biscayne style (handoff 6/7)
+- Uptime check: home 200, no challenge header; Supabase up.
+- Research idea: handoff 6/7 is an illustrated "atlas" mock of our own map (dots on a drawn plane, day and night). Our real Mapbox 3D map does more, so the map itself stays; the handoff's value is its control panel and labels, which this round adopts. A static atlas like it could still serve as a no-WebGL fallback for old phones.
+- Built: map control panel restyled to the handoff (300 px card, ink #081B30 / muted #506176 / sea #00665C, grey-track segmented controls for Map/Satellite, Day/Night, Construction stage with its heading, and Simulated city); all controls and behaviour unchanged (MiamiWorld UI class colours only; map paint untouched). The guide under /miami-3d now uses Biscayne sections: intro, "Questions about the map" (same four FAQs, FAQPage schema unchanged), chips to Precon 3D, Tallest, All construction and Neighbourhoods.
+- Checks: /miami-3d and /preconstruction-3d at 1440/390: canvas present, panel and stage group present, phone Options sheet opens, no overflow, no page errors, load time unchanged (about 6.5 s headless, software GL); chk.js clean.
+- Redesign port: all handoff pages done. Next: back to tower realism and building facts in rotation; next round is SEO.

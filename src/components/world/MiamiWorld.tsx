@@ -134,7 +134,7 @@ function ShareLink({ name }: { name: string }) {
     } catch { /* the person closed the share sheet, or the clipboard is blocked */ }
   };
   return (
-    <button type="button" onClick={share} className="mt-2 w-full text-center text-xs font-medium text-[#5b6672] hover:text-[#1c2530] underline-offset-2 hover:underline" aria-live="polite">
+    <button type="button" onClick={share} className="mt-2 w-full text-center text-xs font-medium text-[#5b6672] hover:text-[#081B30] underline-offset-2 hover:underline" aria-live="polite">
       {done ? 'Link copied' : 'Share this tower on the map'}
     </button>
   );
@@ -890,7 +890,7 @@ export default function MiamiWorld() {
   const compass = (b: number) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round((((b % 360) + 360) % 360) / 45) % 8];
 
   return (
-    <div className={`w-world absolute inset-0 text-[#1c2530] ${night ? 'bg-[#1D2233]' : 'bg-[#e9eef2]'}`}>
+    <div className={`w-world absolute inset-0 text-[#081B30] ${night ? 'bg-[#1D2233]' : 'bg-[#e9eef2]'}`}>
       <Map
         ref={mapRef}
         initialViewState={{ longitude: AREAS[0].center[0], latitude: AREAS[0].center[1], zoom: narrow ? AREAS[0].phoneZoom! : AREAS[0].zoom, pitch: AREAS[0].pitch, bearing: AREAS[0].bearing }}
@@ -917,7 +917,7 @@ export default function MiamiWorld() {
         {!view && <NavigationControl position="bottom-right" visualizePitch />}
         {!view && (
           // Turning controls sit clear of the project card: bottom centre on a computer, under the search bar on a phone
-          <div className="absolute left-1/2 -translate-x-1/2 top-[84px] sm:top-auto sm:bottom-5 z-10 flex items-center gap-0.5 rounded-full bg-white/95 shadow-lg border border-black/10 p-1 text-[#1c2530]" style={{ pointerEvents: 'auto' }}>
+          <div className="absolute left-1/2 -translate-x-1/2 top-[84px] sm:top-auto sm:bottom-5 z-10 flex items-center gap-0.5 rounded-full bg-white/95 shadow-lg border border-black/10 p-1 text-[#081B30]" style={{ pointerEvents: 'auto' }}>
             {(['left', 'right'] as const).map((dir) => {
               const label = pivot ? `Turn ${dir} around the building` : `Turn the map ${dir}`;
               const btn = (
@@ -931,13 +931,13 @@ export default function MiamiWorld() {
                     // with a building selected the view swings round it; otherwise it turns about the middle of the map
                     m.easeTo({ bearing: from + by, duration: 700, ...(pivot ? { around: pivot } : {}) } as any);
                   }}
-                  className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1c2530]">
+                  className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#081B30]">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={dir === 'left' ? 'M14 6a7 7 0 1 1-6.3 4M7 5.5v5h5' : 'M10 6a7 7 0 1 0 6.3 4M17 5.5v5h-5'} /></svg>
                 </button>
               );
               if (dir === 'right' && pivot) return [
                 <button key="circle" type="button" aria-pressed={orbiting} onClick={() => setOrbiting((v) => !v)}
-                  className={`h-10 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1c2530] ${orbiting ? 'bg-[#1c2530] text-white' : 'hover:bg-black/5'}`}>
+                  className={`h-10 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#081B30] ${orbiting ? 'bg-[#081B30] text-white' : 'hover:bg-black/5'}`}>
                   {orbiting ? 'Stop circling' : 'Circle the building'}
                 </button>,
                 btn,
@@ -1068,7 +1068,7 @@ export default function MiamiWorld() {
 
       {/* Controls: search, ground, status. Sun study and the legend open on request. On a phone it is one line. */}
       {!view && (
-        <div className="absolute top-3 left-3 z-10 w-[calc(100%-1.5rem)] sm:w-[236px] rounded-2xl bg-white/95 backdrop-blur shadow-lg border border-black/5 p-2.5 sm:p-3.5">
+        <div className="absolute top-3 left-3 z-10 w-[calc(100%-1.5rem)] sm:w-[300px] rounded-[16px] bg-white shadow-[0_10px_30px_#00193318] border border-[#081B30]/10 p-2.5 sm:p-4">
           <div className="relative flex items-center gap-2">
             <input
               type="search" value={q} onChange={(e) => { setQ(e.target.value); setSearchOpen(true); }} onKeyDown={onSearchKey}
@@ -1076,82 +1076,83 @@ export default function MiamiWorld() {
               placeholder="Search a building or area" aria-label="Search a building or area"
               role="combobox" aria-autocomplete="list" aria-expanded={searchOpen && hits.length > 0} aria-controls="w-search-list"
               aria-activedescendant={searchOpen && hits[searchAt] ? `w-hit-${searchAt}` : undefined}
-              className="min-w-0 flex-1 rounded-lg border border-black/10 bg-white px-2.5 py-2 text-sm text-[#1c2530] placeholder:text-[#8a96a0]"
+              className="min-w-0 flex-1 rounded-lg border border-black/10 bg-white px-2.5 py-2 text-sm text-[#081B30] placeholder:text-[#8a96a0]"
             />
             {searchOpen && q.trim().length >= 2 && (
               <ul id="w-search-list" role="listbox" aria-label="Search results" className="absolute left-0 top-full z-20 mt-1 w-full sm:w-[300px] max-h-[60vh] overflow-y-auto rounded-xl border border-black/10 bg-white py-1 shadow-xl">
-                {hits.length === 0 && <li className="px-3 py-2 text-sm text-[#5b6770]">No building or area matches &ldquo;{q.trim()}&rdquo;.</li>}
+                {hits.length === 0 && <li className="px-3 py-2 text-sm text-[#506176]">No building or area matches &ldquo;{q.trim()}&rdquo;.</li>}
                 {hits.map((h, i) => (
                   <li key={h.key} id={`w-hit-${i}`} role="option" aria-selected={i === searchAt}
                     onMouseDown={(e) => { e.preventDefault(); choose(h); }} onMouseEnter={() => setSearchAt(i)}
-                    className={`cursor-pointer px-3 py-2 ${i === searchAt ? 'bg-[#eef3f6]' : ''}`}>
-                    <div className="text-sm font-medium text-[#1c2530] leading-snug">{h.name}</div>
-                    <div className="text-xs text-[#5b6770]">{h.note}</div>
+                    className={`cursor-pointer px-3 py-2 ${i === searchAt ? 'bg-[#e6ecee]' : ''}`}>
+                    <div className="text-sm font-medium text-[#081B30] leading-snug">{h.name}</div>
+                    <div className="text-xs text-[#506176]">{h.note}</div>
                   </li>
                 ))}
               </ul>
             )}
-            <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} aria-label="Map options" className="sm:hidden shrink-0 rounded-lg border border-black/10 px-3 py-2 text-xs font-medium text-[#1c2530]">{more ? 'Close' : 'Options'}</button>
+            <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} aria-label="Map options" className="sm:hidden shrink-0 rounded-lg border border-black/10 px-3 py-2 text-xs font-medium text-[#081B30]">{more ? 'Close' : 'Options'}</button>
           </div>
           <div className={`${more ? 'block' : 'hidden'} sm:block`}>
-            <select value={area} onChange={(e) => { goArea(Number(e.target.value)); setMore(false); }} aria-label="Jump to an area" className="mt-2 w-full rounded-lg border border-black/10 bg-white px-2.5 py-2 text-sm text-[#1c2530]">
+            <select value={area} onChange={(e) => { goArea(Number(e.target.value)); setMore(false); }} aria-label="Jump to an area" className="mt-2 w-full rounded-lg border border-black/10 bg-white px-2.5 py-2 text-sm text-[#081B30]">
               {AREAS.map((a, i) => <option key={a.name} value={i}>{a.name}</option>)}
             </select>
-            <div role="group" aria-label="Ground" className="mt-2 flex rounded-lg border border-black/10 p-0.5 text-xs font-medium">
+            <div role="group" aria-label="Ground" className="mt-2.5 flex gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-xs font-medium">
               {[[false, 'Map'], [true, 'Satellite']].map(([v, label]) => (
-                <button key={label as string} type="button" aria-pressed={sat === v} onClick={() => { setSat(v as boolean); if (v) setNight(false); }} className={`flex-1 rounded-md py-1.5 ${sat === v ? 'bg-[#1c2530] text-white' : 'text-[#3d4852]'}`}>{label}</button>
+                <button key={label as string} type="button" aria-pressed={sat === v} onClick={() => { setSat(v as boolean); if (v) setNight(false); }} className={`flex-1 rounded-[7px] py-1.5 ${sat === v ? 'bg-white text-[#081B30] shadow-sm' : 'text-[#506176]'}`}>{label}</button>
               ))}
             </div>
-            <div role="group" aria-label="Show" className="mt-2 grid grid-cols-4 sm:grid-cols-2 gap-1 text-[11px] font-medium">
+            <p className="mt-3 mb-1.5 text-xs font-semibold text-[#081B30]">Construction stage</p>
+            <div role="group" aria-label="Construction stage" className="grid grid-cols-4 sm:grid-cols-2 gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-[11px] font-medium">
               {([['all', 'All'], ['planned', 'Planned'], ['building', 'Being built'], ['done', 'Completed']] as const).map(([v, label]) => (
-                <button key={v} type="button" aria-pressed={stage === v} onClick={() => { setStage(v); setSelected(null); setSelB(null); }} className={`rounded-md border py-1.5 ${stage === v ? 'border-[#1c2530] bg-[#1c2530] text-white' : 'border-black/10 text-[#3d4852]'}`}>{label}</button>
+                <button key={v} type="button" aria-pressed={stage === v} onClick={() => { setStage(v); setSelected(null); setSelB(null); }} className={`rounded-[7px] py-1.5 ${stage === v ? 'bg-white text-[#081B30] shadow-sm' : 'text-[#506176]'}`}>{label}</button>
               ))}
             </div>
-            <button type="button" onClick={() => setSunOpen((v) => !v)} aria-expanded={sunOpen} className="mt-2 flex w-full items-center justify-between rounded-lg border border-black/10 px-2.5 py-1.5 text-xs font-medium text-[#1c2530]">
+            <button type="button" onClick={() => setSunOpen((v) => !v)} aria-expanded={sunOpen} className="mt-2 flex w-full items-center justify-between rounded-lg border border-black/10 px-2.5 py-1.5 text-xs font-medium text-[#081B30]">
               <span>Sun study</span>
-              <span className="text-[#5b6770] font-normal">{night ? 'Night' : `${Math.floor(sunHour)}:${sunHour % 1 ? '30' : '00'}, ${sunMonth === 5 ? 'June' : 'December'}`}</span>
+              <span className="text-[#506176] font-normal">{night ? 'Night' : `${Math.floor(sunHour)}:${sunHour % 1 ? '30' : '00'}, ${sunMonth === 5 ? 'June' : 'December'}`}</span>
             </button>
             {sunOpen && (
               <div className="mt-2">
                 <div role="group" aria-label="Time of day" className="flex rounded-lg border border-black/10 p-0.5 text-xs font-medium">
                   {[[false, 'Day'], [true, 'Night']].map(([v, label]) => (
-                    <button key={label as string} type="button" aria-pressed={night === v} onClick={() => { setNight(v as boolean); if (v) setSat(false); }} className={`flex-1 rounded-md py-1.5 ${night === v ? 'bg-[#1c2530] text-white' : 'text-[#3d4852]'}`}>{label}</button>
+                    <button key={label as string} type="button" aria-pressed={night === v} onClick={() => { setNight(v as boolean); if (v) setSat(false); }} className={`flex-1 rounded-[7px] py-1.5 ${night === v ? 'bg-white text-[#081B30] shadow-sm' : 'text-[#506176]'}`}>{label}</button>
                   ))}
                 </div>
                 <div className={`mt-2 ${night ? 'hidden' : ''}`}>
-                  <p className="text-[11px] text-[#3d4852]">{sun.alt > 0 ? `Sun in the ${compass(sun.az)} sky, ${Math.round(sun.alt)}° up` : 'Sun below the horizon'}</p>
+                  <p className="text-[11px] text-[#2a3d52]">{sun.alt > 0 ? `Sun in the ${compass(sun.az)} sky, ${Math.round(sun.alt)}° up` : 'Sun below the horizon'}</p>
                   <input
                     type="range" min={5} max={21} step={0.5} value={sunHour}
                     onChange={(e) => setSunHour(Number(e.target.value))}
                     aria-label="Hour of the day"
-                    className="mt-1 w-full accent-[#0f9d7a]"
+                    className="mt-1 w-full accent-[#00665C]"
                   />
                   <div className="mt-1 flex gap-1.5">
                     {[[5, 'June'], [11, 'December']].map(([m, label]) => (
-                      <button key={label as string} onClick={() => setSunMonth(m as number)} className={`flex-1 rounded-md px-2 py-1 text-[11px] border ${sunMonth === m ? 'bg-[#1c2530] text-white border-[#1c2530]' : 'bg-white text-[#3d4852] border-black/10'}`}>{label}</button>
+                      <button key={label as string} onClick={() => setSunMonth(m as number)} className={`flex-1 rounded-md px-2 py-1 text-[11px] border ${sunMonth === m ? 'bg-[#081B30] text-white border-[#081B30]' : 'bg-white text-[#2a3d52] border-black/10'}`}>{label}</button>
                     ))}
                   </div>
                 </div>
               </div>
             )}
-            <button type="button" onClick={() => setTransit((v) => !v)} aria-pressed={transit} className={`mt-2 flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-medium ${transit ? 'border-[#1c2530] bg-[#1c2530] text-white' : 'border-black/10 text-[#1c2530]'}`}>
+            <button type="button" onClick={() => setTransit((v) => !v)} aria-pressed={transit} className={`mt-2 flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-medium ${transit ? 'border-[#081B30] bg-[#081B30] text-white' : 'border-black/10 text-[#081B30]'}`}>
               <span>Rail lines and stations</span>
-              <span className={`font-normal ${transit ? 'text-white/80' : 'text-[#5b6770]'}`}>{transit ? 'On' : 'Off'}</span>
+              <span className={`font-normal ${transit ? 'text-white/80' : 'text-[#506176]'}`}>{transit ? 'On' : 'Off'}</span>
             </button>
-            <button type="button" onClick={() => setCons((v) => !v)} aria-pressed={cons} className={`mt-2 flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-medium ${cons ? 'border-[#1c2530] bg-[#1c2530] text-white' : 'border-black/10 text-[#1c2530]'}`}>
+            <button type="button" onClick={() => setCons((v) => !v)} aria-pressed={cons} className={`mt-2 flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-medium ${cons ? 'border-[#081B30] bg-[#081B30] text-white' : 'border-black/10 text-[#081B30]'}`}>
               <span>All construction: offices, rentals</span>
-              <span className={`font-normal ${cons ? 'text-white/80' : 'text-[#5b6770]'}`}>{cons ? 'On' : 'Off'}</span>
+              <span className={`font-normal ${cons ? 'text-white/80' : 'text-[#506176]'}`}>{cons ? 'On' : 'Off'}</span>
             </button>
             <div className="mt-2 rounded-lg border border-black/10 px-2.5 py-2">
-              <p className="text-xs font-medium text-[#1c2530]">Simulated city</p>
-              <div role="group" aria-label="Simulated traffic" className="mt-1.5 flex gap-1">
+              <p className="text-xs font-semibold text-[#081B30]">Simulated city</p>
+              <div role="group" aria-label="Simulated traffic" className="mt-1.5 flex gap-0.5 rounded-[10px] bg-[#e6ecee] p-1">
                 {([['off', 'Off'], ['light', 'Light'], ['normal', 'Normal'], ['rush', 'Rush hour']] as const).map(([v, label]) => (
-                  <button key={v} type="button" aria-pressed={traffic === v} onClick={() => setTraffic(v)} className={`flex-1 rounded-md px-1.5 py-1 text-[11px] border ${traffic === v ? 'bg-[#1c2530] text-white border-[#1c2530]' : 'bg-white text-[#3d4852] border-black/10'}`}>{label}</button>
+                  <button key={v} type="button" aria-pressed={traffic === v} onClick={() => setTraffic(v)} className={`flex-1 rounded-[7px] px-1 py-1 text-[11px] font-medium leading-tight ${traffic === v ? 'bg-white text-[#081B30] shadow-sm' : 'text-[#506176]'}`}>{label}</button>
                 ))}
               </div>
-              <p className="mt-1.5 text-[11px] leading-snug text-[#5b6770]">Cars, boats, trains and planes are an illustration, not live traffic or flight data.</p>
+              <p className="mt-1.5 text-[11px] leading-snug text-[#506176]">Cars, boats, trains and planes are an illustration, not live traffic or flight data.</p>
             </div>
-            <ul className="mt-2.5 space-y-1 text-[11px] text-[#3d4852]">
+            <ul className="mt-2.5 space-y-1 text-[11px] text-[#2a3d52]">
               {transit && (
                 <li className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   {([['Metrorail', '#1f8a4c'], ['Metromover', '#2a6fdb'], ['Tri-Rail', '#8a5cc4']] as const).map(([n, col]) => (
@@ -1178,12 +1179,12 @@ export default function MiamiWorld() {
       {/* Construction tower card */}
       {selC && !selected && !selB && !view && (
         <div className="absolute bottom-3 left-3 right-3 sm:bottom-auto sm:left-auto sm:top-4 sm:right-4 z-10 sm:w-[320px] rounded-2xl bg-white shadow-xl border border-black/5 p-4">
-          <button onClick={() => setSelC(null)} aria-label="Close" className="absolute top-2 right-2 w-8 h-8 rounded-full bg-[#f4f6f8] text-[#1c2530] text-lg leading-none">×</button>
+          <button onClick={() => setSelC(null)} aria-label="Close" className="absolute top-2 right-2 w-8 h-8 rounded-full bg-[#e6ecee] text-[#081B30] text-lg leading-none">×</button>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#EEF0F2] text-[#4A515B]"><span className="h-2 w-2 rounded-full" style={{ background: C_COLOR[selC.use] }} />{C_STATUS[selC.status]} · {C_USE[selC.use]}</span>
           <h2 className="text-lg font-semibold mt-1.5 leading-tight pr-8">{selC.name}</h2>
-          <p className="text-xs text-[#5b6770] mt-0.5">{cSize(selC)}</p>
-          <p className="mt-2 text-sm leading-snug text-[#3d4852] line-clamp-4">{selC.summary}</p>
-          <Link href={`/construction/${selC.slug}`} className="mt-3 block text-center rounded-xl py-2.5 text-sm font-semibold text-white bg-[#1c2530]">Open profile and sources</Link>
+          <p className="text-xs text-[#506176] mt-0.5">{cSize(selC)}</p>
+          <p className="mt-2 text-sm leading-snug text-[#2a3d52] line-clamp-4">{selC.summary}</p>
+          <Link href={`/construction/${selC.slug}`} className="mt-3 block text-center rounded-xl py-2.5 text-sm font-semibold text-white bg-[#081B30]">Open profile and sources</Link>
           <p className="mt-2 text-[11px] leading-snug text-[#7a8791]">Not for sale through us. {selC.modelNote ? 'The model is an illustration fitted to the published rendering.' : `The model is a generic illustration at the ${selC.heightFt ? 'published' : 'estimated'} height.`}</p>
         </div>
       )}
@@ -1201,20 +1202,20 @@ export default function MiamiWorld() {
               )}
             </figure>
           )}
-          <button onClick={() => setSelB(null)} aria-label="Close" className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-[#f4f6f8] text-[#1c2530] text-lg leading-none">×</button>
+          <button onClick={() => setSelB(null)} aria-label="Close" className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-[#e6ecee] text-[#081B30] text-lg leading-none">×</button>
           <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#EEF0F2] text-[#4A515B]">Completed</span>
           <h2 className="text-lg font-semibold mt-1.5 leading-tight pr-8">{selB.name}</h2>
-          {selB.developer && <p className="text-xs text-[#5b6770] mt-0.5">by {selB.developer}</p>}
+          {selB.developer && <p className="text-xs text-[#506176] mt-0.5">by {selB.developer}</p>}
           {(() => { const stats = [['Built', selB.yearBuilt ? String(selB.yearBuilt) : ''], ['Floors', selB.floors ? String(selB.floors) : ''], ['Height', selB.heightM ? `${Math.round(Number(selB.heightM))} m` : ''], ['Residences', selB.units ? Number(selB.units).toLocaleString() : '']].filter(([, v]) => v); return stats.length > 0 && (
           <div className="mt-3 grid gap-2 text-center" style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
             {stats.map(([k, v]) => (
-              <div key={k} className="rounded-lg bg-[#f4f6f8] py-2">
+              <div key={k} className="rounded-lg bg-[#e6ecee] py-2">
                 <div className="text-[10px] uppercase tracking-wide text-[#7a8791]">{k}</div>
                 <div className="text-sm font-semibold">{v}</div>
               </div>
             ))}
           </div>); })()}
-          <Link href={`/buildings/${selB.slug}`} className="mt-3 block text-center rounded-xl py-2.5 text-sm font-semibold text-white bg-[#1c2530]">Open building profile</Link>
+          <Link href={`/buildings/${selB.slug}`} className="mt-3 block text-center rounded-xl py-2.5 text-sm font-semibold text-white bg-[#081B30]">Open building profile</Link>
           <ShareLink name={selB.name} />
         </div>
       )}
@@ -1227,38 +1228,38 @@ export default function MiamiWorld() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={thumbUrl(selected.mainImageUrl) || ''} alt={`${selected.name} rendering`} className="w-full h-full object-cover" referrerPolicy="no-referrer" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
             )}
-            <button onClick={() => setSelected(null)} aria-label="Close" className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 text-[#1c2530] text-lg leading-none">×</button>
+            <button onClick={() => setSelected(null)} aria-label="Close" className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 text-[#081B30] text-lg leading-none">×</button>
           </div>
           <div className="p-4 space-y-3 min-h-0 overflow-y-auto sm:overflow-visible">
             <div>
               <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#E3F7F2] text-[#00755E]">{STATUS_LABELS[selected.status] || selected.status}</span>
               <h2 className="text-lg font-semibold mt-1.5 leading-tight">{selected.name}</h2>
-              <p className="text-xs text-[#5b6770] mt-0.5">
+              <p className="text-xs text-[#506176] mt-0.5">
                 {selected.developer ? `by ${selected.developer.name} · ` : ''}{selected.neighborhood?.name || 'South Florida'}
               </p>
-              {archNote[selected.id] && <p className="hidden sm:block text-xs text-[#5b6770] mt-1.5 leading-snug">As drawn: {archNote[selected.id]}</p>}
+              {archNote[selected.id] && <p className="hidden sm:block text-xs text-[#506176] mt-1.5 leading-snug">As drawn: {archNote[selected.id]}</p>}
               {archShown.includes(selected.id) && <p className="text-[11px] text-[#7a858d] mt-1.5 leading-snug">3D model: our illustration, not accurate, not to be relied on.</p>}
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
               {[[completionInfo(selected.estCompletion, selected.status).overdue ? 'Was due' : 'Completion', completionInfo(selected.estCompletion, selected.status).value], ['Floors', selected.floors ? String(selected.floors) : 'TBD'], ['Height', selHeight ? `~${Math.round(selHeight)} m` : 'TBD']].map(([k, v]) => (
-                <div key={k} className="rounded-lg bg-[#f4f6f8] py-2">
+                <div key={k} className="rounded-lg bg-[#e6ecee] py-2">
                   <div className="text-[10px] uppercase tracking-wide text-[#7a8791]">{k}</div>
                   <div className="text-sm font-semibold">{v}</div>
                 </div>
               ))}
             </div>
             {selected.priceMin ? <p className="text-sm">From <span className="font-semibold text-[#00755E]">{shortPrice(selected.priceMin)}</span></p> : null}
-            <div className="rounded-xl bg-[#f4f6f8] p-3">
-              <div className="flex items-center justify-between text-xs text-[#5b6770]">
+            <div className="rounded-xl bg-[#e6ecee] p-3">
+              <div className="flex items-center justify-between text-xs text-[#506176]">
                 <span>View from</span>
-                <span className="font-semibold text-[#1c2530]">Floor {floor} <span className="font-normal text-[#7a8791]">· about {eyeM} m up</span></span>
+                <span className="font-semibold text-[#081B30]">Floor {floor} <span className="font-normal text-[#7a8791]">· about {eyeM} m up</span></span>
               </div>
               <input type="range" min={1} max={Math.max(2, selFloors)} value={Math.min(floor, selFloors)} onChange={(e) => { setFloor(Number(e.target.value)); if (!view) setView({ bearing: 90 }); }} className="w-full mt-2 accent-[#00A886]" aria-label="Floor to see the view from" />
               <p className="mt-1 text-[11px] text-[#7a8791]">Move the slider to see the view from that floor.</p>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <button onClick={closer} className="rounded-xl border border-black/10 py-2.5 text-sm font-medium hover:bg-[#f4f6f8]">Closer look</button>
-              <button onClick={() => setView({ bearing: 90 })} className="rounded-xl border border-black/10 py-2.5 text-sm font-medium hover:bg-[#f4f6f8]">See the view</button>
+              <button onClick={closer} className="rounded-xl border border-black/10 py-2.5 text-sm font-medium hover:bg-[#e6ecee]">Closer look</button>
+              <button onClick={() => setView({ bearing: 90 })} className="rounded-xl border border-black/10 py-2.5 text-sm font-medium hover:bg-[#e6ecee]">See the view</button>
             </div>
           </div>
           {/* Always in view, also when the details above scroll on a phone */}
@@ -1285,7 +1286,7 @@ export default function MiamiWorld() {
           <div className="absolute top-4 right-4 z-10 w-[min(320px,calc(100%-2rem))] rounded-2xl bg-white shadow-xl border border-black/5 p-4 space-y-3">
             <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#E3F7F2] text-[#00755E]">Floor {floor} · about {eyeM} m up</span>
             <h2 className="text-lg font-semibold leading-tight">{selected.name}</h2>
-            <p className="text-sm text-[#3d4852]">Looking {compass(view.bearing)} · drag the view to look around</p>
+            <p className="text-sm text-[#2a3d52]">Looking {compass(view.bearing)} · drag the view to look around</p>
             <div className="grid grid-cols-2 gap-2">
               <button onClick={() => setView({ bearing: view.bearing - 30 })} className="rounded-xl border border-black/10 py-2 text-sm">← Turn left</button>
               <button onClick={() => setView({ bearing: view.bearing + 30 })} className="rounded-xl border border-black/10 py-2 text-sm">Turn right →</button>
@@ -1293,14 +1294,14 @@ export default function MiamiWorld() {
             <input type="range" min={1} max={Math.max(2, selFloors)} value={Math.min(floor, selFloors)} onChange={(e) => setFloor(Number(e.target.value))} className="w-full accent-[#00A886]" aria-label="Floor" />
             {mix && (
               <div>
-                <p className="text-[11px] font-medium text-[#3d4852] mb-1.5">What fills this view</p>
+                <p className="text-[11px] font-medium text-[#2a3d52] mb-1.5">What fills this view</p>
                 <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#eef1f4]">
                   <span style={{ width: `${mix.water}%`, background: '#4FA3D9' }} />
                   <span style={{ width: `${mix.open}%`, background: '#D5DEE5' }} />
                   <span style={{ width: `${mix.existing}%`, background: '#8E9AA6' }} />
                   <span style={{ width: `${mix.future}%`, background: OFFPLAN }} />
                 </div>
-                <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-[#3d4852]">
+                <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-[#2a3d52]">
                   <li><span className="inline-block w-2 h-2 rounded-sm mr-1.5" style={{ background: '#4FA3D9' }} />Water {mix.water}%</li>
                   <li><span className="inline-block w-2 h-2 rounded-sm mr-1.5" style={{ background: '#D5DEE5' }} />Sky and open land {mix.open}%</li>
                   <li><span className="inline-block w-2 h-2 rounded-sm mr-1.5" style={{ background: '#8E9AA6' }} />Existing buildings {mix.existing}%</li>
@@ -1308,7 +1309,7 @@ export default function MiamiWorld() {
                 </ul>
               </div>
             )}
-            <p className="text-[11px] text-[#3d4852] leading-snug">
+            <p className="text-[11px] text-[#2a3d52] leading-snug">
               <span className="font-medium">Direct sun on this side:</span>{' '}
               about {sunHours(selected.latitude, selected.longitude, view.bearing, 5)} h a day in June, {sunHours(selected.latitude, selected.longitude, view.bearing, 11)} h in December, before shading by other buildings.
             </p>
@@ -1320,7 +1321,7 @@ export default function MiamiWorld() {
         </>
       )}
 
-      <p className="absolute bottom-2 left-3 z-10 text-[10px] text-[#5b6770] bg-white/70 rounded px-1.5 py-0.5">© Mapbox © OpenStreetMap</p>
+      <p className="absolute bottom-2 left-3 z-10 text-[10px] text-[#506176] bg-white/70 rounded px-1.5 py-0.5">© Mapbox © OpenStreetMap</p>
     </div>
   );
 }
