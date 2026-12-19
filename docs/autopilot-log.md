@@ -1623,3 +1623,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /account rebuilt from handoff page 25 (crumb, .account grid of .login and .bookmarks) with the real account logic unchanged: not-ready, signed-out (sign-up button plus "How it works" rows) and signed-in (greeting, email-confirm notice, calls-and-texts consent form, sign out; followed towers as .saved rows with area, stage, price, height, due year, Ask for prices, Unfollow). Still noindex.
 - Checks: all three states with the account API mocked by a fictional user and two "(test)" towers (no real data touched), 1440/390: one h1, no overflow, no page errors; chk.js clean.
 - Next: areas index (handoff 5), Miami 3D panel (6/7); next round is SEO.
+
+## 2026-12-19 01:14 UTC round — SEO: internal links and orphans
+- Uptime check: home 200, no challenge header; Supabase up.
+- Research idea: Riviera Beach, Jupiter and other Palm Beach County towns with towers on the All-construction list have no area page; a light "Palm Beach County construction" index (towers by town, all from construction.json) would give them a home without thin area pages.
+- Built: area pages keep every construction tower filed in their area (nearby ones still fill to 8). Crawl: 0 orphans, single-inlink pages 3 (Flagler House now on the West Palm Beach page).
+- Checks: area pages at 1440/390 no overflow, no page errors; chk.js clean.
+- Next: areas index (handoff 5), Miami 3D panel (6/7).

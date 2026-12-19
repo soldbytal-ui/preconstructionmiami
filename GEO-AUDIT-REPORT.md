@@ -266,3 +266,10 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Found: /contact-us carried only a BreadcrumbList; the Organization schema (on /about) had a contactPoint without hours.
 - Fixed: /contact-us now emits a ContactPage whose mainEntity is the Organization; contactPoint gains hoursAvailable (Mon–Fri 09:00–18:00, as published on the page). Kept as Organization, not RealEstateAgent or LocalBusiness, because the site is not a brokerage.
 - Score: structured data 97 → 98.
+
+## Internal links and orphans — 19 Dec 2026 (autopilot)
+- Crawl from the home page (local build): 2,726 URLs reached, 820 sitemap URLs, 0 orphans; 3 sitemap pages with a single inlink (down from 8 on 16 Dec).
+- Found: area pages capped "construction nearby" at the 8 towers closest to the area's centre, so a tower filed in that area but far from the centre (Flagler House, West Palm Beach) dropped off its own area page.
+- Fixed: every tower filed in an area now stays listed on that area's page; nearby towers from other areas still fill up to 8. Brickell 10, Edgewater 11, West Palm Beach 9 construction links.
+- Left: The Waterway (Riviera Beach, no area page) and J. Scott Architecture (one project) keep one inlink each from their index pages.
+- Score: internal linking 96 → 97.

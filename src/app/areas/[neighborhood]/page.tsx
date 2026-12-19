@@ -173,7 +173,8 @@ export default async function NeighborhoodPage({ params }: Props) {
     .map((c) => ({ c, d: milesBetween({ latitude: mapCenter[0], longitude: mapCenter[1] }, c) }))
     .filter(({ c, d }) => c.area === neighborhood.name || d < 0.9)
     .sort((x, y) => x.d - y.d)
-    .slice(0, 8);
+    // Every tower filed in this area stays listed (so none is left with no link in); nearby ones from other areas fill up to 8
+    .filter(({ c }, i) => i < 8 || c.area === neighborhood.name);
   const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
 
   return (
