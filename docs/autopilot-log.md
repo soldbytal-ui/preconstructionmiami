@@ -1720,3 +1720,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: completion-year page descriptions cut to about 132 characters. Local audit of 823 URLs otherwise clean.
 - Checks: the three year pages and /new-condos at 1440/390, no page errors; chk.js clean.
 - Next: non-SEO round (the client-import guard, or Onda image re-hosting if a storage path is available).
+
+## 2026-12-20 20:13 UTC round — site health: guard against shipping the database client to browsers
+- Uptime: Supabase up.
+- Research idea: Next's built-in "server-only" package does the same job per module (import 'server-only' at the top of lib/supabase.ts makes any client import a build error). Our script also reports the import chain, so it stays; adding server-only later would be a second layer.
+- Built: scripts/check-client-imports.mjs walks every "use client" file's imports (skipping import type and "use server" files) and fails if any chain reaches lib/supabase, printing the chain. Wired as npm "prebuild", so Vercel's build stops before a regression like the /buildings one (08:09) goes live. Tested: passes now; with the old BuildingsBrowser import restored it fails with "BuildingsBrowser.tsx -> lib/buildings.ts -> lib/supabase.ts".
+- Checks: npm run build passes with the guard; chk.js clean.
+- Next: SEO round.
