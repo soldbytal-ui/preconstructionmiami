@@ -292,3 +292,8 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Fixed: joint ventures split into partners, each counted once per project; developers shown as chips linking to their profiles where one exists; new "Other architects in {areas}" block linking up to 8 firms with work in the same areas (facts from our own records, no new claims). OMA 167 → 284 words, Zyscovich 162 → 284, J. Scott 136 → 253.
 - Left: construction tower pages stay as short sourced records; padding them would add nothing true.
 - Score: content quality 84 → 85.
+
+## Keyword gaps: completion year — 20 Dec 2026 (autopilot)
+- Found: searches like "new Miami condos completing 2027" had no page. 2026 and 2028 have written guides, but 2027 (the largest year: 57 projects), 2029 (22) and 2030 (7) had none.
+- Built: /new-condos/completing/2027, /2029 and /2030, generated from each project's developer-published completion date. Each has an intro with live counts, a stats row, a table (area, developer, stage, storeys, starting price, completion), area chips, ItemList and BreadcrumbList schema, and links between years (2026 and 2028 go to the existing guides, so the pages don't compete with them). Linked from /new-condos, the sitemap and llms.txt.
+- Score: keyword coverage 82 → 85.

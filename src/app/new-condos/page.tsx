@@ -150,6 +150,12 @@ export default async function NewCondosPage({ searchParams }: Props) {
               {page < pageCount && <Link href={pageHref(page + 1)} rel="next">Next →</Link>}
             </nav>
           )}
+          <div className="g"><div className="chips mb-6" aria-label="By completion year">
+            <Link href="/new-condos/completing/2027">Completing in 2027</Link>
+            <Link href="/blog/new-miami-condos-completing-2028">Completing in 2028</Link>
+            <Link href="/new-condos/completing/2029">Completing in 2029</Link>
+            <Link href="/new-condos/completing/2030">Completing in 2030</Link>
+          </div></div>
           <RelatedGuides title="Guides to new Miami condos" slugs={['new-miami-condos-under-500k', 'new-miami-condos-under-1-million', 'most-expensive-new-condos-miami', 'new-miami-condos-completing-2026', 'branded-residences-miami-2027', 'tallest-new-towers-miami-2027']} />
         </div>
       </div>

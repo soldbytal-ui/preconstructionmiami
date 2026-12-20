@@ -1694,3 +1694,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: the two helpers moved to lib/buildingFormat.ts (re-exported from lib/buildings so server code is unchanged); BuildingsBrowser imports them from there and imports the Building type only as a type. /buildings: 59.7 → 1.63 kB page JS, 156 → 98.1 kB first load.
 - Checks: /buildings at 1440/390 lists 382 buildings, search "brickell" filters to 50, no overflow, no page errors; chk.js clean.
 - Next: SEO round.
+
+## 2026-12-20 11:10 UTC round — SEO: keyword gap, completion-year pages
+- Uptime: Supabase up.
+- Research idea: the same data supports "starting under $X in {area}" pages, but those would overlap the blog's under-$500k and under-$1M guides; better to add an area filter to those guides than new pages.
+- Built: /new-condos/completing/[year] for 2027 (57 projects), 2029 (22) and 2030 (7) from developer-published completion dates; 2026 and 2028 keep their blog guides and are linked, not duplicated. Linked from /new-condos (year chips), the sitemap and llms.txt.
+- Checks: all three years and /new-condos at 1440/390: one h1, self-canonical, table rows match the counts, no overflow, no page errors; /2028 returns 404 as intended; chk.js clean.
+- Next: non-SEO round.
