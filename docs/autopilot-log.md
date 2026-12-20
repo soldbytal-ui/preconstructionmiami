@@ -1727,3 +1727,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: scripts/check-client-imports.mjs walks every "use client" file's imports (skipping import type and "use server" files) and fails if any chain reaches lib/supabase, printing the chain. Wired as npm "prebuild", so Vercel's build stops before a regression like the /buildings one (08:09) goes live. Tested: passes now; with the old BuildingsBrowser import restored it fails with "BuildingsBrowser.tsx -> lib/buildings.ts -> lib/supabase.ts".
 - Checks: npm run build passes with the guard; chk.js clean.
 - Next: SEO round.
+
+## 2026-12-20 23:15 UTC round — SEO: internal links to completion-year lists
+- Uptime: Supabase up; the prebuild guard ran clean.
+- Research idea: project pages could also carry a "due in {year}" chip in the key facts row linking to the same list, but one link per page is enough for now; watch Search Console for the year pages before adding more.
+- Built: project pages link to the list for their completion year (126 project pages in all). Local crawl counts above.
+- Checks: Waldorf page at 1440/390 shows the new link, no overflow, no page errors; chk.js clean.
+- Next: non-SEO round.

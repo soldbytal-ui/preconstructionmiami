@@ -160,6 +160,9 @@ export default async function PropertyDetailPage({ params }: Props) {
     : [];
 
   const ci = completionInfo(project.estCompletion, project.status);
+  // Its completion year's list across South Florida (year pages, or the written guides for 2026 and 2028)
+  const dueYear = project.status !== 'COMPLETED' && !ci.overdue ? Number(String(project.estCompletion || '').match(/\b(20\d\d)\b/)?.[1]) : NaN;
+  const yearHref = ({ 2026: '/blog/new-miami-condos-completing-2026', 2027: '/new-condos/completing/2027', 2028: '/blog/new-miami-condos-completing-2028', 2029: '/new-condos/completing/2029', 2030: '/new-condos/completing/2030' } as Record<number, string>)[dueYear];
   const collage = [project.mainImageUrl ? { url: project.mainImageUrl, alt: `${project.name} rendering` } : null, ...galleryImages.filter((g) => g.url !== project.mainImageUrl)].filter(Boolean).slice(0, 3) as { url: string; alt?: string }[];
   const photoCount = new Set([project.mainImageUrl, ...galleryImages.map((g) => g.url)].filter(Boolean)).size;
   const stageCls = project.status === 'COMPLETED' ? 'completed' : project.status === 'UNDER_CONSTRUCTION' ? 'building' : project.status === 'NEAR_COMPLETION' ? 'near' : 'planned';
@@ -259,7 +262,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <section className="gblock" id="compare">
                   <div className="sectitle"><div><h2>How it compares in {project.neighborhood.name}</h2></div></div>
                   <p>{compare.join(' ')}</p>
-                  <p><Link href={`/new-condos-${project.neighborhood.slug}`}>Compare every new project in {project.neighborhood.name}</Link></p>
+                  <p><Link href={`/new-condos-${project.neighborhood.slug}`}>Compare every new project in {project.neighborhood.name}</Link>{yearHref && <> · <Link href={yearHref}>Every South Florida condo due in {dueYear}</Link></>}</p>
                 </section>
               )}
 

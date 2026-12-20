@@ -303,3 +303,8 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Found: the three new completion-year pages had descriptions of 175–176 characters.
 - Fixed: shortened to 131–132 characters, keeping the count, the year and what each row shows.
 - Score: titles and descriptions 98 (unchanged).
+
+## Internal links: completion-year pages — 20 Dec 2026 (autopilot, local build)
+- Found: the new completion-year pages were linked only from /new-condos and each other; the 2026 and 2028 guides only from a few posts.
+- Fixed: each project page's "How it compares" section now links to its completion year's list (year pages for 2027/2029/2030, the guides for 2026/2028), only when the project is not finished and its date has not passed. Inbound links from project pages: 2027 page 54, 2028 guide 36, 2029 page 21, 2026 guide 9, 2030 page 6.
+- Score: internal linking 97 → 98.
