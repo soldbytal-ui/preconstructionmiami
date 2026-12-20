@@ -23,10 +23,7 @@ export function isRegisterOnly(b: { sources?: unknown; floors?: number | null; h
 }
 
 /** The town in a profile address ("123 Main St, Hollywood, FL" gives "Hollywood"). */
-export function cityOf(address: string | null | undefined): string | null {
-  const parts = (address || '').split(',').map((x) => x.trim());
-  return parts.length >= 3 ? parts[parts.length - 2] : null;
-}
+export { cityOf, feet } from '@/lib/buildingFormat';
 
 /** Every row of a query, read 1,000 at a time (the database returns at most 1,000 per request). */
 export async function allRows<T>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>, max = 50000): Promise<T[]> {
@@ -40,7 +37,6 @@ export async function allRows<T>(page: (from: number, to: number) => PromiseLike
   return out;
 }
 
-export const feet = (m: number | null | undefined) => (m ? Math.round(m * 3.28084) : null);
 
 export async function buildingsByDeveloper(ids: string[]): Promise<Building[]> {
   if (!ids.length) return [];

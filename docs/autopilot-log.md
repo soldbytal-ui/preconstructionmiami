@@ -1685,3 +1685,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Supabase up (401 without a key).
 - No new build this round: work done now could not go live and would pile onto an unpulled main. Tal asked to check the Claude GitHub app's access to the repo.
 - Next: push 94413e3 and this log as soon as access returns, then resume the rotation (non-SEO: re-host Onda's 13 hotlinked images; tower realism tools need rebuilding).
+
+## 2026-12-20 08:09 UTC round — map and site speed: /buildings JavaScript
+- GitHub access is back: 94413e3 (architect profiles) and the 02:07 log pushed at 08:10.
+- Uptime: Supabase up.
+- Research idea: a build-time check that fails when a "use client" file imports lib/supabase (directly or through lib/buildings, lib/queries), so this kind of bundle bloat cannot creep back.
+- Found: /buildings shipped 59.7 kB of page JavaScript (156 kB first load), the heaviest route on the site, because the client-side search table imported feet() and cityOf() from lib/buildings, which pulls in the Supabase client.
+- Built: the two helpers moved to lib/buildingFormat.ts (re-exported from lib/buildings so server code is unchanged); BuildingsBrowser imports them from there and imports the Building type only as a type. /buildings: 59.7 → 1.63 kB page JS, 156 → 98.1 kB first load.
+- Checks: /buildings at 1440/390 lists 382 buildings, search "brickell" filters to 50, no overflow, no page errors; chk.js clean.
+- Next: SEO round.

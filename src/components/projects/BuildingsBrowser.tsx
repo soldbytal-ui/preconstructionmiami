@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { feet, cityOf, type Building } from '@/lib/buildings';
+import { feet, cityOf } from '@/lib/buildingFormat';
+import type { Building } from '@/lib/buildings';
 
 type Sort = 'units' | 'name' | 'height';
 
