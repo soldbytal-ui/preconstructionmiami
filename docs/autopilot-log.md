@@ -1701,3 +1701,15 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /new-condos/completing/[year] for 2027 (57 projects), 2029 (22) and 2030 (7) from developer-published completion dates; 2026 and 2028 keep their blog guides and are linked, not duplicated. Linked from /new-condos (year chips), the sitemap and llms.txt.
 - Checks: all three years and /new-condos at 1440/390: one h1, self-canonical, table rows match the counts, no overflow, no page errors; /2028 returns 404 as intended; chk.js clean.
 - Next: non-SEO round.
+
+## 2026-12-20 14:11 UTC round — site health: official-website audit, part 7
+- Uptime: Supabase up.
+- Checked 14 project websites, 3 s apart (one-twenty-brickell to raleigh-at-rosewood):
+  - Official: One Twenty Brickell (both, "Official Developer Site", 718.503), ONE W12 ("Official Developer Site", © PMG Residential), ORA by Casa Tua (718.503), Pagani ("Official Development Sales Website"), Palm Tree Residences (718.503), Parkside Brickell (© BI Group), Palma Miami Beach (loads on retry).
+  - Kept, no conflicting cue: Ponce Park, Raffles Residences Coconut Grove.
+  - Wrong project: origin-residences.com is a Phuket development (Origin Residences Bang Tao), not ours. Already not in verified-websites.json, so no button shows; the stored websiteUrl should be cleared by Tal (data change).
+  - Not shown and left: Opus Coconut Grove (redirects to a META Development page on opus.unytos.ai), Raleigh (Shvo portfolio page). Behind a bot check: Onix Delray.
+- Audit total: 103 of 117 checked. Next: after "raleigh-at-rosewood-residences".
+- Research idea: the build-time guard against client files importing lib/supabase (from 08:09) is still worth adding.
+- No site change, so no build or deploy.
+- Next: SEO round.
