@@ -1679,3 +1679,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: architect profiles split joint-venture developers (no more "Mast Capital ... and Mast Capital"), link developers, and list other firms working in the same areas. Thinnest profiles up about 100 words with real facts.
 - Checks: oma and arquitectonica at 1440/390 no overflow, no page errors; chk.js clean.
 - Next: non-SEO round: re-host the Onda images (site health), or tower realism.
+
+## 2026-12-20 02:07 UTC round — held: GitHub push access lost
+- Since about 23:30 UTC on 19 Dec every push to soldbytal-ui/preconstructionmiami returns HTTP 403 (also after re-attaching the repo with push access). Fetch is also refused, so main cannot be pulled either. Commit 94413e3 (architect profiles) waits locally.
+- Supabase up (401 without a key).
+- No new build this round: work done now could not go live and would pile onto an unpulled main. Tal asked to check the Claude GitHub app's access to the repo.
+- Next: push 94413e3 and this log as soon as access returns, then resume the rotation (non-SEO: re-host Onda's 13 hotlinked images; tower realism tools need rebuilding).
