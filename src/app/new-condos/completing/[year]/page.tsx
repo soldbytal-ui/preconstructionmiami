@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ year: str
   const year = Number((await params).year);
   const rows = await load(year);
   const title = `New Miami Condos Completing in ${year} (${rows.length} Projects)`;
-  const description = `${rows.length} pre-construction and under-construction condo towers in South Florida with a ${year} completion date published by their developers, with area, stage, height and starting price.`;
+  const description = `${rows.length} South Florida condo towers with a ${year} completion date from their developers: area, stage, storeys and starting price for each.`;
   const url = `${BASE}/new-condos/completing/${year}`;
   return { title: { absolute: title }, description, alternates: { canonical: url }, openGraph: { title, description, url, images: DEFAULT_OG, type: 'website' }, twitter: { card: 'summary_large_image', title, description } };
 }

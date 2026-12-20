@@ -297,3 +297,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Found: searches like "new Miami condos completing 2027" had no page. 2026 and 2028 have written guides, but 2027 (the largest year: 57 projects), 2029 (22) and 2030 (7) had none.
 - Built: /new-condos/completing/2027, /2029 and /2030, generated from each project's developer-published completion date. Each has an intro with live counts, a stats row, a table (area, developer, stage, storeys, starting price, completion), area chips, ItemList and BreadcrumbList schema, and links between years (2026 and 2028 go to the existing guides, so the pages don't compete with them). Linked from /new-condos, the sitemap and llms.txt.
 - Score: keyword coverage 82 → 85.
+
+## Titles, descriptions, headings, schema and alt text — 20 Dec 2026 (autopilot, local build)
+- All 823 sitemap URLs (820 plus the three completion-year pages) on a local build: 0 titles over 60 characters, 0 duplicate titles or descriptions, one h1 everywhere, every JSON-LD block parses, 0 images without alt.
+- Found: the three new completion-year pages had descriptions of 175–176 characters.
+- Fixed: shortened to 131–132 characters, keeping the count, the year and what each row shows.
+- Score: titles and descriptions 98 (unchanged).

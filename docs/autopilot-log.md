@@ -1713,3 +1713,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Research idea: the build-time guard against client files importing lib/supabase (from 08:09) is still worth adding.
 - No site change, so no build or deploy.
 - Next: SEO round.
+
+## 2026-12-20 17:12 UTC round — SEO: meta recheck incl. the new pages
+- Uptime: Supabase up. GitHub pushes working since 08:10.
+- Research idea: an automated version of this check (scripts/audit-meta.py against a local build, failing on any over-length title, duplicate, missing h1 or bad JSON-LD) could run before every push, so new pages never ship with a long description.
+- Built: completion-year page descriptions cut to about 132 characters. Local audit of 823 URLs otherwise clean.
+- Checks: the three year pages and /new-condos at 1440/390, no page errors; chk.js clean.
+- Next: non-SEO round (the client-import guard, or Onda image re-hosting if a storage path is available).
