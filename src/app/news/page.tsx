@@ -10,7 +10,7 @@ const title = 'South Florida Development News';
 const description = 'South Florida project financing, land deals, new developments, zoning votes and companies moving to Miami, each story dated and source-linked.';
 
 export const metadata: Metadata = {
-  title, description, alternates: { canonical: url },
+  title, description, alternates: { canonical: url, types: { 'application/rss+xml': `${url}/feed.xml` } },
   openGraph: { title, description, url, type: 'website', images: DEFAULT_OG },
   twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
 };

@@ -1791,3 +1791,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: build clean, chk.js clean, audit:pages 832/0 errors, 1440/390 no overflow or errors.
 - Next: non-SEO round.
 - 18:10 UTC: Tal: "Cant have missing photos". All 8 stories now have a photo; `image` is now required (build fails without one). Faena uses our listing rendering (developer); the other 5 new ones are Wikimedia Commons photos (Rhododendrites, Phillip Pessar, Farragutful, Adam Moss, P. Hughes; CC BY / BY-SA), cropped to 1600x900 and credited. Runbook step 5 gives the photo order. Firecrawl: 8 more credits (Commons API searches; Wikimedia rate-limits this workspace).
+
+## 2026-12-21 20:23 UTC round — new feature: news RSS feed
+- Uptime: Supabase up.
+- Research idea: Google News Publisher Center lets a site register its news section and RSS feed for Google News surfaces; it needs Tal's Google account, so it goes on the ask list.
+- Built: /news/feed.xml (RSS 2.0 with full text, sources, category and photo per story), linked from /news via rel=alternate. Static, rebuilt on each deploy.
+- Checks: build clean, feed parses (8 items), audit:pages 832/0 errors, chk.js clean.
+- Next: SEO round.
