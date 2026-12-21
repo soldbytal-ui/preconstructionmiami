@@ -1755,7 +1755,7 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 
 ## 2026-12-21 08:19 UTC round — site health: repeatable page audit
 - Uptime: Supabase up.
-- Research idea: Mapbox GL JS is at v3.2x (releases.sh/mapbox/mapbox-gl-js); check the changelog for terrain/3D-model performance fixes before the next map-speed round, and compare against our pinned version.
+- Research idea: we are on mapbox-gl ^3.34.4; before the next map-speed round, read the GitHub releases page for terrain/3D-model performance fixes since 3.34.
 - Built: scripts/audit-pages.mjs (`npm run audit:pages [baseUrl]`), the meta-audit backlog item. Crawls the sitemap of a running local build (6 workers locally, one request per 2 s against any other host) and checks title, description length, one h1, canonical matches the sitemap URL, no noindex in the sitemap, JSON-LD parses, duplicate titles/descriptions. Exits 1 on errors.
 - Result on today's build: 823 pages, 0 errors, 0 warnings (50 s).
 - Side note: the 404 page carries two robots metas (noindex from Next plus the layout's index,follow). Google takes the stricter one, so harmless; tidy later.
