@@ -192,3 +192,12 @@
 :where(.g) .newsfeed .btn.soft{display:flex;margin:36px auto 0;border:1px solid #aab8bf;border-radius:8px;padding:10px 18px;background:#fff}
 @media(max-width:760px){:where(.g) .newsfeed .filterrow .find{flex-basis:100%}}
 :where(.g) .pnews #more>div:last-child{margin-top:28px}
+:where(.g) .blogcard.news.withimg{border-top:0;padding-top:0}
+:where(.g) .blogcard.news .art{aspect-ratio:16/10;overflow:hidden;border-radius:12px}
+:where(.g) .blogcard.news .art img{height:100%;transition:transform .4s}
+:where(.g) .blogcard.lead.withimg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;max-width:none}
+:where(.g) .newscover{margin-top:8px}
+:where(.g) .newscover img{aspect-ratio:21/9;border-radius:16px}
+:where(.g) .newscover figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+:where(.g) .newscover figcaption a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:860px){:where(.g) .blogcard.lead.withimg{grid-template-columns:1fr;gap:4px}:where(.g) .newscover img{aspect-ratio:16/10}}

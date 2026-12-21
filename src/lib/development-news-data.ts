@@ -18,7 +18,10 @@ export type NewsArticle = {
   facts: { label: string; value: string }[];
   sections: { heading: string; paragraphs: string[] }[];
   sources: { name: string; url: string }[];
+  /** Optional photo. Must be a file in public/news/ (our own storage) from an official or freely licensed source. */
+  image?: NewsImage;
 };
+export type NewsImage = { src: string; width: number; height: number; alt: string; credit: string; license: string; licenseUrl?: string; sourceUrl: string; modified?: string };
 export type NewsCard = Omit<NewsArticle, 'sections' | 'sources'>;
 
 const isText = (x: unknown): x is string => typeof x === 'string' && x.trim().length > 0;
@@ -47,6 +50,14 @@ export function validateNews(input: unknown): NewsArticle[] {
     if (String(x.updatedAt) < String(x.publishedAt) || String(x.eventDate) > String(x.publishedAt)) fail();
     if (!Array.isArray(x.facts) || !x.facts.every(f => record(f) && isText(f.label) && isText(f.value))) fail();
     if (!Array.isArray(x.sections) || x.sections.length === 0 || !x.sections.every(s => record(s) && isText(s.heading) && Array.isArray(s.paragraphs) && s.paragraphs.length > 0 && s.paragraphs.every(isText))) fail();
+    if (x.image !== undefined) {
+      const im = x.image;
+      if (!record(im) || !isText(im.src) || !/^\/news\/[a-z0-9-]+\.(webp|jpg|png)$/.test(im.src) || !isText(im.alt) || !isText(im.credit) || !isText(im.license) || !isHttps(im.sourceUrl)) fail();
+      const img = im as Record<string, unknown>;
+      if (!Number.isInteger(img.width) || !Number.isInteger(img.height) || (img.width as number) < 600) fail();
+      if (img.licenseUrl !== undefined && !isHttps(img.licenseUrl)) fail();
+      if (img.modified !== undefined && !isText(img.modified)) fail();
+    }
     if (!Array.isArray(x.sources) || x.sources.length === 0 || !x.sources.every(s => record(s) && isText(s.name) && isHttps(s.url))) fail();
   }
   return [...input].sort((a: NewsArticle,b: NewsArticle) => b.publishedAt.localeCompare(a.publishedAt) || b.eventDate.localeCompare(a.eventDate) || a.slug.localeCompare(b.slug)) as NewsArticle[];

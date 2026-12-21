@@ -12,7 +12,13 @@ function Card({ a, lead = false }: { a: NewsCard; lead?: boolean }) {
   const fact = a.facts[0];
   const H = lead ? 'h2' : 'h3';
   return (
-    <article className={`blogcard news${lead ? ' lead' : ''}`}>
+    <article className={`blogcard news${lead ? ' lead' : ''}${a.image ? ' withimg' : ''}`}>
+      {a.image && (
+        <figure className="art">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={a.image.src} alt={a.image.alt} width={a.image.width} height={a.image.height} loading={lead ? 'eager' : 'lazy'} decoding="async" />
+        </figure>
+      )}
       <div>
         <span className="eyebrow">{a.category} · {a.area} · {newsDate(a.publishedAt)}</span>
         <H><Link href={`/news/${a.slug}`}>{a.title}</Link></H>

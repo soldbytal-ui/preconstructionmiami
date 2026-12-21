@@ -59,7 +59,18 @@
         "name": "Connect CRE, Dec. 17, 2026",
         "url": "https://www.connectcre.com/stories/doral-jv-eyeing-nearly-900-apartment-units/"
       }
-    ]
+    ],
+    "image": {
+      "src": "/news/miami-international-mall.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Entrance to Miami International Mall in Doral, photographed in 2014",
+      "credit": "Grahambrunk (2014)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miami_International_Mall.JPG",
+      "modified": "cropped"
+    }
   },
   {
     "slug": "virginia-key-seaquarium-lease-signed",
@@ -129,6 +140,17 @@
         "name": "NBC 6 Miami, Dec. 8, 2026",
         "url": "https://www.nbcmiami.com/news/local/miami-dade-approves-99-year-lease-to-redevelop-former-miami-seaquarium/3897818/"
       }
-    ]
+    ],
+    "image": {
+      "src": "/news/miami-seaquarium-entrance.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Main entrance of the Miami Seaquarium on Virginia Key, photographed in 2013 before it closed",
+      "credit": "Pietro (2013)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MiamiSeaquarium-MainEntrance.JPG",
+      "modified": "cropped"
+    }
   }
 ]

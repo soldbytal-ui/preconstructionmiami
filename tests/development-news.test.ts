@@ -19,3 +19,10 @@ test('invalid dates, duplicate slugs and unsafe source URLs fail validation', ()
 test('date-only publication timestamps are stable across timezones', () => {
   assert.equal(newsDate('2026-12-21'), 'Dec 21, 2026');
 });
+test('a story photo must be on our own storage and credited', () => {
+  const first = archive[0];
+  const ok = { src: '/news/example.webp', width: 1600, height: 900, alt: 'x', credit: 'Jane Doe', license: 'CC BY 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:X.jpg' };
+  assert.doesNotThrow(() => validateNews([{ ...first, image: ok }]));
+  assert.throws(() => validateNews([{ ...first, image: { ...ok, src: 'https://example.com/a.jpg' } }]));
+  assert.throws(() => validateNews([{ ...first, image: { ...ok, credit: '' } }]));
+});

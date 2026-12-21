@@ -19,8 +19,8 @@ export function generateMetadata({ params }: Props): Metadata {
   const url = `${base}/news/${a.slug}`;
   return {
     title: { absolute: fitTitle(a.title) }, description: fitDesc(a.summary), alternates: { canonical: url },
-    openGraph: { title: a.title, description: a.summary, type: 'article', url, publishedTime: a.publishedAt, modifiedTime: a.updatedAt, images: DEFAULT_OG },
-    twitter: { card: 'summary_large_image', title: a.title, description: a.summary, images: ['/og-image.png'] },
+    openGraph: { title: a.title, description: a.summary, type: 'article', url, publishedTime: a.publishedAt, modifiedTime: a.updatedAt, images: a.image ? [{ url: `${base}${a.image.src}`, width: a.image.width, height: a.image.height, alt: a.image.alt }] : DEFAULT_OG },
+    twitter: { card: 'summary_large_image', title: a.title, description: a.summary, images: [a.image ? `${base}${a.image.src}` : '/og-image.png'] },
   };
 }
 
@@ -33,7 +33,7 @@ export default function NewsArticlePage({ params }: Props) {
   const schema = {
     '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.title, description: a.summary, url, mainEntityOfPage: url,
     datePublished: a.publishedAt, dateModified: a.updatedAt, articleSection: a.category, author: org,
-    publisher: { ...org, logo: { '@type': 'ImageObject', url: `${base}/icon.png` } }, image: `${base}/og-image.png`,
+    publisher: { ...org, logo: { '@type': 'ImageObject', url: `${base}/icon.png` } }, image: a.image ? `${base}${a.image.src}` : `${base}/og-image.png`,
     citation: a.sources.map((s) => s.url), contentLocation: { '@type': 'Place', name: a.address ? `${a.address}` : a.area },
   };
   const breadcrumb = generateBreadcrumbSchema([{ name: 'Home', url: base }, { name: 'News', url: `${base}/news` }, { name: a.title, url }]);
@@ -52,6 +52,16 @@ export default function NewsArticlePage({ params }: Props) {
               <p className="byline">PreConstructionMiami.net · <time dateTime={a.publishedAt}>Published {newsDate(a.publishedAt)}</time>{a.updatedAt !== a.publishedAt && <> · <time dateTime={a.updatedAt}>Updated {newsDate(a.updatedAt)}</time></>}</p>
             </div>
           </header>
+
+          {a.image && (
+            <figure className="art cover newscover">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={a.image.src} alt={a.image.alt} width={a.image.width} height={a.image.height} fetchPriority="high" />
+              <figcaption>
+                Photo: {a.image.credit}, <a href={a.image.sourceUrl} target="_blank" rel="noopener noreferrer">source</a>, {a.image.licenseUrl ? <a href={a.image.licenseUrl} target="_blank" rel="noopener noreferrer license">{a.image.license}</a> : a.image.license}{a.image.modified ? ` (${a.image.modified})` : ''}
+              </figcaption>
+            </figure>
+          )}
 
           <div className="readgrid">
             <aside aria-label="At a glance">
@@ -97,6 +107,12 @@ export default function NewsArticlePage({ params }: Props) {
               <div className="posts">
                 {related.map((n) => (
                   <article className="blogcard news" key={n.slug}>
+                    {n.image && (
+                      <figure className="art">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={n.image.src} alt={n.image.alt} width={n.image.width} height={n.image.height} loading="lazy" decoding="async" />
+                      </figure>
+                    )}
                     <div>
                       <span className="eyebrow">{n.category} · {n.area} · {newsDate(n.publishedAt)}</span>
                       <h3><Link href={`/news/${n.slug}`}>{n.title}</Link></h3>
