@@ -1,5 +1,17 @@
 # Development news — publishing runbook
 
+## Daily news check (Claude, from Dec 21, 2026)
+Tal (Dec 21): Claude runs the daily check instead of GPT, and publishes straight to main once each story is checked. Every morning (about 8:00 Toronto):
+1. Scope: South Florida (Miami-Dade, Broward, Palm Beach). Look for: construction and project financing (loans, refinancings, recapitalizations, especially $20M+), other big real estate financings; land and building acquisitions ($10M+); new project announcements, filings and approvals; sales launches and construction milestones (groundbreaking, topping off, completion); companies, tech firms, funds and headquarters moving to or expanding in Miami/South Florida.
+2. Search with WebSearch (free) over the last 1 to 2 days: trade press (The Real Deal, Bisnow, Commercial Observer, Connect CRE, South Florida Business Journal, Florida YIMBY, The Next Miami, Miami Today), city and county records, company press releases, Axios Miami, local TV and WLRN. Read the articles with WebFetch. Use Firecrawl only when a page cannot be read any other way: at most 5 credits a day (Tal pays for them).
+3. Pick 1 to 3 stories that matter to developers, investors and buyers. Skip if nothing material happened. Never repeat a story already in the archive; update it instead (new updatedAt).
+4. Write each story in our own words. Every fact must appear in a source that was actually read; list only those sources. Paywalled article not readable: use it only if another readable source carries the same facts. Distinguish proposed from approved, reported from recorded. No speculation, no investment advice, no private outreach strategy, no personal contact details.
+5. Photo: a freely licensed (Wikimedia Commons, public domain) or officially permitted photo, saved to public/news/ with credit; otherwise none. Wikimedia: one request every few seconds; it rate-limits this workspace.
+6. Run npm test and the build, check /news and the new story at 1440 and 390, push to main, confirm the live URL.
+7. Tell Tal in 2 to 4 lines what went up (or that nothing qualified). Log it in docs/autopilot-log.md.
+If a project in the story is one of our listings, link it in the text's facts (area/address) and check our listing data against the story; changes to listing data still need a clear source.
+
+
 ## Install status (Dec 21, 2026)
 Installed on main by Claude on Tal's request, from GPT's package. Changes from the package:
 - Pages restyled in the site's Biscayne classes (`.g page`, `.intro`, `.readgrid`, `.blogcard`, `.seg`, `.facts`) instead of a CSS module; small news rules sit at the end of `src/app/biscayne.css`.
@@ -16,7 +28,7 @@ Update only `src/content/development-news.json` on a fresh branch; read/validate
 Format: the archive is an array of articles. Use one verified event per article, typically 1–3 articles/day:
 - slug: unique lowercase kebab-case stable identifier.
 - title, summary: original, factual, clear, concise. Do not copy article text or copyrighted graphics.
-- category: exactly one of Acquisitions, Development, Zoning & policy, Land assembly, Market & financing, Construction.
+- category: exactly one of Acquisitions, Financing, Development, Zoning & policy, Land assembly, Construction, Business & tech, Market.
 - area, optional address: verified names. No personal owner contact data or private brokerage strategies.
 - eventDate: YYYY-MM-DD; eventDateLabel: describe what occurred on that date (e.g. Reported, Filed, Decision, Closing). If only report date is known, label it Reported.
 - publishedAt, updatedAt: YYYY-MM-DD, Miami local calendar date. On correction preserve publishedAt and increment updatedAt.

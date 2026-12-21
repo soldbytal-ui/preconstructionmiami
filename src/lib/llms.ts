@@ -49,7 +49,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Architects](${SITE}/architects): the firms behind Miami's new towers and their projects`);
   L.push(`- [Pre-construction 3D](${SITE}/preconstruction-3d): a night 3D map of only the new towers, coloured by stage`);
   L.push(`- [Neighborhood guides](${SITE}/areas): every South Florida neighborhood with new condos, with project counts and links to each area's page`);
-  L.push(`- [Development news](${SITE}/news): dated, source-linked Miami-Dade stories on land deals, new projects, zoning votes and construction`);
+  L.push(`- [Development news](${SITE}/news): dated, source-linked South Florida stories on project financing, land deals, new projects, zoning votes and companies moving to Miami, updated daily`);
   L.push(`- [Blog](${SITE}/blog): buyer guides and market reports`);
   L.push(`- [About and methodology](${SITE}/about): how the data is collected (developer-published facts and public filings), how the 3D towers are modelled to scale, and how to report a correction`);
   L.push(`- [Contact](${SITE}/contact-us): office address, hours and an inquiry form`, '');

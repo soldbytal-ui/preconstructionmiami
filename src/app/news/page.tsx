@@ -6,8 +6,8 @@ import { newsDate } from '@/lib/development-news-data';
 import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
 
 const url = 'https://preconstructionmiami.net/news';
-const title = 'Miami Real Estate & Development News';
-const description = 'Miami-Dade land deals, new developments, zoning decisions and construction milestones, each story dated and linked to its sources.';
+const title = 'South Florida Development News';
+const description = 'South Florida project financing, land deals, new developments, zoning votes and companies moving to Miami, each story dated and source-linked.';
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: url },
@@ -35,7 +35,7 @@ export default function NewsPage() {
             <div>
               <div className="eyebrow">Development news · updated {newsDate(latestNewsDate)}</div>
               <h1>Miami development news</h1>
-              <p>Land deals, new projects, zoning votes and construction milestones across Miami-Dade. Every story is dated, separates proposed figures from approved ones, and links to the reporting or public records behind it.</p>
+              <p>Project financing, land deals, new projects, zoning votes and companies moving to Miami, across Miami-Dade, Broward and Palm Beach. Checked every morning. Every story is dated, separates proposed figures from approved ones, and links to the reporting or public records behind it.</p>
             </div>
           </header>
           <NewsFeed articles={cards} />

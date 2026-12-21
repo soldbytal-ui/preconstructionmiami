@@ -1,5 +1,73 @@
 [
   {
+    "slug": "terra-1789-belvedere-park-west-palm-beach-94m-loan",
+    "title": "Terra and 1789 land $94M loan for West Palm apartments",
+    "summary": "Bank OZK is lending $94 million for Belvedere Park, a 405-unit rental project on a former dog track site in West Palm Beach.",
+    "category": "Financing",
+    "area": "West Palm Beach",
+    "address": "1111 N. Congress Ave., West Palm Beach",
+    "eventDate": "2026-12-14",
+    "eventDateLabel": "Reported",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "status": "Construction loan reported; first phase expected to start in 2027",
+    "facts": [
+      {
+        "label": "Construction loan",
+        "value": "$94M"
+      },
+      {
+        "label": "Lender",
+        "value": "Bank OZK"
+      },
+      {
+        "label": "Borrowers",
+        "value": "Terra / 1789 Real Estate Development Fund I"
+      },
+      {
+        "label": "Units",
+        "value": "405 rentals"
+      },
+      {
+        "label": "Master plan",
+        "value": "Westgate Village, 42 acres, 1,000+ residences through 2032"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The financing",
+        "paragraphs": [
+          "Terra, led by David Martin, and the 1789 Real Estate Development Fund I have a $94 million construction loan from Bank OZK for Belvedere Park, a 405-unit development at 1111 N. Congress Ave. in West Palm Beach, Bisnow reported on December 14.",
+          "The site is a former dog track and part of Westgate Village, a 42-acre mixed-use plan for more than 1,000 residences to be built through 2032. The developers paid $20.9 million for the multifamily site in June and $27.3 million for another 31 acres between July and September, according to the same report. The first phase is expected to start construction in 2027."
+        ]
+      },
+      {
+        "heading": "Who is behind it",
+        "paragraphs": [
+          "The 1789 fund manages more than $1 billion and is led by managing partner Rob Frisbie Jr.; it is affiliated with 1789 Capital. East Street Capital is the fund's exclusive operating partner."
+        ]
+      },
+      {
+        "heading": "Why it matters",
+        "paragraphs": [
+          "The loan funds the first phase of a multi-year plan for more than 1,000 homes on the former track. In the same deal sheet, Bisnow also reported a $66 million refinancing for The Kavista, a 282-unit rental complex in El Portal, arranged by JLL Capital Markets."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "Watch for the construction start, site plan approvals for later Westgate Village phases, and any further financing for the remaining land."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Bisnow, Dec. 14, 2026",
+        "url": "https://www.bisnow.com/news/south-florida/deal-sheet/bank-ozk-provides-94m-construction-loan-for-west-palm-beach-apartments-the-south-florida-deal-sheet"
+      }
+    ]
+  },
+  {
     "slug": "doral-international-mall-former-sears-land-acquisition",
     "title": "Greystar JV buys former Sears site in Doral for $20.03M",
     "summary": "A 7.33-acre portion of Miami International Mall changes hands for the first phase of a proposed apartment community.",

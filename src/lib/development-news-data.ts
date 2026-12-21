@@ -1,5 +1,5 @@
 export const NEWS_CATEGORIES = [
-  'Acquisitions', 'Development', 'Zoning & policy', 'Land assembly', 'Market & financing', 'Construction'
+  'Acquisitions', 'Financing', 'Development', 'Zoning & policy', 'Land assembly', 'Construction', 'Business & tech', 'Market'
 ] as const;
 export type NewsCategory = typeof NEWS_CATEGORIES[number];
 
