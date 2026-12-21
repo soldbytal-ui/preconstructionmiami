@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "doral-international-mall-former-sears-land-acquisition",
+    "title": "Greystar JV buys former Sears site in Doral for $20.03M",
+    "summary": "A 7.33-acre portion of Miami International Mall changes hands for the first phase of a proposed apartment community.",
+    "category": "Acquisitions",
+    "area": "Doral",
+    "address": "1625 NW 107th Ave, Doral",
+    "eventDate": "2026-12-17",
+    "eventDateLabel": "Reported",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "status": "Reported completed acquisition",
+    "facts": [
+      {
+        "label": "Reported sale price",
+        "value": "$20.03M"
+      },
+      {
+        "label": "Land acquired",
+        "value": "7.33 acres"
+      },
+      {
+        "label": "First phase",
+        "value": "292 proposed apartments, up to six stories"
+      },
+      {
+        "label": "Buyer",
+        "value": "Greystar / Northwestern Mutual JV"
+      },
+      {
+        "label": "Seller",
+        "value": "Easton Group"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The transaction",
+        "paragraphs": [
+          "A joint venture of Greystar and Northwestern Mutual bought 7.33 acres at Miami International Mall from Easton Group for $20.03 million, according to reporting on December 17. The tract includes the former Sears store at 1625 NW 107th Avenue and is planned for the first phase of a larger apartment redevelopment, with 292 units in buildings up to six stories.",
+          "Plans filed in June by Easton Group and Greystar call for 896 apartments on 25.6 acres in three phases. The venture holds an option through March 2028 on a 5.66-acre second-phase site planned for 230 units; the last 374 units could go on the adjacent JCPenney parcel if that store closes. The full master plan is not a completed acquisition or an approved construction program."
+        ]
+      },
+      {
+        "heading": "Why it matters",
+        "paragraphs": [
+          "At the reported price, the first tranche works out to about $2.73 million per acre, or about $68,600 per proposed first-phase apartment, before any development costs. Easton Group bought the Sears parcel for $17.1 million in 2024, according to the same reporting. The deal shows how an obsolete anchor store can be reused while adjoining land is controlled in stages."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "Track permit and site-plan approvals, exercise of the next land option, and whether the third phase becomes available. The purchase price is reported by trade publications; the recorded deed was not independently inspected for this article."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Connect CRE, Dec. 17, 2026",
+        "url": "https://www.connectcre.com/stories/doral-jv-eyeing-nearly-900-apartment-units/"
+      }
+    ]
+  },
+  {
+    "slug": "virginia-key-seaquarium-lease-signed",
+    "title": "Miami-Dade signs lease for former Seaquarium site",
+    "summary": "Mayor Daniella Levine Cava signed the 99-year lease for the former Miami Seaquarium after a judge rejected a bid to force a voter referendum.",
+    "category": "Development",
+    "area": "Virginia Key",
+    "address": "4400 Rickenbacker Causeway, Miami",
+    "eventDate": "2026-12-19",
+    "eventDateLabel": "Signing announced",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "status": "Lease signed; permits and environmental reviews pending",
+    "facts": [
+      {
+        "label": "Land area",
+        "value": "38 acres (reported)"
+      },
+      {
+        "label": "Lease term",
+        "value": "99 years"
+      },
+      {
+        "label": "Commission vote",
+        "value": "9–2, Dec. 8"
+      },
+      {
+        "label": "Developer",
+        "value": "Terra (David Martin)"
+      },
+      {
+        "label": "Planned investment",
+        "value": "$100M (reported)"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The agreement",
+        "paragraphs": [
+          "Miami-Dade Mayor Daniella Levine Cava signed the 99-year lease for the former Miami Seaquarium on Virginia Key, it was announced on December 19. The signing followed a December 17 ruling by Circuit Judge Peter Lopez rejecting environmental groups' bid to send the lease to a voter referendum. County commissioners had approved the lease 9–2 at a special meeting on December 8.",
+          "The site is led by developer David Martin's Terra, which bought the lease rights out of the Seaquarium bankruptcy for $22.5 million. The reported $100 million plan includes a new aquarium without dolphins or whales, restaurants, a marina and public waterfront access. The lease bars marine mammals, and future work must go through all applicable state and county environmental reviews and permits. The county keeps ownership of the land."
+        ]
+      },
+      {
+        "heading": "Why it matters",
+        "paragraphs": [
+          "This is a major step for one of the most visible waterfront sites in Miami-Dade, and an example of public land being redeveloped through a long-term lease rather than a sale. Environmental groups including Friends of Biscayne Bay and the Sierra Club have warned of harm to shallow waters and manatee habitat, so permitting remains a central part of the project's feasibility."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "According to NBC 6, the approval does not allow construction to start yet, and design and permitting could take about two years. Watch for environmental permits, site-plan submissions, lease milestones and any appeal of the court ruling."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "WLRN, Dec. 19, 2026",
+        "url": "https://www.wlrn.org/environment/2026-12-19/miami-dade-mayor-daniella-levine-cava-signs-miami-seaquarium-lease-after-judge-denies-injunction"
+      },
+      {
+        "name": "Bisnow, Dec. 9, 2026",
+        "url": "https://www.bisnow.com/news/south-florida/commercial-real-estate/terra-lands-99-year-lease-for-miami-seaquarium-site-plans-100m-redevelopment"
+      },
+      {
+        "name": "NBC 6 Miami, Dec. 8, 2026",
+        "url": "https://www.nbcmiami.com/news/local/miami-dade-approves-99-year-lease-to-redevelop-former-miami-seaquarium/3897818/"
+      }
+    ]
+  }
+]

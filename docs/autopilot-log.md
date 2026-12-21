@@ -1774,3 +1774,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: the 404 page was the last page still in the pre-redesign style. Ported to the Biscayne layout (crumb, intro, "Where to go next" chips to 8 main sections). Its robots tag is now a single noindex,follow; it used to carry both noindex and the layout's index,follow.
 - Checks: 404 status kept, 1440/390 screenshots fine, no overflow, no page errors.
 - Next: SEO round.
+
+## 2026-12-21 16:30 UTC — Tal's request: development news section
+- Built /news and /news/[slug] from GPT's package (data file + validator + test kept as-is; pages restyled in Biscayne classes). Nav, mobile menu, footer, sitemap, llms.txt/llms-full.txt link it. NewsArticle, CollectionPage and Breadcrumb schema.
+- Published 2 of GPT's 4 starter stories after reading their sources (Doral Sears site sale; Seaquarium lease signing). Held Aragon Avenue and ATMA in data/news-held.json: key figures not confirmed by a readable source.
+- Publishing: GPT edits src/content/development-news.json only (runbook docs/DEVELOPMENT-NEWS.md).
+- Checks: tests pass, build clean, audit:pages 826 pages 0 errors, 1440/1140/390 no overflow or errors, filters and search work.

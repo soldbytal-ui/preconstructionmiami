@@ -1,3 +1,4 @@
+import { newsArticles, latestNewsDate } from '@/lib/development-news';
 import { indexableDevelopers } from '@/lib/developerIndex';
 import { allArchitects, hasProfile } from '@/lib/architects';
 export const revalidate = 3600;
@@ -61,6 +62,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/developers`, lastModified: developersDate, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/architects`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.6 },
     ...(await allArchitects()).filter(hasProfile).map((a) => ({ url: `${baseUrl}/architects/${a.slug}`, lastModified: projectsDate, changeFrequency: 'weekly' as const, priority: 0.6 })),
+    { url: `${baseUrl}/news`, lastModified: latestNewsDate, changeFrequency: 'daily', priority: 0.8 },
+    ...newsArticles.map((article) => ({ url: `${baseUrl}/news/${article.slug}`, lastModified: article.updatedAt, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${baseUrl}/blog`, lastModified: blogDate, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/about`, lastModified: '2026-12-18', changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/contact-us`, lastModified: '2026-12-18', changeFrequency: 'monthly', priority: 0.5 },

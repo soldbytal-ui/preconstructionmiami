@@ -86,6 +86,7 @@ export default function Footer() {
             </div>
             <div>
               <b>Resources</b>
+              <Link href="/news">Development news</Link>
               <Link href="/blog">Blog</Link>
               <Link href="/about">About</Link>
               <Link href="/contact-us">Contact</Link>

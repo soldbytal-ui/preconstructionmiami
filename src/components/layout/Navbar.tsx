@@ -72,7 +72,7 @@ export default function Navbar() {
           <span className="font-display font-extrabold text-[15px] min-[1140px]:text-[17px] leading-[0.99] tracking-[-0.055em] text-text-primary whitespace-nowrap"><span className="font-[680]">preconstruction</span><br />miami<span className="text-flame">.</span></span>
         </Link>
 
-        <div className="hidden min-[1140px]:flex flex-1 items-center gap-7 whitespace-nowrap pl-12 justify-end">
+        <div className="hidden min-[1140px]:flex flex-1 items-center gap-3 min-[1280px]:gap-5 whitespace-nowrap pl-5 justify-end">
           <Link href="/new-condos" className={navCls("/new-condos")} aria-current={isActive("/new-condos") ? 'page' : undefined}>Properties</Link>
           <Link href="/miami-3d" className={navCls("/miami-3d")} aria-current={isActive("/miami-3d") ? 'page' : undefined}>Miami 3D</Link>
           <Link href="/preconstruction-3d" className={navCls("/preconstruction-3d")} aria-current={isActive("/preconstruction-3d") ? 'page' : undefined}>Precon 3D</Link>
@@ -103,10 +103,11 @@ export default function Navbar() {
             )}
           </div>
           <Link href="/developers" className={navCls("/developers")} aria-current={isActive("/developers") ? 'page' : undefined}>Developers</Link>
+          <Link href="/news" className={navCls("/news")} aria-current={isActive("/news") ? 'page' : undefined}>News</Link>
           <Link href="/blog" className={navCls("/blog")} aria-current={isActive("/blog") ? 'page' : undefined}>Blog</Link>
           <Link href="/about" className={navCls("/about")} aria-current={isActive("/about") ? 'page' : undefined}>About</Link>
-          <span className="ml-auto" /><AccountLink className="text-[15px] font-medium text-text-primary hover:text-accent-green px-2 ml-6" />
-          <Link href="/contact-us" className="inline-flex items-center justify-center rounded-full bg-flame hover:bg-[#a52c1b] text-white hover:text-white font-semibold text-[15px] min-h-[44px] px-5 ml-4 transition-colors">Contact Us</Link>
+          <span className="ml-auto" /><AccountLink className="text-[15px] font-medium text-text-primary hover:text-accent-green px-1 ml-1" />
+          <Link href="/contact-us" className="inline-flex items-center justify-center rounded-full bg-flame hover:bg-[#a52c1b] text-white hover:text-white font-semibold text-[15px] min-h-[44px] px-4 ml-0 transition-colors">Contact Us</Link>
         </div>
 
         <button className="min-[1140px]:hidden text-text-primary" onClick={() => setMobileOpen(!mobileOpen)}>
@@ -127,6 +128,7 @@ export default function Navbar() {
             <Link href="/tallest-buildings" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Tallest buildings</Link>
             <Link href="/miami-condos-that-allow-airbnb" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Condos that allow Airbnb</Link>
             <Link href="/developers" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Developers</Link>
+            <Link href="/news" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors" aria-current={isActive("/news") ? 'page' : undefined}>News</Link>
             <Link href="/blog" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Blog</Link>
             <Link href="/about" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">About</Link>
             <AccountLink className="block w-full text-left py-2.5 text-text-muted hover:text-accent-green transition-colors" />

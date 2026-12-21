@@ -1,0 +1,32 @@
+# Development news — publishing runbook
+
+## Install status (Dec 21, 2026)
+Installed on main by Claude on Tal's request, from GPT's package. Changes from the package:
+- Pages restyled in the site's Biscayne classes (`.g page`, `.intro`, `.readgrid`, `.blogcard`, `.seg`, `.facts`) instead of a CSS module; small news rules sit at the end of `src/app/biscayne.css`.
+- Data file, validator and test are GPT's, unchanged: publish by editing `src/content/development-news.json` only.
+- Category filters show only categories that have stories.
+- Starter stories: 2 of 4 published after their sources were read (Doral land sale; Seaquarium lease, re-sourced to WLRN/Bisnow/NBC 6 because the "Resilient Aquarium LLC" tenant name could not be confirmed). The Aragon Avenue and ATMA stories are held in `data/news-held.json`: their key figures could not be checked against a readable source (ATMA's residence and hotel counts conflict between reports; the Dec 16 design-board outcome was not confirmed). Re-submit them with sources that state those facts.
+- Keep titles to 60 characters or fewer (the page title tag uses the headline as is).
+- Every fact in a story must appear in one of its listed sources. List only sources that were actually read.
+
+## Daily publication (after initial feature is merged)
+Update only `src/content/development-news.json` on a fresh branch; read/validate the current archive and preserve all existing articles and slugs. A new date is NOT sufficient reason to repeat an old story. Read at minimum the current archive and last 7 days of relevant reporting; check material facts against primary records or credible trade sources. If a story has materially changed, update the existing article and updatedAt rather than adding a duplicate. Never change previously published dates without a documented correction.
+
+Format: the archive is an array of articles. Use one verified event per article, typically 1–3 articles/day:
+- slug: unique lowercase kebab-case stable identifier.
+- title, summary: original, factual, clear, concise. Do not copy article text or copyrighted graphics.
+- category: exactly one of Acquisitions, Development, Zoning & policy, Land assembly, Market & financing, Construction.
+- area, optional address: verified names. No personal owner contact data or private brokerage strategies.
+- eventDate: YYYY-MM-DD; eventDateLabel: describe what occurred on that date (e.g. Reported, Filed, Decision, Closing). If only report date is known, label it Reported.
+- publishedAt, updatedAt: YYYY-MM-DD, Miami local calendar date. On correction preserve publishedAt and increment updatedAt.
+- status: explicit verified status, not a misleading inference (e.g. "Application under review" or "Reported completed acquisition; deed not inspected").
+- facts: array of {label,value}; include actual price, land size, buyer/seller, proposed density when verified; leave unavailable facts out or explicitly label unknown.
+- sections: array of {heading,paragraphs:[string,...]}; use concise reporting, "Why it matters" analysis, and "What to watch." No markdown/HTML needed.
+- sources: array of {name,url}; direct HTTPS URLs, not search results. At least one credible source per article; corroborate material claims where possible. Do not present as firsthand reporting if based on public coverage.
+
+Keep the archive valid JSON. The validation module rejects malformed records, unsafe source URLs, duplicate slugs and invalid dates. Validate locally against `validateNews` and run the repo's checks. Use current blob SHA on GitHub file updates. On conflict, re-read and reconcile; never force-push or discard other contributions. If the archive approaches 750 KB, notify the owner and plan a backward-compatible partitioning scheme before adding further content. No new database queries are needed; static news pages regenerate with the ordinary GitHub/Vercel deployment.
+
+Default editorial mode: create a content-only daily PR for owner review, unless the owner explicitly authorizes auto-publishing and the repository protections permit it. If write access is unavailable or the feature has not been merged, provide original drafts rather than claim they are uploaded. If no meaningful new verified event exists, skip publication rather than manufacture filler. Confirm the actual commit/PR and, after deployment, the public article URL before reporting it live.
+
+## Public/private split
+Keep the Monday personal briefing distinct from public news. Never publish private owner outreach advice, speculative acquisition targets, confidential diligence or investment recommendations. Public news is factual, dates sources, distinguishes proposed and approved figures, and labels analytical commentary as such.

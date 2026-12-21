@@ -6,6 +6,7 @@ import { plainText } from '@/lib/seo';
 import { indexableDevelopers } from '@/lib/developerIndex';
 import { allRows, isRegisterOnly } from '@/lib/buildings';
 import { cityOf, feet } from '@/lib/buildingFormat';
+import { newsArticles } from '@/lib/development-news';
 
 const SITE = 'https://preconstructionmiami.net';
 const money = (n: number | null) => (n ? (n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M` : `$${Math.round(n / 1000)}K`) : null);
@@ -48,6 +49,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Architects](${SITE}/architects): the firms behind Miami's new towers and their projects`);
   L.push(`- [Pre-construction 3D](${SITE}/preconstruction-3d): a night 3D map of only the new towers, coloured by stage`);
   L.push(`- [Neighborhood guides](${SITE}/areas): every South Florida neighborhood with new condos, with project counts and links to each area's page`);
+  L.push(`- [Development news](${SITE}/news): dated, source-linked Miami-Dade stories on land deals, new projects, zoning votes and construction`);
   L.push(`- [Blog](${SITE}/blog): buyer guides and market reports`);
   L.push(`- [About and methodology](${SITE}/about): how the data is collected (developer-published facts and public filings), how the 3D towers are modelled to scale, and how to report a correction`);
   L.push(`- [Contact](${SITE}/contact-us): office address, hours and an inquiry form`, '');
@@ -114,6 +116,11 @@ export async function buildLlms(full: boolean): Promise<string> {
     }
   }
 
+  if (newsArticles.length) {
+    L.push('## Development news', '');
+    for (const n of newsArticles.slice(0, full ? 200 : 10)) L.push(`- [${n.title}](${SITE}/news/${n.slug}): ${n.publishedAt}, ${n.category}, ${n.area}${full ? `. ${n.summary}` : ''}`);
+    L.push('');
+  }
   L.push('## Guides', '');
   for (const b of (posts as any[]) || []) L.push(`- [${b.title}](${SITE}/blog/${b.slug})${full && b.excerpt ? `: ${plainText(b.excerpt).slice(0, 200)}` : ''}`);
   L.push('');

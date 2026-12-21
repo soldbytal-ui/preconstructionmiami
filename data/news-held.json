@@ -1,0 +1,130 @@
+[
+  {
+    "slug": "coral-gables-aragon-avenue-upzoning-first-reading",
+    "title": "Coral Gables advances Aragon Avenue height increase",
+    "summary": "A first-reading vote would allow substantially taller buildings on qualifying sites, without raising the existing maximum floor-area ratio.",
+    "category": "Zoning & policy",
+    "area": "Coral Gables",
+    "address": "300 block of Aragon Avenue",
+    "eventDate": "2026-12-15",
+    "eventDateLabel": "Decision",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "status": "First reading approved; not final",
+    "facts": [
+      {
+        "label": "Existing height with bonuses",
+        "value": "97 ft"
+      },
+      {
+        "label": "Proposed height with bonuses",
+        "value": "190.5 ft"
+      },
+      {
+        "label": "Properties involved",
+        "value": "6"
+      },
+      {
+        "label": "FAR",
+        "value": "Unchanged"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "What the vote means",
+        "paragraphs": [
+          "On December 15, the Coral Gables City Commission advanced land-use and zoning amendments for a block near Miracle Mile. The proposal would shift qualifying sites from Mixed-Use 2 to Mixed-Use 3, increasing the potential maximum height when applicable design incentives are met.",
+          "The area includes 306, 318, 330 and 350 Aragon Avenue, 2324 Salzedo Street and 2341 Le Jeune Road. Certain portions retain lower limits. Another commission reading is required; there is no verified development application for the entire block."
+        ]
+      },
+      {
+        "heading": "Why it matters",
+        "paragraphs": [
+          "Greater height can allow different floor plates and building configurations. Because the floor-area ratio would remain unchanged, the proposed height increase should not be treated as a corresponding increase in saleable or buildable square footage. Site-specific setbacks, design bonuses and ownership would still need review."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "Monitor the second reading, final ordinance text and any subsequent redevelopment application. This is a planning milestone, not evidence that any owner is selling."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Groundbreak — vote and property details",
+        "url": "https://www.groundbreak.city/miami/aragon-avenue-height-increase-advances-coral-gables"
+      },
+      {
+        "name": "Miami Lookout — zoning comparison",
+        "url": "https://miamilookout.com/article/coral-gables-300-block-aragon-avenue-rezoning-190-feet-first-vote-december-15"
+      }
+    ]
+  },
+  {
+    "slug": "atma-brickell-design-board-recommendation",
+    "title": "ATMA Miami twin-tower plan advances through design review",
+    "summary": "The proposed Brickell Bay Drive development received a favorable recommendation from Miami's design review board.",
+    "category": "Development",
+    "area": "Brickell",
+    "address": "1001 and 1111 Brickell Bay Drive",
+    "eventDate": "2026-12-16",
+    "eventDateLabel": "Design review",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "status": "Design recommendation; further approvals pending",
+    "facts": [
+      {
+        "label": "Proposed height",
+        "value": "Up to 1,049 ft"
+      },
+      {
+        "label": "Proposed residences",
+        "value": "520 in November plans"
+      },
+      {
+        "label": "Developer team",
+        "value": "OKO Group / Oak Row Equities"
+      },
+      {
+        "label": "City file",
+        "value": "PZ-26-20828"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The latest milestone",
+        "paragraphs": [
+          "Miami's Urban Development Review Board recommended approval of the proposed ATMA development on December 16, according to reporting on the city resolution. The project combines branded residences and hospitality on two Brickell Bay Drive sites. The developer's own website identifies OKO Group and Oak Row Equities as the development team.",
+          "November drawings reportedly depict two 79-story towers with 520 residences between them and a 146-key hotel in the first phase. Earlier drawings used different counts, so the numbers remain proposed and may change."
+        ]
+      },
+      {
+        "heading": "Why it matters",
+        "paragraphs": [
+          "The development shows how well-located waterfront office and rental assets can be repositioned for luxury hospitality and residences. It also adds potential future supply in an already active Brickell luxury market."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "The design board's recommendation is not a final building permit or construction start. Follow planning director action, height review, financing and official developer releases. Pricing and construction timing should not be treated as confirmed on this basis."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "ATMA Miami — official project website",
+        "url": "https://www.atma.com/miami"
+      },
+      {
+        "name": "Abelardo Libera — design review and revised plans",
+        "url": "https://abelardolibera.com/en/news/atma-brickell-junta-diseno-recomienda-aprobar-520-residencias"
+      },
+      {
+        "name": "Miami on the Record — design board agenda context",
+        "url": "https://miamiontherecord.com/story/miami-design-board-brickell-bay-little-havana-towers-dec-16"
+      }
+    ]
+  }
+]

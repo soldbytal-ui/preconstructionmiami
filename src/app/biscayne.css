@@ -172,3 +172,23 @@
 :where(.g) .mapcard .preview-choices button{display:flex;align-items:center;justify-content:center;color:#10494a;flex:1;border-radius:22px;font-size:13px;font-weight:660;line-height:1.25;min-height:32px}
 :where(.g) .mapcard .preview-choices [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #1940451a;color:#07353d}
 @media(max-width:760px){:where(.g) .mapcard .preview-choices button{min-height:36px}:where(.g) .atlas .mapcard:not([hidden]){overflow:auto}}
+
+/* Development news (/news) */
+:where(.g) .newsfeed .filterrow{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin:34px 0 10px}
+:where(.g) .newsfeed .filterrow .find{flex:0 1 300px}
+:where(.g) .newsfeed>output{display:block;font-size:14px;color:var(--muted);border-top:1px solid var(--border);padding:12px 0 26px}
+:where(.g) .blogcard.news{border-top:2px solid var(--ink);padding-top:4px}
+:where(.g) .blogcard.news .eyebrow{margin-top:14px}
+:where(.g) .blogcard.lead{margin-bottom:48px;max-width:880px}
+:where(.g) .blogcard.lead h2{font-size:clamp(28px,3.2vw,44px);line-height:1.1;letter-spacing:-.035em}
+:where(.g) .blogcard.lead>div>p:first-of-type{font-size:18px}
+:where(.g) .newsfact{font-size:15px;color:var(--ink);margin:.5em 0}
+:where(.g) .newsfact b{font-weight:600;color:var(--muted);margin-right:6px}
+:where(.g) .newsstatus{font-size:13px;font-weight:650;color:var(--sea);border-left:3px solid var(--mint);padding:2px 0 2px 10px;margin:12px 0 14px}
+:where(.g) .pnews .readgrid>aside .facts>div{grid-template-columns:1fr;gap:4px;padding:12px 0}
+:where(.g) .pnews .byline{font-size:14px}
+:where(.g) .pnews .story section{margin-bottom:34px}
+:where(.g) .newssources ul{padding-left:20px;list-style:disc;line-height:1.8}
+:where(.g) .newsfeed .btn.soft{display:flex;margin:36px auto 0;border:1px solid #aab8bf;border-radius:8px;padding:10px 18px;background:#fff}
+@media(max-width:760px){:where(.g) .newsfeed .filterrow .find{flex-basis:100%}}
+:where(.g) .pnews #more>div:last-child{margin-top:28px}
