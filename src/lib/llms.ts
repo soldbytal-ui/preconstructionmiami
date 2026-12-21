@@ -4,6 +4,8 @@ import { supabase } from '@/lib/supabase';
 import { STATUS_LABELS } from '@/lib/utils';
 import { plainText } from '@/lib/seo';
 import { indexableDevelopers } from '@/lib/developerIndex';
+import { allRows, isRegisterOnly } from '@/lib/buildings';
+import { cityOf, feet } from '@/lib/buildingFormat';
 
 const SITE = 'https://preconstructionmiami.net';
 const money = (n: number | null) => (n ? (n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M` : `$${Math.round(n / 1000)}K`) : null);
@@ -47,7 +49,8 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Pre-construction 3D](${SITE}/preconstruction-3d): a night 3D map of only the new towers, coloured by stage`);
   L.push(`- [Neighborhood guides](${SITE}/areas): every South Florida neighborhood with new condos, with project counts and links to each area's page`);
   L.push(`- [Blog](${SITE}/blog): buyer guides and market reports`);
-  L.push(`- [About and methodology](${SITE}/about): how the data is collected (developer-published facts and public filings), how the 3D towers are modelled to scale, and how to report a correction`, '');
+  L.push(`- [About and methodology](${SITE}/about): how the data is collected (developer-published facts and public filings), how the 3D towers are modelled to scale, and how to report a correction`);
+  L.push(`- [Contact](${SITE}/contact-us): office address, hours and an inquiry form`, '');
 
   L.push('## Neighborhoods', '');
   for (const n of (hoods as any[]) || []) {
@@ -86,6 +89,18 @@ export async function buildLlms(full: boolean): Promise<string> {
       L.push(`  - Sources: ${c.sources.slice(0, 2).map((s) => s.url).join(' ; ')}`);
     }
     L.push('');
+    // Finished buildings with a researched profile (the same set the sitemap lists; register-only profiles are noindex)
+    const rows = await allRows<any>((from, to) => supabase.from('buildings').select('id, name, slug, address, floors, heightM, yearBuilt, sources, mainImageUrl, developerId').order('name').range(from, to));
+    const listed = new Set((await allRows<any>((from, to) => supabase.from('idx_listings').select('buildingId').range(from, to), 20000)).map((r) => r.buildingId));
+    const profiled = rows.filter((b) => !isRegisterOnly(b) || listed.has(b.id));
+    if (profiled.length) {
+      L.push('## Existing condo buildings', '');
+      for (const b of profiled) {
+        const facts = [cityOf(b.address), b.floors ? `${b.floors} floors` : null, b.heightM ? `${feet(b.heightM)} ft` : null, b.yearBuilt ? `built ${b.yearBuilt}` : null].filter(Boolean).join(', ');
+        L.push(`- [${b.name}](${SITE}/buildings/${b.slug})${facts ? `: ${facts}` : ''}`);
+      }
+      L.push('');
+    }
     L.push('## Developers', '');
     // Thin developer pages are noindex, so they stay out here too
     for (const d of indexableDevelopers((devs as any[]) || [])) if (d.projects?.[0]?.count) L.push(`- [${d.name}](${SITE}/developers/${d.slug}): ${d.projects[0].count} listed`);

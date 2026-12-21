@@ -313,3 +313,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Every template already had JSON-LD except /terms and /privacy. Required fields on BlogPosting, RealEstateListing, ApartmentComplex and ItemList present.
 - Fixed: /terms and /privacy gain WebPage + BreadcrumbList; /about's Organization now sits inside an AboutPage; architect Organization schema gains a description built from our records (tower count, tallest).
 - Remaining (info): completion-year pages use ItemList only; a CollectionPage wrapper is optional.
+
+## 2026-12-21 11:20 UTC: llms.txt and AI crawler rules (local build)
+- robots.txt: all major AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended, meta-externalagent, CCBot, Amazonbot, Bytespider) allowed, /admin and /api blocked, sitemap declared. No change needed.
+- llms-full.txt covered every sitemap section except the 382 researched building profiles. Fixed: new "Existing condo buildings" section (city, floors, height, year built where known), same set as the sitemap, so register-only profiles stay out. Now 819 of 823 sitemap URLs are listed (missing only home, contact, privacy, terms).
+- llms.txt: added Contact to key pages.
+- Note: Ahrefs' 137K-site study found most llms.txt files are rarely fetched, so this stays a low-cost extra; page HTML, schema and the sitemap remain the main levers.

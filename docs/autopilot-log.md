@@ -1760,3 +1760,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Result on today's build: 823 pages, 0 errors, 0 warnings (50 s).
 - Side note: the 404 page carries two robots metas (noindex from Next plus the layout's index,follow). Google takes the stricter one, so harmless; tidy later.
 - Next: SEO round.
+
+## 2026-12-21 11:20 UTC round — SEO: llms.txt and AI crawler rules
+- Uptime: Supabase up.
+- Research idea: Ahrefs (137K sites) and Search Engine Land report AI engines rarely fetch llms.txt; keep it current but spend SEO effort on page HTML, schema and the sitemap.
+- Audit: robots.txt fine (all AI crawlers allowed). llms-full.txt was missing the 382 researched building profiles; added an "Existing condo buildings" section matching the sitemap set (register-only stay out). llms.txt gains a Contact line.
+- Checks: build clean, chk.js clean, audit:pages 823 pages 0 errors.
+- Next: non-SEO round.
