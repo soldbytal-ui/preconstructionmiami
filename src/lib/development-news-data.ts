@@ -20,6 +20,8 @@ export type NewsArticle = {
   sources: { name: string; url: string }[];
   /** Optional photo. Must be a file in public/news/ (our own storage) from an official or freely licensed source. */
   image?: NewsImage;
+  /** Optional links to pages on this site (listings, areas, developers): href must start with '/'. */
+  related?: { name: string; href: string }[];
 };
 export type NewsImage = { src: string; width: number; height: number; alt: string; credit: string; license: string; licenseUrl?: string; sourceUrl: string; modified?: string };
 export type NewsCard = Omit<NewsArticle, 'sections' | 'sources'>;
@@ -58,6 +60,7 @@ export function validateNews(input: unknown): NewsArticle[] {
       if (img.licenseUrl !== undefined && !isHttps(img.licenseUrl)) fail();
       if (img.modified !== undefined && !isText(img.modified)) fail();
     }
+    if (x.related !== undefined && (!Array.isArray(x.related) || !x.related.every((r) => record(r) && isText(r.name) && isText(r.href) && /^\/[a-z0-9/-]*$/.test(r.href as string)))) fail();
     if (!Array.isArray(x.sources) || x.sources.length === 0 || !x.sources.every(s => record(s) && isText(s.name) && isHttps(s.url))) fail();
   }
   return [...input].sort((a: NewsArticle,b: NewsArticle) => b.publishedAt.localeCompare(a.publishedAt) || b.eventDate.localeCompare(a.eventDate) || a.slug.localeCompare(b.slug)) as NewsArticle[];

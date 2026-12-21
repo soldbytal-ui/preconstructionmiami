@@ -82,6 +82,12 @@ export default function NewsArticlePage({ params }: Props) {
                       {s.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
                     </section>
                   ))}
+                  {a.related && a.related.length > 0 && (
+                    <section>
+                      <h2>On this site</h2>
+                      <div className="chips">{a.related.map((r) => <Link key={r.href} href={r.href}>{r.name}</Link>)}</div>
+                    </section>
+                  )}
                   <section className="newssources">
                     <h2>Sources</h2>
                     <ul>{a.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></li>)}</ul>

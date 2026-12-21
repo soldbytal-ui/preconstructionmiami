@@ -65,6 +65,12 @@
         "name": "Bisnow, Dec. 14, 2026",
         "url": "https://www.bisnow.com/news/south-florida/deal-sheet/bank-ozk-provides-94m-construction-loan-for-west-palm-beach-apartments-the-south-florida-deal-sheet"
       }
+    ],
+    "related": [
+      {
+        "name": "New condos in West Palm Beach",
+        "href": "/new-condos-west-palm-beach"
+      }
     ]
   },
   {
@@ -219,6 +225,356 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:MiamiSeaquarium-MainEntrance.JPG",
       "modified": "cropped"
-    }
+    },
+    "related": [
+      {
+        "name": "New condos in Key Biscayne",
+        "href": "/new-condos-key-biscayne"
+      }
+    ]
+  },
+  {
+    "slug": "faena-residences-miami-river-817m-construction-loan",
+    "title": "Faena Residences lands record $817M construction loan",
+    "summary": "Tyko Capital is lending $817 million to Fortune International and KAR Properties for the two-tower Faena Residences on the Miami River, the largest construction loan on record in Florida.",
+    "category": "Financing",
+    "area": "Downtown Miami",
+    "address": "24 SW 4th St., Miami",
+    "eventDate": "2026-10-28",
+    "eventDateLabel": "Reported",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "status": "Construction loan closed per developers; completion expected 2030",
+    "facts": [
+      {
+        "label": "Construction loan",
+        "value": "$817M"
+      },
+      {
+        "label": "Lender",
+        "value": "Tyko Capital"
+      },
+      {
+        "label": "Developers",
+        "value": "Fortune International / KAR Properties"
+      },
+      {
+        "label": "Towers",
+        "value": "2 × 68 storeys, 217 units each"
+      },
+      {
+        "label": "Sales to date",
+        "value": "$500M+ (per sponsors)"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The financing",
+        "paragraphs": [
+          "Fortune International Group and KAR Properties secured an $817 million construction loan from Tyko Capital for Faena Residences, a Faena-branded condo development at 24 SW 4th St. on the Miami River, across from Brickell City Centre, Commercial Observer reported on October 28. Walker & Dunlop arranged the loan.",
+          "The project has two 68-storey towers with 217 residences each on a 1.8-acre site, designed by Rafael Viñoly Architects. The sponsors say sales have passed $500 million, including a $30 million penthouse. Completion is expected in 2030."
+        ]
+      },
+      {
+        "heading": "Why it matters",
+        "paragraphs": [
+          "Commercial Observer describes it as Florida's largest construction loan, ahead of the $772 million loan for two West Palm Beach office buildings by Stephen Ross that had held the record."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "Construction progress on the Miami River site and further sales releases."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Commercial Observer, Oct. 28, 2026",
+        "url": "https://commercialobserver.com/2026/10/fortune-international-miami-faena-condo-tyko/"
+      }
+    ],
+    "related": [
+      {
+        "name": "Faena Residences Miami: listing",
+        "href": "/properties/faena-residences-miami"
+      },
+      {
+        "name": "New condos in Downtown Miami",
+        "href": "/new-condos-downtown-miami"
+      }
+    ]
+  },
+  {
+    "slug": "namdar-brickell-1008-unit-tower-345m-loan",
+    "title": "Namdar lands $345M loan for 1,008-unit Brickell tower",
+    "summary": "Scale Lending is financing a 42-storey, 1,008-apartment tower at 250 SW Seventh St. in Brickell, due to finish in May 2029.",
+    "category": "Financing",
+    "area": "Brickell",
+    "address": "250 SW 7th St., Miami",
+    "eventDate": "2026-11-23",
+    "eventDateLabel": "Reported",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "status": "Construction loan reported; completion expected May 2029",
+    "facts": [
+      {
+        "label": "Construction loan",
+        "value": "$345M"
+      },
+      {
+        "label": "Lender",
+        "value": "Scale Lending (Slate Property Group)"
+      },
+      {
+        "label": "Units",
+        "value": "1,008 apartments"
+      },
+      {
+        "label": "Height",
+        "value": "42 storeys"
+      },
+      {
+        "label": "Loan term",
+        "value": "30 months + 1-year option"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The financing",
+        "paragraphs": [
+          "Namdar Group has a $345 million floating-rate construction loan from Scale Lending, the lending arm of Slate Property Group, for a 42-storey, 1,008-unit apartment tower at 250 SW Seventh St. in Brickell, Bisnow reported on November 23. Walker & Dunlop brokered the loan, which runs 30 months with an option to extend by a year.",
+          "JMA is leading construction, and the tower is expected to be finished in May 2029."
+        ]
+      },
+      {
+        "heading": "Why it matters",
+        "paragraphs": [
+          "More than 1,000 rental units in one building is a large single addition to Brickell's apartment supply."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "Construction milestones and the leasing timeline as the 2029 completion approaches."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Bisnow, Nov. 23, 2026",
+        "url": "https://www.bisnow.com/news/south-florida/deal-sheet/namdar-group-lands-345m-loan-to-build-brickell-apartments-the-south-florida-deal-sheet"
+      }
+    ],
+    "related": [
+      {
+        "name": "New condos in Brickell",
+        "href": "/new-condos-brickell"
+      }
+    ]
+  },
+  {
+    "slug": "playboy-freehand-miami-beach-club-hq-move",
+    "title": "Playboy to buy Freehand Miami for its first club since 1988",
+    "summary": "Playboy, which is moving its headquarters from Los Angeles to Miami Beach, agreed to buy the Freehand Miami hotel for $12.5 million to turn it into a private members' club.",
+    "category": "Business & tech",
+    "area": "Miami Beach",
+    "address": "2731 Indian Creek Dr., Miami Beach",
+    "eventDate": "2026-11-09",
+    "eventDateLabel": "Reported",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "status": "Purchase agreement signed; closing was expected Dec. 15 (not confirmed)",
+    "facts": [
+      {
+        "label": "Purchase price",
+        "value": "$12.5M"
+      },
+      {
+        "label": "Hotel",
+        "value": "Freehand Miami"
+      },
+      {
+        "label": "Seller",
+        "value": "Entity tracing to Generator (London)"
+      },
+      {
+        "label": "New HQ",
+        "value": "20K SF, Class-X building, Miami Beach"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The deal",
+        "paragraphs": [
+          "Playboy signed an agreement in early November to buy the Freehand Miami hotel at 2731 Indian Creek Drive in Miami Beach for $12.5 million, Bisnow reported on November 9. Closing was expected on December 15. Think Hospitality and Infinity Collective will develop and operate the property as a private members-only club, Playboy's first since its last U.S. club closed in Lansing, Michigan, in 1988.",
+          "Playboy plans to spend about $5 million from its balance sheet. The seller traces to London-based Generator, which bought the hotel in 2012 for $12 million."
+        ]
+      },
+      {
+        "heading": "The headquarters move",
+        "paragraphs": [
+          "Playboy announced in August 2025 that it is moving its headquarters from Los Angeles to a 20,000-square-foot office in Robert Rivani's Class-X building on Michigan Avenue in Miami Beach."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "Confirmation that the purchase closed, renovation plans and any city approvals the club conversion needs."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Bisnow, Nov. 9, 2026",
+        "url": "https://www.bisnow.com/news/south-florida/deal-sheet/playboy-to-buy-miami-beach-hotel-for-new-club-ahead-of-hq-move-south-florida-deal-sheet"
+      }
+    ],
+    "related": [
+      {
+        "name": "New condos in Miami Beach",
+        "href": "/new-condos-miami-beach"
+      }
+    ]
+  },
+  {
+    "slug": "related-ross-transit-village-west-palm-beach-stake",
+    "title": "Related Ross takes 50% of West Palm's Transit Village",
+    "summary": "Stephen Ross's firm is buying half of the long-stalled four-tower project next to West Palm Beach's transit hub, where Boston Children's Hospital is reportedly planning a 1M SF facility.",
+    "category": "Development",
+    "area": "West Palm Beach",
+    "address": "150 Clearwater Dr., West Palm Beach",
+    "eventDate": "2026-12-07",
+    "eventDateLabel": "Reported",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "status": "Stake purchase reported; hospital plans reported, not announced",
+    "facts": [
+      {
+        "label": "Stake",
+        "value": "50% (Related Ross)"
+      },
+      {
+        "label": "Site",
+        "value": "6.6 acres, county-owned"
+      },
+      {
+        "label": "2022 approvals",
+        "value": "986 homes, 182K SF office, 108 hotel keys"
+      },
+      {
+        "label": "Hospital (reported)",
+        "value": "Boston Children's, 1M SF"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The deal",
+        "paragraphs": [
+          "Related Ross is buying a 50% stake in Transit Village, a planned four-tower project on 6.6 acres of Palm Beach County land at 150 Clearwater Drive, next to West Palm Beach's Intermodal Transit Center, Bisnow reported on December 7, citing The Palm Beach Post. The existing team includes Related Group, BH Group, Teddy Sagi and Michael Masanoff.",
+          "Boston Children's Hospital is reportedly planning a 1-million-square-foot facility there. It signed a lease in October for a clinic in Related Ross's Esperanté Corporate Center."
+        ]
+      },
+      {
+        "heading": "Background",
+        "paragraphs": [
+          "The project has been in the works since 2010. The 2022 approvals cover 986 residential units, about 182,000 square feet of office, nearly 55,000 square feet of retail and 108 hotel keys. It stalled over changes to agreements with government agencies and a 2024 lawsuit over the site's sale price; the developers were cleared to close in August 2026 after new appraisals."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "A formal announcement from Boston Children's, revised plans for the site and the land closing with the county."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Bisnow, Dec. 7, 2026",
+        "url": "https://www.bisnow.com/news/south-florida/healthcare/report-related-ross-takes-50-stake-in-stalled-transit-village-project-lines-up-1m-sf-hospital"
+      }
+    ],
+    "related": [
+      {
+        "name": "New condos in West Palm Beach",
+        "href": "/new-condos-west-palm-beach"
+      }
+    ]
+  },
+  {
+    "slug": "atma-miami-brickell-bay-two-tower-plan",
+    "title": "OKO and Oak Row unveil two-tower ATMA plan on Brickell Bay",
+    "summary": "The developers plan two 79-storey towers at 1001 and 1111 Brickell Bay Drive, designed by SHoP Architects and rising to the 1,049-foot FAA limit.",
+    "category": "Development",
+    "area": "Brickell",
+    "address": "1001 and 1111 Brickell Bay Dr., Miami",
+    "eventDate": "2026-12-10",
+    "eventDateLabel": "Reported",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "status": "Proposed; city design review pending at time of reporting",
+    "facts": [
+      {
+        "label": "Height",
+        "value": "2 × 79 storeys, 1,049 ft"
+      },
+      {
+        "label": "Phase 1",
+        "value": "274 condos + 189-room hotel"
+      },
+      {
+        "label": "Phase 2",
+        "value": "240 units"
+      },
+      {
+        "label": "Architect",
+        "value": "SHoP Architects"
+      },
+      {
+        "label": "Site purchase",
+        "value": "$520M (with Mariposa)"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The plan",
+        "paragraphs": [
+          "OKO Group and Oak Row Equities plan a two-phase waterfront development on Brickell Bay Drive, Commercial Observer reported on December 10. Phase 1, at 1111 Brickell Bay Drive, is the ATMA-branded tower with 274 condos and a 189-room hotel; phase 2, at 1001 Brickell Bay Drive, has 240 units. Both towers are planned at 79 storeys and 1,049 feet, the maximum the FAA allows there, designed by SHoP Architects.",
+          "The Franklin family's Mariposa Real Estate co-bought the site for $520 million, which Bisnow called the largest land deal in South Florida, and Tyko Capital provided a $464.5 million acquisition and predevelopment loan. ATMA is a new hospitality brand focused on racquet sports, created by Aman Group, whose CEO is OKO founder Vlad Doronin; Novak Djokovic is its global partner and will lead its racquet, nutrition and wellness programming. Brickell Bay is its first location."
+        ]
+      },
+      {
+        "heading": "Where it stands",
+        "paragraphs": [
+          "At the time of the Commercial Observer report, the City of Miami's Urban Development Review Board was scheduled to hear the application on December 16. The outcome of that hearing has not been confirmed here. Unit and hotel figures are from the application as reported and may change before final approval."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "The design board's recommendation, City Commission action and any sales launch or pricing from the developers."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Commercial Observer, Dec. 10, 2026",
+        "url": "https://commercialobserver.com/2026/12/oko-oak-row-miami-brickell-novak-djokovic-aman-atma/"
+      },
+      {
+        "name": "Bisnow, Nov. 10, 2026",
+        "url": "https://www.bisnow.com/news/south-florida/multifamily/oak-row-equities-oko-plan-supertall-for-sport-wellness-brand-first-location"
+      }
+    ],
+    "related": [
+      {
+        "name": "New condos in Brickell",
+        "href": "/new-condos-brickell"
+      },
+      {
+        "name": "Tallest buildings",
+        "href": "/tallest-buildings"
+      }
+    ]
   }
 ]

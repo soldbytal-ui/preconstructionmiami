@@ -201,3 +201,4 @@
 :where(.g) .newscover figcaption{font-size:12px;color:var(--muted);margin-top:8px}
 :where(.g) .newscover figcaption a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:860px){:where(.g) .blogcard.lead.withimg{grid-template-columns:1fr;gap:4px}:where(.g) .newscover img{aspect-ratio:16/10}}
+:where(.g) .pnews .story .chips a{text-decoration:none;color:var(--ink)}
