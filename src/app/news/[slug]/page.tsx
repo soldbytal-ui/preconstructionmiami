@@ -58,7 +58,7 @@ export default function NewsArticlePage({ params }: Props) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={a.image.src} alt={a.image.alt} width={a.image.width} height={a.image.height} fetchPriority="high" />
               <figcaption>
-                Photo: {a.image.credit}, <a href={a.image.sourceUrl} target="_blank" rel="noopener noreferrer">source</a>, {a.image.licenseUrl ? <a href={a.image.licenseUrl} target="_blank" rel="noopener noreferrer license">{a.image.license}</a> : a.image.license}{a.image.modified ? ` (${a.image.modified})` : ''}
+                {/rendering/i.test(a.image.license) ? 'Rendering' : 'Photo'}: {a.image.credit}, <a href={a.image.sourceUrl} target="_blank" rel="noopener noreferrer">source</a>, {a.image.licenseUrl ? <a href={a.image.licenseUrl} target="_blank" rel="noopener noreferrer license">{a.image.license}</a> : a.image.license}{a.image.modified ? ` (${a.image.modified})` : ''}
               </figcaption>
             </figure>
           )}

@@ -1790,3 +1790,4 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: NewsMentions block on project and area pages, fed by each story's `related` links (Faena listing; Brickell, Downtown, West Palm, Miami Beach, Key Biscayne area pages).
 - Checks: build clean, chk.js clean, audit:pages 832/0 errors, 1440/390 no overflow or errors.
 - Next: non-SEO round.
+- 18:10 UTC: Tal: "Cant have missing photos". All 8 stories now have a photo; `image` is now required (build fails without one). Faena uses our listing rendering (developer); the other 5 new ones are Wikimedia Commons photos (Rhododendrites, Phillip Pessar, Farragutful, Adam Moss, P. Hughes; CC BY / BY-SA), cropped to 1600x900 and credited. Runbook step 5 gives the photo order. Firecrawl: 8 more credits (Commons API searches; Wikimedia rate-limits this workspace).

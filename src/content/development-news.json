@@ -71,7 +71,18 @@
         "name": "New condos in West Palm Beach",
         "href": "/new-condos-west-palm-beach"
       }
-    ]
+    ],
+    "image": {
+      "src": "/news/west-palm-beach-2026.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Downtown West Palm Beach, August 2026",
+      "credit": "Farragutful (2026)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Palm_Beach_2026_01.jpg",
+      "modified": "cropped"
+    }
   },
   {
     "slug": "doral-international-mall-former-sears-land-acquisition",
@@ -303,7 +314,17 @@
         "name": "New condos in Downtown Miami",
         "href": "/new-condos-downtown-miami"
       }
-    ]
+    ],
+    "image": {
+      "src": "/news/faena-residences-miami.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Developer rendering of the two Faena Residences towers on the Miami River",
+      "credit": "Fortune International / KAR Properties",
+      "license": "Developer rendering",
+      "sourceUrl": "https://faenaresidencesmiami.com",
+      "modified": "cropped"
+    }
   },
   {
     "slug": "namdar-brickell-1008-unit-tower-345m-loan",
@@ -371,7 +392,18 @@
         "name": "New condos in Brickell",
         "href": "/new-condos-brickell"
       }
-    ]
+    ],
+    "image": {
+      "src": "/news/brickell-from-vizcaya-2023.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Brickell skyline seen from the Vizcaya Metrorail station, 2023",
+      "credit": "Phillip Pessar (2023)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brickell_from_Vizcaya_Metrorail_Station,_Miami_FL_2023.jpg",
+      "modified": "cropped"
+    }
   },
   {
     "slug": "playboy-freehand-miami-beach-club-hq-move",
@@ -435,7 +467,18 @@
         "name": "New condos in Miami Beach",
         "href": "/new-condos-miami-beach"
       }
-    ]
+    ],
+    "image": {
+      "src": "/news/indian-creek-drive-miami-beach.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Art deco building at 3101 Indian Creek Drive, Miami Beach, 2025",
+      "credit": "P. Hughes (2025)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miami_Beach_-_3101_Indian_Creek_Drive.jpg",
+      "modified": "cropped"
+    }
   },
   {
     "slug": "related-ross-transit-village-west-palm-beach-stake",
@@ -499,7 +542,18 @@
         "name": "New condos in West Palm Beach",
         "href": "/new-condos-west-palm-beach"
       }
-    ]
+    ],
+    "image": {
+      "src": "/news/west-palm-beach-station.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "West Palm Beach Tri-Rail station, next to the Transit Village site, 2018",
+      "credit": "Adam Moss (2018)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Palm_Beach_Tri-Rail_Station_(28973751318).jpg",
+      "modified": "cropped"
+    }
   },
   {
     "slug": "atma-miami-brickell-bay-two-tower-plan",
@@ -575,6 +629,17 @@
         "name": "Tallest buildings",
         "href": "/tallest-buildings"
       }
-    ]
+    ],
+    "image": {
+      "src": "/news/brickell-skyline-2024.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Brickell towers with Biscayne Bay behind them, December 2024",
+      "credit": "Rhododendrites (2024)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brickell_neighborhood_skyline_(60062p).jpg",
+      "modified": "cropped"
+    }
   }
 ]

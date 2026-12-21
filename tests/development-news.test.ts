@@ -25,4 +25,6 @@ test('a story photo must be on our own storage and credited', () => {
   assert.doesNotThrow(() => validateNews([{ ...first, image: ok }]));
   assert.throws(() => validateNews([{ ...first, image: { ...ok, src: 'https://example.com/a.jpg' } }]));
   assert.throws(() => validateNews([{ ...first, image: { ...ok, credit: '' } }]));
+  const { image: _img, ...noImage } = first as Record<string, unknown>;
+  assert.throws(() => validateNews([noImage]));
 });

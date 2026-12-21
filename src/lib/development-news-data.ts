@@ -19,7 +19,7 @@ export type NewsArticle = {
   sections: { heading: string; paragraphs: string[] }[];
   sources: { name: string; url: string }[];
   /** Optional photo. Must be a file in public/news/ (our own storage) from an official or freely licensed source. */
-  image?: NewsImage;
+  image: NewsImage;
   /** Optional links to pages on this site (listings, areas, developers): href must start with '/'. */
   related?: { name: string; href: string }[];
 };
@@ -52,7 +52,8 @@ export function validateNews(input: unknown): NewsArticle[] {
     if (String(x.updatedAt) < String(x.publishedAt) || String(x.eventDate) > String(x.publishedAt)) fail();
     if (!Array.isArray(x.facts) || !x.facts.every(f => record(f) && isText(f.label) && isText(f.value))) fail();
     if (!Array.isArray(x.sections) || x.sections.length === 0 || !x.sections.every(s => record(s) && isText(s.heading) && Array.isArray(s.paragraphs) && s.paragraphs.length > 0 && s.paragraphs.every(isText))) fail();
-    if (x.image !== undefined) {
+    if (x.image === undefined) fail();
+    {
       const im = x.image;
       if (!record(im) || !isText(im.src) || !/^\/news\/[a-z0-9-]+\.(webp|jpg|png)$/.test(im.src) || !isText(im.alt) || !isText(im.credit) || !isText(im.license) || !isHttps(im.sourceUrl)) fail();
       const img = im as Record<string, unknown>;
