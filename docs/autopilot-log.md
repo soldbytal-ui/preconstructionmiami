@@ -1734,3 +1734,15 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: project pages link to the list for their completion year (126 project pages in all). Local crawl counts above.
 - Checks: Waldorf page at 1440/390 shows the new link, no overflow, no page errors; chk.js clean.
 - Next: non-SEO round.
+
+## 2026-12-21 02:17 UTC round — site health: official-website audit, part 8 (final batch)
+- Uptime: Supabase up.
+- Checked 16 project websites, 3 s apart (residences-at-the-boca-raton to the-crosby):
+  - Official: Rivage ("Official Developer Website", developer Taylor Collins), Sage Intracoastal ("Official Developer Site", 718.503), Season One ("Developed by BI Group USA"), Shoma Bay ("Official Developer Website"), Shore Club Private Collection (Witkoff; sales by Douglas Elliman), Sixth and Rio (© 501 Aviva Owner LLC, 718.503), South Flagler House (Related Ross), The Berkeley (developer Al Adelson), Shorecrest WPB (Related Ross footer); Riva Residenze, Seventeen Gables, Rosewood Hillsboro Beach and The Crosby are the projects' own sites with no conflicting cue.
+  - Agent look-alike: sevenparkmiami.com ("© 2026 Pink Miami", form consents to contact by Pink Miami "for real estate services"). The developer is Kadima Developers (citybiz.co, sales by Fortune). Removed from data/verified-websites.json, so Seven Park no longer shows an "Official website" button. Its four gallery images were also taken from that site; they are renderings, but their source is an agent's page, so flag to Tal whether to keep them (no deletion made).
+  - Behind a bot check: The Residences at The Boca Raton, Surf Row.
+  - Not shown and left: Smart Brickell III and St Regis Brickell (developer portfolio pages), The Avenue Coral Gables.
+- Audit complete: 117 of 117 project links checked since 10 Dec. 5 switched to official sites, 3 hidden, the rest confirmed or left as last checked.
+- Research idea: re-run this audit quarterly; sites change hands as sales move from developers to resale agents.
+- Checks: Seven Park page renders without the button; chk.js clean.
+- Next: SEO round.
