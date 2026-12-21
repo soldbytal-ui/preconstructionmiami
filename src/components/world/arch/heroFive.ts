@@ -17,7 +17,7 @@ const common = (night) => ({
   glow: std({ color: 0xffdcae, roughness: 0.5, emissive: 0xffb566, emissiveIntensity: night ? 1.9 : 0.75 }),
 });
 const glazing = (night, o, m = {}) => { const t = facadeTexture({ lit: night ? 0.32 : 0.04, ...o }); return std({ map: t.map, emissiveMap: t.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.1 : 0.22, metalness: 0.5, roughness: 0.16, envMapIntensity: 1.15, vertexColors: true, ...m }); };
-const sheet = (night, o, m = {}) => { const t = sheetGlass({ lit: night ? 0.3 : 0, ...o }); return std({ map: t.map, emissiveMap: t.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.1 : 0.2, metalness: 0.7, roughness: 0.09, envMapIntensity: 1.5, vertexColors: true, ...m }); };
+const sheet = (night, o, m = {}) => { const t = sheetGlass({ lit: night ? 0.14 : 0, ...o }); return std({ map: t.map, emissiveMap: t.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.1 : 0.2, metalness: 0.7, roughness: 0.09, envMapIntensity: 1.5, vertexColors: true, ...m }); };
 const skyward = (H) => (y) => 0.72 + 0.36 * Math.min(1, Math.max(0, y / H));
 
 /* Mercedes-Benz Places Miami (SHoP Architects). Stacked boxes that slide past each other: a broad base, two legs with
@@ -213,8 +213,8 @@ export function createDelano({ night = false } = {}) {
   // roof between the blades
   { const y = H * 0.89, r = ccw([...TS.map((t) => { const p = pt(t, y, 1); return [p[0], p[2]] as Pt; }), ...[...TS].reverse().map((t) => { const p = pt(t, y, -1); return [p[0], p[2]] as Pt; })]); lid(B.roof, r, y - 0.2); }
   // stone and glass base, pool deck
-  const pod = rrect(62, 44, 3, 4); wall(B.stone, pod, F * 1.6, POD); wall(B.glow, grow(pod, -2), 0, F * 1.6); sweep(B.metal, grow(pod, 0.6), F * 1.5, bullnose(0.8, 0.5)); sweep(B.metal, grow(pod, 0.3), POD, bullnose(0.8, 0.5)); lid(B.deck, pod, POD + 0.6);
-  for (let i = 0; i < 24; i++) { const x = -28 + (i % 12) * 5.1, z = i < 12 ? 22.1 : -22.1; beam(B.metal, [x, F * 1.9, z], [x, POD - 0.4, z], 0.5, 0.5); }
-  box(B.pool, 14, POD + 0.6, 18.6, 24, 0.25, 4); for (let i = 0; i < 9; i++) { palm(B.leaf, B.trunk, -28 + i * 7, POD + 0.5, 20.6, 4.5 + (i % 3), i); palm(B.leaf, B.trunk, -32 + i * 8, 0, 27, 8.5 + (i % 3), i + 5); }
+  const pod = rrect(53, 41, 3, 4); wall(B.stone, pod, F * 1.6, POD); wall(B.glow, grow(pod, -2), 0, F * 1.6); sweep(B.metal, grow(pod, 0.6), F * 1.5, bullnose(0.8, 0.5)); sweep(B.metal, grow(pod, 0.3), POD, bullnose(0.8, 0.5)); lid(B.deck, pod, POD + 0.6);
+  for (let i = 0; i < 24; i++) { const x = -23.4 + (i % 12) * 4.25, z = i < 12 ? 20.6 : -20.6; beam(B.metal, [x, F * 1.9, z], [x, POD - 0.4, z], 0.5, 0.5); }
+  box(B.pool, 12, POD + 0.6, 18.6, 20, 0.25, 3); for (let i = 0; i < 9; i++) { palm(B.leaf, B.trunk, -24 + i * 6, POD + 0.5, 19.6, 4.5 + (i % 3), i); palm(B.leaf, B.trunk, -26 + i * 6.5, 0, 24, 8.5 + (i % 3), i + 5); }
   return assemble(B, M, skyward(H));
 }
