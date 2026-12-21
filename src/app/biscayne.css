@@ -202,3 +202,4 @@
 :where(.g) .newscover figcaption a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:860px){:where(.g) .blogcard.lead.withimg{grid-template-columns:1fr;gap:4px}:where(.g) .newscover img{aspect-ratio:16/10}}
 :where(.g) .pnews .story .chips a{text-decoration:none;color:var(--ink)}
+:where(.g) .newsmentions{list-style:none;padding:0;margin:8px 0 0}:where(.g) .newsmentions li{border-top:1px solid var(--border);padding:12px 0;font-weight:600}:where(.g) .newsmentions small{display:block;font-weight:400;color:var(--muted);margin-top:2px}

@@ -8,6 +8,7 @@ export async function generateStaticParams() {
 
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import NewsMentions from '@/components/news/NewsMentions';
 import type { Metadata } from 'next';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
@@ -231,6 +232,8 @@ export default async function NeighborhoodPage({ params }: Props) {
               <div className="whitespace-pre-line" style={{ color: 'var(--muted)', lineHeight: 1.65, maxWidth: '78ch' }}>{neighborhood.description}</div>
             </section>
           )}
+
+          <NewsMentions href={`/new-condos-${neighborhood.slug}`} title={`${neighborhood.name} development news`} />
 
           <section className="gblock" id="prices">
             <div className="sectitle"><div><h2>Average price by unit type</h2></div></div>

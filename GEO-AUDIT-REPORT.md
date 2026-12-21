@@ -319,3 +319,7 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - llms-full.txt covered every sitemap section except the 382 researched building profiles. Fixed: new "Existing condo buildings" section (city, floors, height, year built where known), same set as the sitemap, so register-only profiles stay out. Now 819 of 823 sitemap URLs are listed (missing only home, contact, privacy, terms).
 - llms.txt: added Contact to key pages.
 - Note: Ahrefs' 137K-site study found most llms.txt files are rarely fetched, so this stays a low-cost extra; page HTML, schema and the sitemap remain the main levers.
+
+## 2026-12-21 17:22 UTC: internal links to the new /news section
+- News stories were linked only from /news, the nav and the sitemap. Added an "in the news" block to project pages and neighbourhood pages that stories point to (via each story's `related` links): Faena Residences, Brickell, Downtown Miami, West Palm Beach, Miami Beach, Key Biscayne. New stories add links automatically.
+- audit:pages: 832 pages, 0 errors, 0 warnings.

@@ -9,6 +9,7 @@ export async function generateStaticParams() {
 
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import NewsMentions from '@/components/news/NewsMentions';
 import type { Metadata } from 'next';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
@@ -265,6 +266,8 @@ export default async function PropertyDetailPage({ params }: Props) {
                   <p><Link href={`/new-condos-${project.neighborhood.slug}`}>Compare every new project in {project.neighborhood.name}</Link>{yearHref && <> · <Link href={yearHref}>Every South Florida condo due in {dueYear}</Link></>}</p>
                 </section>
               )}
+
+              <NewsMentions href={`/properties/${project.slug}`} title={`${project.name} in the news`} />
 
               {amenities.length > 0 && (
                 <section className="gblock" id="amenities">
