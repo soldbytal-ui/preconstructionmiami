@@ -1798,3 +1798,17 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Built: /news/feed.xml (RSS 2.0 with full text, sources, category and photo per story), linked from /news via rel=alternate. Static, rebuilt on each deploy.
 - Checks: build clean, feed parses (8 items), audit:pages 832/0 errors, chk.js clean.
 - Next: SEO round.
+
+## 2026-12-21 — Tal's request: five map towers rebuilt (proposal, NOT live)
+- Branch `hero-five`: Mercedes-Benz Places, Villa Miami, Aria Reserve, Casa Bella, Delano. Private before/after page sent to Tal; waiting for his yes.
+- Before going live: confirm the front side of each and Villa Miami's garage position, light far-off version, environment map in TowerModelViewer, new skyline pictures, check on the real map.
+
+## 2026-12-21 23:25 UTC round — SEO: page speed (listing and news photos)
+- Uptime: Supabase up.
+- Research idea: a deposit timeline tool (what is due at contract, groundbreaking, top-off, closing) on listings whose developer publishes its schedule; needs a source per project, so check how many listings have one before building.
+- Found: phones loaded full-size main photos on listings and full 1600px news photos. Four listings (600 Miami Worldcenter, Hyde, Oasis Hallandale East, 38 West Eleventh) have no -720 copy, so their cards asked for a missing file.
+- Built: srcset on the listing main photo and all news photos; 800px copies in public/news (test fails if one is missing; runbook updated); thumbUrl uses the full photo for those four listings.
+- Result (local build, slow phone, single runs): Waldorf listing main photo 6.0 s → 2.0 s; news story 3.3 s → 1.9 s; /news photos 661 KB → 144 KB.
+- Still open: gallery photos (g-N) have no small copies, 344 KB on the Waldorf listing; needs an upload to storage.
+- Checks: npm test 12 passed, audit:pages 832/0 errors, chk.js clean, 1440/390 no overflow or page errors.
+- Next: non-SEO round.

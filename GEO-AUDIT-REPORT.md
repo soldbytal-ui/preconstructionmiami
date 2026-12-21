@@ -323,3 +323,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 ## 2026-12-21 17:22 UTC: internal links to the new /news section
 - News stories were linked only from /news, the nav and the sitemap. Added an "in the news" block to project pages and neighbourhood pages that stories point to (via each story's `related` links): Faena Residences, Brickell, Downtown Miami, West Palm Beach, Miami Beach, Key Biscayne. New stories add links automatically.
 - audit:pages: 832 pages, 0 errors, 0 warnings.
+
+## 2026-12-21 23:25 UTC: page speed, listing and news photos (local build, slow-phone simulation, single runs)
+- Listing main photo now offers its 720px copy to phones: largest paint on the Waldorf listing 6.0 s → 2.0 s. News photos gain 800px copies: story page 3.3 s → 1.9 s, /news photo weight 661 KB → 144 KB.
+- Fixed: four listings whose cards pointed at a small photo that does not exist.
+- Other templates measured (areas, new-condos, construction, architects, buildings): largest paint 0.9–2.2 s, layout shift 0.
+- Open: gallery photos have no small copies. Score: page speed 95 → 96.
