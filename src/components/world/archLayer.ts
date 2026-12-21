@@ -9,7 +9,8 @@
 import * as THREE from 'three';
 import mapboxgl from 'mapbox-gl';
 import { buildTower } from './arch/towerGeometry';
-import { HERO_MODELS, HERO_FACING } from './arch/heroModels';
+import { HERO_MODELS, HERO_FACING, HERO_REFLECT } from './arch/heroModels';
+import { cityEnvironment } from './arch/heroSurface';
 
 export type ArchProfile = { slug: string; id: string; latitude: number; longitude: number; rotation?: number; height: number; [k: string]: any };
 type Sun = { alt: number; az: number };
@@ -57,6 +58,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
   scene.environment = skyEnvironment(); scene.environmentIntensity = 0.55;
   (scene as any).environmentRotation?.set(Math.PI / 2, 0, 0);   // the sky picture is y-up, this world is z-up
 
+  let cityEnv: THREE.DataTexture | null = null;   // made on first use, shared by the hand-built models that mirror it
   let night = opts.night;
   function setSun(sun: Sun, isNight: boolean) {
     night = isNight;
@@ -122,7 +124,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
       // A hand-built model: y up and front toward +z; turn it to the same z-up, front-to-north frame as the generated ones
       const inner = hero({ night });
       inner.rotation.x = Math.PI / 2;
-      inner.traverse((o: any) => { if (o.isMesh) { o.userData = { slug: p.slug, kind: 'hero' }; o.frustumCulled = false; const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m: THREE.Material) => eyed(m)); flipWinding(o.geometry); } });
+      inner.traverse((o: any) => { if (o.isMesh) { o.userData = { slug: p.slug, kind: 'hero' }; o.frustumCulled = false; const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m: any) => { eyed(m); if (HERO_REFLECT.has(p.slug)) { m.envMap = cityEnv ||= cityEnvironment(); m.envMapRotation?.set(Math.PI / 2, 0, 0); m.envMapIntensity = 0.55; } }); flipWinding(o.geometry); } });
       const group = new THREE.Group(); group.add(inner);
       const m = mapboxgl.MercatorCoordinate.fromLngLat([p.longitude, p.latitude], 0);
       const k = m.meterInMercatorCoordinateUnits() / scale;
@@ -249,7 +251,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
       worker?.terminate(); worker = null; inFlight.clear();
       for (const slug of [...cache.keys()]) drop(slug);
       Object.values(materials).forEach((m) => m.dispose());
-      scene.environment?.dispose();
+      scene.environment?.dispose(); cityEnv?.dispose();
       renderer?.resetState();
       renderer = null; map = null;
     },
