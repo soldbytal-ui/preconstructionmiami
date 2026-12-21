@@ -36,6 +36,8 @@ const TOC = [
 
 export default function TermsPage() {
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [ { '@type': 'WebPage', '@id': 'https://preconstructionmiami.net/terms', url: 'https://preconstructionmiami.net/terms', name: 'Terms of Service', isPartOf: { '@type': 'WebSite', url: 'https://preconstructionmiami.net' }, publisher: { '@type': 'Organization', name: 'PreConstructionMiami.net', url: 'https://preconstructionmiami.net' } }, { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://preconstructionmiami.net' }, { '@type': 'ListItem', position: 2, name: 'Terms', item: 'https://preconstructionmiami.net/terms' } ] } ] }) }} />
     <Guide crumb="Terms" eyebrow="Site policies" title="Terms of Service" note="Last updated: November 2026" toc={TOC}>
 
         <GuideSection id="chapter-1" title={'1. About PreConstructionMiami.net'}>
@@ -152,5 +154,6 @@ export default function TermsPage() {
           </p>
         </GuideSection>
     </Guide>
+    </>
   );
 }

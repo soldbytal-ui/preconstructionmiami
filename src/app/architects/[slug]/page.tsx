@@ -103,7 +103,7 @@ export default async function ArchitectPage({ params }: Props) {
     f.tallest && { question: `What is the tallest ${a.name} building in South Florida?`, answer: `${f.tallest.name}${f.tallest.floors ? `, at ${f.tallest.floors} storeys` : ''}${feet(f.tallest.heightM) ? ` and ${feet(f.tallest.heightM)!.toLocaleString()} ft` : ''}${f.tallest.done ? '' : '. It is not yet complete'}.` },
     f.developers.length > 0 && { question: `Which developers work with ${a.name}?`, answer: `${list(f.developers.slice(0, 6).map(([n, c]) => (c > 1 ? `${n} (${c} projects)` : n)))}.` },
   ].filter(Boolean) as { question: string; answer: string }[];
-  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: a.name, url, knowsAbout: 'Architecture' };
+  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: a.name, url, knowsAbout: 'Architecture', description: `${a.name}: architect of ${f.works.length} South Florida ${f.works.length === 1 ? 'tower' : 'towers'} on our records${f.tallest ? `, the tallest being ${f.tallest.name}` : ''}.` };
 
   // Biscayne redesign (handoff page 17): crumb / intro / stats / gblock sections
   return (

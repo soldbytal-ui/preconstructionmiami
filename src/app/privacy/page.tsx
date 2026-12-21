@@ -34,6 +34,8 @@ const TOC = [
 
 export default function PrivacyPage() {
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [ { '@type': 'WebPage', '@id': 'https://preconstructionmiami.net/privacy', url: 'https://preconstructionmiami.net/privacy', name: 'Privacy Policy', isPartOf: { '@type': 'WebSite', url: 'https://preconstructionmiami.net' }, publisher: { '@type': 'Organization', name: 'PreConstructionMiami.net', url: 'https://preconstructionmiami.net' } }, { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://preconstructionmiami.net' }, { '@type': 'ListItem', position: 2, name: 'Privacy', item: 'https://preconstructionmiami.net/privacy' } ] } ] }) }} />
     <Guide crumb="Privacy" eyebrow="Site policies" title="Privacy Policy" note="Last updated: April 2026" toc={TOC}>
 
         <GuideSection id="chapter-1" title={'1. Introduction'}>
@@ -142,5 +144,6 @@ export default function PrivacyPage() {
           </p>
         </GuideSection>
     </Guide>
+    </>
   );
 }

@@ -308,3 +308,8 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Found: the new completion-year pages were linked only from /new-condos and each other; the 2026 and 2028 guides only from a few posts.
 - Fixed: each project page's "How it compares" section now links to its completion year's list (year pages for 2027/2029/2030, the guides for 2026/2028), only when the project is not finished and its date has not passed. Inbound links from project pages: 2027 page 54, 2028 guide 36, 2029 page 21, 2026 guide 9, 2030 page 6.
 - Score: internal linking 97 → 98.
+
+## 2026-12-21 05:18 UTC: structured-data audit (local build, one page per template, 44 templates)
+- Every template already had JSON-LD except /terms and /privacy. Required fields on BlogPosting, RealEstateListing, ApartmentComplex and ItemList present.
+- Fixed: /terms and /privacy gain WebPage + BreadcrumbList; /about's Organization now sits inside an AboutPage; architect Organization schema gains a description built from our records (tower count, tallest).
+- Remaining (info): completion-year pages use ItemList only; a CollectionPage wrapper is optional.

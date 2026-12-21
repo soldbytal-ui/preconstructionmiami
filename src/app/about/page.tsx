@@ -101,7 +101,7 @@ export default async function AboutPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'AboutPage', url: 'https://preconstructionmiami.net/about', name: 'About PreConstructionMiami.net', mainEntity: { ...orgSchema, '@context': undefined } }) }} />
       {/* Biscayne redesign (handoff page 23): crumb / intro with elevation figure / reading grid */}
       <div className="g page p23 pt-14 min-[1140px]:pt-[70px]">
         <div className="wrap">

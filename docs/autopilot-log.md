@@ -1746,3 +1746,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Research idea: re-run this audit quarterly; sites change hands as sales move from developers to resale agents.
 - Checks: Seven Park page renders without the button; chk.js clean.
 - Next: SEO round.
+
+### 2026-12-21 05:18 UTC: SEO round (structured data)
+- Audited JSON-LD on one page per template against a local build. Only /terms and /privacy had none.
+- Added WebPage + BreadcrumbList to /terms and /privacy, AboutPage wrapper on /about, description on architect Organization schema.
+- Checked: build clean, chk.js clean, 1440/390 no overflow or errors.
+- Next: non-SEO round.
