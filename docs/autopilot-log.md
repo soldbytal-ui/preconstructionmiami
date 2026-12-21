@@ -1767,3 +1767,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Audit: robots.txt fine (all AI crawlers allowed). llms-full.txt was missing the 382 researched building profiles; added an "Existing condo buildings" section matching the sitemap set (register-only stay out). llms.txt gains a Contact line.
 - Checks: build clean, chk.js clean, audit:pages 823 pages 0 errors.
 - Next: non-SEO round.
+
+## 2026-12-21 14:21 UTC round — site health: 404 page
+- Uptime: Supabase up.
+- Research idea: Condo Black Book runs a monthly "Miami new development and pre-construction news" roundup that ranks well. We could publish a monthly pipeline update built from our own data changes (new projects, stage changes, new completion dates). Blog posts live in the DB and need Tal's OK, so it is on the list to ask.
+- Built: the 404 page was the last page still in the pre-redesign style. Ported to the Biscayne layout (crumb, intro, "Where to go next" chips to 8 main sections). Its robots tag is now a single noindex,follow; it used to carry both noindex and the layout's index,follow.
+- Checks: 404 status kept, 1440/390 screenshots fine, no overflow, no page errors.
+- Next: SEO round.
