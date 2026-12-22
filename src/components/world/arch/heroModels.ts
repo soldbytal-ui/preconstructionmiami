@@ -7,6 +7,7 @@ import { createMercedesPlaces, createVillaMiami, createAriaReserve, createCasaBe
 import { create888, createOra, create130Biscayne, createCipriani, createOkan } from './heroBatch2';
 import { create1428, create619, createMandarinSouth, createMandarinNorth, createBaccarat, createMiamiBeachClub } from './heroBatch3';
 import { createBentley, createStRegisSunnyIsles, createE11evenBeyond, createJem, createAnantara } from './heroBatch4';
+import { createEdgeHouse, createLegacy, createLilli, createEditionEdgewater, createMiamiTropic } from './heroBatch5';
 import { createWaldorfAstra } from './waldorfAstra';
 import { roundCorners, mirrorX, offsetPlan, walls, cap, slab, newBuf, toGeometry, facadeTexture } from './heroKit';
 
@@ -147,9 +148,10 @@ export const HERO_MODELS: Record<string, (o?: { night?: boolean; site?: boolean;
   'mercedes-benz-places-miami': createMercedesPlaces, 'villa-miami': createVillaMiami, 'aria-reserve-north-tower': createAriaReserve, 'casa-bella': createCasaBella, 'delano-residences-miami': createDelano,
   '888-brickell-by-dolce-gabbana': create888, 'ora-by-casa-tua': createOra, '130-biscayne-boulevard': create130Biscayne, 'cipriani-residences-miami': createCipriani, 'okan-tower': createOkan,
   'the-residences-at-1428-brickell': create1428, '619-brickell-by-nobu': create619, 'the-residences-at-mandarin-oriental': createMandarinSouth, 'mandarin-oriental-north-tower': createMandarinNorth, 'baccarat-residences-miami': createBaccarat, 'miami-beach-club': createMiamiBeachClub,
-  'bentley-residences-sunny-isles': createBentley, 'the-st-regis-residences-sunny-isles': createStRegisSunnyIsles, 'e11even-residences-beyond': createE11evenBeyond, 'jem-private-residences': createJem, 'anantara-miami-resort-residences': createAnantara };
+  'bentley-residences-sunny-isles': createBentley, 'the-st-regis-residences-sunny-isles': createStRegisSunnyIsles, 'e11even-residences-beyond': createE11evenBeyond, 'jem-private-residences': createJem, 'anantara-miami-resort-residences': createAnantara,
+  'edition-residences-edgewater': createEditionEdgewater, 'legacy-at-miami-worldcenter': createLegacy, 'lilli-miami-edgewater': createLilli, 'edge-house-miami': createEdgeHouse, 'jean-georges-miami-tropic-residences': createMiamiTropic };
 // Models with a lighter version for when they are far away (`lite: true`)
-export const HERO_LITE = new Set(['888-brickell-by-dolce-gabbana', 'ora-by-casa-tua', '130-biscayne-boulevard', 'cipriani-residences-miami', 'okan-tower', 'the-residences-at-1428-brickell', '619-brickell-by-nobu', 'the-residences-at-mandarin-oriental', 'mandarin-oriental-north-tower', 'baccarat-residences-miami', 'miami-beach-club', 'bentley-residences-sunny-isles', 'the-st-regis-residences-sunny-isles', 'e11even-residences-beyond', 'jem-private-residences', 'anantara-miami-resort-residences']);
+export const HERO_LITE = new Set(['888-brickell-by-dolce-gabbana', 'ora-by-casa-tua', '130-biscayne-boulevard', 'cipriani-residences-miami', 'okan-tower', 'the-residences-at-1428-brickell', '619-brickell-by-nobu', 'the-residences-at-mandarin-oriental', 'mandarin-oriental-north-tower', 'baccarat-residences-miami', 'miami-beach-club', 'bentley-residences-sunny-isles', 'the-st-regis-residences-sunny-isles', 'e11even-residences-beyond', 'jem-private-residences', 'anantara-miami-resort-residences', 'edition-residences-edgewater', 'legacy-at-miami-worldcenter', 'lilli-miami-edgewater', 'edge-house-miami', 'jean-georges-miami-tropic-residences']);
 // Models whose metal and glass need a sky with contrast to mirror (heroSurface.cityEnvironment)
 export const HERO_REFLECT = new Set([...HERO_LITE, 'mercedes-benz-places-miami', 'villa-miami', 'aria-reserve-north-tower', 'casa-bella', 'delano-residences-miami']);
 // Compass bearing each model's front looks toward. Faena's V opens onto the Miami River, to the south-south-east of the site.
@@ -171,4 +173,9 @@ export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 1
   // at the ocean. E11EVEN Beyond's balcony ladder is on the north side (its sister tower stands to the right in that view).
   // Anantara's ribbon is on the west side (view along 36th Street toward the causeway). JEM: front side not confirmed, kept to the
   // lot's long side, toward the bay.
-  'bentley-residences-sunny-isles': 178, 'the-st-regis-residences-sunny-isles': 89, 'e11even-residences-beyond': 358, 'jem-private-residences': 88, 'anantara-miami-resort-residences': 271 };
+  'bentley-residences-sunny-isles': 178, 'the-st-regis-residences-sunny-isles': 89, 'e11even-residences-beyond': 358, 'jem-private-residences': 88, 'anantara-miami-resort-residences': 271,
+  // EDITION's straight side is on the bay (site plan). Miami Tropic's twin frames look west over Biscayne Boulevard (the Julia
+  // Tuttle Causeway and the bay are behind them in the published view). Edge House's bite faces west-south-west (view from the
+  // south-west with the bay behind). LILLI's narrow side is on the water. Legacy: worked out from the aerial view and the filed
+  // outline (blade on the north, pool deck to the south), less certain than the others.
+  'edition-residences-edgewater': 88.42, 'legacy-at-miami-worldcenter': 87.88, 'lilli-miami-edgewater': 88.97, 'edge-house-miami': 254.34, 'jean-georges-miami-tropic-residences': 265.8 };

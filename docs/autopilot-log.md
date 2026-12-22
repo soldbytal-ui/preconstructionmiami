@@ -1941,3 +1941,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 ## 2026-12-22 19:30 UTC — photos of finished buildings (Tal: "ok lets do that")
 - Built: Street View picture on the 3D city map's card and on 8,600 building pages without a photo of ours, plus "See photos of the building" (4 posted photos from Google Places, on a click). docs/BUILDING-PHOTOS.md has the rules, prices and daily limits.
 - Waiting on Tal: switch on Street View Static API and Places API (New), allow both on the map key, set daily limits 322 and 32. Until then nothing shows and nothing is charged. When he says it is done: check three buildings live, and that the pictures face the building (pitch and field of view may need tuning).
+
+## 2026-12-22, 20:32 UTC round: tower batch 5
+- Five more hand-built towers (`heroBatch5.ts`), each with a light version of 3,500 to 5,700 triangles: EDITION Residences Edgewater, Legacy at Miami Worldcenter, LILLI, Edge House and Jean-Georges Miami Tropic. 28 of 150 unfinished projects are now hand-built. Skyline pictures redrawn for the five.
+- Facing: EDITION from its site plan; Miami Tropic and Edge House from published views with the bay behind; LILLI from its waterfront lot. Legacy is the least certain (aerial view plus filed outline): recheck if a site plan turns up. The cut in the back of Legacy's base is a guess at an L-shaped outline.
+- Checks: tsc clean, npm test 0 fail, page check no errors, 834 pages 0 errors, five towers opened on the fictional test city (not yet on the live map: Vercel's bot check stops our test browser).
+- Next: tower batch 6 by height, then the SEO round.
