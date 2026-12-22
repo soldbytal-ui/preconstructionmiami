@@ -36,7 +36,7 @@ export function createRealCity(box: HTMLElement, o: {
   renderer.domElement.setAttribute('role', 'img'); renderer.domElement.setAttribute('aria-label', 'Photographed 3D view of Brickell and Downtown Miami with planned towers added');
   box.appendChild(renderer.domElement);
 
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xa9cbe4); scene.fog = new THREE.Fog(0xc6dcea, 3000, 12000);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbfd8ea); scene.fog = new THREE.Fog(0xbfd8ea, 3000, 13000);   // same colour, so the land fades into the sky without an edge
   const camera = new THREE.PerspectiveCamera(o.mobile ? 50 : 40, 1, 5, 40000);
   const finish = towerFinish(); scene.environment = finish.env; scene.environmentIntensity = 0.55;
   scene.add(new THREE.HemisphereLight(0xd8ecff, 0x9c9078, 1.2));
@@ -50,7 +50,7 @@ export function createRealCity(box: HTMLElement, o: {
   const place = new ReorientationPlugin({ lat: CENTRE.lat * DEG, lon: CENTRE.lng * DEG, height: 0 }) as any;
   const flat = new TileFlatteningPlugin() as any;
   tiles.registerPlugin(place); tiles.registerPlugin(flat); tiles.registerPlugin(new TilesFadePlugin({ fadeDuration: 250 }) as any);
-  tiles.errorTarget = o.mobile ? 36 : 20;
+  tiles.errorTarget = o.mobile ? 28 : 12;
   tiles.setCamera(camera); tiles.setResolutionFromRenderer(camera, renderer);
   scene.add(tiles.group);
   place.transformLatLonHeightToOrigin(CENTRE.lat * DEG, CENTRE.lng * DEG, 0);
@@ -132,8 +132,20 @@ export function createRealCity(box: HTMLElement, o: {
   controls.addEventListener('start', () => { fly = null; });
   function select(slug: string | null) {
     const rec = slug ? recs.get(slug) : null; if (!rec) return;
-    const d = Math.max(330, rec.top * (o.mobile ? 2.9 : 2.1)), a = Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
-    goTo(new THREE.Vector3(rec.pos.x, rec.ground + rec.top * 0.46, rec.pos.z), new THREE.Vector3(rec.pos.x + Math.cos(a) * d, rec.ground + rec.top * 0.8, rec.pos.z + Math.sin(a) * d));
+    const d = Math.max(330, rec.top * (o.mobile ? 2.9 : 2.1)), from = Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
+    const eyeAt = (a: number) => new THREE.Vector3(rec.pos.x + Math.cos(a) * d, rec.ground + rec.top * 0.8, rec.pos.z + Math.sin(a) * d);
+    // stand where the tower is least hidden by its neighbours, turning as little as possible from the present view
+    const others: THREE.Object3D[] = [tiles.group, ...[...recs.values()].filter((r) => r !== rec).map((r) => r.group)];
+    let best = from, cost = Infinity;
+    for (let i = 0; i < 16; i++) {
+      const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8), eye = eyeAt(from + turn); let c = Math.abs(turn) * 0.35;
+      for (const h of [0.2, 0.45, 0.7, 0.95]) for (const side of [-1, 1]) {
+        const at = new THREE.Vector3(rec.pos.x - Math.sin(from + turn) * side * rec.r * 0.5, rec.ground + rec.top * h, rec.pos.z + Math.cos(from + turn) * side * rec.r * 0.5), dir = at.clone().sub(eye), far = dir.length() - rec.r * 1.3;
+        ray.set(eye, dir.normalize()); ray.far = far; if (ray.intersectObjects(others, true).length) c += h > 0.4 ? 1 : 0.4; ray.far = Infinity;
+      }
+      if (c < cost) { cost = c; best = from + turn; }
+    }
+    goTo(new THREE.Vector3(rec.pos.x, rec.ground + rec.top * 0.46, rec.pos.z), eyeAt(best));
   }
 
   // a click (not a drag) on one of our towers opens its card
