@@ -1,0 +1,14 @@
+// NODE_PATH=$(npm root -g):node_modules node scripts/skyline-renders/render.js [slug ...]
+// Redraws public/skyline/*.webp and src/lib/skyline-renders.json from the map's own models. Needs Python with Pillow.
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
+(async () => {
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'sky-'));
+  execFileSync('node_modules/.bin/esbuild', ['scripts/skyline-renders/lineup.ts', '--bundle', `--outfile=${tmp}/l.js`, '--tsconfig=tsconfig.json', '--log-level=error']);
+  const P = JSON.parse(fs.readFileSync('public/tower-models.json')).projects, only = process.argv.slice(2), man = JSON.parse(fs.readFileSync('src/lib/skyline-renders.json'));
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] });
+  const pg = await b.newPage(); pg.on('pageerror', (e) => console.log('ERR', e.message)); await pg.setContent('<body></body>'); await pg.addScriptTag({ path: `${tmp}/l.js` });
+  for (const p of P) { if (only.length && !only.includes(p.slug)) continue; const d = await pg.evaluate((q) => window.draw(q), p); fs.writeFileSync(`${tmp}/${p.slug}.png`, Buffer.from(d.png.split(',')[1], 'base64')); man[p.slug] = d.m; }
+  await b.close();
+  execFileSync('python3', ['-c', `import glob,os\nfrom PIL import Image\nfor f in glob.glob('${tmp}/*.png'): Image.open(f).save('public/skyline/'+os.path.basename(f)[:-4]+'.webp',quality=80,method=6)`]);
+  fs.writeFileSync('src/lib/skyline-renders.json', JSON.stringify(man));
+})();

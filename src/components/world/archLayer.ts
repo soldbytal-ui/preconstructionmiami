@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import mapboxgl from 'mapbox-gl';
 import { buildTower } from './arch/towerGeometry';
 import { HERO_MODELS, HERO_FACING, HERO_REFLECT } from './arch/heroModels';
-import { cityEnvironment } from './arch/heroSurface';
+import { towerFinish, type Storey } from './arch/towerFinish';
 
 export type ArchProfile = { slug: string; id: string; latitude: number; longitude: number; rotation?: number; height: number; [k: string]: any };
 type Sun = { alt: number; az: number };
@@ -26,31 +26,13 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
   const full = new THREE.Matrix4(), inv = new THREE.Matrix4();
   const uEye = { value: new THREE.Vector3(0, 0, 2000) };
   // The camera object stays at the origin (the map supplies one combined matrix), so materials are told the real eye position
-  const eyed = <T extends THREE.Material>(m: T): T => {
-    m.onBeforeCompile = (sh) => {
-      sh.uniforms.uEye = uEye;
-      sh.vertexShader = 'uniform vec3 uEye;\n' + sh.vertexShader.replace('vViewPosition = - mvPosition.xyz;', 'vViewPosition = uEye - (modelMatrix * vec4( transformed, 1.0 )).xyz;');
-    };
-    return m;
+  const eye = (sh: any) => {
+    sh.uniforms.uEye = uEye;
+    sh.vertexShader = 'uniform vec3 uEye;\n' + sh.vertexShader.replace('vViewPosition = - mvPosition.xyz;', 'vViewPosition = uEye - (modelMatrix * vec4( transformed, 1.0 )).xyz;');
   };
-  const plain = typeof location !== 'undefined' && /[?&]contrast=0/.test(location.search);
-  const materials: Record<string, THREE.MeshStandardMaterial> = {
-    // Materials follow GPT's tower builder (Dec 2026): its profiles already carry deep glass colours, so the glass is no
-    // longer tinted here. Groups: glass, slab, frame, accent, stone, lobby, ground (older names kept for hand-built parts).
-    glass: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.22, roughness: 0.25 })),
-    slab: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.06, roughness: 0.65 })),
-    frame: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.33, roughness: 0.38 })),
-    lobby: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.08, roughness: 0.34, emissive: 0xffc078, emissiveIntensity: 0.29 })),
-    ground: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 0.92 })),
-    stone: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.03, roughness: 0.78 })),
-    metal: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.3 })),
-    accent: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.35 })),
-    railing: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: plain ? 0.48 : 0.24, depthWrite: false, side: THREE.DoubleSide })),
-    // warm glass with the lights on: lobbies and amenity levels
-    lit: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.3, emissive: 0xffb469, emissiveIntensity: 0.22 })),
-    pool: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.1, roughness: 0.1, emissive: 0x1d8fb5, emissiveIntensity: 0.22 })),
-    landscape: eyed(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1 })),
-  };
+  const eyed = <T extends THREE.Material>(m: T): T => { m.onBeforeCompile = eye; return m; };
+  // One finish for every generated tower: windows, balconies and reflections (arch/towerFinish.ts)
+  const finish = towerFinish({ patch: eye, zUpWorld: true, night: opts.night }), materials = finish.materials;
   const hemi = new THREE.HemisphereLight(0xd8ecff, 0x9c9078, 1.15); hemi.position.set(0, 0, 1);
   const sunLight = new THREE.DirectionalLight(0xffedd3, 2.9);
   const fill = new THREE.DirectionalLight(0xa9d4ef, 0.45);
@@ -58,7 +40,6 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
   scene.environment = skyEnvironment(); scene.environmentIntensity = 0.55;
   (scene as any).environmentRotation?.set(Math.PI / 2, 0, 0);   // the sky picture is y-up, this world is z-up
 
-  let cityEnv: THREE.DataTexture | null = null;   // made on first use, shared by the hand-built models that mirror it
   let night = opts.night;
   function setSun(sun: Sun, isNight: boolean) {
     night = isNight;
@@ -69,12 +50,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     fill.position.set(-d.x * 600, -d.y * 600, 500);
     hemi.intensity = night ? 0.3 : 1.15; sunLight.intensity = night ? 0.35 : 2.9; fill.intensity = night ? 0.5 : 0.45;
     sunLight.color.set(night ? 0x92b9e5 : sun.alt < 14 ? 0xffd2a0 : 0xffedd3);
-    for (const [k, m] of Object.entries(materials)) {
-      if (k === 'lobby') { m.emissive.set(0xffc078); m.emissiveIntensity = night ? 1.05 : 0.29; }   // lobbies glow, more at night
-      if (k === 'lit') { m.emissive.set(0xffb469); m.emissiveIntensity = night ? 1.1 : 0.22; }         // lobbies and amenity levels glow, more at night
-      else if (k === 'pool') { m.emissive.set(0x1d8fb5); m.emissiveIntensity = night ? 0.7 : 0.22; }
-      else { m.emissive.set(k === 'glass' && night ? 0x18384b : 0x000000); m.emissiveIntensity = night ? 0.22 : 0; }
-    }
+    finish.setNight(night);
   }
   setSun(opts.sun, opts.night);
 
@@ -96,7 +72,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
       const job = inFlight.get(e.data.id); inFlight.delete(e.data.id);
       if (!job || !map) return;
       if (e.data.error) { console.warn('tower model', job.p.slug, e.data.error); active.delete(job.p.slug); return; }
-      place(job.p, job.detail, e.data.groups);
+      place(job.p, job.detail, e.data.groups, e.data.storey);
       pump();
     };
     worker.onerror = () => { worker?.terminate(); worker = null; for (const j of inFlight.values()) wanted.unshift(j); inFlight.clear(); map?.triggerRepaint(); };
@@ -118,13 +94,13 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
   }
 
   /** Turn built geometry into a placed group. `ready` comes from the worker with colours already linear; without it we build here. */
-  function make(p: ArchProfile, detail: 1 | 2, ready?: Record<string, { positions: Float32Array; normals: Float32Array; colors: Float32Array }>): THREE.Group {
+  function make(p: ArchProfile, detail: 1 | 2, ready?: Record<string, { positions: Float32Array; normals: Float32Array; colors: Float32Array }>, storey?: Storey): THREE.Group {
     const hero = heroOn ? HERO_MODELS[p.slug] : undefined;
     if (hero) {
       // A hand-built model: y up and front toward +z; turn it to the same z-up, front-to-north frame as the generated ones
-      const inner = hero({ night });
+      const inner = hero({ night, site: true });
       inner.rotation.x = Math.PI / 2;
-      inner.traverse((o: any) => { if (o.isMesh) { o.userData = { slug: p.slug, kind: 'hero' }; o.frustumCulled = false; const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m: any) => { eyed(m); if (HERO_REFLECT.has(p.slug)) { m.envMap = cityEnv ||= cityEnvironment(); m.envMapRotation?.set(Math.PI / 2, 0, 0); m.envMapIntensity = 0.55; } }); flipWinding(o.geometry); } });
+      inner.traverse((o: any) => { if (o.isMesh) { o.userData = { slug: p.slug, kind: 'hero' }; o.frustumCulled = false; const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m: any) => { eyed(m); if (HERO_REFLECT.has(p.slug)) { m.envMap = finish.env; m.envMapRotation?.set(Math.PI / 2, 0, 0); m.envMapIntensity = night ? 0.12 : 0.55; } }); flipWinding(o.geometry); } });
       const group = new THREE.Group(); group.add(inner);
       const m = mapboxgl.MercatorCoordinate.fromLngLat([p.longitude, p.latitude], 0);
       const k = m.meterInMercatorCoordinateUnits() / scale;
@@ -137,7 +113,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     }
     let groups = ready;
     if (!groups) {
-      groups = buildTower(p, { detail }).groups;
+      const built = buildTower(p, { detail }); groups = built.groups; storey = built.storey;
       for (const g of Object.values(groups)) {   // profile colours are sRGB; lighting works in linear
         const c = g.colors;
         for (let i = 0; i < c.length; i++) c[i] = c[i] <= 0.04045 ? c[i] / 12.92 : Math.pow((c[i] + 0.055) / 1.055, 2.4);
@@ -149,6 +125,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
       geo.setAttribute('position', new THREE.BufferAttribute(g.positions, 3));
       geo.setAttribute('normal', new THREE.BufferAttribute(g.normals, 3));
       geo.setAttribute('color', new THREE.BufferAttribute(g.colors, 3));
+      finish.prepare(kind, geo, storey, detail);
       flipWinding(geo);                                          // the map's mirrored camera would otherwise show every model inside out
       geo.computeBoundingSphere();
       const mesh = new THREE.Mesh(geo, materials[kind] || materials.stone);
@@ -192,6 +169,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
         desired.set(p.slug, detail);
         const r = cache.get(p.slug);
         if (r && r.detail === detail) r.group.visible = true;
+        else if (r && heroOn && HERO_MODELS[p.slug]) { r.group.visible = true; r.detail = detail; }   // hand-built models have one level
         else { if (r) r.group.visible = true; wanted.push({ p, detail }); }   // keep showing the old level until the new one is ready
       });
       const limit = opts.mobile ? 60 : 130;
@@ -201,9 +179,9 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     map.triggerRepaint();
   }
   /** Build at most one model per frame, so the map never freezes while a neighbourhood fills in. */
-  function place(p: ArchProfile, detail: 1 | 2, ready?: Parameters<typeof make>[2]) {
+  function place(p: ArchProfile, detail: 1 | 2, ready?: Parameters<typeof make>[2], storey?: Storey) {
     try {
-      const group = make(p, detail, ready);
+      const group = make(p, detail, ready, storey);
       drop(p.slug);
       group.visible = desired.get(p.slug) !== undefined;   // the view may have moved on while it was being built
       cache.set(p.slug, { group, detail }); scene.add(group);
@@ -216,7 +194,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     if (!worker) { const next = wanted.shift(); if (next) place(next.p, next.detail); return; }
     while (inFlight.size < 3 && wanted.length) {
       const job = wanted.shift()!;
-      if (heroOn && HERO_MODELS[job.p.slug]) { place(job.p, job.detail); continue; }   // hand-built: small, built here
+      if (heroOn && HERO_MODELS[job.p.slug]) { place(job.p, job.detail); map?.triggerRepaint(); break; }   // hand-built: built here, one per frame so the map keeps moving
       if ([...inFlight.values()].some((j) => j.p.slug === job.p.slug && j.detail === job.detail)) continue;
       const id = ++nextJob; inFlight.set(id, job);
       worker.postMessage({ id, profile: job.p, detail: job.detail });
@@ -250,8 +228,8 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
       map?.off('moveend', update);
       worker?.terminate(); worker = null; inFlight.clear();
       for (const slug of [...cache.keys()]) drop(slug);
-      Object.values(materials).forEach((m) => m.dispose());
-      scene.environment?.dispose(); cityEnv?.dispose();
+      finish.dispose();
+      scene.environment?.dispose();
       renderer?.resetState();
       renderer = null; map = null;
     },

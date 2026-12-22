@@ -2539,6 +2539,9 @@
     }
     return { w: e * s, d: n * r, x: o, y: a, rotation: c };
   }
+  function M_(t) {
+    return Ot(t.band || t.slab);
+  }
   function la(i, t, e, n) {
     let s = Math.max(
         2,
@@ -2561,6 +2564,7 @@
       g = Ot(t.frame),
       v = Ot(t.accent),
       _ = V0(t.slug),
+      yy = (i.storey ||= { base: c, height: f, band: M_(t) }),   // floor levels, for the window shader
       y = (T, k = 0, V = T) => {
         let H = tn(T / d, 0, 1),
           W = aa(t, H, o, a);
@@ -2616,7 +2620,7 @@
         t.slug === "619-brickell-by-nobu",
       S = n === 2,
       C = S && !t.economy,
-      D = tn(f * (I > 0.45 ? 0.089 : 0.048), 0.115, 0.34),
+      D = t.band && I > 0.45 ? tn(f * 0.2, 0.3, 0.8) : tn(f * (I > 0.45 ? 0.105 : 0.048), 0.115, 0.42),   // sculpted white bands are deep on the towers known for them
       M = t.band ? Ot(t.band) : m,
       b = !!t.verticalFins,
       P = S ? 1 : Math.max(1, Math.ceil(d / (t.economy ? 10 : 22))),
@@ -2630,7 +2634,7 @@
           "miami-beach-club",
           "four-seasons-fort-lauderdale",
         ].includes(t.slug),
-      O = (T, k, V = 0) => y(T, I + V, k),
+      O = (T, k, V = 0) => y(T, (S ? I : I * 0.35) + V, k),   // light models: flat walls near the balcony line, floors drawn by the shader
       Y = (T, k, V, H) => {
         for (let W = 0; W < k.length; W++) {
           let nt = (W + 1) % k.length;
@@ -2730,7 +2734,7 @@
       if (
         ((X || k === d || (R && k - K >= Math.max(2, Math.ceil(d / 9))) || q) &&
           (q || N(O(K, K), nt), (K = k)),
-        T % Math.max(1, t.slabEvery || 1) === 0 || (T > 0 && V(T)))
+        (S && T % Math.max(1, t.slabEvery || 1) === 0) || (T > 0 && V(T)))
       ) {
         let B = G(H, D);
         if (
@@ -3974,7 +3978,7 @@
     }
     if (
       (g("slab", 0.18, n - 0.18, n, c, !0),
-      i.cap("landscape", f(-0.2, n + 0.035), Ot("#cabda6")),
+      i.cap("landscape", f(-0.2, n + 0.035), Ot("#bcb7ac")),
       t.annex || h === "ushape")
     )
       return;
@@ -4290,13 +4294,13 @@
           for (let g = x - 2; g <= x; g++) p[g] /= m;
         }
       for (let u of s.proxy) (u.base *= f), (u.height *= f);
+      s.storey && (s.storey = { ...s.storey, base: s.storey.base * f, height: s.storey.height * f });
     }
     let o = {
         metal: "frame",
-        railing: "glass",
+        // railings and pools keep their own materials (Dec 2026): merged into the window glass they hid the balconies
         lit: "lobby",
         landscape: "ground",
-        pool: "accent",
       },
       a = {};
     for (let [f, u] of Object.entries(s.groups)) {
@@ -4331,6 +4335,7 @@
     }
     return {
       groups: c,
+      storey: s.storey || { base: 0, height: 3.4, band: [0.9, 0.9, 0.88] },
       triangles: l,
       bounds: { min: h, max: d },
       proxy: s.proxy,

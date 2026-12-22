@@ -38,7 +38,7 @@ export function createMercedesPlaces({ night = false } = {}) {
     sweep(B.chrome, P, y1 - 0.25, bullnose(1.5, 0.8)); lid(B.deck, grow(P, -0.5), y1 + 0.95, true); wall(B.rail, grow(P, -0.5), y1 + 1.2, y1 + 2.4);
   };
   const L0 = -49, L1 = 5, R0 = 14, R1 = 41, MX0 = -44.5, MX1 = 49;
-  block(-58, 58, -30, 30, 0, 6, 7);                 // podium
+  block(-51, 51, -30, 30, 0, 6, 7);                 // podium
   block(MX0, MX1, -19, 21, 6, 20);                  // base block
   block(L0, L1, -21, 17, 20, 34); block(R0, R1, -21, 17, 20, 34);   // legs, with daylight between
   block(MX0, MX1, -18, 19, 34, 47);                 // bridge block
@@ -53,21 +53,21 @@ export function createMercedesPlaces({ night = false } = {}) {
   [[-1, 13], [9, 12], [46, 10], [46, 2], [46, -8]].forEach(([x, z], i) => pl(x + 1, 47, z, i + 1, 4.5));
   [[45.5, 12], [45.5, 4], [45.5, -6], [9.5, 13], [9.5, 6]].forEach(([x, z], i) => pl(x, 20, z, i + 7));
   [[-46, 14], [22, 18], [33, 18]].forEach(([x, z], i) => pl(x, 34, z > 17 ? 16.2 : z, i + 13, 3));
-  for (let i = 0; i < 16; i++) pl(-52 + i * 6.9, 6, 25.6 + (i % 2) * 1.6, i + 20, 4.5); for (let i = 0; i < 6; i++) pl(54, 6, -22 + i * 8, i + 41, 5);
-  box(B.pool, -6, 6 * F + 1, 24.6, 0.1, 0.1, 0.1); box(B.pool, 14, 6 * F + 0.9, 23.4, 46, 0.3, 3); 
-  for (let i = 0; i < 15; i++) palm(B.leaf, B.trunk, -56 + i * 8, 0, 36 + (i % 2) * 2, 8 + (i % 3), i);
+  for (let i = 0; i < 14; i++) pl(-46 + i * 6.9, 6, 25.6 + (i % 2) * 1.6, i + 20, 4.5); 
+  box(B.pool, 14, 6 * F + 0.9, 23.4, 46, 0.3, 3); 
+  for (let i = 0; i < 13; i++) palm(B.leaf, B.trunk, -48 + i * 8, 0, 35 + (i % 2) * 2, 8 + (i % 3), i);
   return assemble(B, M, skyward(H));
 }
 
 /* Villa Miami (ODP Architecture). A glass "gem" held in a copper exoskeleton: each of the four sides is a flat glass
  * panel inside its own heavy copper frame with cut top corners; the corners between the frames are faceted glass.
  * Broad sides are smooth with thin copper lines, narrow sides are open balconies. A helipad sits on the roof. */
-export function createVillaMiami({ night = false } = {}) {
+export function createVillaMiami({ night = false, site = false } = {}) {
   const H = 195.8, F = 3.5, W = 36, D = 27, CH = 3.6, TOP = H - 5.5, M = {
     ...common(night), glass: sheet(night, { top: '#9ab3ae', bottom: '#cfddd3', bays: 15, seed: 41, line: 'rgba(70,58,48,.5)' }, { metalness: 0.62 }),
     dark: glazing(night, { top: '#17211f', bottom: '#5f7472', mullion: '#20251f', seed: 43 }),
     facet: std({ color: 0xb9d0cc, metalness: 0.55, roughness: 0.1, envMapIntensity: 1.7 }),
-    copper: std({ color: 0xa05a43, metalness: 0.7, roughness: 0.38, envMapIntensity: 1.1 }), line: std({ color: 0xb9775a, metalness: 0.6, roughness: 0.35 }),
+    copper: std({ color: 0xc08a66, metalness: 0.55, roughness: 0.4, envMapIntensity: 1.1 }), line: std({ color: 0xcb9a78, metalness: 0.5, roughness: 0.35 }),
     slab: std({ color: 0x8d8a80, roughness: 0.6 }), conc: std({ color: 0xa9abaa, roughness: 0.85 }),
   };
   const B = { glass: nb(), dark: nb(), facet: nb(), copper: nb(), line: nb(), slab: nb(), rail: nb(), conc: nb(), glow: nb(), leaf: nb(), trunk: nb(), deck: nb(), pool: nb() };
@@ -111,11 +111,11 @@ export function createVillaMiami({ night = false } = {}) {
   lid(B.conc, grow(core, -1), TOP - 0.6, true); box(B.conc, 0, TOP - 0.6, 0, 17, 5.2, 11); box(B.conc, 7, TOP - 0.6, 3, 7, 6.4, 6);
   const pad = Array.from({ length: 8 }, (_, i) => [Math.cos(((i + 0.5) * Math.PI) / 4) * 10.5 - 1, Math.sin(((i + 0.5) * Math.PI) / 4) * 10.5] as Pt); const padC = ccw(pad);
   wall(B.conc, padC, H, H + 0.6); lid(B.conc, padC, H, false); lid(B.deck, padC, H + 0.6); for (const x of [-7, 5]) for (const z of [-6, 6]) box(B.conc, x, TOP - 0.6, z, 0.6, H - TOP + 0.6, 0.6);
-  // bayfront garden and pool
-  box(B.deck, 0, 0, 24, 58, 0.5, 15); box(B.pool, 5, 0.5, 25, 17, 0.25, 6);
-  for (let i = 0; i < 16; i++) { palm(B.leaf, B.trunk, -29 + i * 3.9, 0.4, 29.5 + (i % 3), 6.5 + ((i * 7) % 4), i); shrub(B.leaf, -28 + i * 3.8, 0.4, 17.5 + (i % 2), 1.8, i); }
-  // the separate copper-screened garage beside the tower
-  { const gz = rrect(20, 24, 2, 4, -33, -3); for (let y = 0; y < 21; y += 3) { wall(B.copper, gz, y + 0.25, y + 2.75); wall(B.line, grow(gz, -0.35), y + 2.7, y + 3.3); } for (let i = 0; i < 9; i++) beam(B.copper, [-42 + i * 2.2, 0, 9.3], [-41 + i * 2.2, 21, 9.3], 0.5, 0.9); lid(B.deck, gz, 21); } for (let i = 0; i < 6; i++) shrub(B.leaf, -39 + i * 3, 21, 6, 1.9, i);
+  // garden and pool on the bay side, to the right when seen from the front (the tower's narrow end looks at the bay)
+  box(B.deck, 30, 0, 0, 24, 0.5, 34); box(B.pool, 31, 0.5, 3, 7, 0.25, 18);
+  for (let i = 0; i < 9; i++) { palm(B.leaf, B.trunk, 39.5 - (i % 3), 0.4, -15 + i * 3.8, 6.5 + ((i * 7) % 4), i); shrub(B.leaf, 21.5 + (i % 2), 0.4, -14 + i * 3.6, 1.8, i); }
+  // the separate garage across the street at 501 NE 29th Street, at the size and place on the filed drawings (map only)
+  if (site) { const gz = rrect(49.1, 27.7, 2, 4, -118.5, -48.6), GH = 34.1; for (let y = 0; y < GH - 0.5; y += 3.41) { wall(B.copper, gz, y + 0.25, y + 2.95); wall(B.line, grow(gz, -0.35), y + 2.9, y + 3.65); } lid(B.deck, gz, GH); for (let i = 0; i < 8; i++) shrub(B.leaf, -139 + i * 6, GH, -37.5, 1.9, i); }
   return assemble(B, M, skyward(H));
 }
 
