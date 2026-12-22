@@ -1846,3 +1846,4 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Tools kept in scripts/tower-bench (see its README).
 - Checks: tsc, npm test 12/12, chk.js clean, viewers at 1440/390, map layer day and night.
 - **Next: SEO round** (last one 23:25 UTC). Then batch 3: 1428 Brickell, 619 Brickell by Nobu, Mandarin Oriental Residences, Baccarat, Miami Beach Club.
+- 02:55 UTC, Google key: Tal asked Claude to finish the setup in his signed-in Google Cloud (browser in the Claude app, condowizard.ca account). Project PreConstructionMiami created (ID preconstructionmiami-518502). Stopped at "Verify Account": phone and payment details are Tal's to enter. After that: enable Map Tiles API, make the key (API and website restricted), set root 3D tiles quota to 30 a day, put the key in Vercel (Production), redeploy, check against real tiles.
