@@ -15,8 +15,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { TilesRenderer } from '3d-tiles-renderer/three';
-import { GLTFExtensionsPlugin, ReorientationPlugin, TileFlatteningPlugin, TilesFadePlugin } from '3d-tiles-renderer/three/plugins';
+import { GLTFExtensionsPlugin, ReorientationPlugin, TilesFadePlugin } from '3d-tiles-renderer/three/plugins';
 import { GoogleCloudAuthPlugin } from '3d-tiles-renderer/core/plugins';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { LotsPlugin } from './lots';
 import { buildTower } from './arch/towerGeometry';
 import { towerFinish } from './arch/towerFinish';
 import { HERO_MODELS, HERO_FACING, HERO_REFLECT, HERO_LITE } from './arch/heroModels';
@@ -35,7 +37,7 @@ export type RealCity = {
   rail: (lines: { kind: string; line: number[][] }[] | null) => void;
   dispose: () => void;
 };
-type Rec = { site: RealSite; group: THREE.Group; model: THREE.Group; full: boolean; shape: THREE.Mesh | null; ground: number; fixed: boolean; pos: THREE.Vector3; r: number; top: number; up: number; want: number; wait: number; beam: THREE.Group };
+type Rec = { site: RealSite; group: THREE.Group; model: THREE.Group; full: boolean; ok: boolean; ground: number; fixed: boolean; pos: THREE.Vector3; r: number; top: number; up: number; want: number; wait: number };
 type Tag = { el: HTMLButtonElement; rec?: Rec; pin?: RealPin; pos: THREE.Vector3; hidden: boolean; eye?: THREE.Vector3; w?: number };   // eye: where the camera stood when `hidden` was last checked
 
 const GROUND = -24.5, DEG = Math.PI / 180;
@@ -81,8 +83,8 @@ export function createRealCity(box: HTMLElement, o: {
   tiles.registerPlugin(new GLTFExtensionsPlugin({ dracoLoader: draco }) as any);
   let origin = { lat: o.start.lat, lng: o.start.lng };
   const place = new ReorientationPlugin({ lat: origin.lat * DEG, lon: origin.lng * DEG, height: 0 }) as any;
-  const flat = new TileFlatteningPlugin() as any;
-  tiles.registerPlugin(place); tiles.registerPlugin(flat); tiles.registerPlugin(new TilesFadePlugin({ fadeDuration: 220 }) as any);
+  const lots = new LotsPlugin();
+  tiles.registerPlugin(place); tiles.registerPlugin(lots as any); tiles.registerPlugin(new TilesFadePlugin({ fadeDuration: 220 }) as any);
   // speed: fetch only the tiles that will be drawn, not their coarser parents or their neighbours, and many at once
   tiles.loadAncestors = false; tiles.loadSiblings = false; (tiles.downloadQueue as any).maxJobsPerOrigin = 30;
   tiles.errorFalloff = 14; tiles.errorFalloffDensity = 4e-4;      // speed: far-off blocks may be softer
@@ -106,27 +108,27 @@ export function createRealCity(box: HTMLElement, o: {
 
   // ---- our towers. They are put up as the visitor gets near them, and taken down again far away
   const sites = new Map<string, RealSite>(), recs = new Map<string, Rec>();
-  function layShape(rec: Rec) {
-    // everything photographed inside the lot is pressed down to street level, so the old building does not poke through
-    if (rec.shape) { flat.deleteShape(rec.shape); rec.shape.geometry.dispose(); }
-    const parts: number[] = [], p = rec.site.profile;
-    const ring = (pts: THREE.Vector2[]) => { for (const f of THREE.ShapeUtils.triangulateShape(pts, [])) for (const i of f) parts.push(pts[i].x, rec.ground - 0.4, pts[i].y); };
-    for (const r of rec.site.rings) {
-      const pts = r.map(([lng, lat]) => { const v = at(lat, lng, 0); return new THREE.Vector2(v.x, v.z); });
-      if (pts.length > 3 && pts[0].distanceTo(pts[pts.length - 1]) < 0.01) pts.pop();
-      if (pts.length > 2) ring(pts);
-    }
+  /** Clear a tower's lot: everything photographed inside it goes down to street level. */
+  function clearLot(site: RealSite) {
+    const p = site.profile, c = at(p.latitude, p.longitude, GROUND), rings = site.rings.map((r) => r.map(([lng, lat]) => { const v = at(lat, lng, 0); return [v.x, v.z] as [number, number]; })).filter((r) => r.length > 3);
     const w = (p.podiumWidthM || p.widthM * 1.2) / 2 + 2, d = (p.podiumDepthM || p.depthM * 1.2) / 2 + 2, a = Math.PI + (p.rotation || 0) * DEG;
-    ring([[-w, -d], [w, -d], [w, d], [-w, d]].map(([x, z]) => new THREE.Vector2(rec.pos.x + x * Math.cos(a) + z * Math.sin(a), rec.pos.z - x * Math.sin(a) + z * Math.cos(a))));
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(parts, 3)); g.applyMatrix4(toTiles);
-    rec.shape = new THREE.Mesh(g); flat.addShape(rec.shape, down.clone());
+    rings.push([[-w, -d], [w, -d], [w, d], [-w, d]].map(([x, z]) => [c.x + x * Math.cos(a) + z * Math.sin(a), c.z - x * Math.sin(a) + z * Math.cos(a)] as [number, number]));
+    lots.set(p.slug, rings, c.y - 0.4, toWorld);
+  }
+  /** Speed: a hand-built tower arrives as many small meshes; those that share a material become one. */
+  function joined(hero: THREE.Object3D) {
+    const by = new Map<THREE.Material, THREE.BufferGeometry[]>(), rest: any[] = []; hero.updateMatrixWorld(true);
+    hero.traverse((m: any) => { if (!m.isMesh) return; if (m.isInstancedMesh || Array.isArray(m.material)) { rest.push(m); return; } const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); g.applyMatrix4(m.matrixWorld); if (m.matrixWorld.determinant() < 0) { rest.push(m); return; } (by.get(m.material) || by.set(m.material, []).get(m.material)!).push(g); });
+    if (rest.length) return hero; const out = new THREE.Group();
+    for (const [mat, gs] of by) { const keep = Object.keys(gs[0].attributes).filter((k) => gs.every((g) => g.attributes[k])); for (const g of gs) for (const k of Object.keys(g.attributes)) if (!keep.includes(k)) g.deleteAttribute(k); const one = gs.length > 1 ? mergeGeometries(gs) : gs[0]; if (!one) return hero; out.add(new THREE.Mesh(one, mat)); }
+    return out;
   }
   /** The tower itself, light or full, turned to face the right way. */
   function modelOf(p: any, lite: boolean) {
     const hero = HERO_MODELS[p.slug]?.({ site: true, lite }), group = new THREE.Group();
     if (hero) {
       hero.traverse((m: any) => { if (!m.isMesh) return; m.material.onBeforeCompile = glow; if (HERO_REFLECT.has(p.slug)) m.material.envMap = finish.env; });
-      group.add(hero); group.rotation.y = Math.PI - ((HERO_FACING[p.slug] ?? 180) - 180) * DEG;
+      group.add(joined(hero)); group.rotation.y = Math.PI - ((HERO_FACING[p.slug] ?? 180) - 180) * DEG;
     } else {
       const detail = lite ? 1 : 2, b = buildTower(p, { detail }), inner = new THREE.Group(); inner.rotation.x = -Math.PI / 2; group.add(inner);
       for (const [kind, g] of Object.entries(b.groups)) {
@@ -148,11 +150,19 @@ export function createRealCity(box: HTMLElement, o: {
   // A shaft of light over each roof and a ring on the ground, so a tower can be found from across the bay
   const shaft = new THREE.CylinderGeometry(1, 1, 1, 14, 1, true); shaft.translate(0, 0.5, 0);
   const lamp = (frag: string) => new THREE.ShaderMaterial({ uniforms: { uTime }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, toneMapped: false,
-    vertexShader: '#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec2 vQ;\nvarying float vF;\nvarying float vD;\nvoid main() { vQ = uv; vec4 e = modelViewMatrix * vec4(position, 1.0); vF = abs(dot(normalize(normalMatrix * normal), normalize(e.xyz))); vD = length(e.xyz); gl_Position = projectionMatrix * e;\n#include <logdepthbuf_vertex>\n}',
+    vertexShader: '#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec2 vQ;\nvarying float vF;\nvarying float vD;\nvoid main() { vQ = uv; vec4 e = modelViewMatrix * instanceMatrix * vec4(position, 1.0); vF = abs(dot(normalize(normalMatrix * normal), normalize(e.xyz))); vD = length(e.xyz); gl_Position = projectionMatrix * e;\n#include <logdepthbuf_vertex>\n}',
     fragmentShader: `#include <common>\n#include <logdepthbuf_pars_fragment>\nuniform float uTime;\nvarying vec2 vQ;\nvarying float vF;\nvarying float vD;\nvoid main() {\n#include <logdepthbuf_fragment>\n${frag}\n}` });
   const shaftMat = lamp('float a = pow(1.0 - vQ.y, 1.8) * vF * vF * 0.75 * smoothstep(350.0, 1300.0, vD); gl_FragColor = vec4(vec3(0.25, 1.0, 0.8) * a, a);');
   const ringMat = lamp('float d = length(vQ - 0.5) * 2.0, w = fract(uTime * 0.35); float a = smoothstep(0.08, 0.0, abs(d - 0.62)) * 0.8 + smoothstep(0.1, 0.0, abs(d - 0.62 - w * 0.38)) * (1.0 - w) * 0.7; if (d > 1.0) discard; gl_FragColor = vec4(vec3(0.2, 1.0, 0.78) * a, a);');
   const disc = new THREE.PlaneGeometry(1, 1); disc.rotateX(-Math.PI / 2);
+
+  const ROOM = 220, shafts = new THREE.InstancedMesh(shaft, shaftMat, ROOM), rings = new THREE.InstancedMesh(disc, ringMat, ROOM), put = new THREE.Matrix4(), noTurn = new THREE.Quaternion(); let lit = '';
+  shafts.frustumCulled = rings.frustumCulled = false; shafts.renderOrder = 3; rings.renderOrder = 2; shafts.count = rings.count = 0; scene.add(shafts, rings);
+  function light() {                                                  // one draw for every beam and one for every ring
+    const on = floor ? [] : [...recs.values()].filter((r) => r.up > 0.9 && r.group.visible).slice(0, ROOM), sign = on.map((r) => r.site.profile.slug + r.ground.toFixed(1) + Math.round(r.pos.x)).join(); if (sign === lit) return; lit = sign;
+    on.forEach((r, i) => { shafts.setMatrixAt(i, put.compose(new THREE.Vector3(r.pos.x, r.ground + r.top, r.pos.z), noTurn, new THREE.Vector3(5, 260, 5))); rings.setMatrixAt(i, put.compose(new THREE.Vector3(r.pos.x, r.ground + 2, r.pos.z), noTurn, new THREE.Vector3(r.r * 4.6, r.r * 4.6, r.r * 4.6))); });
+    shafts.count = rings.count = on.length; shafts.instanceMatrix.needsUpdate = rings.instanceMatrix.needsUpdate = true;
+  }
 
   const overlay = document.createElement('div'); overlay.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none'; box.appendChild(overlay);
   const tagList: Tag[] = [];
@@ -166,20 +176,20 @@ export function createRealCity(box: HTMLElement, o: {
   function build(site: RealSite) {
     const p = site.profile, model = modelOf(p, true), group = new THREE.Group(); group.add(model);
     const pos = at(p.latitude, p.longitude, GROUND), r = Math.max(p.podiumWidthM || p.widthM || 40, p.podiumDepthM || p.depthM || 40) / 2;
-    const beam = new THREE.Group(), s = new THREE.Mesh(shaft, shaftMat), g = new THREE.Mesh(disc, ringMat);
-    s.scale.set(5, 260, 5); s.position.y = p.height; g.scale.setScalar(r * 4.6); g.position.y = 2; g.renderOrder = 2; s.renderOrder = 3; beam.add(s, g);
-    group.position.set(pos.x, pos.y - p.height - 30, pos.z); beam.position.copy(pos); beam.visible = false;
-    const rec: Rec = { site, group, model, full: false, shape: null, ground: pos.y, fixed: false, pos, r, top: p.height, up: 0, want: wanted(site) ? 1 : 0, wait: 0, beam };
+    group.position.set(pos.x, pos.y - p.height - 30, pos.z);
+    const rec: Rec = { site, group, model, full: false, ok: false, ground: pos.y, fixed: false, pos, r, top: p.height, up: 0, want: wanted(site) ? 1 : 0, wait: 0 };
     tagList.push({ el: makeTag(site.name, site.tag, '', () => { select(p.slug); o.onPick(p.slug); }), rec, pos: new THREE.Vector3(), hidden: false });
-    layShape(rec); scene.add(group, beam); recs.set(p.slug, rec); return rec;
+    if (!lots.has(p.slug)) clearLot(site); group.visible = false; scene.add(group); recs.set(p.slug, rec);
+    // speed: its materials are prepared in the background, and it starts rising once they are ready
+    const go = () => { rec.ok = true; }; renderer.compileAsync(group, camera, scene).then(go, go); return rec;
   }
   function takeDown(rec: Rec) {
-    scene.remove(rec.group, rec.beam); free(rec.model, rec.site.profile); if (rec.shape) { flat.deleteShape(rec.shape); rec.shape.geometry.dispose(); }
+    scene.remove(rec.group); free(rec.model, rec.site.profile);
     const i = tagList.findIndex((t) => t.rec === rec); if (i >= 0) { tagList[i].el.remove(); tagList.splice(i, 1); } recs.delete(rec.site.profile.slug);
   }
   const distTo = (s: RealSite, p: THREE.Vector3) => { const q = at(s.profile.latitude, s.profile.longitude, 0); return Math.hypot(q.x - p.x, q.z - p.z); };
   const near = new Map<string, number>();                            // how far each site is from what is being looked at
-  function survey() { near.clear(); for (const [k, s] of sites) near.set(k, distTo(s, controls.target)); for (const r of [...recs.values()]) if ((near.get(r.site.profile.slug) || 0) > 9000 && r !== chosen) takeDown(r); }
+  function survey() { near.clear(); for (const [k, s] of sites) { const d = distTo(s, controls.target); near.set(k, d); if (d < 5600 && !lots.has(k)) clearLot(s); } for (const r of [...recs.values()]) if ((near.get(r.site.profile.slug) || 0) > 9000 && r !== chosen) takeDown(r); }
   function nextSite() { let best: RealSite | null = null, d = 5200; for (const [k, s] of sites) { const n = near.get(k) ?? Infinity; if (n < d && !recs.has(k) && wanted(s)) { d = n; best = s; } } return best; }
   /** Raise the towers that match out of the ground, west to east like a wave, and lower the rest. */
   function filter(st: Stage, y: number) {
@@ -198,7 +208,7 @@ export function createRealCity(box: HTMLElement, o: {
     if (hs.length < 6) return false;
     hs.sort((a, b) => a - b); const y = hs[Math.floor(hs.length * 0.2)];     // streets, not roofs or trees
     if (Math.abs(y - rec.pos.y) > 15) return false;                            // not believable: keep the regional figure
-    if (Math.abs(y - rec.ground) > 0.3) { rec.ground = y; rec.beam.position.y = y; layShape(rec); }
+    if (Math.abs(y - rec.ground) > 0.3) { rec.ground = y; lots.level(rec.site.profile.slug, y - 0.4); }
     return true;
   }
 
@@ -217,7 +227,7 @@ export function createRealCity(box: HTMLElement, o: {
     const keep = [controls.target, camera.position].map((p) => p.clone().applyMatrix4(toTiles)); fly = null;
     origin = { lat, lng }; align();
     controls.target.copy(keep[0].applyMatrix4(toWorld)); camera.position.copy(keep[1].applyMatrix4(toWorld));
-    for (const r of recs.values()) { const p = r.site.profile, lift = r.ground - r.pos.y; r.pos = at(p.latitude, p.longitude, GROUND); r.ground = r.pos.y + lift; r.beam.position.set(r.pos.x, r.ground, r.pos.z); r.group.position.set(r.pos.x, r.group.position.y, r.pos.z); }
+    for (const r of recs.values()) { const p = r.site.profile, lift = r.ground - r.pos.y; r.pos = at(p.latitude, p.longitude, GROUND); r.ground = r.pos.y + lift; r.group.position.set(r.pos.x, r.group.position.y, r.pos.z); }
     for (const t of tagList) if (t.pin) t.pos.copy(at(t.pin.lat, t.pin.lng, GROUND + t.pin.top)); drawRail(); survey();
   }
   /** Travel to a place: a flight when it is close by, a cut when it is across the county. */
@@ -328,7 +338,7 @@ export function createRealCity(box: HTMLElement, o: {
       ray.set(camera.position, v.copy(one.t.pos).sub(camera.position).normalize()); ray.far = v.copy(one.t.pos).distanceTo(camera.position) - 20; one.t.hidden = ray.intersectObject(tiles.group, true).length > 0; one.t.eye = camera.position.clone(); ray.far = Infinity;
     };
     // speed: new names a few at a time, never more than 4 ms a frame; the others again only after the camera has moved
-    if (!fly && !busy) { let any = false; for (const q of inView) if (!q.t.eye) { check(q); any = true; if (performance.now() - began > 4) break; } if (!any && ++look % 3 === 0) { const q = inView.find((k) => k.t.eye!.distanceToSquared(camera.position) > 900); if (q) check(q); } }
+    if (!fly && tiles.errorTarget === SHARP) { let any = false; for (const q of inView) if (!q.t.eye) { check(q); any = true; if (performance.now() - began > 4) break; } if (!any && ++look % 3 === 0) { const q = inView.find((k) => k.t.eye!.distanceToSquared(camera.position) > 900); if (q) check(q); } }
     let n = 0, dots = 0; const mine = [...recs.values()];
     for (const s of seen) {
       const el = s.t.el, own = !!s.t.rec && s.t.rec === chosen, W = (s.t.w ||= el.offsetWidth || 0) || 130, H = s.t.pin ? 34 : 40; let top = Math.max(top0, s.y - H - 8); const x = Math.max(6, Math.min(w - W - 6, s.x - W / 2));
@@ -382,10 +392,10 @@ export function createRealCity(box: HTMLElement, o: {
     if (ready && tick % 2 === 0) { const s = nextSite(); if (s) build(s); }         // one tower at a time, so it never freezes
     uTime.value += dt; uScan.value = still ? -500 : ((uTime.value * 62) % 560) - 60;
     for (const r of recs.values()) {                                 // towers climb out of the ground; the photographed street hides the part still below it
-      if (r.wait > 0) r.wait -= dt; else if (r.up !== r.want) r.up = still ? r.want : r.want > r.up ? Math.min(1, r.up + dt / 1.6) : Math.max(0, r.up - dt / 1.2);
-      const k = 1 - Math.pow(1 - r.up, 3), inside = floor?.rec === r; r.group.visible = !inside && r.up > 0 && camera.position.distanceToSquared(r.pos) < 2.6e7; r.group.position.y = r.ground - (1 - k) * (r.top + 30); r.beam.visible = !floor && r.up > 0.9 && r.group.visible;
+      if (!r.ok) continue; if (r.wait > 0) r.wait -= dt; else if (r.up !== r.want) r.up = still ? r.want : r.want > r.up ? Math.min(1, r.up + dt / 1.6) : Math.max(0, r.up - dt / 1.2);
+      const k = 1 - Math.pow(1 - r.up, 3), inside = floor?.rec === r; r.group.visible = !inside && r.up > 0 && camera.position.distanceToSquared(r.pos) < 2.6e7; r.group.position.y = r.ground - (1 - k) * (r.top + 30);
     }
-    if (tick % 4 === 0) placeTags();
+    light(); if (tick % 4 === 0) placeTags();
     if (fly) {
       fly.t = Math.min(1, fly.t + dt / 1.5); const k = fly.t * fly.t * (3 - 2 * fly.t);
       controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) { fly = null; survey(); }
@@ -421,7 +431,7 @@ export function createRealCity(box: HTMLElement, o: {
     rail: (lines) => { railLines = lines; drawRail(); },
     dispose() {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();
-      overlay.remove(); for (const r of recs.values()) free(r.model, r.site.profile); railLines = null; drawRail(); sea.geometry.dispose(); shaft.dispose(); disc.dispose(); shaftMat.dispose(); ringMat.dispose();
+      overlay.remove(); for (const r of recs.values()) free(r.model, r.site.profile); railLines = null; drawRail(); sea.geometry.dispose(); shafts.dispose(); rings.dispose(); shaft.dispose(); disc.dispose(); shaftMat.dispose(); ringMat.dispose();
       finish.dispose(); renderer.dispose(); renderer.domElement.remove();
     },
   };
