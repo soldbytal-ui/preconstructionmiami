@@ -1,3 +1,4 @@
+import { currentCompletion } from './utils';
 import { allArchitects, hasProfile } from '@/lib/architects';
 import { constructionProjects } from './construction';
 import { supabase } from '@/lib/supabase';
@@ -47,7 +48,6 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Condo pipeline](${SITE}/miami-condo-pipeline): new condo residences planned and under construction, counted by completion year, stage, neighborhood and developer`);
   L.push(`- [Condos that allow Airbnb](${SITE}/miami-condos-that-allow-airbnb): short-term rental rules by building, each with its published source`);
   L.push(`- [Architects](${SITE}/architects): the firms behind Miami's new towers and their projects`);
-  L.push(`- [Pre-construction 3D](${SITE}/preconstruction-3d): a night 3D map of only the new towers, coloured by stage`);
   L.push(`- [Neighborhood guides](${SITE}/areas): every South Florida neighborhood with new condos, with project counts and links to each area's page`);
   L.push(`- [Development news](${SITE}/news): dated, source-linked South Florida stories on project financing, land deals, new projects, zoning votes and companies moving to Miami, updated daily`);
   L.push(`- [Blog](${SITE}/blog): buyer guides and market reports`);
@@ -76,7 +76,7 @@ export async function buildLlms(full: boolean): Promise<string> {
     if (full) {
       if (p.address) L.push(`  - Address: ${p.address}`);
       if (p.architect) L.push(`  - Architect: ${p.architect}`);
-      const d = plainText(p.description).slice(0, 420);
+      const d = plainText(currentCompletion(p.description || '', p.estCompletion, p.status)).slice(0, 420);
       if (d) L.push(`  - ${d}`);
     }
   }

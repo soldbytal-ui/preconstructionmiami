@@ -1,12 +1,15 @@
 /**
- * The Realistic view: Google's Photorealistic 3D Tiles (the photographed city) with our own tower models standing in it.
+ * The city map: Google's Photorealistic 3D Tiles (the photographed city) with our own tower models standing in it.
  * Kept apart from the Mapbox map on purpose: Google's terms do not allow its map content on another company's map.
  *
- * Billing: one root request each time this is created (it covers about three hours of tiles). So it is created only
- * after someone opens the view, never by a page simply being loaded.
+ * Billing: one root request each time this is created (it covers about three hours of tiles). CityMap.tsx decides when.
  *
- * Scene: metres, y up, x west, z north, origin at CENTRE. Google's heights are above the ellipsoid, which in Miami is
- * roughly 24 m higher than the ground, so each tower's ground level is measured from the tiles around it.
+ * Speed (measured 22 Dec 2026, 1280x800): loading only the tiles that are drawn, many at once, coarse first and then
+ * sharp, cut the opening view from 45 MB over 56 s to about 10 MB over 4 s. Those settings are marked "speed" below.
+ *
+ * Scene: metres, y up, x west, z north. The origin moves to whichever place is being looked at, so the ground stays flat
+ * from Coral Gables to West Palm Beach. Google's heights are above the ellipsoid, roughly 24 m under the streets here,
+ * so each tower's ground level is measured from the tiles around it.
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -18,35 +21,42 @@ import { buildTower } from './arch/towerGeometry';
 import { towerFinish } from './arch/towerFinish';
 import { HERO_MODELS, HERO_FACING, HERO_REFLECT, HERO_LITE } from './arch/heroModels';
 
-export type RealSite = { profile: any; name: string; rings: number[][][]; replace: boolean; tag: string; year: number };   // year 9999: no date given
-export type RealCity = { select: (slug: string | null) => void; area: (i: number) => void; year: (y: number) => void; dispose: () => void };
+export type Stage = 'all' | 'planned' | 'building' | 'done';
+/** One of our planned towers. `year` 9999: no date given. */
+export type RealSite = { profile: any; name: string; rings: number[][][]; tag: string; year: number; stage: Stage };
+/** A name on something that is already in the photographs, or that we have no model for. */
+export type RealPin = { id: string; kind: 'done' | 'cons' | 'rail'; name: string; note: string; lat: number; lng: number; top: number };
+export type Spot = { lat: number; lng: number; from: number; dist: number; up: number };
+export type RealCity = {
+  addSites: (s: RealSite[]) => void; addPins: (p: RealPin[]) => void; showPins: (kinds: RealPin['kind'][]) => void;
+  filter: (stage: Stage, year: number) => void;
+  select: (slug: string | null) => void; go: (to: Spot) => void;
+  floorView: (heightM: number | null, bearing?: number) => void;
+  rail: (lines: { kind: string; line: number[][] }[] | null) => void;
+  dispose: () => void;
+};
+type Rec = { site: RealSite; group: THREE.Group; model: THREE.Group; full: boolean; shape: THREE.Mesh | null; ground: number; fixed: boolean; pos: THREE.Vector3; r: number; top: number; up: number; want: number; wait: number; beam: THREE.Group };
+type Tag = { el: HTMLButtonElement; rec?: Rec; pin?: RealPin; pos: THREE.Vector3; hidden: boolean };
 
-const CENTRE = { lat: 25.7665, lng: -80.1905 };                 // origin of the scene
-/** The districts covered. `from` is the compass bearing the opening view looks from; each is over water. */
-export const REAL_AREAS: { name: string; lat: number; lng: number; r: number; from: number; dist: number; up: number; look?: number[] }[] = [
-  { name: 'Brickell & Downtown', lat: 25.7685, lng: -80.1905, r: 1900, from: 105, dist: 1700, up: 560 },
-  { name: 'Edgewater & Wynwood', lat: 25.8025, lng: -80.1895, r: 1700, from: 100, dist: 1500, up: 480 },
-  { name: 'South Beach', lat: 25.785, lng: -80.1345, r: 2300, from: 80, dist: 950, up: 330 },
-  { name: 'Mid & North Beach', lat: 25.835, lng: -80.121, r: 2600, from: 85, dist: 850, up: 300, look: [25.856, -80.1232] },   // most of its towers stand together at the north end
-];
-export const areaOf = (p: { latitude: number; longitude: number }) => REAL_AREAS.findIndex((a) => Math.hypot((p.longitude - a.lng) * 100200, (p.latitude - a.lat) * 110900) < a.r);
 const GROUND = -24.5, DEG = Math.PI / 180;
+const metres = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => Math.hypot((a.lng - b.lng) * 100200, (a.lat - b.lat) * 110900);
 
 export function createRealCity(box: HTMLElement, o: {
-  apiKey: string; sites: RealSite[]; mobile: boolean;
-  start: number; onPick: (slug: string | null) => void; onCredits: (text: string) => void; onReady: () => void; onFail: (why: string) => void;
+  apiKey: string; mobile: boolean; start: Spot; embed?: boolean;
+  onPick: (slug: string | null) => void; onPin: (p: RealPin) => void; onCredits: (text: string) => void; onReady: () => void; onBusy: (busy: boolean) => void; onFail: (why: string) => void; onLook: (bearing: number) => void;
 }): RealCity {
-  const tune: Record<string, number> = { sib: 1, anc: 1, dl: 6, css: 0, fall: 0, far: 40000, et: 0, log: 1, ...Object.fromEntries([...new URLSearchParams(window.location.hash.split('?')[1] || '')].map(([k, v]) => [k, Number(v)])) };
-  const sizeTiles = () => { if (tune.css) tiles.setResolution(camera, box.clientWidth, box.clientHeight); else tiles.setResolutionFromRenderer(camera, renderer); };
-  const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: !!tune.log });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, o.mobile ? 1.5 : 2));
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // speed: no logarithmic depth buffer (it switches off the graphics card's early rejection of hidden surfaces)
+  const renderer = new THREE.WebGLRenderer({ antialias: (window.devicePixelRatio || 1) < 2, powerPreference: 'high-performance' });
+  let ratio = Math.min(window.devicePixelRatio || 1, o.mobile ? 1.5 : 1.75); renderer.setPixelRatio(ratio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;          // for our towers; the photographs are shown untouched
   renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none';
-  renderer.domElement.setAttribute('role', 'img'); renderer.domElement.setAttribute('aria-label', 'Photographed 3D view of Brickell and Downtown Miami with planned towers added');
+  renderer.domElement.setAttribute('role', 'img'); renderer.domElement.setAttribute('aria-label', 'Photographed 3D view of South Florida with planned towers added');
   box.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbfd8ea); scene.fog = new THREE.Fog(0xbfd8ea, 3000, 13000);   // same colour, so the land fades into the sky without an edge
-  const camera = new THREE.PerspectiveCamera(o.mobile ? 50 : 40, 1, tune.log ? 5 : 10, tune.far);
+  const FOV = o.mobile ? 50 : 40;
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 8, 13500);   // speed: nothing past the haze is asked for
   // What marks a tower as coming soon: a mint edge light, and a band of light that climbs every one of them together
   const uScan = { value: -100 }, uGlow = { value: 1 };
   const glow = (sh: any) => {
@@ -66,32 +76,35 @@ export function createRealCity(box: HTMLElement, o: {
 
   // ---- the photographed city
   const tiles = new TilesRenderer();
-  const draco = new DRACOLoader().setDecoderPath('/draco/');
+  const draco = new DRACOLoader().setDecoderPath('/draco/'); draco.preload();
   tiles.registerPlugin(new GoogleCloudAuthPlugin({ apiToken: o.apiKey }) as any);
   tiles.registerPlugin(new GLTFExtensionsPlugin({ dracoLoader: draco }) as any);
-  const place = new ReorientationPlugin({ lat: CENTRE.lat * DEG, lon: CENTRE.lng * DEG, height: 0 }) as any;
+  let origin = { lat: o.start.lat, lng: o.start.lng };
+  const place = new ReorientationPlugin({ lat: origin.lat * DEG, lon: origin.lng * DEG, height: 0 }) as any;
   const flat = new TileFlatteningPlugin() as any;
-  tiles.registerPlugin(place); tiles.registerPlugin(flat); tiles.registerPlugin(new TilesFadePlugin({ fadeDuration: 250 }) as any);
-  tiles.errorTarget = tune.et || (o.mobile ? 28 : 12);
-  tiles.loadSiblings = !!tune.sib; tiles.loadAncestors = !!tune.anc; tiles.errorFalloff = tune.fall; tiles.errorFalloffDensity = 4e-4;
-  (tiles.downloadQueue as any).maxJobsPerOrigin = tune.dl;
-  tiles.setCamera(camera); sizeTiles();
+  tiles.registerPlugin(place); tiles.registerPlugin(flat); tiles.registerPlugin(new TilesFadePlugin({ fadeDuration: 220 }) as any);
+  // speed: fetch only the tiles that will be drawn, not their coarser parents or their neighbours, and many at once
+  tiles.loadAncestors = false; tiles.loadSiblings = false; (tiles.downloadQueue as any).maxJobsPerOrigin = 30;
+  tiles.errorFalloff = 14; tiles.errorFalloffDensity = 4e-4;      // speed: far-off blocks may be softer
+  const COARSE = o.mobile ? 44 : 32, SHARP = o.mobile ? 21 : 12;
+  tiles.errorTarget = COARSE;                                       // speed: the whole view first, then sharpen it
+  if (o.mobile) { (tiles.lruCache as any).minBytesSize = 90e6; (tiles.lruCache as any).maxBytesSize = 160e6; }
+  tiles.setCamera(camera);
+  // a second, wider and much coarser look at the same spot keeps the edges filled in while the visitor turns
+  const scout = new THREE.PerspectiveCamera(FOV * 1.9, 1, 8, 6000); let scouting = false;
   scene.add(tiles.group);
-  place.transformLatLonHeightToOrigin(CENTRE.lat * DEG, CENTRE.lng * DEG, 0);
-  tiles.group.updateMatrixWorld(true);
-  const toWorld = tiles.group.matrixWorld.clone(), toTiles = toWorld.clone().invert();
+  const toWorld = new THREE.Matrix4(), toTiles = new THREE.Matrix4(), down = new THREE.Vector3();
+  const align = () => { place.transformLatLonHeightToOrigin(origin.lat * DEG, origin.lng * DEG, 0); tiles.group.updateMatrixWorld(true); toWorld.copy(tiles.group.matrixWorld); toTiles.copy(toWorld).invert(); down.set(0, -1, 0).transformDirection(toTiles); };
+  align();
   const at = (lat: number, lng: number, h: number) => (tiles.ellipsoid as any).getCartographicToPosition(lat * DEG, lng * DEG, h, new THREE.Vector3()).applyMatrix4(toWorld) as THREE.Vector3;
   tiles.addEventListener('load-model', ({ scene: s }: any) => s.traverse((m: any) => { if (m.material) { m.material.toneMapped = false; if (m.material.map) m.material.map.anisotropy = 4; } }));
 
   const uTime = { value: 0 };
 
-  // ---- our towers
-  type Rec = { site: RealSite; group: THREE.Group; model: THREE.Group; full: boolean; shape: THREE.Mesh | null; ground: number; fixed: boolean; pos: THREE.Vector3; r: number; top: number; up: number; want: number; wait: number; beam: THREE.Group; tag: HTMLButtonElement; hidden: boolean };
-  const recs = new Map<string, Rec>();
-  const down = new THREE.Vector3(0, -1, 0).transformDirection(toTiles);
+  // ---- our towers. They are put up as the visitor gets near them, and taken down again far away
+  const sites = new Map<string, RealSite>(), recs = new Map<string, Rec>();
   function layShape(rec: Rec) {
     // everything photographed inside the lot is pressed down to street level, so the old building does not poke through
-    if (!rec.site.replace) return;
     if (rec.shape) { flat.deleteShape(rec.shape); rec.shape.geometry.dispose(); }
     const parts: number[] = [], p = rec.site.profile;
     const ring = (pts: THREE.Vector2[]) => { for (const f of THREE.ShapeUtils.triangulateShape(pts, [])) for (const i of f) parts.push(pts[i].x, rec.ground - 0.4, pts[i].y); };
@@ -103,7 +116,7 @@ export function createRealCity(box: HTMLElement, o: {
     const w = (p.podiumWidthM || p.widthM * 1.2) / 2 + 2, d = (p.podiumDepthM || p.depthM * 1.2) / 2 + 2, a = Math.PI + (p.rotation || 0) * DEG;
     ring([[-w, -d], [w, -d], [w, d], [-w, d]].map(([x, z]) => new THREE.Vector2(rec.pos.x + x * Math.cos(a) + z * Math.sin(a), rec.pos.z - x * Math.sin(a) + z * Math.cos(a))));
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(parts, 3)); g.applyMatrix4(toTiles);
-    rec.shape = new THREE.Mesh(g); flat.addShape(rec.shape, down);
+    rec.shape = new THREE.Mesh(g); flat.addShape(rec.shape, down.clone());
   }
   /** The tower itself, light or full, turned to face the right way. */
   function modelOf(p: any, lite: boolean) {
@@ -138,26 +151,38 @@ export function createRealCity(box: HTMLElement, o: {
   const ringMat = lamp('float d = length(vQ - 0.5) * 2.0, w = fract(uTime * 0.35); float a = smoothstep(0.08, 0.0, abs(d - 0.62)) * 0.8 + smoothstep(0.1, 0.0, abs(d - 0.62 - w * 0.38)) * (1.0 - w) * 0.7; if (d > 1.0) discard; gl_FragColor = vec4(vec3(0.2, 1.0, 0.78) * a, a);');
   const disc = new THREE.PlaneGeometry(1, 1); disc.rotateX(-Math.PI / 2);
 
-  const tags = document.createElement('div'); tags.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none'; box.appendChild(tags);
+  const overlay = document.createElement('div'); overlay.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none'; box.appendChild(overlay);
+  const tagList: Tag[] = [];
+  function makeTag(name: string, note: string, cls: string, click: (() => void) | null) {
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'pcm-tag ' + cls; el.tabIndex = -1;
+    const n = document.createElement('b'), t = document.createElement('span'); n.textContent = name; t.textContent = note; el.append(n, t);
+    if (click) el.addEventListener('click', click); overlay.appendChild(el); return el;
+  }
+  let stage: Stage = 'all', shownYear = 9999;
+  const wanted = (s: RealSite) => s.year <= shownYear && (stage === 'all' || stage === s.stage);
   function build(site: RealSite) {
     const p = site.profile, model = modelOf(p, true), group = new THREE.Group(); group.add(model);
     const pos = at(p.latitude, p.longitude, GROUND), r = Math.max(p.podiumWidthM || p.widthM || 40, p.podiumDepthM || p.depthM || 40) / 2;
     const beam = new THREE.Group(), s = new THREE.Mesh(shaft, shaftMat), g = new THREE.Mesh(disc, ringMat);
     s.scale.set(5, 260, 5); s.position.y = p.height; g.scale.setScalar(r * 4.6); g.position.y = 2; g.renderOrder = 2; s.renderOrder = 3; beam.add(s, g);
     group.position.set(pos.x, pos.y - p.height - 30, pos.z); beam.position.copy(pos); beam.visible = false;
-    const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'pcm-tag'; tag.tabIndex = -1;
-    const n = document.createElement('b'), t = document.createElement('span'); n.textContent = site.name; t.textContent = site.tag; tag.append(n, t);
-    tag.addEventListener('click', () => { select(p.slug); o.onPick(p.slug); }); tags.appendChild(tag);
-    const rec: Rec = { site, group, model, full: false, shape: null, ground: pos.y, fixed: false, pos, r, top: p.height, up: 0, want: site.year <= shownYear ? 1 : 0, wait: 0, beam, tag, hidden: false };
-    layShape(rec); scene.add(group, beam); recs.set(p.slug, rec);
+    const rec: Rec = { site, group, model, full: false, shape: null, ground: pos.y, fixed: false, pos, r, top: p.height, up: 0, want: wanted(site) ? 1 : 0, wait: 0, beam };
+    tagList.push({ el: makeTag(site.name, site.tag, '', () => { select(p.slug); o.onPick(p.slug); }), rec, pos: new THREE.Vector3(), hidden: false });
+    layShape(rec); scene.add(group, beam); recs.set(p.slug, rec); return rec;
   }
-  /** Raise the towers due by this year out of the ground, west to east like a wave, and lower the rest. */
-  let shownYear = 0;
-  function year(y: number) {
-    shownYear = y; const list = [...recs.values()].filter((r) => (r.site.year <= y ? 1 : 0) !== r.want).sort((a, b) => a.pos.x - b.pos.x);
-    list.forEach((r, i) => { r.want = r.site.year <= y ? 1 : 0; r.wait = Math.min(2.2, i * 0.09); });
+  function takeDown(rec: Rec) {
+    scene.remove(rec.group, rec.beam); free(rec.model, rec.site.profile); if (rec.shape) { flat.deleteShape(rec.shape); rec.shape.geometry.dispose(); }
+    const i = tagList.findIndex((t) => t.rec === rec); if (i >= 0) { tagList[i].el.remove(); tagList.splice(i, 1); } recs.delete(rec.site.profile.slug);
   }
-  const queue = o.sites.filter((s) => s.replace).sort((a, b) => b.profile.height - a.profile.height);   // finished buildings are already in the photographs
+  const distTo = (s: RealSite, p: THREE.Vector3) => { const q = at(s.profile.latitude, s.profile.longitude, 0); return Math.hypot(q.x - p.x, q.z - p.z); };
+  const near = new Map<string, number>();                            // how far each site is from what is being looked at
+  function survey() { near.clear(); for (const [k, s] of sites) near.set(k, distTo(s, controls.target)); for (const r of [...recs.values()]) if ((near.get(r.site.profile.slug) || 0) > 9000 && r !== chosen) takeDown(r); }
+  function nextSite() { let best: RealSite | null = null, d = 5200; for (const [k, s] of sites) { const n = near.get(k) ?? Infinity; if (n < d && !recs.has(k) && wanted(s)) { d = n; best = s; } } return best; }
+  /** Raise the towers that match out of the ground, west to east like a wave, and lower the rest. */
+  function filter(st: Stage, y: number) {
+    stage = st; shownYear = y; const list = [...recs.values()].filter((r) => (wanted(r.site) ? 1 : 0) !== r.want).sort((a, b) => a.pos.x - b.pos.x);
+    list.forEach((r, i) => { r.want = wanted(r.site) ? 1 : 0; r.wait = Math.min(1.6, i * 0.07); });
+  }
 
   /** Read street level off the tiles around a tower, once they are detailed enough, and set the tower on it. */
   const ray = new THREE.Raycaster(); (ray as any).firstHitOnly = true;
@@ -178,34 +203,43 @@ export function createRealCity(box: HTMLElement, o: {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = false; controls.zoomToCursor = !o.mobile;
   controls.minDistance = 90; controls.maxDistance = 3800; controls.maxPolarAngle = Math.PI / 2 - 0.06; controls.rotateSpeed = 0.5; controls.zoomSpeed = 0.7;
+  if (o.embed) controls.enableZoom = false;                          // on a listing the wheel scrolls the page until the map is used
   let fly: { t: number; a: [THREE.Vector3, THREE.Vector3]; b: [THREE.Vector3, THREE.Vector3] } | null = null;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function goTo(target: THREE.Vector3, eye: THREE.Vector3, now = false) {
     if (now || still) { controls.target.copy(target); camera.position.copy(eye); fly = null; controls.update(); return; }
     fly = { t: 0, a: [controls.target.clone(), camera.position.clone()], b: [target, eye] };
   }
-  // each district opens from over the water (x is west, z is north)
-  const spot = REAL_AREAS.map((a) => at(a.lat, a.lng, GROUND));
-  const heart = REAL_AREAS.map((a, i) => { if (a.look) return at(a.look[0], a.look[1], GROUND); const s = o.sites.filter((q) => q.replace && areaOf(q.profile) === i).map((q) => q.profile), n = s.length; return n ? at(s.reduce((t, p) => t + p.latitude, 0) / n, s.reduce((t, p) => t + p.longitude, 0) / n, GROUND) : spot[i]; });
-  let here = 0;
-  const area = (i: number, now = false) => {
-    here = i; const a = REAL_AREAS[i], c = heart[i], b = a.from * DEG, d = a.dist * (o.mobile ? 1.25 : 1);
-    goTo(new THREE.Vector3(c.x, GROUND + 90, c.z), new THREE.Vector3(c.x - Math.sin(b) * d, GROUND + a.up, c.z + Math.cos(b) * d), now);
+  /** Move the scene's origin, keeping the camera and everything we added where they are on the ground. */
+  function rebase(lat: number, lng: number) {
+    const keep = [controls.target, camera.position].map((p) => p.clone().applyMatrix4(toTiles)); fly = null;
+    origin = { lat, lng }; align();
+    controls.target.copy(keep[0].applyMatrix4(toWorld)); camera.position.copy(keep[1].applyMatrix4(toWorld));
+    for (const r of recs.values()) { const p = r.site.profile, lift = r.ground - r.pos.y; r.pos = at(p.latitude, p.longitude, GROUND); r.ground = r.pos.y + lift; r.beam.position.set(r.pos.x, r.ground, r.pos.z); r.group.position.set(r.pos.x, r.group.position.y, r.pos.z); }
+    for (const t of tagList) if (t.pin) t.pos.copy(at(t.pin.lat, t.pin.lng, GROUND + t.pin.top)); drawRail(); survey();
+  }
+  /** Travel to a place: a flight when it is close by, a cut when it is across the county. */
+  function travel(lat: number, lng: number) { const far = metres(origin, { lat, lng }) > 6000; if (far) { rebase(lat, lng); again(); } return far; }
+  const go = (to: Spot, now = false) => {                            // x is west, z is north
+    leaveFloor(); const jump = travel(to.lat, to.lng) || now, c = at(to.lat, to.lng, GROUND), b = to.from * DEG, d = to.dist * (o.mobile ? 1.25 : 1);
+    goTo(new THREE.Vector3(c.x, GROUND + Math.min(90, to.up * 0.3), c.z), new THREE.Vector3(c.x - Math.sin(b) * d, GROUND + to.up, c.z + Math.cos(b) * d), jump); survey();
   };
-  area(o.start, true);
-  controls.addEventListener('start', () => { fly = null; });
-  let chosen: Rec | null = null;
+  controls.addEventListener('start', () => { fly = null; if (o.embed) controls.enableZoom = true; }); let moved = 0; controls.addEventListener('change', () => { moved = performance.now(); });
+
+  let chosen: Rec | null = null, rethink = false;
   function select(slug: string | null) {
-    if (!slug) { chosen = null; return; }
-    const rec = slug ? recs.get(slug) : null; if (!rec) return;
-    here = Math.max(0, areaOf(rec.site.profile)); if (!o.mobile || HERO_LITE.has(rec.site.profile.slug)) setDetail(rec, true);
-    chosen = rec;
-    const d = Math.max(330, rec.top * (o.mobile ? 2.9 : 2.1)), from = Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
+    leaveFloor(); chosen = null; if (!slug) return;
+    const site = sites.get(slug); if (!site) return;
+    const p = site.profile, jumped = travel(p.latitude, p.longitude), rec = recs.get(slug) || build(site); rec.want = 1; rec.wait = 0;
+    if (!o.mobile || HERO_LITE.has(slug)) setDetail(rec, true); chosen = rec; rethink = jumped || !ready;
+    const d = Math.max(330, rec.top * (o.mobile ? 2.9 : 2.1)), from = jumped ? -Math.PI * 0.4 : Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
+    face(rec, d, from, jumped);
+  }
+  /** Stand where the tower is least hidden by its neighbours, turning as little as possible from the present view. */
+  function face(rec: Rec, d: number, from: number, now: boolean) {
     const eyeAt = (a: number) => new THREE.Vector3(rec.pos.x + Math.cos(a) * d, rec.ground + rec.top * 0.8, rec.pos.z + Math.sin(a) * d);
-    // stand where the tower is least hidden by its neighbours, turning as little as possible from the present view
     const others: THREE.Object3D[] = [tiles.group, ...[...recs.values()].filter((r) => r !== rec && r.up > 0.5).map((r) => r.model)];
     let best = from, cost = Infinity;
-    for (let i = 0; i < 16; i++) {
+    if (!now) for (let i = 0; i < 16; i++) {
       const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8), eye = eyeAt(from + turn); let c = Math.abs(turn) * 0.35;
       for (const h of [0.2, 0.45, 0.7, 0.95]) for (const side of [-1, 1]) {
         const at = new THREE.Vector3(rec.pos.x - Math.sin(from + turn) * side * rec.r * 0.5, rec.ground + rec.top * h, rec.pos.z + Math.cos(from + turn) * side * rec.r * 0.5), dir = at.clone().sub(eye), far = dir.length() - rec.r * 1.3;
@@ -213,24 +247,61 @@ export function createRealCity(box: HTMLElement, o: {
       }
       if (c < cost) { cost = c; best = from + turn; }
     }
-    goTo(new THREE.Vector3(rec.pos.x, rec.ground + rec.top * 0.46, rec.pos.z), eyeAt(best));
+    goTo(new THREE.Vector3(rec.pos.x, rec.ground + rec.top * 0.46, rec.pos.z), eyeAt(best), now);
   }
 
-  // a click (not a drag) on one of our towers opens its card
-  let downAt: [number, number] | null = null;
-  const pd = (e: PointerEvent) => { downAt = [e.clientX, e.clientY]; };
+  // ---- the view from a floor of the chosen tower: stand there and look around
+  let floor: { rec: Rec; h: number; yaw: number; pitch: number; back: [THREE.Vector3, THREE.Vector3] } | null = null;
+  function floorView(h: number | null, bearing?: number) {
+    if (h === null) return leaveFloor();
+    if (floor) { floor.h = h; if (bearing !== undefined) floor.yaw = bearing * DEG; }
+    else if (chosen) { floor = { rec: chosen, h, yaw: (bearing ?? 90) * DEG, pitch: -0.1, back: [controls.target.clone(), camera.position.clone()] }; fly = null; controls.enabled = false; camera.fov = o.mobile ? 72 : 60; camera.updateProjectionMatrix(); }
+  }
+  function leaveFloor() { if (!floor) return; const b = floor.back; floor = null; controls.enabled = true; camera.fov = FOV; camera.up.set(0, 1, 0); camera.updateProjectionMatrix(); controls.target.copy(b[0]); camera.position.copy(b[1]); controls.update(); }
+
+  // a click (not a drag) on one of our towers opens its card; on a finished building we have a profile for, that one
+  let downAt: [number, number] | null = null, dragFrom: [number, number] | null = null;
+  const pd = (e: PointerEvent) => { downAt = [e.clientX, e.clientY]; dragFrom = floor ? [e.clientX, e.clientY] : null; if (floor) renderer.domElement.setPointerCapture(e.pointerId); };
+  const pm = (e: PointerEvent) => {
+    if (!floor || !dragFrom) return; const k = camera.fov * DEG / box.clientHeight;
+    floor.yaw -= (e.clientX - dragFrom[0]) * k; floor.pitch = Math.max(-1.1, Math.min(0.6, floor.pitch + (e.clientY - dragFrom[1]) * k)); dragFrom = [e.clientX, e.clientY]; o.onLook((((floor.yaw / DEG) % 360) + 360) % 360);
+  };
   const pu = (e: PointerEvent) => {
-    if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
+    dragFrom = null; if (floor || !downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
     const r = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera);
     let best = Infinity, slug: string | null = null;
     for (const rec of recs.values()) { if (rec.up < 0.5) continue; const h = ray.intersectObject(rec.model, true)[0]; if (h && h.distance < best) { best = h.distance; slug = rec.site.profile.slug; } }
-    if (slug) { const wall = ray.intersectObject(tiles.group, true)[0]; if (wall && wall.distance < best - 3) slug = null; }
-    o.onPick(slug);
+    const wall = ray.intersectObject(tiles.group, true)[0]; if (slug && wall && wall.distance < best - 3) slug = null;
+    if (!slug && wall) { let pin: RealPin | null = null, d = 30; for (const p of pins) if (p.kind === 'done') { const q = at(p.lat, p.lng, 0), k = Math.hypot(q.x - wall.point.x, q.z - wall.point.z); if (k < d) { d = k; pin = p; } } if (pin && wall.point.y > GROUND + 6) return o.onPin(pin); }
+    if (slug) select(slug); o.onPick(slug);
   };
-  renderer.domElement.addEventListener('pointerdown', pd); renderer.domElement.addEventListener('pointerup', pu);
+  const cv = renderer.domElement; cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', pu);
 
-  // ---- name tags: the nearest towers in view, never overlapping, dimmed when a building stands in front
+  // ---- names on finished buildings, other construction and stations
+  const pins: RealPin[] = []; let kinds: RealPin['kind'][] = [];
+  function stockPins() {                                              // only the ones close by get an element on the page
+    const have = new Map(tagList.filter((t) => t.pin).map((t) => [t.pin!, t]));
+    for (const p of pins) {
+      const ok = kinds.includes(p.kind) && Math.hypot(at(p.lat, p.lng, 0).x - controls.target.x, at(p.lat, p.lng, 0).z - controls.target.z) < 1900, t = have.get(p);
+      if (ok && !t) tagList.push({ el: makeTag(p.name, p.note, 'pin ' + p.kind, p.kind === 'rail' ? null : () => o.onPin(p)), pin: p, pos: at(p.lat, p.lng, GROUND + p.top), hidden: true });
+      else if (!ok && t) { t.el.remove(); tagList.splice(tagList.indexOf(t), 1); }
+    }
+  }
+
+  // ---- rail lines, drawn as ribbons just above the tracks
+  let railLines: { kind: string; line: number[][] }[] | null = null; const railGroup = new THREE.Group(); scene.add(railGroup);
+  function drawRail() {
+    railGroup.traverse((m: any) => { m.geometry?.dispose(); m.material?.dispose(); }); railGroup.clear(); if (!railLines) return;
+    const col: Record<string, number> = { metrorail: 0x1f8a4c, metromover: 0x2a6fdb, trirail: 0x8a5cc4 }, by: Record<string, number[]> = {};
+    for (const { kind, line } of railLines) {
+      const pts = line.map(([lng, lat]) => at(lat, lng, GROUND + 16)), out = by[kind] || (by[kind] = []);
+      for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; if (Math.hypot(a.x, a.z) > 14000) continue; const l = Math.hypot(b.x - a.x, b.z - a.z) || 1, x = (-(b.z - a.z) / l) * 3.5, z = ((b.x - a.x) / l) * 3.5; out.push(a.x + x, a.y, a.z + z, b.x + x, b.y, b.z + z, b.x - x, b.y, b.z - z, a.x + x, a.y, a.z + z, b.x - x, b.y, b.z - z, a.x - x, a.y, a.z - z); }
+    }
+    for (const k in by) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(by[k], 3)); railGroup.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col[k] ?? 0x8a5cc4, side: THREE.DoubleSide, toneMapped: false }))); }
+  }
+
+  // ---- name tags: the nearest in view, never overlapping, left out when a building stands in front
   const v = new THREE.Vector3(); let look = 0;
   /** Whether one of our towers, taken as a plain upright cylinder, stands between the eye and a point. */
   const standsBefore = (q: Rec, to: THREE.Vector3) => {
@@ -238,73 +309,99 @@ export function createRealCity(box: HTMLElement, o: {
     return k > 0.02 && k < 0.98 && Math.hypot(c.x + dx * k - q.pos.x, c.z + dz * k - q.pos.z) < (q.site.profile.widthM || 30) * 0.45 && c.y + (to.y - c.y) * k < q.ground + q.top;
   };
   function placeTags() {
-    const w = box.clientWidth, h = box.clientHeight, taken: number[][] = w < 700 ? [[0, 0, w, 116]] : chosen ? [[0, 0, 470, 116], [w - 350, h - 430, w, h]] : [[0, 0, 470, 116]], list = [...recs.values()], max = o.mobile ? 7 : 16;
-    const seen = list.map((r) => { v.set(r.pos.x, r.ground + r.top + 10, r.pos.z); const d = v.distanceTo(camera.position); v.project(camera); return { r, d, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, on: r.up > 0.9 && v.z < 1 && Math.abs(v.x) < 0.98 && v.y < 1 && v.y > -0.7 && d < 4200 }; }).sort((a, b) => (a.r === chosen ? -1 : b.r === chosen ? 1 : a.d - b.d));
+    const w = box.clientWidth, h = box.clientHeight, top0 = o.embed ? 8 : w < 700 ? 116 : 12, max = o.mobile || o.embed ? 8 : 16;
+    const taken: number[][] = o.embed ? [] : w < 700 ? [[0, 0, w, 116]] : chosen ? [[0, 0, 350, 330], [w - 350, h - 470, w, h]] : [[0, 0, 350, 330]];
+    const seen = tagList.map((t) => {
+      if (t.rec) t.pos.set(t.rec.pos.x, t.rec.ground + t.rec.top + 6, t.rec.pos.z);
+      const d = t.pos.distanceTo(camera.position); v.copy(t.pos).project(camera);
+      return { t, d, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, on: !floor && (t.rec ? t.rec.up > 0.9 && d < 4200 : d < 2600) && v.z < 1 && Math.abs(v.x) < 0.98 && v.y < 1 && v.y > -0.7 };
+    }).sort((a, b) => (a.t.rec && a.t.rec === chosen ? -1 : b.t.rec && b.t.rec === chosen ? 1 : (a.t.pin ? 1 : 0) - (b.t.pin ? 1 : 0) || a.d - b.d));
     // our own towers are checked every time; the photographed city, which costs more, one tag at a time
     const inView = seen.filter((s) => s.on), one = !fly && inView.length ? inView[look++ % inView.length] : null;
-    if (one) { v.set(one.r.pos.x, one.r.ground + one.r.top + 6, one.r.pos.z); ray.set(camera.position, v.clone().sub(camera.position).normalize()); ray.far = one.d - 20; one.r.hidden = ray.intersectObject(tiles.group, true).length > 0; ray.far = Infinity; }
-    let n = 0;
+    if (one) { ray.set(camera.position, v.copy(one.t.pos).sub(camera.position).normalize()); ray.far = one.d - 20; one.t.hidden = ray.intersectObject(tiles.group, true).length > 0; ray.far = Infinity; }
+    let n = 0; const mine = [...recs.values()];
     for (const s of seen) {
-      const el = s.r.tag, W = el.offsetWidth || 130, H = 40; let top = Math.max(w < 700 ? 124 : 12, s.y - H - 8); const x = Math.max(6, Math.min(w - W - 6, s.x - W / 2));
+      const el = s.t.el, own = !!s.t.rec && s.t.rec === chosen, W = el.offsetWidth || 130, H = s.t.pin ? 34 : 40; let top = Math.max(top0, s.y - H - 8); const x = Math.max(6, Math.min(w - W - 6, s.x - W / 2));
       const clash = () => taken.some((t) => x - 4 < t[2] && t[0] < x + W + 4 && top - 3 < t[3] && t[1] < top + H + 3);
-      for (let i = 0; i < 2 && clash() && top > 60; i++) top -= H + 7;           // no room: move up its own beam of light
-      const ok = s.on && n < max && (s.r === chosen || (!s.r.hidden && !list.some((q) => q !== s.r && q.up === 1 && standsBefore(q, v.set(s.r.pos.x, s.r.ground + s.r.top + 6, s.r.pos.z))))) && !clash();
+      if (s.t.rec) for (let i = 0; i < 2 && clash() && top > 60; i++) top -= H + 7;           // no room: move up its own beam of light
+      const ok = s.on && n < max + (s.t.pin ? 8 : 0) && (own || (!s.t.hidden && !mine.some((q) => q !== s.t.rec && q.up === 1 && standsBefore(q, s.t.pos)))) && !clash();
       if (ok) { taken.push([x - 4, top - 3, x + W + 4, top + H + 3]); n++; el.style.transform = `translate(${Math.round(x)}px, ${Math.round(top)}px)`; }
-      el.classList.toggle('on', ok); el.classList.toggle('sel', s.r === chosen);
+      el.classList.toggle('on', ok); el.classList.toggle('sel', own);
     }
   }
 
   // ---- running
-  let ready = false, failed = false, credits = '', raf = 0, last = performance.now(), tick = 0;
+  let ready = false, failed = false, busy = true, credits = '', raf = 0, last = performance.now(), tick = 0, onScreen = true, slow = 0, quick = 0;
+  const again = () => { tiles.errorTarget = COARSE; if (!busy) { busy = true; o.onBusy(true); } };      // a new place: whole view first again
   tiles.addEventListener('load-error', ({ tile, error }: any) => {
     if (tile || ready || failed) return;          // a single missing tile is not a failure
-    failed = true; console.warn('realistic view', error); o.onFail(String(error?.message || error));
+    failed = true; console.warn('city map', error); o.onFail(String(error?.message || error));
   });
-  const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); sizeTiles(); };
-  const ro = new ResizeObserver(fit); ro.observe(box); fit();
+  const fit = () => {
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); camera.aspect = scout.aspect = w / h; camera.updateProjectionMatrix(); scout.updateProjectionMatrix();
+    tiles.setResolution(camera, w, h); if (scouting) tiles.setResolution(scout, w / 4, h / 4);      // speed: judged by the size on the page, not by the screen's extra pixels
+  };
+  const ro = new ResizeObserver(fit); ro.observe(box);
+  const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }); io.observe(box);
+  fit(); go(o.start, true);
+  const dir = new THREE.Vector3();
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
-    if (document.hidden) { last = now; return; }
-    const dt = Math.min(0.1, (now - last) / 1000); last = now; tick++;
-    if (queue.length && (ready || tick > 20)) build(queue.shift()!);           // one tower a frame, so it never freezes
-    // towers climb out of the ground; the photographed street hides the part still below it
+    if (document.hidden || !onScreen) { last = now; return; }
+    tick++; const active = !!fly || !!floor || now - moved < 900 || busy;
+    if (!active && tick % 2) return;                                 // at rest, half the frames are enough
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    // a slow phone or laptop gets fewer pixels rather than a stutter
+    if (ready && !busy && active) { if (dt > 0.045) slow++; else quick++; if (slow + quick > 45) { if (slow > 25 && ratio > 0.8) { ratio = Math.max(0.8, ratio * 0.8); fit(); } slow = quick = 0; } }
+    if (ready && tick % 2 === 0) { const s = nextSite(); if (s) build(s); }         // one tower at a time, so it never freezes
     uTime.value += dt; uScan.value = still ? -500 : ((uTime.value * 62) % 560) - 60;
-    for (const r of recs.values()) {
-      if (r.wait > 0) r.wait -= dt; else if (r.up !== r.want) r.up = still ? r.want : r.want > r.up ? Math.min(1, r.up + dt / 1.9) : Math.max(0, r.up - dt / 1.2);
-      const k = 1 - Math.pow(1 - r.up, 3); r.group.visible = r.up > 0 && camera.position.distanceToSquared(r.pos) < 2.6e7; r.group.position.y = r.ground - (1 - k) * (r.top + 30); r.beam.visible = r.up > 0.9 && r.group.visible;
+    for (const r of recs.values()) {                                 // towers climb out of the ground; the photographed street hides the part still below it
+      if (r.wait > 0) r.wait -= dt; else if (r.up !== r.want) r.up = still ? r.want : r.want > r.up ? Math.min(1, r.up + dt / 1.6) : Math.max(0, r.up - dt / 1.2);
+      const k = 1 - Math.pow(1 - r.up, 3), inside = floor?.rec === r; r.group.visible = !inside && r.up > 0 && camera.position.distanceToSquared(r.pos) < 2.6e7; r.group.position.y = r.ground - (1 - k) * (r.top + 30); r.beam.visible = !floor && r.up > 0.9 && r.group.visible;
     }
-    if (tick % 3 === 0) placeTags();
+    if (tick % 4 === 0) placeTags();
     if (fly) {
-      fly.t = Math.min(1, fly.t + dt / 1.7); const k = fly.t * fly.t * (3 - 2 * fly.t);
-      controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) fly = null;
+      fly.t = Math.min(1, fly.t + dt / 1.5); const k = fly.t * fly.t * (3 - 2 * fly.t);
+      controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) { fly = null; survey(); }
     }
-    // stay over the area that is covered; each new district means more tiles for the visitor to download
-    const t = controls.target; if (!fly) {
-      let near = here, gap = Infinity; spot.forEach((c, i) => { const g = Math.hypot(t.x - c.x, t.z - c.z) - REAL_AREAS[i].r; if (g < gap) { gap = g; near = i; } }); here = near;
-      if (gap > 0) { const c = spot[near], k = REAL_AREAS[near].r / (REAL_AREAS[near].r + gap), x = c.x + (t.x - c.x) * k, z = c.z + (t.z - c.z) * k; camera.position.x += x - t.x; camera.position.z += z - t.z; t.x = x; t.z = z; }
+    if (floor) {
+      const f = floor, c = Math.cos(f.pitch); camera.position.set(f.rec.pos.x, f.rec.ground + f.h, f.rec.pos.z); dir.set(-Math.sin(f.yaw) * c, Math.sin(f.pitch), Math.cos(f.yaw) * c); camera.lookAt(dir.add(camera.position));
+    } else {
+      controls.target.y = Math.max(GROUND, Math.min(320, controls.target.y)); controls.update(); if (camera.position.y < GROUND + 12) camera.position.y = GROUND + 12;
+      if (tick % 40 === 0) { survey(); stockPins(); if (Math.hypot(controls.target.x, controls.target.z) > 9000) { const g: any = {}; (tiles.ellipsoid as any).getPositionToCartographic(controls.target.clone().applyMatrix4(toTiles), g); rebase(g.lat / DEG, g.lon / DEG); } }
     }
-    t.y = Math.max(GROUND, Math.min(320, t.y));
-    controls.update(); if (camera.position.y < GROUND + 12) camera.position.y = GROUND + 12;
-    camera.updateMatrixWorld(); tiles.update(); renderer.render(scene, camera);
-    if (tick % 30 === 0) {
-      if (!ready && tiles.visibleTiles.size) { ready = true; o.onReady(); }
-      const c = tiles.getAttributions().filter((a: any) => a.type === 'string').map((a: any) => a.value).join('; '); if (c !== credits) { credits = c; o.onCredits(c); }
-      const s = (tiles as any).stats;
-      if (ready && !(s.downloading + s.parsing + (s.queued || 0))) { const near = [...recs.values()].filter((r) => !r.fixed && r.up === 1 && camera.position.distanceTo(r.pos) < 2600)[0]; if (near) { settle(near); near.fixed = camera.position.distanceTo(near.pos) < 1400; } }
-      if (ready && !o.mobile && !fly && !queue.length) {   // the nearest few get their full detail, one at a time
-        const by = [...recs.values()].filter((r) => r.up === 1).map((r) => ({ r, d: camera.position.distanceTo(r.pos) })).sort((a, b) => a.d - b.d);
-        const add = by.slice(0, 7).find((x) => !x.r.full && x.d < 1300), drop = by.slice(12).find((x) => x.r.full && x.r !== chosen);
-        if (add) setDetail(add.r, true); else if (drop) setDetail(drop.r, false);
+    camera.updateMatrixWorld(); if (scouting) { scout.position.copy(camera.position); scout.quaternion.copy(camera.quaternion); scout.updateMatrixWorld(); }
+    tiles.update(); renderer.render(scene, camera);
+    if (tick % 6 === 0) {
+      if (!ready && tiles.visibleTiles.size) { ready = true; survey(); o.onReady(); }
+      const s = (tiles as any).stats, idle = ready && !(s.downloading + s.parsing + (s.queued || 0));
+      if (idle && tiles.errorTarget !== SHARP) tiles.errorTarget = SHARP;
+      else if (idle && busy) {
+        busy = false; o.onBusy(false);
+        if (!scouting) { scouting = true; tiles.setCamera(scout); fit(); }
+        if (rethink && chosen && !floor) { rethink = false; const r = chosen; face(r, camera.position.distanceTo(r.pos.clone().setY(r.ground + r.top * 0.46)), Math.atan2(camera.position.z - r.pos.z, camera.position.x - r.pos.x), false); }
+      }
+      if (tick % 30 === 0) {
+        const c = tiles.getAttributions().filter((a: any) => a.type === 'string').map((a: any) => a.value).join('; '); if (c !== credits) { credits = c; o.onCredits(c); }
+        if (idle) { const n = [...recs.values()].filter((r) => !r.fixed && r.up === 1 && camera.position.distanceTo(r.pos) < 2600)[0]; if (n) { settle(n); n.fixed = camera.position.distanceTo(n.pos) < 1400; } }
+        if (idle && !o.mobile && !fly && !nextSite()) {              // the nearest few get their full detail, one at a time
+          const by = [...recs.values()].filter((r) => r.up === 1).map((r) => ({ r, d: camera.position.distanceTo(r.pos) })).sort((a, b) => a.d - b.d);
+          const add = by.slice(0, 7).find((x) => !x.r.full && x.d < 1300), drop = by.slice(12).find((x) => x.r.full && x.r !== chosen);
+          if (add) setDetail(add.r, true); else if (drop) setDetail(drop.r, false);
+        }
       }
     }
   };
   raf = requestAnimationFrame(loop);
 
   return {
-    select, area: (i) => { chosen = null; area(i); }, year,
+    addSites: (list) => { for (const s of list) sites.set(s.profile.slug, s); survey(); },
+    addPins: (list) => { pins.push(...list); stockPins(); }, showPins: (k) => { kinds = k; stockPins(); },
+    filter, select, go: (to) => { chosen = null; go(to); }, floorView,
+    rail: (lines) => { railLines = lines; drawRail(); },
     dispose() {
-      cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();
-      tags.remove(); for (const r of recs.values()) free(r.model, r.site.profile); shaft.dispose(); disc.dispose(); shaftMat.dispose(); ringMat.dispose();
+      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();
+      overlay.remove(); for (const r of recs.values()) free(r.model, r.site.profile); railLines = null; drawRail(); shaft.dispose(); disc.dispose(); shaftMat.dispose(); ringMat.dispose();
       finish.dispose(); renderer.dispose(); renderer.domElement.remove();
     },
   };

@@ -1,0 +1,238 @@
+'use client';
+
+/** Search, filters and cards around the city map (realCity.ts). Started by CityMap.tsx. */
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { loadBuildings, shortPrice, type MapProject } from '@/components/map/mapShared';
+import { STATUS_LABELS, completionInfo, thumbUrl } from '@/lib/utils';
+import type { RealCity, RealPin, Stage } from './realCity';
+import { CITY_AREAS, viewNear } from './cityAreas';
+import type { CityMapProps } from './CityMap';
+import RealSignup from './RealSignup';
+
+const NO_DATE = 9999;
+const STAGES: [Stage, string][] = [['all', 'All'], ['planned', 'Planned'], ['building', 'Being built'], ['done', 'Completed']];
+const stageOf = (p: MapProject): Stage => (p.status === 'COMPLETED' ? 'done' : p.status === 'UNDER_CONSTRUCTION' || p.status === 'NEAR_COMPLETION' ? 'building' : 'planned');
+/** The date on a tower's tag. An estimate that has already passed is never shown as if it still stood. */
+const tagFor = (p: MapProject) => { const y = Number((p.estCompletion || '').match(/20\d\d/)?.[0]) || NO_DATE, late = y < new Date().getFullYear(); return { year: late ? NO_DATE : y, tag: y === NO_DATE || late ? (stageOf(p) === 'building' ? 'Being built now' : 'Coming soon') : `Coming ${y}` }; };
+const compass = (b: number) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((((b % 360) + 360) % 360) / 45) % 8];
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '');
+
+const CSS = `
+.pcm-tag{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;height:40px;max-width:190px;padding:0 12px;border-radius:12px;background:rgba(8,27,48,.9);color:#fff;border:1px solid rgba(100,244,208,.7);box-shadow:0 0 16px rgba(100,244,208,.45);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,background .2s;white-space:nowrap;line-height:1.2}
+.pcm-tag b{font-size:12.5px;font-weight:600;max-width:166px;overflow:hidden;text-overflow:ellipsis}.pcm-tag span{font-size:11px;font-weight:500;color:#64F4D0}
+.pcm-tag.on{opacity:1;visibility:visible;pointer-events:auto}.pcm-tag:hover,.pcm-tag.sel{background:#64F4D0;color:#081B30}.pcm-tag:hover span,.pcm-tag.sel span{color:#00453e}
+.pcm-tag.pin{height:34px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.94);color:#081B30;border-color:rgba(8,27,48,.18);box-shadow:0 2px 8px rgba(8,27,48,.2)}.pcm-tag.pin b{font-size:11.5px}.pcm-tag.pin span{font-size:10.5px;color:#506176}
+.pcm-tag.rail{height:26px}.pcm-tag.rail span{display:none}.pcm-tag.rail.on{pointer-events:none}`;
+
+type Card = { kind: 'project'; p: MapProject } | { kind: 'building'; name: string; href: string; facts: string } | { kind: 'cons'; name: string; href: string; facts: string; text: string };
+type Hit = { key: string; name: string; note: string; score: number; go: () => void };
+
+export default function CityMapView({ tower, focus, embed, onFail }: CityMapProps & { onFail: () => void }) {
+  const box = useRef<HTMLDivElement>(null), engine = useRef<RealCity | null>(null), wrap = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false), [busy, setBusy] = useState(true), [credits, setCredits] = useState('');
+  const [projects, setProjects] = useState<MapProject[]>([]), [card, setCard] = useState<Card | null>(null);
+  const [area, setArea] = useState(0), [stage, setStage] = useState<Stage>('all'), [year, setYear] = useState(NO_DATE);
+  const [finished, setFinished] = useState(false), [cons, setCons] = useState(false), [rail, setRail] = useState(false);
+  const [q, setQ] = useState(''), [at, setAt] = useState(0), [options, setOptions] = useState(false);
+  const [floor, setFloor] = useState(20), [inside, setInside] = useState(false), [bearing, setBearing] = useState(90);
+  const [touched, setTouched] = useState(false);
+  const all = useRef({ heights: {} as Record<string, number>, pins: [] as RealPin[], existing: {} as Record<string, any>, cons: {} as Record<string, any> });
+  const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    let gone = false;
+    const mobile = touch || window.innerWidth < 700, want = tower?.slug || new URLSearchParams(window.location.search).get('project');
+    const start = tower ? { lat: tower.lat, lng: tower.lng, from: 105, dist: Math.max(420, tower.heightM * 2.6), up: Math.max(150, tower.heightM * 0.95) } : focus ? viewNear(focus.lat, focus.lng) : CITY_AREAS[0];
+    const data = Promise.all([loadBuildings(), fetch('/tower-models.json').then((r) => r.json()), fetch('/api/tower-detail').then((r) => r.json()).catch(() => ({})), import('./arch/placeProfiles')]);
+    // The city starts downloading straight away; the towers join it as soon as their data is here
+    const boot = (async () => {
+      const mod = await import('./realCity');
+      let first = start;
+      if (want && !tower) { const [d] = await data, p = d && Object.values(d.projects).find((x) => x.slug === want); if (p?.latitude) first = { lat: p.latitude, lng: p.longitude, from: 105, dist: 600, up: 260 }; }
+      if (gone) return;
+      engine.current = mod.createRealCity(el, {
+        apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY!, mobile, start: first, embed,
+        onReady: () => setReady(true), onBusy: setBusy, onCredits: setCredits, onFail, onLook: setBearing,
+        onPick: (slug) => { if (tower) return; if (slug) open.current(slug, false); else setCard(null); },
+        onPin: (p) => { if (!tower) openPin.current(p); },
+      });
+      const [d, models, filed, place] = await data; if (gone || !d) return;
+      const list = Object.values(d.projects).filter((p) => p.latitude && p.longitude), bySlug = new Map(list.map((p) => [p.slug, p])), rings: Record<string, number[][][]> = {};
+      for (const f of d.features as any[]) { const id = f.properties?.id; if (id) (rings[id] ||= []).push(...place.outerRings(f.geometry)); }
+      const sites = [];
+      for (const profile of place.placeProfiles(models.projects, d, {}, filed || {})) {
+        const p = bySlug.get(profile.slug)!; all.current.heights[p.slug] = profile.height;
+        if (p.status !== 'COMPLETED') sites.push({ profile, name: p.name, rings: rings[p.id] || [], stage: stageOf(p), ...tagFor(p) });
+      }
+      engine.current.addSites(sites); setProjects(list);
+      if (want && bySlug.has(want)) open.current(want, true, bySlug.get(want));
+      // Finished buildings can wait until the city itself is up
+      if (!tower) setTimeout(async () => {
+        const [ex, c] = await Promise.all([fetch('/api/existing-buildings').then((r) => r.json()).catch(() => null), import('@/lib/construction')]); if (gone) return;
+        const pins: RealPin[] = list.filter((p) => p.status === 'COMPLETED').map((p) => ({ id: 'p:' + p.slug, kind: 'done', name: p.name, note: 'Completed', lat: p.latitude, lng: p.longitude, top: all.current.heights[p.slug] || (p.floors || 10) * 3.4 }));
+        for (const f of ex?.features || []) { const x = f.properties, [lng, lat] = f.geometry.coordinates; all.current.existing[x.slug] = x; pins.push({ id: 'b:' + x.slug, kind: 'done', name: x.name, note: x.yearBuilt ? `Built ${x.yearBuilt}` : 'Finished building', lat, lng, top: Number(x.heightM) || (x.floors || 8) * 3.4 }); }
+        for (const x of c.constructionProjects) { all.current.cons[x.slug] = { ...x, facts: `${c.STATUS_LABEL[x.status]}, ${c.USE_LABEL[x.use].toLowerCase()}, ${c.sizeLine(x)}` }; pins.push({ id: 'c:' + x.slug, kind: 'cons', name: x.name, note: c.STATUS_LABEL[x.status], lat: x.latitude, lng: x.longitude, top: 30 }); }
+        all.current.pins = pins; engine.current?.addPins(pins);
+        const u = new URLSearchParams(window.location.search), id = u.has('building') ? 'b:' + u.get('building') : u.has('construction') ? 'c:' + u.get('construction') : ''; if (!embed && id) { const pin = pins.find((x) => x.id === id); if (pin) { if (id[0] === 'c') setCons(true); flyTo.current(pin); } }
+      }, /[?&](building|construction)=/.test(window.location.search) ? 0 : 3500);
+    })();
+    boot.catch((e) => { console.warn('city map', e); if (!gone) onFail(); });
+    return () => { gone = true; engine.current?.dispose(); engine.current = null; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => { if (embed) return; if (card) document.body.dataset.mapcard = '1'; else delete document.body.dataset.mapcard; return () => { delete document.body.dataset.mapcard; }; }, [card, embed]);
+  useEffect(() => { engine.current?.filter(stage, year); }, [stage, year, projects]);
+  useEffect(() => { engine.current?.showPins([...(finished || stage === 'done' ? ['done' as const] : []), ...(cons ? ['cons' as const] : []), ...(rail ? ['rail' as const] : [])]); }, [finished, cons, rail, stage]);
+  useEffect(() => { if (!embed && new URLSearchParams(window.location.search).get('transit') === '1') setRail(true); }, [embed]);
+  // The address follows the chosen tower, so it can be copied and shared
+  useEffect(() => { if (embed || !ready || !projects.length) return; const u = new URL(window.location.href); if (card) { u.searchParams.delete('building'); u.searchParams.delete('construction'); } if (card?.kind === 'project') u.searchParams.set('project', card.p.slug); else u.searchParams.delete('project'); window.history.replaceState(window.history.state, '', u.pathname + u.search); }, [card, embed, ready, projects]);
+  const railAsked = useRef<any>(null);
+  useEffect(() => {
+    if (!rail) { engine.current?.rail(null); return; }
+    (railAsked.current ||= fetch('/transit.json').then((r) => r.json()).then((d) => {
+      const lines: { kind: string; line: number[][] }[] = [], stops: RealPin[] = [];
+      for (const f of d.features) { const g = f.geometry, k = f.properties.kind; if (g.type === 'LineString') lines.push({ kind: k, line: g.coordinates }); else if (g.type === 'MultiLineString') for (const c of g.coordinates) lines.push({ kind: k, line: c }); else if (g.type === 'Point' && f.properties.name) stops.push({ id: 'r:' + f.properties.name, kind: 'rail', name: f.properties.name, note: '', lat: g.coordinates[1], lng: g.coordinates[0], top: 18 }); }
+      engine.current?.addPins(stops); return lines;
+    })).then((l: any) => engine.current?.rail(l)).catch(() => {});
+  }, [rail]);
+
+  const leave = () => { setInside(false); engine.current?.floorView(null); };
+  const open = useRef((_slug: string, _move: boolean, _p?: MapProject) => {});
+  open.current = (slug, move, known) => {
+    const p = known || projects.find((x) => x.slug === slug); if (!p) return;
+    leave(); if (p.status !== 'COMPLETED' && ((stage !== 'all' && stage !== stageOf(p)) || tagFor(p).year > year)) { setStage('all'); setYear(NO_DATE); }
+    const v = CITY_AREAS.indexOf(viewNear(p.latitude, p.longitude)); if (v >= 0) setArea(v);
+    setCard({ kind: 'project', p }); setFloor(Math.max(1, Math.round((p.floors || 20) * 0.6)));
+    if (!move) return;
+    if (p.status === 'COMPLETED') engine.current?.go({ lat: p.latitude, lng: p.longitude, from: 105, dist: 520, up: 240 }); else engine.current?.select(slug);
+  };
+  const openPin = useRef((_: RealPin) => {});
+  openPin.current = (pin) => {
+    const [k, slug] = [pin.id[0], pin.id.slice(2)]; if (k === 'p') return open.current(slug, false);
+    leave(); if (k === 'b') { const x = all.current.existing[slug]; setCard({ kind: 'building', name: x.name, href: `/buildings/${slug}`, facts: [x.yearBuilt && `Built ${x.yearBuilt}`, x.floors && `${x.floors} floors`, x.units && `${Number(x.units).toLocaleString()} residences`].filter(Boolean).join(', ') }); }
+    if (k === 'c') { const x = all.current.cons[slug]; setCard({ kind: 'cons', name: x.name, href: `/construction/${slug}`, facts: x.facts, text: x.summary }); }
+  };
+  const close = () => { leave(); setCard(null); engine.current?.select(null); };
+  const visit = (i: number) => { setArea(i); close(); engine.current?.go(CITY_AREAS[i]); };
+  const flyTo = useRef((_: RealPin) => {});
+  flyTo.current = (pin) => { engine.current?.go({ lat: pin.lat, lng: pin.lng, from: 105, dist: 460, up: 220 }); openPin.current(pin); };
+
+  const years = useMemo(() => [...new Set(projects.filter((p) => p.status !== 'COMPLETED').map((p) => tagFor(p).year))].filter((y) => y !== NO_DATE).sort(), [projects]);
+  const hits = useMemo<Hit[]>(() => {
+    const t = fold(q.trim()); if (t.length < 2) return [];
+    const rank = (n: string) => { const f = fold(n); return f === t ? 4 : f.startsWith(t) ? 3 : (' ' + f).includes(' ' + t) ? 2 : f.includes(t) ? 1 : 0; }, out: Hit[] = [];
+    CITY_AREAS.forEach((a, i) => { const s = rank(a.name); if (s) out.push({ key: 'a' + i, name: a.name, note: 'Area', score: s + 0.3, go: () => visit(i) }); });
+    for (const p of projects) { const s = rank(p.name); if (s) out.push({ key: p.id, name: p.name, note: [p.status === 'COMPLETED' ? 'Completed project' : 'New project', p.neighborhood?.name].filter(Boolean).join(', '), score: s + 0.2, go: () => open.current(p.slug, true) }); }
+    for (const pin of all.current.pins) if (pin.id[0] === 'b') { const s = rank(pin.name); if (s) out.push({ key: pin.id, name: pin.name, note: 'Finished building', score: s, go: () => flyTo.current(pin) }); }
+    return out.sort((x, y) => y.score - x.score || x.name.length - y.name.length).slice(0, 7);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, projects]);
+  const choose = (h?: Hit) => { if (!h) return; setQ(''); setOptions(false); h.go(); };
+
+  const p = card?.kind === 'project' ? card.p : null, floors = p?.floors || 0, height = p ? all.current.heights[p.slug] || 0 : 0;
+  const canStand = !!p && p.status !== 'COMPLETED' && floors > 1 && height > 0, eye = Math.min(height - 1.5, (height / Math.max(1, floors)) * (floor - 1) + 1.7);
+  const stand = (f: number, b?: number) => { setFloor(f); setInside(true); if (b !== undefined) setBearing(b); engine.current?.floorView(Math.min(height - 1.5, (height / floors) * (f - 1) + 1.7), b ?? (inside ? undefined : 90)); };
+  const Toggle = ({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) => (
+    <button type="button" aria-pressed={on} onClick={() => set(!on)} className={`flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-medium ${on ? 'border-[#081B30] bg-[#081B30] text-white' : 'border-black/10 text-[#081B30]'}`}><span>{label}</span><span className={on ? 'text-white/80' : 'text-[#506176]'}>{on ? 'On' : 'Off'}</span></button>
+  );
+  const FloorTools = () => (
+    <div className="rounded-xl bg-[#e6ecee] p-3">
+      <div className="flex items-center justify-between text-xs text-[#506176]"><span>{inside ? `Looking ${compass(bearing)}` : 'See the view from'}</span><span className="font-semibold text-[#081B30]">Floor {floor}, about {Math.round(eye * 3.281)} ft up</span></div>
+      <input type="range" min={1} max={floors} value={floor} onChange={(e) => stand(Number(e.target.value))} aria-label="Floor to see the view from" className="mt-2 w-full accent-[#00665C]" style={{ width: '100%' }} />
+      {inside ? (
+        <><div className="mt-2 grid grid-cols-3 gap-1.5 text-[13px] font-medium text-[#081B30]">
+          <button type="button" onClick={() => stand(floor, bearing - 45)} className="rounded-lg bg-white py-2">Turn left</button>
+          <button type="button" onClick={() => stand(floor, bearing + 45)} className="rounded-lg bg-white py-2">Turn right</button>
+          <button type="button" onClick={leave} className="rounded-lg bg-[#081B30] py-2 text-white">Step back</button>
+        </div><p className="mt-2 text-[11px] leading-snug text-[#506176]">Drag to look around. An illustration from the middle of the building, not the view from a particular residence.</p></>
+      ) : <button type="button" onClick={() => stand(floor)} className="mt-2 w-full rounded-lg bg-white py-2 text-[13px] font-medium text-[#081B30]">Stand on this floor</button>}
+    </div>
+  );
+
+  return (
+    <div ref={wrap} className="absolute inset-0 text-[#081B30]" onPointerDown={() => setTouched(true)}>
+      <style>{CSS}</style>
+      <div ref={box} className="absolute inset-0" />
+
+      {/* On a phone the page must still scroll past an embedded map, so it takes a tap to start using it */}
+      {embed && touch && !touched && ready && <button type="button" onClick={() => setTouched(true)} className="absolute inset-0 z-20 flex items-center justify-center" style={{ touchAction: 'pan-y' }}><span className="rounded-full bg-[#081B30]/90 px-5 py-3 text-sm font-semibold text-white shadow-lg">Tap to explore</span></button>}
+
+      {!embed && !inside && (
+        <div className="absolute left-3 right-3 top-3 z-10 rounded-2xl bg-white p-2.5 shadow-lg sm:right-auto sm:w-[320px] sm:p-3">
+          <div className="relative flex gap-2">
+            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setAt(0); }} placeholder="Search a tower or area" aria-label="Search a tower or area" role="combobox" aria-expanded={hits.length > 0} aria-controls="city-hits" aria-autocomplete="list"
+              onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setAt((i) => Math.min(hits.length - 1, i + 1)); } if (e.key === 'ArrowUp') { e.preventDefault(); setAt((i) => Math.max(0, i - 1)); } if (e.key === 'Enter') choose(hits[at]); if (e.key === 'Escape') setQ(''); }}
+              className="min-w-0 flex-1 rounded-lg border border-black/15 bg-white px-3 py-2 text-base placeholder:text-[#5c6b7d] focus:border-[#00665C] focus:outline-none sm:text-sm" />
+            <button type="button" onClick={() => { if (!options && window.innerWidth < 640) close(); setOptions(!options); }} aria-expanded={options} className="shrink-0 rounded-lg border border-black/15 px-3 text-sm font-medium">{options ? 'Close' : 'Filters'}</button>
+            {q.trim().length > 1 && (
+              <ul id="city-hits" role="listbox" className="absolute left-0 right-0 top-full z-20 mt-1.5 max-h-[50vh] overflow-y-auto rounded-xl bg-white py-1 shadow-xl ring-1 ring-black/10">
+                {!hits.length && <li className="px-3 py-2 text-sm text-[#506176]">No tower or area matches “{q.trim()}”.</li>}
+                {hits.map((h, i) => <li key={h.key} role="option" aria-selected={i === at} onPointerEnter={() => setAt(i)} onMouseDown={(e) => { e.preventDefault(); choose(h); }} className={`cursor-pointer px-3 py-2 ${i === at ? 'bg-[#e6ecee]' : ''}`}><span className="block text-sm font-medium">{h.name}</span><span className="block text-xs text-[#506176]">{h.note}</span></li>)}
+              </ul>
+            )}
+          </div>
+          <select aria-label="Go to an area" value={area} onChange={(e) => { visit(Number(e.target.value)); setOptions(false); }} className="mt-2 w-full rounded-lg border border-black/15 bg-white px-2.5 py-2 text-sm">
+            {CITY_AREAS.map((a, i) => <option key={a.name} value={i}>{a.name}</option>)}
+          </select>
+          {options && (
+            <div className="mt-2.5 space-y-2">
+              <div role="group" aria-label="Construction stage" className="grid grid-cols-4 gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-[11.5px] font-medium">
+                {STAGES.map(([v, l]) => <button key={v} type="button" aria-pressed={stage === v} onClick={() => { close(); setStage(v); }} className={`rounded-[7px] py-1.5 ${stage === v ? 'bg-white shadow-sm' : 'text-[#506176]'}`}>{l}</button>)}
+              </div>
+              {stage !== 'done' && years.length > 1 && (
+                <label className="block text-xs font-medium text-[#506176]">Expected by
+                  <select value={year} onChange={(e) => { close(); setYear(Number(e.target.value)); }} className="mt-1 w-full rounded-lg border border-black/15 bg-white px-2.5 py-2 text-sm text-[#081B30]"><option value={NO_DATE}>Any year</option>{years.map((y) => <option key={y} value={y}>End of {y}</option>)}</select>
+                </label>
+              )}
+              <Toggle on={finished || stage === 'done'} set={setFinished} label="Names of finished buildings" />
+              <Toggle on={cons} set={setCons} label="Other construction: offices, rentals" />
+              <Toggle on={rail} set={setRail} label="Rail lines and stations" />
+            </div>
+          )}
+        </div>
+      )}
+
+      {busy && <p role="status" className={`pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#081B30]/85 px-4 py-2 text-[13px] text-white shadow ${ready ? 'bottom-16' : 'top-1/2'}`}>{ready ? 'Sharpening…' : 'Loading the city…'}</p>}
+
+      {!tower && card && ready && (
+        <div className={`absolute bottom-[72px] left-3 right-3 z-20 max-h-[62%] overflow-y-auto rounded-2xl bg-white p-4 shadow-xl sm:left-auto sm:w-[330px] ${inside ? '' : 'sm:max-h-[calc(100%-96px)]'}`}>
+          <button type="button" onClick={close} aria-label="Close" className="absolute right-2 top-2 z-10 h-9 w-9 rounded-full bg-white/90 text-lg hover:bg-[#e6ecee]">×</button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {p?.mainImageUrl && !inside && <img src={thumbUrl(p.mainImageUrl)!} alt={`${p.name} rendering`} loading="lazy" referrerPolicy="no-referrer" className="mb-3 hidden h-32 w-full rounded-xl object-cover sm:block" />}
+          <h2 className="pr-9 text-lg font-semibold leading-tight">{p ? p.name : (card as any).name}</h2>
+          {p ? (
+            <>
+              <p className="mt-1 text-sm text-[#506176]">{[STATUS_LABELS[p.status], floors && `${floors} floors`, p.status !== 'COMPLETED' && completionInfo(p.estCompletion, p.status).short].filter(Boolean).join(', ')}</p>
+              {p.priceMin && p.status !== 'COMPLETED' && !inside ? <p className="mt-0.5 text-sm font-medium">From {shortPrice(p.priceMin)}</p> : null}
+              {p.status !== 'COMPLETED' && !inside && <RealSignup key={p.id} projectId={p.id} name={p.name} />}
+              {canStand && <div className="mt-3">{FloorTools()}</div>}
+              {!inside && <Link href={`/properties/${p.slug}`} className="mt-3 block text-center text-sm font-medium text-[#00665C] underline underline-offset-2">See full details</Link>}
+            </>
+          ) : (
+            <><p className="mt-1 text-sm text-[#506176]">{(card as any).facts}</p>{card.kind === 'cons' && <p className="mt-2 line-clamp-4 text-sm leading-snug">{card.text}</p>}
+              <Link href={(card as any).href} className="mt-3 block rounded-xl bg-[#00665C] py-3 text-center text-sm font-semibold text-white">{card.kind === 'cons' ? 'Open profile and sources' : 'Open building profile'}</Link></>
+          )}
+        </div>
+      )}
+
+      {embed && ready && (
+        <div className="absolute right-3 top-3 z-30 w-[250px] max-w-[calc(100%-24px)] space-y-2">
+          <Link href={tower ? `/miami-3d?project=${tower.slug}` : '/miami-3d'} className="ml-auto block w-fit rounded-full bg-white px-4 py-2 text-[13px] font-semibold shadow-lg">Open the full map</Link>
+          {tower && canStand && <div className="hidden rounded-xl shadow-lg sm:block">{FloorTools()}</div>}
+          {tower && canStand && <button type="button" onClick={() => { setTouched(true); if (inside) leave(); else stand(floor); }} className="ml-auto block w-fit rounded-full bg-[#081B30] px-4 py-2 text-[13px] font-semibold text-white shadow-lg sm:hidden">{inside ? 'Step back' : `View from floor ${floor}`}</button>}
+        </div>
+      )}
+
+      {/* Google requires its name and the data credits on screen, readable and kept apart from anyone else's */}
+      {ready && (
+        <div className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent pb-2 pl-3 pt-6 text-white ${embed ? 'pr-3' : 'pr-[92px]'}`}>
+          <p className="mb-1.5 max-w-[640px] text-[11px] leading-snug" style={{ color: '#fff', margin: '0 0 6px', fontSize: 11 }}>Planned towers are our own illustrations added to the photographs. They are not accurate and should not be relied on.</p>
+          <div className="flex items-end justify-between gap-4"><span translate="no" className="shrink-0 text-base font-medium leading-none" style={{ fontFamily: 'Roboto, Arial, sans-serif' }}>Google Maps</span><span className="text-right text-[10px] leading-tight">{credits}</span></div>
+        </div>
+      )}
+    </div>
+  );
+}

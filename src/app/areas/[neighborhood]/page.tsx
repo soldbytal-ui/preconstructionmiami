@@ -17,6 +17,7 @@ import { generateBreadcrumbSchema, generateFAQSchema, fitTitle, fitDesc, DEFAULT
 import ProjectCard from '@/components/projects/ProjectCard';
 import InquiryForm from '@/components/projects/InquiryForm';
 import DynamicMap from '@/components/map/DynamicMap';
+import CityMap from '@/components/world/CityMap';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
 import { projectFacts, summarySentences, factFaqs } from '@/lib/facts';
 import { lastProjectUpdate, isoDay, longDay } from '@/lib/freshness';
@@ -212,9 +213,9 @@ export default async function NeighborhoodPage({ params }: Props) {
             </dl>
           )}
 
-          {/* The same 3D map as the home page, opened on this neighbourhood */}
+          {/* The 3D city map, opened on this neighbourhood */}
           <div className="theme-dark relative h-[56vh] min-h-[400px] overflow-hidden rounded-[16px] bg-bg">
-            <DynamicMap lazy focus={{ lat: mapCenter[0], lng: mapCenter[1], zoom: mapZoom, name: neighborhood.name }} />
+            <CityMap embed focus={{ lat: mapCenter[0], lng: mapCenter[1], name: neighborhood.name }} fallback={<DynamicMap lazy focus={{ lat: mapCenter[0], lng: mapCenter[1], zoom: mapZoom, name: neighborhood.name }} />} />
           </div>
 
           {projectCount > 0 && (

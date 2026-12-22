@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { DEFAULT_OG } from '@/lib/seo';
 import Link from 'next/link';
 import DynamicWorld from '@/components/world/DynamicWorld';
+import CityMap from '@/components/world/CityMap';
 import ReactDOM from 'react-dom';
 
 export const metadata: Metadata = {
@@ -19,16 +20,15 @@ export const metadata: Metadata = {
 };
 
 const FAQ = [
-  ['What does the Miami 3D map show?', 'Existing buildings appear in white and every pre-construction or under-construction condo tower we list appears in green, standing on its own lot. Click a green tower to see its status, estimated completion, storeys, height and starting price.'],
-  ['Can I see the view from a specific floor?', 'Yes. Select a tower, choose a floor with the slider and press "See the view". You are placed at that height at the centre of the building and can turn to look in any direction. It is an illustration, not the view from a particular residence.'],
+  ['What does the Miami 3D map show?', 'The real city, photographed in 3D by Google, with every pre-construction and under-construction condo tower we list standing on its own lot. New towers are lit up and named. Click one to see its stage, expected completion, floors and starting price, or to ask for prices and availability.'],
+  ['Can I see the view from a specific floor?', 'Yes. Select a tower and move the floor slider. You are placed at that height at the centre of the building and can turn to look in any direction. It is an illustration, not the view from a particular residence.'],
   ['How accurate are the towers?', 'Positions come from county property records. Heights use published figures where a developer or city filing states one and are otherwise estimated from the storey count. Shapes are simplified. Always confirm details with the developer.'],
   ['Which areas are covered?', 'Downtown Miami, Brickell, Edgewater, Midtown and Wynwood, Miami Beach, Coconut Grove, Coral Gables, Sunny Isles Beach, Fort Lauderdale and the rest of Miami-Dade, Broward and Palm Beach counties where we list projects.'],
 ];
 
 export default function Miami3DPage() {
   // Open the connections the map needs before its code asks for them
-  (ReactDOM as any).preconnect?.('https://api.mapbox.com', { crossOrigin: 'anonymous' });
-  (ReactDOM as any).preconnect?.('https://events.mapbox.com', { crossOrigin: 'anonymous' });
+  (ReactDOM as any).preconnect?.('https://tile.googleapis.com', { crossOrigin: 'anonymous' });
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -50,8 +50,8 @@ export default function Miami3DPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://preconstructionmiami.net' }, { '@type': 'ListItem', position: 2, name: 'Miami 3D', item: 'https://preconstructionmiami.net/miami-3d' }] }) }} />
       <h1 className="sr-only">Miami 3D: pre-construction towers on a 3D map of Miami</h1>
-      <div className="relative h-[calc(100vh-56px)] min-[1140px]:h-[calc(100vh-70px)] min-h-[520px] w-full">
-        <DynamicWorld />
+      <div className="relative h-[calc(100dvh-56px)] min-[1140px]:h-[calc(100dvh-70px)] min-h-[520px] w-full">
+        <CityMap fallback={<DynamicWorld />} />
       </div>
 
       {/* Biscayne redesign: the guide under the map */}
@@ -61,7 +61,7 @@ export default function Miami3DPage() {
             <div className="sectitle"><div><h2>Miami&apos;s new skyline, in 3D</h2></div></div>
             <div className="story max-w-[72ch]">
               <p>
-                This map places every pre-construction and under-construction condo development we track into a 3D model of Miami, so you can see where each
+                This map places every pre-construction and under-construction condo development we track into the photographed city, so you can see where each
                 tower stands, what surrounds it and what the outlook is from any floor. Use it to compare locations in{' '}
                 <Link href="/new-condos-brickell">Brickell</Link>, <Link href="/new-condos-downtown-miami">Downtown Miami</Link>,{' '}
                 <Link href="/new-condos-edgewater">Edgewater</Link> and <Link href="/new-condos-miami-beach">Miami Beach</Link>, or browse the full list of{' '}
@@ -84,7 +84,6 @@ export default function Miami3DPage() {
             </div>
           </section>
           <div className="chips mt-10">
-            <Link href="/preconstruction-3d">Pre-construction 3D</Link>
             <Link href="/tallest-buildings">Tallest buildings</Link>
             <Link href="/construction">All construction</Link>
             <Link href="/areas">Neighbourhoods</Link>

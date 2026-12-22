@@ -48,7 +48,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/new-condos`, lastModified: projectsDate, changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/miami-3d`, lastModified: atLeast(projectsDate > buildingsDate ? projectsDate : buildingsDate, '2026-12-19'), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/areas`, lastModified: atLeast(projectsDate, '2026-12-19'), changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/preconstruction-3d`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/tallest-buildings`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/florida-condo-safety-law`, lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/florida-condo-buyer-rights`, lastModified: '2026-12-15', changeFrequency: 'monthly', priority: 0.6 },

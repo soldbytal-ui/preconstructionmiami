@@ -17,9 +17,9 @@ export default function RealSignup({ projectId, name }: { projectId: string; nam
     const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>, message = `Price and availability updates for ${name}`;
     setMailto(`mailto:contact@preconstructionmiami.net?subject=${encodeURIComponent(message)}&body=${encodeURIComponent([`Name: ${d.name}`, `Email: ${d.email}`, d.phone ? `Phone: ${d.phone}` : ''].filter(Boolean).join('\n'))}`);
     try {
-      const res = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, message, projectId, source: 'realistic_3d', elapsedMs: Date.now() - since.current }) });
+      const res = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, message, projectId, source: 'city_map', elapsedMs: Date.now() - since.current }) });
       if (!res.ok) throw new Error();
-      setState('done'); trackLead('realistic_3d');
+      setState('done'); trackLead('city_map');
     } catch { setState('error'); }
   }
 

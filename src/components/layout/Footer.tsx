@@ -71,7 +71,6 @@ export default function Footer() {
               <b>Explore</b>
               <Link href="/new-condos">New condos</Link>
               <Link href="/miami-3d">Miami 3D</Link>
-              <Link href="/preconstruction-3d">Precon 3D</Link>
               <Link href="/tallest-buildings">Tallest</Link>
               <Link href="/areas">Neighborhoods</Link>
               <Link href="/buildings">Existing buildings</Link>

@@ -73,3 +73,10 @@ export function completionInfo(est: string | null | undefined, status: string | 
   if (overdue) return { label: 'Originally due', value: e, short: `Was due ${e}`, sentence: `Originally due ${e}.`, overdue };
   return { label: 'Est. Completion', value: e || 'TBD', short: e ? `Est. ${e}` : '', sentence: e ? `Completion expected ${e}.` : '', overdue };
 }
+
+/** Stored listing text carries the completion year it was written with. Bring that sentence in line with the project's present date and stage. */
+export function currentCompletion(text: string, est: string | null | undefined, status: string | null | undefined): string {
+  const c = completionInfo(est, status), e = (est || '').trim(), y = /^\d{4}$/.test(e);
+  const now = status === 'COMPLETED' ? (y ? `It was completed in ${e}.` : 'It has been completed.') : c.overdue ? `It was originally due in ${e} and is not listed as finished yet.` : y ? '' : 'No completion date is published at the moment.';
+  return text.replace(/Completion is (currently )?expected in \d{4}\./g, (_m, w) => now || `Completion is ${w || ''}expected in ${e}.`);
+}

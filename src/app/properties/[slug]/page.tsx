@@ -13,7 +13,7 @@ import NewsMentions from '@/components/news/NewsMentions';
 import type { Metadata } from 'next';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
-import { formatPrice, formatPriceRange, STATUS_LABELS, CATEGORY_LABELS, completionInfo, thumbUrl } from '@/lib/utils';
+import { formatPrice, formatPriceRange, STATUS_LABELS, CATEGORY_LABELS, completionInfo, currentCompletion, thumbUrl } from '@/lib/utils';
 import { generateRealEstateListingSchema, generateBreadcrumbSchema, fitDesc, pickTitle, DEFAULT_OG } from '@/lib/seo';
 import Markdown from 'react-markdown';
 import InquiryForm from '@/components/projects/InquiryForm';
@@ -23,6 +23,7 @@ import ProjectCard from '@/components/projects/ProjectCard';
 import { buildingsNear } from '@/lib/buildings';
 import ImageGallery from '@/components/projects/ImageGallery';
 import verifiedSites from '../../../../data/verified-websites.json';
+import CityMap from '@/components/world/CityMap';
 import TowerModelViewer from '@/components/projects/TowerModelViewer';
 import { stationsNear, distanceText } from '@/lib/transit';
 import FloorPlans from '@/components/projects/FloorPlans';
@@ -92,6 +93,10 @@ export default async function PropertyDetailPage({ params }: Props) {
 
   throwIfOutage(loadError);
   if (!project) notFound();
+  // Stored text names the completion year it was written with; keep it true to the project's present date and stage
+  const upToDate = (t: any) => (typeof t === 'string' ? currentCompletion(t, project.estCompletion, project.status) : t);
+  project.description = upToDate(project.description); project.longDescription = upToDate(project.longDescription);
+  if (Array.isArray(project.faqJson)) project.faqJson = (project.faqJson as any[]).map((f) => ({ ...f, answer: upToDate(f.answer) }));
   const architectProfiles = project.architect ? await architectProfileSlugs() : new Set<string>();
 
   const { data: relatedProjects } = await supabase
@@ -283,7 +288,15 @@ export default async function PropertyDetailPage({ params }: Props) {
               </section>
 
               <section className="gblock" id="model">
-                <TowerModelViewer slug={project.slug} name={project.name} />
+                {project.latitude && project.longitude ? (
+                  <>
+                    <div className="sectitle"><div><h2>{project.name} in the real city</h2></div></div>
+                    <p>{project.status === 'COMPLETED' ? 'Drag to look around the building and its surroundings.' : 'See where the tower will stand, then choose a floor to look at the view from there.'}</p>
+                    <div className="relative mt-4 h-[460px] overflow-hidden rounded-[16px] sm:h-[560px]">
+                      <CityMap embed tower={{ slug: project.slug, name: project.name, lat: Number(project.latitude), lng: Number(project.longitude), heightM: (project.floors || 15) * 3.5 }} fallback={<div className="absolute inset-0 overflow-y-auto"><TowerModelViewer slug={project.slug} name={project.name} /></div>} />
+                    </div>
+                  </>
+                ) : <TowerModelViewer slug={project.slug} name={project.name} />}
               </section>
 
               <section className="gblock" id="plans">

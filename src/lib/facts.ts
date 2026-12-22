@@ -40,8 +40,8 @@ export function projectFacts(projects: FactProject[]) {
     d.count++; devs.set(p.developer.slug, d);
   }
   const topDevs = [...devs.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  const years = live.map(year).filter((y): y is number => Boolean(y));
   const thisYear = new Date().getFullYear();
+  const years = live.map(year).filter((y): y is number => Boolean(y) && (y as number) >= thisYear);   // a date that has passed is no longer an expectation
   const nextUp = [...live].filter((p) => (year(p) || 0) >= thisYear).sort((a, b) => (year(a) || 0) - (year(b) || 0));
   return {
     total: projects.length, live, planned, building, near, done, byFloors, priced, units, topDevs, nextUp,
