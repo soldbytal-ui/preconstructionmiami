@@ -1849,3 +1849,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - 02:55 UTC, Google key: Tal asked Claude to finish the setup in his signed-in Google Cloud (browser in the Claude app, condowizard.ca account). Project PreConstructionMiami created (ID preconstructionmiami-518502). Stopped at "Verify Account": phone and payment details are Tal's to enter. After that: enable Map Tiles API, make the key (API and website restricted), set root 3D tiles quota to 30 a day, put the key in Vercel (Production), redeploy, check against real tiles.
 - 03:15 UTC, Google key, continued: Tal verified the account. Billing (free trial, 90 days) sits on the project "My First Project", ID strong-pursuit-518502-f7, so that one is used; the empty PreConstructionMiami project is not. Map Tiles API is on. Google's own "Maps Platform API Key" is limited to Map Tiles API and https://preconstructionmiami.net/*. The daily quota (3D Tiles root requests, 10,000) cannot be edited during the trial, when nothing can be charged; IF TAL UPGRADES, set it to 30 the same day.
 - Waiting on Tal: paste the key into Vercel as NEXT_PUBLIC_GOOGLE_MAPS_KEY (Production). Claude does not type API keys into fields. Then push any commit to redeploy and check /miami-3d/realistic against the real tiles.
+
+## 2026-12-22 03:25 UTC — Realistic view is LIVE
+- Tal pasted the key into Vercel. /miami-3d/realistic and the "Realistic" button on the 3D map are on, working with Google's real tiles (no errors, 1 root request per opening).
+- After seeing it live: sharper tiles (error target 12 desktop, 28 phone), sky and haze in one colour, and the camera now picks the side of a tower least hidden by its neighbours.
+- Checked live: Mercedes, ORA, Faena on desktop; Cipriani at phone size. Towers stand at street level, face the right way, old lots cleared.
+- Not yet tested on a real phone. Next: ask Tal how it runs on his phone, then widen to Edgewater, Downtown north and Miami Beach if he likes it.
+- Trial ends about 21 March 2027: the view stops unless Tal upgrades. If he upgrades, set the daily quota to 30 the same day. Remind him in early March.
