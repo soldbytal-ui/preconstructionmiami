@@ -86,7 +86,7 @@ export function createRealCity(box: HTMLElement, o: {
   const lots = new LotsPlugin();
   tiles.registerPlugin(place); tiles.registerPlugin(lots as any); tiles.registerPlugin(new TilesFadePlugin({ fadeDuration: 220 }) as any);
   // speed: fetch only the tiles that will be drawn, not their coarser parents or their neighbours, and many at once
-  tiles.loadAncestors = false; tiles.loadSiblings = false; (tiles.downloadQueue as any).maxJobsPerOrigin = 30;
+  tiles.loadAncestors = false; tiles.loadSiblings = false; (tiles.downloadQueue as any).maxJobsPerOrigin = 30; (tiles as any).parseQueue.maxJobs = 12;
   tiles.errorFalloff = 14; tiles.errorFalloffDensity = 4e-4;      // speed: far-off blocks may be softer
   const COARSE = o.mobile ? 44 : 32, SHARP = o.mobile ? 21 : 12;
   tiles.errorTarget = COARSE;                                       // speed: the whole view first, then sharpen it
@@ -371,6 +371,8 @@ export function createRealCity(box: HTMLElement, o: {
   /** Loading goes in two rounds: the whole view roughly, then sharp. */
   function progress() {
     if (!ready && tiles.visibleTiles.size) { ready = true; survey(); o.onReady(); }
+    // speed: once most of the rough view is in, start on the sharp one instead of waiting for the last few pieces
+    if (ready && tiles.errorTarget !== SHARP && (tiles as any).loadProgress > 0.7) tiles.errorTarget = SHARP;
     calm = ready && !(tiles as any).isLoading ? calm + 1 : 0; if (calm < 3) return;
     if (tiles.errorTarget !== SHARP) { tiles.errorTarget = SHARP; calm = 0; return; }
     if (!busy) return;

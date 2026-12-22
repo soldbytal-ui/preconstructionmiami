@@ -7,7 +7,7 @@
  */
 import * as THREE from 'three';
 
-type Lot = { rings: [number, number][][]; y: number; x: number; z: number; r: number; frame: THREE.Matrix4; back: THREE.Matrix4; ver: number };
+type Lot = { rings: [number, number][][]; y: number; x: number; z: number; r: number; frame: THREE.Matrix4; ver: number; n: number; grid: Int8Array };   // grid: one-metre squares, worked out once each as they are asked for
 type Known = { sphere: THREE.Sphere; sign: string; before: Map<THREE.BufferGeometry, Float32Array> };
 
 const inside = (ring: [number, number][], x: number, z: number) => {
@@ -29,8 +29,13 @@ export class LotsPlugin {
   /** `frame` takes the tiles' own coordinates to flat ground ones (metres, y up); the rings and y are in the latter. */
   set(id: string, rings: [number, number][][], y: number, frame: THREE.Matrix4) {
     const pts = rings.flat(); if (!pts.length) return; const x = pts.reduce((s, p) => s + p[0], 0) / pts.length, z = pts.reduce((s, p) => s + p[1], 0) / pts.length;
-    const lot: Lot = { rings, y, x, z, r: Math.max(...pts.map((p) => Math.hypot(p[0] - x, p[1] - z))), frame: frame.clone(), back: frame.clone().invert(), ver: 1 };
+    const lot: Lot = { rings, y, x, z, r: Math.max(...pts.map((p) => Math.hypot(p[0] - x, p[1] - z))), frame: frame.clone(), ver: 1, n: 0, grid: new Int8Array(0) };
+    lot.n = Math.ceil(lot.r * 2) + 2; lot.grid = new Int8Array(lot.n * lot.n);
     this.lots.set(id, lot); this.dirty.add(lot);
+  }
+  private covers(l: Lot, x: number, z: number) {
+    const gx = Math.floor(x - l.x + l.r) + 1, gz = Math.floor(z - l.z + l.r) + 1, i = gz * l.n + gx; if (gx < 0 || gz < 0 || gx >= l.n || gz >= l.n) return false;
+    if (!l.grid[i]) { const cx = gx - 0.5 + l.x - l.r, cz = gz - 0.5 + l.z - l.r; l.grid[i] = l.rings.some((r) => inside(r, cx, cz)) ? 1 : -1; } return l.grid[i] === 1;
   }
   level(id: string, y: number) { const l = this.lots.get(id); if (l) { l.y = y; l.ver++; this.dirty.add(l); } }
   private look(tile: any): Known | null {
@@ -54,7 +59,7 @@ export class LotsPlugin {
         full.multiplyMatrices(l.frame, own); undo.copy(full).invert(); const r2 = l.r * l.r;
         for (let i = 0; i < pos.count; i++) {
           v.fromBufferAttribute(pos, i).applyMatrix4(full); const dx = v.x - l.x, dz = v.z - l.z;
-          if (dx * dx + dz * dz > r2 || !l.rings.some((r) => inside(r, v.x, v.z))) continue;
+          if (dx * dx + dz * dz > r2 || !this.covers(l, v.x, v.z)) continue;
           if (!k.before.has(g)) k.before.set(g, (pos.array as Float32Array).slice() as Float32Array);
           v.y = l.y; v.applyMatrix4(undo); pos.setXYZ(i, v.x, v.y, v.z); changed = true;
         }
