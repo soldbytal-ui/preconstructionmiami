@@ -1902,3 +1902,4 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Not confirmed by an address record, position looks right: Icon Beach, W Pompano, Seven Park, Shoma Bay, The Standard Midtown.
 - Research: three.js forum reports WebGPURenderer slower than WebGL on scenes with many meshes (r182, r183); stay on WebGL for the city map.
 - **Next: tower batch 4** (next five by height without a hand-built model). SEO again after that: gallery photo sizes, or January's blog titles.
+- After a correction made directly in the database, pages kept old data for up to 6 hours and mixed old and new. Now: change DATA_VERSION in src/lib/supabase.ts in the same push (once per round at most; the build re-reads everything).
