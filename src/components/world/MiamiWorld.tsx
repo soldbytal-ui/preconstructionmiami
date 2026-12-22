@@ -1077,7 +1077,7 @@ export default function MiamiWorld() {
                 <button key={label as string} type="button" aria-pressed={sat === v} onClick={() => { setSat(v as boolean); if (v) setNight(false); }} className={`flex-1 rounded-[7px] py-1.5 ${sat === v ? 'bg-white text-[#081B30] shadow-sm' : 'text-[#506176]'}`}>{label}</button>
               ))}
               {/* Google's photographed city; shown only once the site has a Google key */}
-              {process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY && <a href={`/miami-3d/realistic${selected ? `?project=${selected.slug}` : ''}#open`} className="flex-1 rounded-[7px] py-1.5 text-center text-[#506176] hover:text-[#081B30]">Realistic</a>}
+              {process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY && <a href={`/miami-3d/realistic${selected ? `?project=${selected.slug}` : ''}#open`} className="flex-1 rounded-[7px] bg-[#64F4D0] px-1 py-1.5 text-center text-[#081B30] hover:bg-[#8bf8dd]">Realistic</a>}
             </div>
             <p className="mt-3 mb-1.5 text-xs font-semibold text-[#081B30]">Construction stage</p>
             <div role="group" aria-label="Construction stage" className="grid grid-cols-4 sm:grid-cols-2 gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-[11px] font-medium">

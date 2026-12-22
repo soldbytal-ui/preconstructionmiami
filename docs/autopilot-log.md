@@ -1856,3 +1856,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checked live: Mercedes, ORA, Faena on desktop; Cipriani at phone size. Towers stand at street level, face the right way, old lots cleared.
 - Not yet tested on a real phone. Next: ask Tal how it runs on his phone, then widen to Edgewater, Downtown north and Miami Beach if he likes it.
 - Trial ends about 21 March 2027: the view stops unless Tal upgrades. If he upgrades, set the daily quota to 30 the same day. Remind him in early March.
+
+## 2026-12-22 04:55 UTC — Realistic view: coming-soon towers light up, sign-up inside the view, four districts
+- Tal: "i really like this view better", make the precons stand out so people click in and sign up. Built in realCity.ts, RealCity.tsx, RealSignup.tsx.
+- Planned towers rise out of the ground on opening; mint edge light, a band of light climbing them, a beam above and a pulsing ring at street level (no movement when the visitor has reduced motion on).
+- Name tags with "Coming 2029" (overdue or missing dates say "Coming soon" or "Being built now"); clicking a tag opens the card. Chips "By 2026 … 2031" raise and lower towers by expected year.
+- Card has photo, price and a short form to /api/leads, source `realistic_3d`. Tested with fictional data and an intercepted endpoint, success and failure; no test lead was created on the live site.
+- Districts: Brickell & Downtown, Edgewater & Wynwood, South Beach, Mid & North Beach. Only the nearest seven or so towers carry full detail; phones keep light versions.
+- Live check with Google's tiles, all four districts plus Faena, Villa Miami and (phone size) Waldorf: no errors; memory 254 to 361 MB desktop, 132 MB phone size. Not yet tested on a real phone.

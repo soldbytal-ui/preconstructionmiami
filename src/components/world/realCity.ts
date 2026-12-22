@@ -23,11 +23,11 @@ export type RealCity = { select: (slug: string | null) => void; area: (i: number
 
 const CENTRE = { lat: 25.7665, lng: -80.1905 };                 // origin of the scene
 /** The districts covered. `from` is the compass bearing the opening view looks from; each is over water. */
-export const REAL_AREAS = [
+export const REAL_AREAS: { name: string; lat: number; lng: number; r: number; from: number; dist: number; up: number; look?: number[] }[] = [
   { name: 'Brickell & Downtown', lat: 25.7685, lng: -80.1905, r: 1900, from: 105, dist: 1700, up: 560 },
   { name: 'Edgewater & Wynwood', lat: 25.8025, lng: -80.1895, r: 1700, from: 100, dist: 1500, up: 480 },
-  { name: 'South Beach', lat: 25.785, lng: -80.1345, r: 2300, from: 80, dist: 1700, up: 480 },
-  { name: 'Mid & North Beach', lat: 25.835, lng: -80.121, r: 2600, from: 85, dist: 1900, up: 520 },
+  { name: 'South Beach', lat: 25.785, lng: -80.1345, r: 2300, from: 80, dist: 950, up: 330 },
+  { name: 'Mid & North Beach', lat: 25.835, lng: -80.121, r: 2600, from: 85, dist: 850, up: 300, look: [25.856, -80.1232] },   // most of its towers stand together at the north end
 ];
 export const areaOf = (p: { latitude: number; longitude: number }) => REAL_AREAS.findIndex((a) => Math.hypot((p.longitude - a.lng) * 100200, (p.latitude - a.lat) * 110900) < a.r);
 const GROUND = -24.5, DEG = Math.PI / 180;
@@ -182,7 +182,7 @@ export function createRealCity(box: HTMLElement, o: {
   }
   // each district opens from over the water (x is west, z is north)
   const spot = REAL_AREAS.map((a) => at(a.lat, a.lng, GROUND));
-  const heart = REAL_AREAS.map((a, i) => { const s = o.sites.filter((q) => q.replace && areaOf(q.profile) === i).map((q) => q.profile), n = s.length; return n ? at(s.reduce((t, p) => t + p.latitude, 0) / n, s.reduce((t, p) => t + p.longitude, 0) / n, GROUND) : spot[i]; });
+  const heart = REAL_AREAS.map((a, i) => { if (a.look) return at(a.look[0], a.look[1], GROUND); const s = o.sites.filter((q) => q.replace && areaOf(q.profile) === i).map((q) => q.profile), n = s.length; return n ? at(s.reduce((t, p) => t + p.latitude, 0) / n, s.reduce((t, p) => t + p.longitude, 0) / n, GROUND) : spot[i]; });
   let here = 0;
   const area = (i: number, now = false) => {
     here = i; const a = REAL_AREAS[i], c = heart[i], b = a.from * DEG, d = a.dist * (o.mobile ? 1.25 : 1);
@@ -241,9 +241,11 @@ export function createRealCity(box: HTMLElement, o: {
     if (one) { v.set(one.r.pos.x, one.r.ground + one.r.top + 6, one.r.pos.z); ray.set(camera.position, v.clone().sub(camera.position).normalize()); ray.far = one.d - 20; one.r.hidden = ray.intersectObject(tiles.group, true).length > 0; ray.far = Infinity; }
     let n = 0;
     for (const s of seen) {
-      const el = s.r.tag, W = el.offsetWidth || 130, H = 40, top = Math.max(w < 700 ? 124 : 12, s.y - H - 8), x = Math.max(6, Math.min(w - W - 6, s.x - W / 2)), b = [x - 4, top - 3, x + W + 4, top + H + 3];
-      const ok = s.on && n < max && (s.r === chosen || (!s.r.hidden && !list.some((q) => q !== s.r && q.up === 1 && standsBefore(q, v.set(s.r.pos.x, s.r.ground + s.r.top + 6, s.r.pos.z))))) && !taken.some((t) => b[0] < t[2] && t[0] < b[2] && b[1] < t[3] && t[1] < b[3]);
-      if (ok) { taken.push(b); n++; el.style.transform = `translate(${Math.round(x)}px, ${Math.round(top)}px)`; }
+      const el = s.r.tag, W = el.offsetWidth || 130, H = 40; let top = Math.max(w < 700 ? 124 : 12, s.y - H - 8); const x = Math.max(6, Math.min(w - W - 6, s.x - W / 2));
+      const clash = () => taken.some((t) => x - 4 < t[2] && t[0] < x + W + 4 && top - 3 < t[3] && t[1] < top + H + 3);
+      for (let i = 0; i < 2 && clash() && top > 60; i++) top -= H + 7;           // no room: move up its own beam of light
+      const ok = s.on && n < max && (s.r === chosen || (!s.r.hidden && !list.some((q) => q !== s.r && q.up === 1 && standsBefore(q, v.set(s.r.pos.x, s.r.ground + s.r.top + 6, s.r.pos.z))))) && !clash();
+      if (ok) { taken.push([x - 4, top - 3, x + W + 4, top + H + 3]); n++; el.style.transform = `translate(${Math.round(x)}px, ${Math.round(top)}px)`; }
       el.classList.toggle('on', ok); el.classList.toggle('sel', s.r === chosen);
     }
   }
