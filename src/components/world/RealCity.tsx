@@ -32,7 +32,7 @@ export default function RealCity() {
   const [areaOfSlug, setAreaOfSlug] = useState<Record<string, number>>({});
 
   // The button on the 3D map links here with #open; anyone arriving another way is asked first
-  useEffect(() => { if (window.location.hash === '#open') setOpen(true); }, []);
+  useEffect(() => { if (window.location.hash.startsWith('#open')) setOpen(true); }, []);
 
   useEffect(() => {
     if (!open || !box.current) return;

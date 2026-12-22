@@ -36,7 +36,9 @@ export function createRealCity(box: HTMLElement, o: {
   apiKey: string; sites: RealSite[]; mobile: boolean;
   start: number; onPick: (slug: string | null) => void; onCredits: (text: string) => void; onReady: () => void; onFail: (why: string) => void;
 }): RealCity {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
+  const tune: Record<string, number> = { sib: 1, anc: 1, dl: 6, css: 0, fall: 0, far: 40000, et: 0, log: 1, ...Object.fromEntries([...new URLSearchParams(window.location.hash.split('?')[1] || '')].map(([k, v]) => [k, Number(v)])) };
+  const sizeTiles = () => { if (tune.css) tiles.setResolution(camera, box.clientWidth, box.clientHeight); else tiles.setResolutionFromRenderer(camera, renderer); };
+  const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: !!tune.log });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, o.mobile ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;          // for our towers; the photographs are shown untouched
   renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none';
@@ -44,7 +46,7 @@ export function createRealCity(box: HTMLElement, o: {
   box.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbfd8ea); scene.fog = new THREE.Fog(0xbfd8ea, 3000, 13000);   // same colour, so the land fades into the sky without an edge
-  const camera = new THREE.PerspectiveCamera(o.mobile ? 50 : 40, 1, 5, 40000);
+  const camera = new THREE.PerspectiveCamera(o.mobile ? 50 : 40, 1, tune.log ? 5 : 10, tune.far);
   // What marks a tower as coming soon: a mint edge light, and a band of light that climbs every one of them together
   const uScan = { value: -100 }, uGlow = { value: 1 };
   const glow = (sh: any) => {
@@ -70,8 +72,10 @@ export function createRealCity(box: HTMLElement, o: {
   const place = new ReorientationPlugin({ lat: CENTRE.lat * DEG, lon: CENTRE.lng * DEG, height: 0 }) as any;
   const flat = new TileFlatteningPlugin() as any;
   tiles.registerPlugin(place); tiles.registerPlugin(flat); tiles.registerPlugin(new TilesFadePlugin({ fadeDuration: 250 }) as any);
-  tiles.errorTarget = o.mobile ? 28 : 12;
-  tiles.setCamera(camera); tiles.setResolutionFromRenderer(camera, renderer);
+  tiles.errorTarget = tune.et || (o.mobile ? 28 : 12);
+  tiles.loadSiblings = !!tune.sib; tiles.loadAncestors = !!tune.anc; tiles.errorFalloff = tune.fall; tiles.errorFalloffDensity = 4e-4;
+  (tiles.downloadQueue as any).maxJobsPerOrigin = tune.dl;
+  tiles.setCamera(camera); sizeTiles();
   scene.add(tiles.group);
   place.transformLatLonHeightToOrigin(CENTRE.lat * DEG, CENTRE.lng * DEG, 0);
   tiles.group.updateMatrixWorld(true);
@@ -256,7 +260,7 @@ export function createRealCity(box: HTMLElement, o: {
     if (tile || ready || failed) return;          // a single missing tile is not a failure
     failed = true; console.warn('realistic view', error); o.onFail(String(error?.message || error));
   });
-  const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); tiles.setResolutionFromRenderer(camera, renderer); };
+  const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); sizeTiles(); };
   const ro = new ResizeObserver(fit); ro.observe(box); fit();
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
