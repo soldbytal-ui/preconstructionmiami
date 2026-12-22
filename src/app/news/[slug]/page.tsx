@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { findNewsArticle, newsArticles } from '@/lib/development-news';
-import { newsDate } from '@/lib/development-news-data';
+import { newsDate, newsSrcSet } from '@/lib/development-news-data';
 import { DEFAULT_OG, fitDesc, fitTitle, generateBreadcrumbSchema } from '@/lib/seo';
 
 type Props = { params: { slug: string } };
@@ -56,7 +56,7 @@ export default function NewsArticlePage({ params }: Props) {
           {a.image && (
             <figure className="art cover newscover">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={a.image.src} alt={a.image.alt} width={a.image.width} height={a.image.height} fetchPriority="high" />
+              <img src={a.image.src} srcSet={newsSrcSet(a.image)} sizes="(max-width: 1200px) 100vw, 1200px" alt={a.image.alt} width={a.image.width} height={a.image.height} fetchPriority="high" />
               <figcaption>
                 {/rendering/i.test(a.image.license) ? 'Rendering' : 'Photo'}: {a.image.credit}, <a href={a.image.sourceUrl} target="_blank" rel="noopener noreferrer">source</a>, {a.image.licenseUrl ? <a href={a.image.licenseUrl} target="_blank" rel="noopener noreferrer license">{a.image.license}</a> : a.image.license}{a.image.modified ? ` (${a.image.modified})` : ''}
               </figcaption>
@@ -116,7 +116,7 @@ export default function NewsArticlePage({ params }: Props) {
                     {n.image && (
                       <figure className="art">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={n.image.src} alt={n.image.alt} width={n.image.width} height={n.image.height} loading="lazy" decoding="async" />
+                        <img src={n.image.src} srcSet={newsSrcSet(n.image)} sizes="(max-width: 760px) 100vw, 400px" alt={n.image.alt} width={n.image.width} height={n.image.height} loading="lazy" decoding="async" />
                       </figure>
                     )}
                     <div>

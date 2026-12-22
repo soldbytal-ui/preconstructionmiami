@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { NEWS_CATEGORIES, newsDate, type NewsCard, type NewsCategory } from '@/lib/development-news-data';
+import { NEWS_CATEGORIES, newsDate, newsSrcSet, type NewsCard, type NewsCategory } from '@/lib/development-news-data';
 
 // Biscayne markup (.seg / .filterrow / .posts / .blogcard); needs a .g ancestor.
 const PAGE = 12;
@@ -16,7 +16,7 @@ function Card({ a, lead = false }: { a: NewsCard; lead?: boolean }) {
       {a.image && (
         <figure className="art">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={a.image.src} alt={a.image.alt} width={a.image.width} height={a.image.height} loading={lead ? 'eager' : 'lazy'} decoding="async" />
+          <img src={a.image.src} srcSet={newsSrcSet(a.image)} sizes={lead ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 760px) 100vw, 400px'} alt={a.image.alt} width={a.image.width} height={a.image.height} {...(lead ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} decoding="async" />
         </figure>
       )}
       <div>

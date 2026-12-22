@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import archive from '../src/content/development-news.json';
-import { validateNews, newsDate } from '../src/lib/development-news-data';
+import { validateNews, newsDate, newsSmall } from '../src/lib/development-news-data';
 
 test('news archive is valid, ordered and has a unique route per story', () => {
   const articles = validateNews(archive);
@@ -27,4 +28,7 @@ test('a story photo must be on our own storage and credited', () => {
   assert.throws(() => validateNews([{ ...first, image: { ...ok, credit: '' } }]));
   const { image: _img, ...noImage } = first as Record<string, unknown>;
   assert.throws(() => validateNews([noImage]));
+});
+test('every story photo has its file and its 800px copy for phones', () => {
+  for (const a of archive) for (const src of [a.image.src, newsSmall(a.image.src)]) assert.ok(existsSync(`public${src}`), `missing public${src}`);
 });

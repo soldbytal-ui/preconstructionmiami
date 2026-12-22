@@ -52,12 +52,15 @@ export const CATEGORY_LABELS: Record<string, string> = {
   AFFORDABLE_LUXURY: 'Affordable Luxury',
 };
 
+// Photos added without a small copy (checked 21 Dec 2026); the full-size file is used for these.
+const NO_SMALL_COPY = new Set(['600-miami-worldcenter', 'hyde-resort-and-residences', 'oasis-hallandale-east-tower', '38-west-eleventh-residences']);
 /**
  * Listing photos stored on our own storage have a 720px-wide copy next to the
  * full-size one. Cards use it; anything else (hotlinked photos) is returned as is.
  */
 export function thumbUrl(url: string | null | undefined): string | null {
   if (!url) return null;
+  if (NO_SMALL_COPY.has(url.match(/\/projects\/([^/]+)\/main/)?.[1] || '')) return url;
   return /(\/listing-media\/projects\/[^/]+\/main(-b)?|preconstructionmiami\.net\/projects\/[^/]+\/main)\.webp$/.test(url) ? url.replace(/\.webp$/, '-720.webp') : url;
 }
 

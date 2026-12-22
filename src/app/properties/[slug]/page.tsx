@@ -13,7 +13,7 @@ import NewsMentions from '@/components/news/NewsMentions';
 import type { Metadata } from 'next';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
-import { formatPrice, formatPriceRange, STATUS_LABELS, CATEGORY_LABELS, completionInfo } from '@/lib/utils';
+import { formatPrice, formatPriceRange, STATUS_LABELS, CATEGORY_LABELS, completionInfo, thumbUrl } from '@/lib/utils';
 import { generateRealEstateListingSchema, generateBreadcrumbSchema, fitDesc, pickTitle, DEFAULT_OG } from '@/lib/seo';
 import Markdown from 'react-markdown';
 import InquiryForm from '@/components/projects/InquiryForm';
@@ -216,7 +216,7 @@ export default async function PropertyDetailPage({ params }: Props) {
               {collage.map((img, i) => (
                 <div className="photo" key={img.url} style={collage.length < 3 ? { gridRow: 'auto' } : undefined}>
                   <figure className="art">
-                    <img src={img.url} alt={img.alt || `${project.name} rendering ${i + 1}`} {...(i === 0 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />
+                    <img src={img.url} alt={img.alt || `${project.name} rendering ${i + 1}`} {...(thumbUrl(img.url) !== img.url ? { srcSet: `${thumbUrl(img.url)} 720w, ${img.url} 1600w`, sizes: '(max-width: 760px) calc(100vw - 40px), 66vw' } : {})} {...(i === 0 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />
                     {projectImages.credit?.confirmed && <figcaption>{i === 0 && projectImages.credit.label ? <>{projectImages.credit.label}{projectImages.credit.site && <> · <a href={projectImages.credit.site} target="_blank" rel="noopener nofollow">Source</a></>}</> : 'Rendering courtesy of the developer · Rights reserved'}</figcaption>}
                   </figure>
                   <a href="#gallery" aria-label={`Enlarge rendering ${i + 1}`} className="zoomphoto"><Expand /></a>

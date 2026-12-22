@@ -70,3 +70,7 @@ export function validateNews(input: unknown): NewsArticle[] {
 export function newsDate(date: string) {
   return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(date + 'T12:00:00Z'));
 }
+
+/** Phones get the 800px copy saved beside each news photo (tests check that it exists). */
+export const newsSmall = (src: string) => src.replace(/\.(\w+)$/, '-800.$1');
+export const newsSrcSet = (im: { src: string; width: number }) => `${newsSmall(im.src)} 800w, ${im.src} ${im.width}w`;
