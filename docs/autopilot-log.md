@@ -1875,3 +1875,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - SEO part of the round (year rollover, built the site as if it were 5 Jan 2027): fixed "Expected completion dates run from 2025/2026", stored sentences that said "expected in 2026" on finished or undated projects. Still open for January: ten older blog titles carry 2026; the "Finishing in 2026" guide; lists dated 21 Nov.
 - Vercel's bot challenge blocks this workspace after repeated loads. Do not work around it: at most a few live map loads per round.
 - **Next: tower batch 3** (1428 Brickell, 619 Brickell by Nobu, Mandarin Oriental Residences, Baccarat, Miami Beach Club).
+
+## 2026-12-22 07:45 UTC — Tal: "our 3D buildings are slowing it down". Correct.
+- Cause: the library's TileFlatteningPlugin redid every loaded tile each time a tower's lot was added (about 60 times) or settled. Replaced with src/components/world/lots.ts, which touches only tiles over a lot, once.
+- Also: hand-built towers joined per material (Faena 83 pieces before), beams and rings instanced (425 draws → 287), materials prepared in the background, sharp stage starts at 70% of the rough one, profile names no longer wait for the end.
+- Live, same test browser: settled in 31 s → about 17 s; script time spent on lot clearing and visibility checks about 10 s → under 1 s. What remains here is software drawing. Waiting for Tal's word on his own computer.
