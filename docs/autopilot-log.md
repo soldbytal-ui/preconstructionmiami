@@ -1835,3 +1835,14 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Tested with a fictional city served in place of Google's responses: 1 request per opening, 0 before, refusal shows a message and a link back.
 - WHEN THE KEY IS IN: check against the real tiles that towers sit at street level, old buildings are cleared, orientation is right, phone memory and speed are fine, and the Google name and credits are readable. Then report to Tal before widening the area.
 - Next free step: windows and better materials on the grey existing buildings of the standard map.
+
+## 2026-12-22 02:26 UTC round — towers, batch 2 (888 Brickell, ORA, 130 Biscayne, Cipriani, Okan)
+- Uptime: Supabase up.
+- Research idea: published plans now often include uncoloured "clay" model views (Foster's 130 Biscayne). Shape can be matched before colours are published; revisit colours when final renderings appear.
+- Built: `arch/heroBatch2.ts`, from the architects' and developers' renderings (JDS, Arquitectonica, Florida YIMBY, Dezeen), viewed for reference only, none stored on the site. Signature features: 888's gold lattice crown and black fins; ORA's two frames with the garden gap and bowed end walls; 130 Biscayne's grid of terraces on a colonnade; Cipriani's waist and stepped crown; Okan's double arch.
+- First models with a light far-off version (`lite`, HERO_LITE): 5,100–6,700 triangles against 15,000–56,000. Every new model should have one; the first seven (Faena, Waldorf, batch 1) still need it.
+- Facing: 888 103 (Brickell Avenue), ORA 104 (open sides to the bay and west), 130 Biscayne 90 (seen from the water as one plane), Cipriani 178 (terraces step back on the bay side), Okan 358. 130 Biscayne's colours are our choice.
+- Fixed: hand-built towers now switch to their night look when the map does; glass pictures are shared instead of redrawn.
+- Tools kept in scripts/tower-bench (see its README).
+- Checks: tsc, npm test 12/12, chk.js clean, viewers at 1440/390, map layer day and night.
+- **Next: SEO round** (last one 23:25 UTC). Then batch 3: 1428 Brickell, 619 Brickell by Nobu, Mandarin Oriental Residences, Baccarat, Miami Beach Club.

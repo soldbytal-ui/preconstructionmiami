@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import mapboxgl from 'mapbox-gl';
 import { buildTower } from './arch/towerGeometry';
-import { HERO_MODELS, HERO_FACING, HERO_REFLECT } from './arch/heroModels';
+import { HERO_MODELS, HERO_FACING, HERO_REFLECT, HERO_LITE } from './arch/heroModels';
 import { towerFinish, type Storey } from './arch/towerFinish';
 
 export type ArchProfile = { slug: string; id: string; latitude: number; longitude: number; rotation?: number; height: number; [k: string]: any };
@@ -98,7 +98,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     const hero = heroOn ? HERO_MODELS[p.slug] : undefined;
     if (hero) {
       // A hand-built model: y up and front toward +z; turn it to the same z-up, front-to-north frame as the generated ones
-      const inner = hero({ night, site: true });
+      const inner = hero({ night, site: true, lite: detail === 1 });
       inner.rotation.x = Math.PI / 2;
       inner.traverse((o: any) => { if (o.isMesh) { o.userData = { slug: p.slug, kind: 'hero' }; o.frustumCulled = false; const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m: any) => { eyed(m); if (HERO_REFLECT.has(p.slug)) { m.envMap = finish.env; m.envMapRotation?.set(Math.PI / 2, 0, 0); m.envMapIntensity = night ? 0.12 : 0.55; } }); flipWinding(o.geometry); } });
       const group = new THREE.Group(); group.add(inner);
@@ -140,7 +140,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     group.updateMatrixWorld(true);
     return group;
   }
-  function drop(slug: string) { const r = cache.get(slug); if (!r) return; scene.remove(r.group); r.group.traverse((o: any) => o.geometry?.dispose()); cache.delete(slug); }
+  function drop(slug: string) { const r = cache.get(slug); if (!r) return; scene.remove(r.group); r.group.traverse((o: any) => { o.geometry?.dispose(); if (o.userData.kind === 'hero') for (const m of [o.material].flat()) m.dispose(); }); cache.delete(slug); }
 
   function report() {
     const ids: string[] = [];
@@ -169,7 +169,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
         desired.set(p.slug, detail);
         const r = cache.get(p.slug);
         if (r && r.detail === detail) r.group.visible = true;
-        else if (r && heroOn && HERO_MODELS[p.slug]) { r.group.visible = true; r.detail = detail; }   // hand-built models have one level
+        else if (r && heroOn && HERO_MODELS[p.slug] && !HERO_LITE.has(p.slug)) { r.group.visible = true; r.detail = detail; }   // hand-built models have one level
         else { if (r) r.group.visible = true; wanted.push({ p, detail }); }   // keep showing the old level until the new one is ready
       });
       const limit = opts.mobile ? 60 : 130;
@@ -258,7 +258,11 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     layer, pick,
     setActive(slugs: string[]) { active = new Set(slugs); update(); },
     setSelected(slug: string | null) { selected = slug; update(); },
-    setSun(sun: Sun, isNight: boolean) { setSun(sun, isNight); map?.triggerRepaint(); },
+    setSun(sun: Sun, isNight: boolean) {
+      const turned = isNight !== night; setSun(sun, isNight);
+      if (turned) { for (const slug of [...cache.keys()]) if (heroOn && HERO_MODELS[slug]) drop(slug); update(); }   // hand-built models carry their own lights
+      map?.triggerRepaint();
+    },
     /** For checks: which models are drawn, at what level, and how many are still queued. */
     debug: (slug: string) => { const r = cache.get(slug); if (!r) return null; const b = new THREE.Box3().setFromObject(r.group); let n = 0, mats: string[] = []; r.group.traverse((o: any) => { if (o.isMesh) { n++; mats.push(o.material.type + (o.material.visible ? '' : ':hidden')); } }); return { meshes: n, min: b.min.toArray().map(Math.round), max: b.max.toArray().map(Math.round), visible: r.group.visible, inScene: r.group.parent === scene, mats: mats.slice(0, 4) }; },
     state: () => ({ shown: [...cache].filter(([, r]) => r.group.visible).map(([slug, r]) => `${slug}:${r.detail}`), queued: wanted.length, building: inFlight.size, worker: !!worker, selected }),

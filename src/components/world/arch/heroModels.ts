@@ -4,6 +4,7 @@
 // Metres, y up, front facing +z. Illustrations, not surveyed geometry.
 import * as THREE from 'three';
 import { createMercedesPlaces, createVillaMiami, createAriaReserve, createCasaBella, createDelano } from './heroFive';
+import { create888, createOra, create130Biscayne, createCipriani, createOkan } from './heroBatch2';
 import { createWaldorfAstra } from './waldorfAstra';
 import { roundCorners, mirrorX, offsetPlan, walls, cap, slab, newBuf, toGeometry, facadeTexture } from './heroKit';
 
@@ -140,14 +141,21 @@ function createWaldorfModel({ night = false } = {}) {
   return g;
 }
 
-export const HERO_MODELS: Record<string, (o?: { night?: boolean; site?: boolean }) => THREE.Group> = { 'faena-residences-miami': createFaenaModel, 'waldorf-astoria-residences-miami': createWaldorfModel,
-  'mercedes-benz-places-miami': createMercedesPlaces, 'villa-miami': createVillaMiami, 'aria-reserve-north-tower': createAriaReserve, 'casa-bella': createCasaBella, 'delano-residences-miami': createDelano };
+export const HERO_MODELS: Record<string, (o?: { night?: boolean; site?: boolean; lite?: boolean }) => THREE.Group> = { 'faena-residences-miami': createFaenaModel, 'waldorf-astoria-residences-miami': createWaldorfModel,
+  'mercedes-benz-places-miami': createMercedesPlaces, 'villa-miami': createVillaMiami, 'aria-reserve-north-tower': createAriaReserve, 'casa-bella': createCasaBella, 'delano-residences-miami': createDelano,
+  '888-brickell-by-dolce-gabbana': create888, 'ora-by-casa-tua': createOra, '130-biscayne-boulevard': create130Biscayne, 'cipriani-residences-miami': createCipriani, 'okan-tower': createOkan };
+// Models with a lighter version for when they are far away (`lite: true`)
+export const HERO_LITE = new Set(['888-brickell-by-dolce-gabbana', 'ora-by-casa-tua', '130-biscayne-boulevard', 'cipriani-residences-miami', 'okan-tower']);
 // Models whose metal and glass need a sky with contrast to mirror (heroSurface.cityEnvironment)
-export const HERO_REFLECT = new Set(['mercedes-benz-places-miami', 'villa-miami', 'aria-reserve-north-tower', 'casa-bella', 'delano-residences-miami']);
+export const HERO_REFLECT = new Set([...HERO_LITE, 'mercedes-benz-places-miami', 'villa-miami', 'aria-reserve-north-tower', 'casa-bella', 'delano-residences-miami']);
 // Compass bearing each model's front looks toward. Faena's V opens onto the Miami River, to the south-south-east of the site.
 export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 165, 'waldorf-astoria-residences-miami': 180,
   // Aria Reserve's broad sides look at the bay (east) and the city: flow-through homes, bay views east and sunset views west
   // (developer fact sheet). Mercedes-Benz Places has a north and a south tower whose homes face east and west (its floor
   // plans); the front rendering looks east over it to the bay, so that side is the west one. Villa's long side runs along
   // 29th Street on the filed drawings. Casa Bella and Delano: front side not confirmed, so they keep the street-grid angle.
-  'mercedes-benz-places-miami': 271.4, 'villa-miami': 181.72, 'aria-reserve-north-tower': 91.63, 'casa-bella': 181.42, 'delano-residences-miami': 181.33 };
+  'mercedes-benz-places-miami': 271.4, 'villa-miami': 181.72, 'aria-reserve-north-tower': 91.63, 'casa-bella': 181.42, 'delano-residences-miami': 181.33,
+  // 888 looks at Brickell Avenue. ORA's open sides look at the bay and away from it (renderings from the water and from the
+  // west). 130 Biscayne reads from the water as one plane, so it faces east. Cipriani's terraces step back on the bay side.
+  // Okan's arches are on the long faces; the published view has the port behind it to the left, so one of them faces north.
+  '888-brickell-by-dolce-gabbana': 103.24, 'ora-by-casa-tua': 103.68, '130-biscayne-boulevard': 90, 'cipriani-residences-miami': 178.2, 'okan-tower': 357.64 };

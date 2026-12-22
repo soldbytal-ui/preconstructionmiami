@@ -1,0 +1,1 @@
+cd /home/claude/m5; R=/home/claude/preconstructionmiami; NODE_PATH=$R/node_modules $R/node_modules/.bin/esbuild mapview.ts --bundle --outfile=mapview.js --tsconfig=tsconfig.json --log-level=error --define:import.meta.url='"http://localhost:8765/"'

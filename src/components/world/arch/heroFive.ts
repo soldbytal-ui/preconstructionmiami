@@ -6,8 +6,11 @@ import * as THREE from 'three';
 import { facadeTexture } from './heroKit';
 import { sheetGlass, nb, rrect, grow, ccw, wall, lid, ring, sweep, bullnose, beam, box, shrub, palm, quad, tri, assemble, normals, type Pt } from './heroSurface';
 
-const std = (o) => new THREE.MeshStandardMaterial(o);
-const common = (night) => ({
+// Pictures for glass are drawn once and shared: a tower is rebuilt each time it changes level of detail or day turns to night
+const drawn = new Map<string, any>();
+export const once = <T,>(key: string, make: () => T): T => { if (!drawn.has(key)) drawn.set(key, make()); return drawn.get(key); };
+export const std = (o) => new THREE.MeshStandardMaterial(o);
+export const common = (night) => ({
   rail: std({ color: 0xcfe3ee, metalness: 0.2, roughness: 0.08, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide }),
   leaf: std({ color: 0x4d7a3c, roughness: 0.85, side: THREE.DoubleSide }),
   trunk: std({ color: 0x857059, roughness: 0.9 }),
@@ -16,9 +19,9 @@ const common = (night) => ({
   pool: std({ color: 0x35b0d2, metalness: 0.1, roughness: 0.08, emissive: 0x1784a8, emissiveIntensity: night ? 0.9 : 0.3 }),
   glow: std({ color: 0xffdcae, roughness: 0.5, emissive: 0xffb566, emissiveIntensity: night ? 1.9 : 0.75 }),
 });
-const glazing = (night, o, m = {}) => { const t = facadeTexture({ lit: night ? 0.32 : 0.04, ...o }); return std({ map: t.map, emissiveMap: t.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.1 : 0.22, metalness: 0.5, roughness: 0.16, envMapIntensity: 1.15, vertexColors: true, ...m }); };
-const sheet = (night, o, m = {}) => { const t = sheetGlass({ lit: night ? 0.14 : 0, ...o }); return std({ map: t.map, emissiveMap: t.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.1 : 0.2, metalness: 0.7, roughness: 0.09, envMapIntensity: 1.5, vertexColors: true, ...m }); };
-const skyward = (H) => (y) => 0.72 + 0.36 * Math.min(1, Math.max(0, y / H));
+export const glazing = (night, o, m = {}) => { const q = { lit: night ? 0.32 : 0.04, ...o }, t = once('f' + JSON.stringify(q), () => facadeTexture(q)); return std({ map: t.map, emissiveMap: t.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.1 : 0.22, metalness: 0.5, roughness: 0.16, envMapIntensity: 1.15, vertexColors: true, ...m }); };
+export const sheet = (night, o, m = {}) => { const q = { lit: night ? 0.14 : 0, ...o }, t = once('s' + JSON.stringify(q), () => sheetGlass(q)); return std({ map: t.map, emissiveMap: t.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.1 : 0.2, metalness: 0.7, roughness: 0.09, envMapIntensity: 1.5, vertexColors: true, ...m }); };
+export const skyward = (H) => (y) => 0.72 + 0.36 * Math.min(1, Math.max(0, y / H));
 
 /* Mercedes-Benz Places Miami (SHoP Architects). Stacked boxes that slide past each other: a broad base, two legs with
  * daylight between them, a full-width block bridging the legs, then two unequal towers. Every floor is edged by a

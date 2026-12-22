@@ -1,0 +1,1 @@
+cd /home/claude/m5 && NODE_PATH=/home/claude/preconstructionmiami/node_modules /home/claude/preconstructionmiami/node_modules/.bin/esbuild view.ts --bundle --outfile=view.js --tsconfig=tsconfig.json --log-level=error

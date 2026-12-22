@@ -80,7 +80,7 @@ export function createRealCity(box: HTMLElement, o: {
     rec.shape = new THREE.Mesh(g); flat.addShape(rec.shape, down);
   }
   function build(site: RealSite) {
-    const p = site.profile, hero = HERO_MODELS[p.slug]?.({ site: true }), group = new THREE.Group();
+    const p = site.profile, hero = HERO_MODELS[p.slug]?.({ site: true, lite: o.mobile }), group = new THREE.Group();
     if (hero) {
       if (HERO_REFLECT.has(p.slug)) hero.traverse((m: any) => { if (m.isMesh) m.material.envMap = finish.env; });
       group.add(hero); group.rotation.y = Math.PI - ((HERO_FACING[p.slug] ?? 180) - 180) * DEG;
