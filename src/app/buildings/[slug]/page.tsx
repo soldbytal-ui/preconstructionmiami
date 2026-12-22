@@ -1,6 +1,7 @@
 export const revalidate = 21600;
 export async function generateStaticParams() { return []; }
 
+import BuildingPhotos from '@/components/world/BuildingPhotos';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -153,6 +154,7 @@ export default async function BuildingPage({ params }: Props) {
                 )}
               </figure>
             )}
+            {!b.mainImageUrl && b.latitude && b.longitude && <BuildingPhotos page name={b.name} address={b.address} lat={b.latitude} lng={b.longitude} floors={b.floors} />}
 
             <section className="gblock" id="about">
               <div className="sectitle"><div><h2>About {b.name}</h2></div></div>

@@ -8,6 +8,7 @@ import { STATUS_LABELS, completionInfo, thumbUrl } from '@/lib/utils';
 import type { RealCity, RealPin, Stage } from './realCity';
 import { CITY_AREAS, viewNear } from './cityAreas';
 import type { CityMapProps } from './CityMap';
+import BuildingPhotos from './BuildingPhotos';
 import RealSignup from './RealSignup';
 
 const NO_DATE = 9999;
@@ -28,7 +29,7 @@ const CSS = `
 
 const HOW = (touch: boolean) => (touch ? 'Double-tap a spot to go there. Slide two fingers to move.' : 'Double-click a spot to go there. Drag to turn, right-drag to slide.');
 
-type Card = { kind: 'project'; p: MapProject } | { kind: 'building'; name: string; href: string; facts: string; img?: string; credit?: string } | { kind: 'cons'; name: string; href: string; facts: string; text: string };
+type Card = { kind: 'project'; p: MapProject } | { kind: 'building'; name: string; href: string; facts: string; img?: string; credit?: string; lat?: number; lng?: number; floors?: number; address?: string } | { kind: 'cons'; name: string; href: string; facts: string; text: string };
 type Hit = { key: string; name: string; note: string; score: number; go: () => void };
 
 export default function CityMapView({ tower, focus, embed, onFail, onGround, shown = true }: CityMapProps & { onFail: () => void }) {
@@ -118,7 +119,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
   const openPin = useRef((_: RealPin) => {});
   openPin.current = (pin) => {
     const [k, slug] = [pin.id[0], pin.id.slice(2)]; if (k === 'p') { open.current(slug, false); engine.current?.frame(pin.lat, pin.lng, pin.top); return; }
-    leave(); engine.current?.frame(pin.lat, pin.lng, pin.top); if (k === 'b') { const x = all.current.existing[slug]; setCard({ kind: 'building', name: x.name, href: `/buildings/${slug}`, facts: [x.yearBuilt && `Built ${x.yearBuilt}`, x.floors && `${x.floors} floors`, x.units && `${Number(x.units).toLocaleString()} residences`].filter(Boolean).join(', '), img: x.img, credit: x.credit }); }
+    leave(); engine.current?.frame(pin.lat, pin.lng, pin.top); if (k === 'b') { const x = all.current.existing[slug]; setCard({ kind: 'building', name: x.name, href: `/buildings/${slug}`, facts: [x.yearBuilt && `Built ${x.yearBuilt}`, x.floors && `${x.floors} floors`, x.units && `${Number(x.units).toLocaleString()} residences`].filter(Boolean).join(', '), img: x.img, credit: x.credit, lat: pin.lat, lng: pin.lng, floors: x.floors, address: x.address }); }
     if (k === 'c') { const x = all.current.cons[slug]; setCard({ kind: 'cons', name: x.name, href: `/construction/${slug}`, facts: x.facts, text: x.summary }); }
   };
   const close = () => { leave(); setCard(null); engine.current?.select(null); };
@@ -241,7 +242,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
               {!inside && <Link href={`/properties/${p.slug}`} className="mt-3 block text-center text-sm font-medium text-[#00665C] underline underline-offset-2">See full details</Link>}
             </>
           ) : (
-            <>{card.kind === 'building' && card.img && <figure className="mt-2">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={card.img} alt={`${card.name}, Miami`} loading="lazy" className="h-36 w-full rounded-xl object-cover" />{card.credit && <figcaption className="mt-1 text-[10px] text-[#506176]">Photo: {card.credit}</figcaption>}</figure>}<p className="mt-1 text-sm text-[#506176]">{(card as any).facts}</p>{card.kind === 'cons' && <p className="mt-2 line-clamp-4 text-sm leading-snug">{card.text}</p>}
+            <>{card.kind === 'building' && !card.img && card.lat && <BuildingPhotos key={card.href} name={card.name} address={card.address} lat={card.lat} lng={card.lng!} floors={card.floors} />}{card.kind === 'building' && card.img && <figure className="mt-2">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={card.img} alt={`${card.name}, Miami`} loading="lazy" className="h-36 w-full rounded-xl object-cover" />{card.credit && <figcaption className="mt-1 text-[10px] text-[#506176]">Photo: {card.credit}</figcaption>}</figure>}<p className="mt-1 text-sm text-[#506176]">{(card as any).facts}</p>{card.kind === 'cons' && <p className="mt-2 line-clamp-4 text-sm leading-snug">{card.text}</p>}
               <Link href={(card as any).href} className="mt-3 block rounded-xl bg-[#00665C] py-3 text-center text-sm font-semibold text-white">{card.kind === 'cons' ? 'Open profile and sources' : 'Open building profile'}</Link></>
           )}
         </div>

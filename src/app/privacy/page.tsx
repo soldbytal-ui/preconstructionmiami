@@ -98,7 +98,7 @@ export default function PrivacyPage() {
           </ul>
           {process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY && (
             <p>
-              The 3D map, including the maps on listing and neighborhood pages, uses Google Maps. When a map loads, your browser contacts Google directly, and its use is subject to the{' '}
+              The 3D map, including the maps on listing and neighborhood pages, and the street and visitor photos of finished buildings come from Google Maps. When one of them loads, your browser contacts Google directly, and its use is subject to the{' '}
               <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps/Google Earth Additional Terms of Service</a> and the{' '}
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
             </p>

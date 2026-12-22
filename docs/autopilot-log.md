@@ -1937,3 +1937,7 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Photos today: 23 of 8,660 finished buildings, all Wikimedia Commons.
 - Offered to Tal, waiting for his choice: (1) Google's own services, shown live with credit, never stored: Street View Static for a front photo (10,000 free a month, then $7 per 1,000) and Place Photos for lobby, pool and so on where people have posted them (1,000 free a month, then $7 per 1,000). He would switch on the two services for the existing key. Place content must not be saved. (2) IDX listing photos once the feed is live. (3) Written permission from buildings and developers.
 - Free photos no longer need the storage token: small copies can ship with the site in public/ (as the gallery copies do). Wikimedia still answers 429 here.
+
+## 2026-12-22 19:30 UTC — photos of finished buildings (Tal: "ok lets do that")
+- Built: Street View picture on the 3D city map's card and on 8,600 building pages without a photo of ours, plus "See photos of the building" (4 posted photos from Google Places, on a click). docs/BUILDING-PHOTOS.md has the rules, prices and daily limits.
+- Waiting on Tal: switch on Street View Static API and Places API (New), allow both on the map key, set daily limits 322 and 32. Until then nothing shows and nothing is charged. When he says it is done: check three buildings live, and that the pictures face the building (pitch and field of view may need tuning).
