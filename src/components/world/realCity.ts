@@ -36,7 +36,7 @@ export type RealCity = {
   dispose: () => void;
 };
 type Rec = { site: RealSite; group: THREE.Group; model: THREE.Group; full: boolean; shape: THREE.Mesh | null; ground: number; fixed: boolean; pos: THREE.Vector3; r: number; top: number; up: number; want: number; wait: number; beam: THREE.Group };
-type Tag = { el: HTMLButtonElement; rec?: Rec; pin?: RealPin; pos: THREE.Vector3; hidden: boolean };
+type Tag = { el: HTMLButtonElement; rec?: Rec; pin?: RealPin; pos: THREE.Vector3; hidden: boolean; eye?: THREE.Vector3 };   // eye: where the camera stood when `hidden` was last checked
 
 const GROUND = -24.5, DEG = Math.PI / 180;
 const metres = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => Math.hypot((a.lng - b.lng) * 100200, (a.lat - b.lat) * 110900);
@@ -98,6 +98,9 @@ export function createRealCity(box: HTMLElement, o: {
   align();
   const at = (lat: number, lng: number, h: number) => (tiles.ellipsoid as any).getCartographicToPosition(lat * DEG, lng * DEG, h, new THREE.Vector3()).applyMatrix4(toWorld) as THREE.Vector3;
   tiles.addEventListener('load-model', ({ scene: s }: any) => s.traverse((m: any) => { if (m.material) { m.material.toneMapped = false; if (m.material.map) m.material.map.anisotropy = 4; } }));
+
+  // While a patch of the city is still on its way, water shows there instead of a hole into the sky
+  const sea = new THREE.Mesh(new THREE.CircleGeometry(13000, 40), new THREE.MeshBasicMaterial({ color: 0x2c6468, toneMapped: false })); sea.rotation.x = -Math.PI / 2; sea.position.y = GROUND - 16; scene.add(sea);
 
   const uTime = { value: 0 };
 
@@ -188,11 +191,11 @@ export function createRealCity(box: HTMLElement, o: {
   const ray = new THREE.Raycaster(); (ray as any).firstHitOnly = true;
   function settle(rec: Rec) {
     const hs: number[] = [];
-    for (const dr of [14, 26]) for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2; ray.set(new THREE.Vector3(rec.pos.x + Math.cos(a) * (rec.r * 1.25 + dr), 600, rec.pos.z + Math.sin(a) * (rec.r * 1.25 + dr)), new THREE.Vector3(0, -1, 0));
+    for (const dr of [14, 26]) for (let i = 0; i < 6; i++) {
+      const a = (i / 6 + dr / 312) * Math.PI * 2; ray.set(new THREE.Vector3(rec.pos.x + Math.cos(a) * (rec.r * 1.25 + dr), 600, rec.pos.z + Math.sin(a) * (rec.r * 1.25 + dr)), new THREE.Vector3(0, -1, 0));
       const h = ray.intersectObject(tiles.group, true)[0]; if (h) hs.push(h.point.y);
     }
-    if (hs.length < 10) return false;
+    if (hs.length < 6) return false;
     hs.sort((a, b) => a - b); const y = hs[Math.floor(hs.length * 0.2)];     // streets, not roofs or trees
     if (Math.abs(y - rec.pos.y) > 15) return false;                            // not believable: keep the regional figure
     if (Math.abs(y - rec.ground) > 0.3) { rec.ground = y; rec.beam.position.y = y; layShape(rec); }
@@ -237,13 +240,13 @@ export function createRealCity(box: HTMLElement, o: {
   /** Stand where the tower is least hidden by its neighbours, turning as little as possible from the present view. */
   function face(rec: Rec, d: number, from: number, now: boolean) {
     const eyeAt = (a: number) => new THREE.Vector3(rec.pos.x + Math.cos(a) * d, rec.ground + rec.top * 0.8, rec.pos.z + Math.sin(a) * d);
-    const others: THREE.Object3D[] = [tiles.group, ...[...recs.values()].filter((r) => r !== rec && r.up > 0.5).map((r) => r.model)];
+    const ours = [...recs.values()].filter((r) => r !== rec && r.want === 1);
     let best = from, cost = Infinity;
-    if (!now) for (let i = 0; i < 16; i++) {
-      const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8), eye = eyeAt(from + turn); let c = Math.abs(turn) * 0.35;
-      for (const h of [0.2, 0.45, 0.7, 0.95]) for (const side of [-1, 1]) {
+    if (!now) for (let i = 0; i < 10; i++) {
+      const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 5), eye = eyeAt(from + turn); let c = Math.abs(turn) * 0.35;
+      for (const [h, side] of [[0.25, 0], [0.55, -1], [0.55, 1], [0.9, 0]]) {
         const at = new THREE.Vector3(rec.pos.x - Math.sin(from + turn) * side * rec.r * 0.5, rec.ground + rec.top * h, rec.pos.z + Math.cos(from + turn) * side * rec.r * 0.5), dir = at.clone().sub(eye), far = dir.length() - rec.r * 1.3;
-        ray.set(eye, dir.normalize()); ray.far = far; if (ray.intersectObjects(others, true).length) c += h > 0.4 ? 1 : 0.4; ray.far = Infinity;
+        ray.set(eye, dir.normalize()); ray.far = far; if (ours.some((q) => standsBefore(q, at, eye)) || ray.intersectObject(tiles.group, true).length) c += h > 0.4 ? 1.6 : 0.6; ray.far = Infinity; if (c >= cost) break;
       }
       if (c < cost) { cost = c; best = from + turn; }
     }
@@ -304,8 +307,8 @@ export function createRealCity(box: HTMLElement, o: {
   // ---- name tags: the nearest in view, never overlapping, left out when a building stands in front
   const v = new THREE.Vector3(); let look = 0;
   /** Whether one of our towers, taken as a plain upright cylinder, stands between the eye and a point. */
-  const standsBefore = (q: Rec, to: THREE.Vector3) => {
-    const c = camera.position, dx = to.x - c.x, dz = to.z - c.z, k = ((q.pos.x - c.x) * dx + (q.pos.z - c.z) * dz) / (dx * dx + dz * dz || 1);
+  const standsBefore = (q: Rec, to: THREE.Vector3, c = camera.position) => {
+    const dx = to.x - c.x, dz = to.z - c.z, k = ((q.pos.x - c.x) * dx + (q.pos.z - c.z) * dz) / (dx * dx + dz * dz || 1);
     return k > 0.02 && k < 0.98 && Math.hypot(c.x + dx * k - q.pos.x, c.z + dz * k - q.pos.z) < (q.site.profile.widthM || 30) * 0.45 && c.y + (to.y - c.y) * k < q.ground + q.top;
   };
   function placeTags() {
@@ -317,8 +320,8 @@ export function createRealCity(box: HTMLElement, o: {
       return { t, d, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, on: !floor && (t.rec ? t.rec.up > 0.9 && d < 4200 : d < 2600) && v.z < 1 && Math.abs(v.x) < 0.98 && v.y < 1 && v.y > -0.7 };
     }).sort((a, b) => (a.t.rec && a.t.rec === chosen ? -1 : b.t.rec && b.t.rec === chosen ? 1 : (a.t.pin ? 1 : 0) - (b.t.pin ? 1 : 0) || a.d - b.d));
     // our own towers are checked every time; the photographed city, which costs more, one tag at a time
-    const inView = seen.filter((s) => s.on), one = !fly && inView.length ? inView[look++ % inView.length] : null;
-    if (one) { ray.set(camera.position, v.copy(one.t.pos).sub(camera.position).normalize()); ray.far = one.d - 20; one.t.hidden = ray.intersectObject(tiles.group, true).length > 0; ray.far = Infinity; }
+    const inView = seen.filter((s) => s.on), one = !fly && !busy && ++look % 3 === 0 ? inView.find((q) => !q.t.eye || q.t.eye.distanceToSquared(camera.position) > 900) : null;     // speed: only after the camera has moved
+    if (one) { ray.set(camera.position, v.copy(one.t.pos).sub(camera.position).normalize()); ray.far = one.d - 20; one.t.hidden = ray.intersectObject(tiles.group, true).length > 0; one.t.eye = camera.position.clone(); ray.far = Infinity; }
     let n = 0; const mine = [...recs.values()];
     for (const s of seen) {
       const el = s.t.el, own = !!s.t.rec && s.t.rec === chosen, W = el.offsetWidth || 130, H = s.t.pin ? 34 : 40; let top = Math.max(top0, s.y - H - 8); const x = Math.max(6, Math.min(w - W - 6, s.x - W / 2));
@@ -408,7 +411,7 @@ export function createRealCity(box: HTMLElement, o: {
     rail: (lines) => { railLines = lines; drawRail(); },
     dispose() {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();
-      overlay.remove(); for (const r of recs.values()) free(r.model, r.site.profile); railLines = null; drawRail(); shaft.dispose(); disc.dispose(); shaftMat.dispose(); ringMat.dispose();
+      overlay.remove(); for (const r of recs.values()) free(r.model, r.site.profile); railLines = null; drawRail(); sea.geometry.dispose(); shaft.dispose(); disc.dispose(); shaftMat.dispose(); ringMat.dispose();
       finish.dispose(); renderer.dispose(); renderer.domElement.remove();
     },
   };
