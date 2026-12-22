@@ -88,7 +88,7 @@ export function createRealCity(box: HTMLElement, o: {
   // speed: fetch only the tiles that will be drawn, not their coarser parents or their neighbours, and many at once
   tiles.loadAncestors = false; tiles.loadSiblings = false; (tiles.downloadQueue as any).maxJobsPerOrigin = 48; (tiles as any).parseQueue.maxJobs = 16;
   tiles.errorFalloff = 14; tiles.errorFalloffDensity = 4e-4;      // speed: far-off blocks may be softer
-  const COARSE = o.mobile ? 44 : 32, BEST = o.mobile ? 21 : 15, MIDDLE = o.mobile ? 34 : 28; let SHARP = BEST;
+  const COARSE = o.mobile ? 80 : 60, BEST = o.mobile ? 21 : 15; let SHARP = BEST;
   tiles.errorTarget = COARSE;                                       // speed: the whole view first, then sharpen it
   // Room for loaded pieces. When it is full the library stops loading, which left close-up streets blurry on large
   // screens with its usual 430 MB: a sharp full-screen view needs more than that. Old pieces are also let go sooner.
@@ -223,7 +223,9 @@ export function createRealCity(box: HTMLElement, o: {
   let fly: { t: number; a: [THREE.Vector3, THREE.Vector3]; b: [THREE.Vector3, THREE.Vector3] } | null = null;
   function goTo(target: THREE.Vector3, eye: THREE.Vector3, now = false) {
     if (now || still) { controls.target.copy(target); camera.position.copy(eye); fly = null; controls.update(); return; }
-    if (ready && target.distanceTo(controls.target) > 150) tiles.errorTarget = Math.max(MIDDLE, SHARP);    // speed: on the way, and on arrival, recognisable streets first; the fine detail follows
+    if (ready && target.distanceTo(controls.target) > 150) { tiles.errorTarget = Math.max(COARSE, SHARP); since = 0; }
+    // speed: the destination starts loading as the flight begins, not when it lands
+    if (ready) { scout.fov = FOV; scout.updateProjectionMatrix(); scout.position.copy(eye); scout.lookAt(target); scout.updateMatrixWorld(); if (!scouting) { scouting = true; tiles.setCamera(scout); } tiles.setResolution(scout, box.clientWidth, box.clientHeight); }
     fly = { t: 0, a: [controls.target.clone(), camera.position.clone()], b: [target, eye] };
   }
   /** Move the scene's origin, keeping the camera and everything we added where they are on the ground. */
@@ -342,7 +344,7 @@ export function createRealCity(box: HTMLElement, o: {
       ray.set(camera.position, v.copy(one.t.pos).sub(camera.position).normalize()); ray.far = v.copy(one.t.pos).distanceTo(camera.position) - 20; one.t.hidden = ray.intersectObject(tiles.group, true).length > 0; one.t.eye = camera.position.clone(); ray.far = Infinity;
     };
     // speed: new names a few at a time, never more than 4 ms a frame; the others again only after the camera has moved
-    if (!fly && tiles.errorTarget === SHARP) { let any = false; for (const q of inView) if (!q.t.eye) { check(q); any = true; if (performance.now() - began > 4) break; } if (!any && ++look % 3 === 0) { const q = inView.find((k) => k.t.eye!.distanceToSquared(camera.position) > 900); if (q) check(q); } }
+    if (!fly && tiles.errorTarget <= COARSE / 2) { let any = false; for (const q of inView) if (!q.t.eye) { check(q); any = true; if (performance.now() - began > 4) break; } if (!any && ++look % 3 === 0) { const q = inView.find((k) => k.t.eye!.distanceToSquared(camera.position) > 900); if (q) check(q); } }
     let n = 0, dots = 0; const mine = [...recs.values()];
     for (const s of seen) {
       const el = s.t.el, own = !!s.t.rec && s.t.rec === chosen, W = (s.t.w ||= el.offsetWidth || 0) || 130, H = s.t.pin ? 34 : 40; let top = Math.max(top0, s.y - H - 8); const x = Math.max(6, Math.min(w - W - 6, s.x - W / 2));
@@ -358,7 +360,7 @@ export function createRealCity(box: HTMLElement, o: {
   }
 
   // ---- running
-  let ready = false, failed = false, busy = true, credits = '', raf = 0, last = performance.now(), tick = 0, onScreen = true, slow = 0, quick = 0;
+  let ready = false, failed = false, busy = true, credits = '', raf = 0, last = performance.now(), tick = 0, onScreen = true, slow = 0, quick = 0, since = 0;
   const again = () => { tiles.errorTarget = COARSE; if (!busy) { busy = true; o.onBusy(true); } };      // a new place: whole view first again
   tiles.addEventListener('load-error', ({ tile, error }: any) => {
     if (tile || ready || failed) return;          // a single missing tile is not a failure
@@ -366,7 +368,7 @@ export function createRealCity(box: HTMLElement, o: {
   });
   const fit = () => {
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); camera.aspect = scout.aspect = w / h; camera.updateProjectionMatrix(); scout.updateProjectionMatrix();
-    tiles.setResolution(camera, w, h); if (scouting) tiles.setResolution(scout, w / 4, h / 4);      // speed: judged by the size on the page, not by the screen's extra pixels
+    tiles.setResolution(camera, w, h); if (scouting && !fly) { scout.fov = FOV * 1.9; scout.updateProjectionMatrix(); tiles.setResolution(scout, w / 4, h / 4); }      // speed: judged by the size on the page, not by the screen's extra pixels
   };
   const ro = new ResizeObserver(fit); ro.observe(box);
   const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }); io.observe(box);
@@ -375,10 +377,11 @@ export function createRealCity(box: HTMLElement, o: {
   /** Loading goes in two rounds: the whole view roughly, then sharp. */
   function progress() {
     if (!ready && tiles.visibleTiles.size) { ready = true; survey(); o.onReady(); }
-    // speed: once most of the rough view is in, start on the sharp one instead of waiting for the last few pieces
-    if (ready && !fly && tiles.errorTarget !== SHARP && (tiles as any).loadProgress > 0.7) tiles.errorTarget = SHARP;
-    calm = ready && !fly && !(tiles as any).isLoading ? calm + 1 : 0; if (calm < 3) return;
-    if (tiles.errorTarget !== SHARP) { tiles.errorTarget = SHARP; calm = 0; return; }
+    // speed: a blurry block stays up until everything beneath it has arrived, so go down in steps, each showing on its
+    // own, and take the next step once most of the present one is in
+    since++; const step = () => { tiles.errorTarget = Math.max(SHARP, tiles.errorTarget / 2); since = 0; calm = 0; }, idle = !(tiles as any).isLoading;
+    if (ready && tiles.errorTarget > SHARP && since > 8 && (idle || (tiles as any).loadProgress > 0.65) && (!fly || tiles.errorTarget > COARSE / 2)) step();
+    calm = ready && !fly && idle ? calm + 1 : 0; if (calm < 3 || tiles.errorTarget > SHARP) return;
     if (!busy) return;
     busy = false; o.onBusy(false);
     if (!scouting) { scouting = true; tiles.setCamera(scout); fit(); }
@@ -404,7 +407,7 @@ export function createRealCity(box: HTMLElement, o: {
     light(); if (tick % 4 === 0) placeTags();
     if (fly) {
       fly.t = Math.min(1, fly.t + dt / 1.5); const k = fly.t * fly.t * (3 - 2 * fly.t);
-      controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) { fly = null; survey(); }
+      controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) { fly = null; survey(); fit(); }
     }
     if (floor) {
       const f = floor, c = Math.cos(f.pitch); camera.position.set(f.rec.pos.x, f.rec.ground + f.h, f.rec.pos.z); dir.set(-Math.sin(f.yaw) * c, Math.sin(f.pitch), Math.cos(f.yaw) * c); camera.lookAt(dir.add(camera.position));
@@ -412,8 +415,10 @@ export function createRealCity(box: HTMLElement, o: {
       controls.target.y = Math.max(GROUND, Math.min(320, controls.target.y)); controls.update(); if (camera.position.y < GROUND + 12) camera.position.y = GROUND + 12;
       if (tick % 40 === 0) { survey(); stockPins(); if (Math.hypot(controls.target.x, controls.target.z) > 9000) { const g: any = {}; (tiles.ellipsoid as any).getPositionToCartographic(controls.target.clone().applyMatrix4(toTiles), g); rebase(g.lat / DEG, g.lon / DEG); } }
     }
-    camera.updateMatrixWorld(); if (scouting) { scout.position.copy(camera.position); scout.quaternion.copy(camera.quaternion); scout.updateMatrixWorld(); }
+    camera.updateMatrixWorld(); if (scouting && !fly) { scout.position.copy(camera.position); scout.quaternion.copy(camera.quaternion); scout.updateMatrixWorld(); }
     tiles.update(); renderer.render(scene, camera);
+    // speed: what lies well behind the thing being looked at may stay softer
+    tiles.errorFalloffDensity = Math.max(4e-4, Math.min(1.4e-3, 0.65 / camera.position.distanceTo(controls.target)));
     progress();
     {
       const idle = calm > 0;
