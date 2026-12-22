@@ -36,7 +36,8 @@ generated model. All models are illustrations, not surveyed geometry, and are la
 
 ## Carrying it to the generated models
 
-The generated models share one builder and one set of materials, so improvements go in once:
-branch `model-glazing` draws deeper glass, window bays, blinds and lit windows in the glass shader for every
-generated model (`?glazing=0` shows the old look). It still needs a clear close-up check before going live.
-Shape errors need per-project fixes to the profile (plan, towers, facing), following steps 1 to 3.
+Done on 21 Dec 2026: `arch/towerFinish.ts` holds the one set of materials every generated model wears. Improve the look
+there once and it reaches the map, the project pages and the skyline pictures. Curved plates, rounded slab edges, palms
+and reflections for hand-built towers are in `arch/heroSurface.ts`; add such models to `HERO_REFLECT`.
+Shape errors still need per-project work, following steps 1 to 3. Confirm which side is the front from floor plans or
+a dated description before setting `HERO_FACING`.

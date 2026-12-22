@@ -1812,3 +1812,17 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Still open: gallery photos (g-N) have no small copies, 344 KB on the Waldorf listing; needs an upload to storage.
 - Checks: npm test 12 passed, audit:pages 832/0 errors, chk.js clean, 1440/390 no overflow or page errors.
 - Next: non-SEO round.
+
+## 2026-12-22 01:15 UTC — Tal: "yes touch up every tower" (LIVE)
+- TOP PRIORITY for the next rounds: hand-built models for every tower, five per round, tallest first. Two rounds in three go to towers; SEO and site health share the third.
+- **Next five: 888 Brickell (Dolce&Gabbana), ORA by Casa Tua, 130 Biscayne, Cipriani, Okan.** Then follow height order in public/tower-models.json, skipping slugs already in HERO_MODELS.
+- Live: the five hand-built towers (Mercedes-Benz Places, Villa Miami, Aria Reserve, Casa Bella, Delano).
+- Live: `arch/towerFinish.ts`, one finish for all 281 generated models, used by the map, the project-page viewer and the skyline pictures. Windows, blinds and lit rooms drawn in the glass shader on the real floor lines; reflections from cityEnvironment; clear balcony railings (they used to be merged into the dark window glass); deep white bands on profiles with `band`. Light far-off models get their floors from the shader, so they have fewer triangles than before.
+- Orientation corrected from sources: Aria Reserve faces 91.6 (developer fact sheet: flow-through, bay views east, sunset west). Mercedes faces 271.4 (floor plans name north and south towers with homes facing east and west; the front rendering looks over it to the bay). Villa Miami's garage moved to 501 NE 29th Street across the street (Florida YIMBY, matches the filed position). Casa Bella and Delano: front side still unconfirmed.
+- All 175 skyline pictures redrawn: `NODE_PATH=$(npm root -g):node_modules node scripts/skyline-renders/render.js [slug ...]`. Run it for each new batch.
+- Harness: /home/claude/m5 (sheet.sh <offset> <count> gen|fin <out.png> puts each stored rendering above its model; shotmap.js runs the real map layer). It is outside the repo and may vanish. Many main photos are interiors or logos, so look at the gallery and the developer's site for the exterior.
+- Checks: tsc, npm test 12/12, chk.js clean, viewers at 1440/390, live map opened on three towers with no errors. The live map does load in this workspace's Chromium: /miami-3d?project=<slug>, wait about 45 s.
+
+## 2026-12-22 — Tal asked: Google Photorealistic 3D Tiles for existing buildings?
+- Answered: as a separate "Realistic" view, not inside the Mapbox map (Google's non-Google-map clause). 1,000 free loads a month, then $6 per 1,000. Needs Tal's OK and his own Google Maps key (billing plus daily cap). Do not start without both.
+- Free step to do on our side: windows and better materials on the grey existing buildings.
