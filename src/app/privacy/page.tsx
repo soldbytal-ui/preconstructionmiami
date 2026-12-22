@@ -96,6 +96,13 @@ export default function PrivacyPage() {
             <li><strong>Analytics cookies:</strong> Help us understand how users interact with the Platform (e.g., pages visited, time on site). We may use services such as Google Analytics or similar tools.</li>
             <li><strong>Performance cookies:</strong> Help us measure and improve Platform performance.</li>
           </ul>
+          {process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY && (
+            <p>
+              The Realistic view on our 3D map uses Google Maps. When you open it, your browser contacts Google directly, and its use is subject to the{' '}
+              <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps/Google Earth Additional Terms of Service</a> and the{' '}
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+            </p>
+          )}
           <p>
             You can control cookie preferences through your browser settings. Disabling cookies may affect the functionality of the Platform.
           </p>

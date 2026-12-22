@@ -1826,3 +1826,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 ## 2026-12-22 — Tal asked: Google Photorealistic 3D Tiles for existing buildings?
 - Answered: as a separate "Realistic" view, not inside the Mapbox map (Google's non-Google-map clause). 1,000 free loads a month, then $6 per 1,000. Needs Tal's OK and his own Google Maps key (billing plus daily cap). Do not start without both.
 - Free step to do on our side: windows and better materials on the grey existing buildings.
+
+## 2026-12-22 02:20 UTC — Realistic view of Brickell (built, hidden until Tal adds a Google key)
+- Tal, 21 Dec: "yes do it" to the Google photorealistic test on Brickell.
+- /miami-3d/realistic (noindex) and a "Realistic" button on the 3D map. Both appear only when NEXT_PUBLIC_GOOGLE_MAPS_KEY is set in Vercel AND the site is redeployed (push any commit). Tal sets the key himself; never print it.
+- Files: src/components/world/realCity.ts (engine: 3d-tiles-renderer 0.5.3, our towers, lots flattened, street level read from the tiles), RealCity.tsx (controls, cards, Google credits), arch/placeProfiles.ts (tower placement, now shared with the Mapbox map), public/draco (decoder).
+- One billed root request per opening (about 3 hours of tiles); none until the view is opened. Covers 1.5 km around Brickell/Downtown. Completed projects are left to the photographs.
+- Tested with a fictional city served in place of Google's responses: 1 request per opening, 0 before, refusal shows a message and a link back.
+- WHEN THE KEY IS IN: check against the real tiles that towers sit at street level, old buildings are cleared, orientation is right, phone memory and speed are fine, and the Google name and credits are readable. Then report to Tal before widening the area.
+- Next free step: windows and better materials on the grey existing buildings of the standard map.

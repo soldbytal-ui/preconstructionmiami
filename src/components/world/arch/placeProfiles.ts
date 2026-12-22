@@ -1,0 +1,37 @@
+/**
+ * Puts each tower profile where it belongs on the ground. Shared by the 3D map and the Realistic view, so a tower
+ * stands in the same spot in both.
+ */
+import type { BuildingsData, MapProject } from '@/components/map/mapShared';
+import { fitToFiled } from './fitFiled';
+
+const SELF_STACKING = ['waldorf-astoria-residences-miami', 'alchemy-wynwood-residences'];     // the builder stacks and shifts these itself
+
+export function placeProfiles(models: any[], data: BuildingsData, detail: Record<string, any>, filed: Record<string, any>): any[] {
+  const bySlug: Record<string, MapProject> = {};
+  for (const p of Object.values(data.projects)) bySlug[p.slug] = p;
+  // Each model stands on the middle of the footprint we already draw for that project (when there is one close to
+  // the listing's point), so it sits inside its own lot outline instead of beside it
+  const box: Record<string, [number, number, number, number]> = {};
+  for (const f of data.features as any[]) {
+    const id = f.properties?.id;
+    if (!id) continue;
+    const bb = box[id] || (box[id] = [180, 90, -180, -90]);
+    for (const r of outerRings(f.geometry)) for (const [x, y] of r) { if (x < bb[0]) bb[0] = x; if (y < bb[1]) bb[1] = y; if (x > bb[2]) bb[2] = x; if (y > bb[3]) bb[3] = y; }
+  }
+  const seat = (pr: MapProject) => {
+    const own = { latitude: pr.latitude, longitude: pr.longitude }, bb = box[pr.id];
+    if (!bb || bb[0] > bb[2]) return own;
+    const lng = (bb[0] + bb[2]) / 2, lat = (bb[1] + bb[3]) / 2;
+    return Math.hypot((lng - pr.longitude) * 100200, (lat - pr.latitude) * 110900) < 150 ? { latitude: lat, longitude: lng } : own;
+  };
+  return models.filter((m) => bySlug[m.slug] && !detail[bySlug[m.slug].id]).map((m) => {
+    const id = bySlug[m.slug].id;
+    if (filed[id]) return { ...fitToFiled(m, filed[id], { baseOnly: SELF_STACKING.includes(m.slug) }), id };
+    return { ...m, id, ...seat(bySlug[m.slug]) };
+  });
+}
+
+export function outerRings(g: any): number[][][] {
+  return !g ? [] : g.type === 'Polygon' ? [g.coordinates[0]] : g.type === 'MultiPolygon' ? g.coordinates.map((c: number[][][]) => c[0]) : [];
+}

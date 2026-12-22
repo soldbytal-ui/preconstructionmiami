@@ -708,35 +708,10 @@ export default function MiamiWorld() {
     const map = mapRef.current?.getMap();
     if (!map || !loaded || !fxReady || !data) return;
     let cancelled = false;
-    Promise.all([import('./archLayer'), fetch('/tower-models.json').then((r) => (r.ok ? r.json() : null))]).then(([mod, json]) => {
+    Promise.all([import('./archLayer'), fetch('/tower-models.json').then((r) => (r.ok ? r.json() : null)), import('./arch/placeProfiles')]).then(([mod, json, place]) => {
       if (cancelled || !json?.projects) return;
-      const bySlug: Record<string, MapProject> = {};
-      for (const p of Object.values(data.projects)) bySlug[p.slug] = p;
       // Towers that already have a model from filed drawings keep it
-      // Each model stands on the middle of the footprint we already draw for that project (when there is one close to
-      // the listing's point), so it sits inside its own lot outline instead of beside it
-      const box: Record<string, [number, number, number, number]> = {};
-      for (const f of data.features as any[]) {
-        const id = f.properties?.id, g = f.geometry;
-        if (!id || !g) continue;
-        const rings: number[][][] = g.type === 'Polygon' ? [g.coordinates[0]] : g.type === 'MultiPolygon' ? g.coordinates.map((c: number[][][]) => c[0]) : [];
-        const bb = box[id] || (box[id] = [180, 90, -180, -90]);
-        for (const r of rings) for (const [x, y] of r) { if (x < bb[0]) bb[0] = x; if (y < bb[1]) bb[1] = y; if (x > bb[2]) bb[2] = x; if (y > bb[3]) bb[3] = y; }
-      }
-      const seat = (pr: MapProject) => {
-        const bb = box[pr.id];
-        if (!bb || bb[0] > bb[2]) return { latitude: pr.latitude, longitude: pr.longitude };
-        const lng = (bb[0] + bb[2]) / 2, lat = (bb[1] + bb[3]) / 2;
-        const metres = Math.hypot((lng - pr.longitude) * 100200, (lat - pr.latitude) * 110900);
-        return metres < 150 ? { latitude: lat, longitude: lng } : { latitude: pr.latitude, longitude: pr.longitude };
-      };
-      const selfStacking = ['waldorf-astoria-residences-miami', 'alchemy-wynwood-residences'];     // the builder stacks and shifts these itself
-      const profiles = (json.projects as any[]).filter((m) => bySlug[m.slug] && !detail[bySlug[m.slug].id])
-        .map((m) => {
-          const id = bySlug[m.slug].id;
-          if (filed[id]) return { ...mod.fitToFiled(m, filed[id], { baseOnly: selfStacking.includes(m.slug) }), id };
-          return { ...m, id, ...seat(bySlug[m.slug]) };
-        });
+      const profiles = place.placeProfiles(json.projects, data, detail, filed);
       if (map.getLayer('w-arch')) map.removeLayer('w-arch');
       const made = mod.createArchLayer('w-arch', profiles, { night, sun, mobile: isTouch || narrow, onShown: setArchShown });
       map.addLayer(made.layer, map.getLayer('w-ex-pad') ? 'w-ex-pad' : undefined);
@@ -1101,6 +1076,8 @@ export default function MiamiWorld() {
               {[[false, 'Map'], [true, 'Satellite']].map(([v, label]) => (
                 <button key={label as string} type="button" aria-pressed={sat === v} onClick={() => { setSat(v as boolean); if (v) setNight(false); }} className={`flex-1 rounded-[7px] py-1.5 ${sat === v ? 'bg-white text-[#081B30] shadow-sm' : 'text-[#506176]'}`}>{label}</button>
               ))}
+              {/* Google's photographed city; shown only once the site has a Google key */}
+              {process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY && <a href={`/miami-3d/realistic${selected ? `?project=${selected.slug}` : ''}#open`} className="flex-1 rounded-[7px] py-1.5 text-center text-[#506176] hover:text-[#081B30]">Realistic</a>}
             </div>
             <p className="mt-3 mb-1.5 text-xs font-semibold text-[#081B30]">Construction stage</p>
             <div role="group" aria-label="Construction stage" className="grid grid-cols-4 sm:grid-cols-2 gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-[11px] font-medium">
