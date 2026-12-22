@@ -266,10 +266,12 @@ export function createRealCity(box: HTMLElement, o: {
   /** Stand where the tower is least hidden by its neighbours, turning as little as possible from the present view. */
   function face(rec: Rec, d: number, from: number, now: boolean) {
     const eyeAt = (a: number) => new THREE.Vector3(rec.pos.x + Math.cos(a) * d, rec.ground + rec.top * 0.8, rec.pos.z + Math.sin(a) * d);
-    const ours = [...recs.values()].filter((r) => r !== rec && r.want === 1);
+    // every planned tower nearby counts, also those not put up yet, so the camera never starts inside one
+    const ours = [...sites.values()].filter((s) => s !== rec.site && wanted(s) && recs.get(s.profile.slug) !== rec).map((s) => recs.get(s.profile.slug) || ({ site: s, pos: at(s.profile.latitude, s.profile.longitude, GROUND), ground: GROUND, top: s.profile.height, r: Math.max(s.profile.widthM, s.profile.depthM) / 2 + 6, want: 1 } as Rec)).filter((q) => Math.hypot(q.pos.x - rec.pos.x, q.pos.z - rec.pos.z) < d + 90);
+    const inside = (eye: THREE.Vector3) => ours.some((q) => eye.y < q.ground + q.top + 12 && Math.hypot(q.pos.x - eye.x, q.pos.z - eye.z) < q.r + 34);
     let best = from, cost = Infinity;
-    if (!now) for (let i = 0; i < 10; i++) {
-      const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 5), eye = eyeAt(from + turn); let c = Math.abs(turn) * 0.35;
+    for (let i = 0; i < 10; i++) {
+      const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 5), eye = eyeAt(from + turn); let c = Math.abs(turn) * (now ? 0.05 : 0.35) + (inside(eye) ? 9 : 0);
       for (const [h, side] of [[0.25, 0], [0.55, -1], [0.55, 1], [0.9, 0]]) {
         const at = new THREE.Vector3(rec.pos.x - Math.sin(from + turn) * side * rec.r * 0.5, rec.ground + rec.top * h, rec.pos.z + Math.cos(from + turn) * side * rec.r * 0.5), dir = at.clone().sub(eye), far = dir.length() - rec.r * 1.3;
         ray.set(eye, dir.normalize()); ray.far = far; if (ours.some((q) => standsBefore(q, at, eye)) || ray.intersectObject(tiles.group, true).length) c += h > 0.4 ? 1.6 : 0.6; ray.far = Infinity; if (c >= cost) break;

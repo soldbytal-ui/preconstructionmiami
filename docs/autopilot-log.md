@@ -1947,3 +1947,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Facing: EDITION from its site plan; Miami Tropic and Edge House from published views with the bay behind; LILLI from its waterfront lot. Legacy is the least certain (aerial view plus filed outline): recheck if a site plan turns up. The cut in the back of Legacy's base is a guess at an L-shaped outline.
 - Checks: tsc clean, npm test 0 fail, page check no errors, 834 pages 0 errors, five towers opened on the fictional test city (not yet on the live map: Vercel's bot check stops our test browser).
 - Next: tower batch 6 by height, then the SEO round.
+
+## 2026-12-22, 23:33 UTC round: tower batch 6, and the opening camera on the 3D city map
+- Five more hand-built towers (`heroBatch6.ts`), each with a light version of 1,800 to 7,900 triangles: St. Regis Residences Brickell, LOFTY Brickell, Andare, Viceroy Fort Lauderdale (both towers), The Standard Brickell. **33 of 150 unfinished projects hand-built.** Finished towers (E11EVEN Hotel, Una, Five Park, Viceroy Brickell) skipped: Google's photographs may already show them.
+- References viewed only, none stored on the site: our own listing images, Florida YIMBY (LOFTY Nov 2021 and Mar 2022, The Standard Nov 2024), The Standard's own key plan.
+- LOFTY: the county filing shows two towers on the lot; every published rendering shows one, by the river, with the low base behind it to 7th Street. Built as one.
+- Not confirmed: which way Viceroy Fort Lauderdale and Andare face.
+- **Map fault fixed:** opening a tower could put the camera inside a planned neighbour that had not been put up yet (The Standard opened inside Faena). The camera now counts every planned tower nearby, also on arrival. Checked on six towers in crowded areas.
+- Found, for the SEO round: four finished projects still say "Completion is expected in ..." in their description: viceroy-brickell-residences, oasis-hallandale, e11even-hotel-and-residences, the-well-bay-harbor-islands. Find a source for each finish date, correct, and change DATA_VERSION.
+- Research idea: sun by floor. Singapore's UrbanLaunches and others show direct sun for a single home; our floor view already knows the floor, height and compass direction, so a time-of-day slider there would answer "do I get morning or evening sun" from pure geometry, at no data cost.
+- **Next: SEO round** (the four texts above, then January titles or script weight). Then tower batch 7: Ombelle (two towers), 501 First, Natiivo Fort Lauderdale, 38 West Eleventh, HUB or Hyde (skip finished ones).

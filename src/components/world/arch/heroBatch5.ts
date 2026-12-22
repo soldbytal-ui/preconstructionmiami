@@ -8,11 +8,11 @@ import { std, common, glazing, sheet, skyward } from './heroFive';
 import { flatEdge, round, floors, cap, greens } from './heroBatch3';
 
 type V = [number, number, number];
-const buffers = (...k: string[]) => Object.fromEntries(['glass', 'edge', 'under', 'rail', 'glow', 'leaf', 'trunk', 'deck', 'roof', 'pool', ...k].map((n) => [n, nb()])) as Record<string, Buf>;
+export const buffers = (...k: string[]) => Object.fromEntries(['glass', 'edge', 'under', 'rail', 'glow', 'leaf', 'trunk', 'deck', 'roof', 'pool', ...k].map((n) => [n, nb()])) as Record<string, Buf>;
 /** A flat strip through points: `w` across (along `side`), `d` thick. */
-const strip = (b: Buf, P: V[], w: number, d: number, side: V) => { for (let i = 0; i + 1 < P.length; i++) beam(b, P[i], P[i + 1], w, d, side); };
+export const strip = (b: Buf, P: V[], w: number, d: number, side: V) => { for (let i = 0; i + 1 < P.length; i++) beam(b, P[i], P[i + 1], w, d, side); };
 /** Slats round a plan, `gap` metres apart; `mat(i)` names the material of each. */
-const slats = (B, pts: Pt[], y0: number, y1: (i: number) => number, gap: number, w: number, mat: (i: number) => string) => {
+export const slats = (B, pts: Pt[], y0: number, y1: (i: number) => number, gap: number, w: number, mat: (i: number) => string) => {
   let n = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), m = Math.max(1, Math.round(L / gap)), s: V = [(q[0] - p[0]) / L, 0, (q[1] - p[1]) / L]; for (let k = 0; k < m; k++, n++) { const t = (k + 0.5) / m, x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t; beam(B[mat(n)], [x, y0, z], [x, y1(n), z], w, 0.55, s); } }
 };
 
