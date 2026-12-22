@@ -1,64 +1,165 @@
 [
-  {
-    "slug": "coral-gables-aragon-avenue-upzoning-first-reading",
-    "title": "Coral Gables advances Aragon Avenue height increase",
-    "summary": "A first-reading vote would allow substantially taller buildings on qualifying sites, without raising the existing maximum floor-area ratio.",
-    "category": "Zoning & policy",
-    "area": "Coral Gables",
-    "address": "300 block of Aragon Avenue",
-    "eventDate": "2026-12-15",
-    "eventDateLabel": "Decision",
-    "publishedAt": "2026-12-21",
-    "updatedAt": "2026-12-21",
-    "status": "First reading approved; not final",
-    "facts": [
-      {
-        "label": "Existing height with bonuses",
-        "value": "97 ft"
-      },
-      {
-        "label": "Proposed height with bonuses",
-        "value": "190.5 ft"
-      },
-      {
-        "label": "Properties involved",
-        "value": "6"
-      },
-      {
-        "label": "FAR",
-        "value": "Unchanged"
-      }
-    ],
-    "sections": [
-      {
-        "heading": "What the vote means",
-        "paragraphs": [
-          "On December 15, the Coral Gables City Commission advanced land-use and zoning amendments for a block near Miracle Mile. The proposal would shift qualifying sites from Mixed-Use 2 to Mixed-Use 3, increasing the potential maximum height when applicable design incentives are met.",
-          "The area includes 306, 318, 330 and 350 Aragon Avenue, 2324 Salzedo Street and 2341 Le Jeune Road. Certain portions retain lower limits. Another commission reading is required; there is no verified development application for the entire block."
-        ]
-      },
-      {
-        "heading": "Why it matters",
-        "paragraphs": [
-          "Greater height can allow different floor plates and building configurations. Because the floor-area ratio would remain unchanged, the proposed height increase should not be treated as a corresponding increase in saleable or buildable square footage. Site-specific setbacks, design bonuses and ownership would still need review."
-        ]
-      },
-      {
-        "heading": "What to watch",
-        "paragraphs": [
-          "Monitor the second reading, final ordinance text and any subsequent redevelopment application. This is a planning milestone, not evidence that any owner is selling."
-        ]
-      }
-    ],
-    "sources": [
-      {
-        "name": "Groundbreak — vote and property details",
-        "url": "https://www.groundbreak.city/miami/aragon-avenue-height-increase-advances-coral-gables"
-      },
-      {
-        "name": "Miami Lookout — zoning comparison",
-        "url": "https://miamilookout.com/article/coral-gables-300-block-aragon-avenue-rezoning-190-feet-first-vote-december-15"
-      }
+ {
+  "slug": "coral-gables-aragon-avenue-upzoning-first-reading",
+  "title": "Coral Gables advances Aragon Avenue height increase",
+  "summary": "A first-reading vote would allow substantially taller buildings on qualifying sites, without raising the existing maximum floor-area ratio.",
+  "category": "Zoning & policy",
+  "area": "Coral Gables",
+  "address": "300 block of Aragon Avenue",
+  "eventDate": "2026-12-15",
+  "eventDateLabel": "Decision",
+  "publishedAt": "2026-12-21",
+  "updatedAt": "2026-12-21",
+  "status": "First reading approved; not final",
+  "facts": [
+   {
+    "label": "Existing height with bonuses",
+    "value": "97 ft"
+   },
+   {
+    "label": "Proposed height with bonuses",
+    "value": "190.5 ft"
+   },
+   {
+    "label": "Properties involved",
+    "value": "6"
+   },
+   {
+    "label": "FAR",
+    "value": "Unchanged"
+   }
+  ],
+  "sections": [
+   {
+    "heading": "What the vote means",
+    "paragraphs": [
+     "On December 15, the Coral Gables City Commission advanced land-use and zoning amendments for a block near Miracle Mile. The proposal would shift qualifying sites from Mixed-Use 2 to Mixed-Use 3, increasing the potential maximum height when applicable design incentives are met.",
+     "The area includes 306, 318, 330 and 350 Aragon Avenue, 2324 Salzedo Street and 2341 Le Jeune Road. Certain portions retain lower limits. Another commission reading is required; there is no verified development application for the entire block."
     ]
+   },
+   {
+    "heading": "Why it matters",
+    "paragraphs": [
+     "Greater height can allow different floor plates and building configurations. Because the floor-area ratio would remain unchanged, the proposed height increase should not be treated as a corresponding increase in saleable or buildable square footage. Site-specific setbacks, design bonuses and ownership would still need review."
+    ]
+   },
+   {
+    "heading": "What to watch",
+    "paragraphs": [
+     "Monitor the second reading, final ordinance text and any subsequent redevelopment application. This is a planning milestone, not evidence that any owner is selling."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Groundbreak — vote and property details",
+    "url": "https://www.groundbreak.city/miami/aragon-avenue-height-increase-advances-coral-gables"
+   },
+   {
+    "name": "Miami Lookout — zoning comparison",
+    "url": "https://miamilookout.com/article/coral-gables-300-block-aragon-avenue-rezoning-190-feet-first-vote-december-15"
+   }
+  ]
+ },
+ {
+  "slug": "rfr-146-biscayne-77m-predevelopment-loan",
+  "title": "RFR gets $77.5M loan for 75-story 146 Biscayne tower",
+  "summary": "Northwind Group is lending $77.5 million toward a Foster + Partners condo and hotel tower facing Bayfront Park.",
+  "category": "Financing",
+  "area": "Downtown Miami",
+  "address": "146 Biscayne Blvd., Miami",
+  "eventDate": "2026-12-21",
+  "eventDateLabel": "Announced",
+  "publishedAt": "2026-12-22",
+  "updatedAt": "2026-12-22",
+  "status": "Predevelopment loan closed; tower proposed, no construction date announced",
+  "facts": [
+   {
+    "label": "Loan",
+    "value": "$77.5M first mortgage"
+   },
+   {
+    "label": "Lender",
+    "value": "Northwind Group"
+   },
+   {
+    "label": "Sponsor",
+    "value": "RFR Holding"
+   },
+   {
+    "label": "Proposed",
+    "value": "75 stories, about 1.6M sq ft"
+   },
+   {
+    "label": "Homes",
+    "value": "About 350 branded condos"
+   },
+   {
+    "label": "Hotel",
+    "value": "200 rooms"
+   }
+  ],
+  "sections": [
+   {
+    "heading": "The loan",
+    "paragraphs": [
+     "Northwind Group announced on December 21 a $77.5 million first mortgage predevelopment loan for 146 Biscayne, a planned tower on about 25,000 square feet facing Bayfront Park and Biscayne Bay. The money refinances existing debt on the property and pays for predevelopment work. Eastdil Secured Savills arranged it."
+    ]
+   },
+   {
+    "heading": "The plan",
+    "paragraphs": [
+     "RFR Holding, led by Aby Rosen, proposes 75 stories with about 350 branded condominium residences and a 200-room hotel, designed by Foster + Partners. RFR began assembling the site in 2022; a 241-room hotel operates there today, Commercial Observer reported.",
+     "The figures are smaller than earlier ones. Plans filed with Miami-Dade County in December 2025 for the same site, then called 130 Biscayne, showed 87 stories and 414 residences, Floridian Development reported."
+    ]
+   },
+   {
+    "heading": "Why it matters",
+    "paragraphs": [
+     "A predevelopment loan pays for design, permits and presales, not for building. It shows a lender backing the plan, but the project still needs a construction loan."
+    ]
+   },
+   {
+    "heading": "What to watch",
+    "paragraphs": [
+     "Watch for the outcome of the county review, the name of the condo brand and a sales launch. Neither the lender nor the sponsor has given a start date."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Northwind Group press release, Dec. 21, 2026",
+    "url": "https://www.prnewswire.com/news-releases/northwind-group-provides-a-77-5-million-predevelopment-loan-for-146-biscayne-a-planned-waterfront-tower-in-downtown-miami-302972434.html"
+   },
+   {
+    "name": "Commercial Observer, Dec. 21, 2026",
+    "url": "https://commercialobserver.com/2026/12/aby-rosen-rfr-holding-146-biscayne-miami/"
+   },
+   {
+    "name": "Floridian Development, Dec. 9, 2025",
+    "url": "https://floridiandevelopment.com/near-supertall-955-foot-tower-proposed-for-130-biscayne-boulevard-designed-by-foster-partners/"
+   }
+  ],
+  "related": [
+   {
+    "name": "130 Biscayne Boulevard (146 Biscayne): listing",
+    "href": "/properties/130-biscayne-boulevard"
+   },
+   {
+    "name": "New condos in Downtown Miami",
+    "href": "/new-condos-downtown-miami"
+   }
+  ],
+  "image": {
+   "src": "/news/miami-skyline-2020.webp",
+   "width": 1600,
+   "height": 900,
+   "alt": "Miami skyline from the water, February 2020",
+   "credit": "Chris6d (2020)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miami_Skyline_2020.jpg",
+   "modified": "cropped"
   }
+ }
 ]

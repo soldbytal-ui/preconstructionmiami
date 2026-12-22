@@ -1903,3 +1903,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Research: three.js forum reports WebGPURenderer slower than WebGL on scenes with many meshes (r182, r183); stay on WebGL for the city map.
 - **Next: tower batch 4** (next five by height without a hand-built model). SEO again after that: gallery photo sizes, or January's blog titles.
 - After a correction made directly in the database, pages kept old data for up to 6 hours and mixed old and new. Now: change DATA_VERSION in src/lib/supabase.ts in the same push (once per round at most; the build re-reads everything).
+
+## 2026-12-22 13:00 UTC — daily news check
+- Published: Waldorf Astoria tops out at 1,049 ft; Macerich venture buys Westland Mall in Hialeah ($125M).
+- Written and held for its photo only: RFR's $77.5M loan for 146 Biscayne (data/news-held.json). Wikimedia refused the skyline photo four times today. Next round: fetch https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Miami_Skyline_2020.jpg/1920px-Miami_Skyline_2020.jpg once, save as public/news/miami-skyline-2020(.webp, -800.webp), move the story into src/content/development-news.json, publish. A better Westland photo is 1920px-JC_Penney_Westland_Mall_Hialeah_2023.jpg (Commons, thumb/7/71). Use 1920px thumbnails, not originals; the originals answer "retry after 600 s".
+- Waldorf listing updated from four reports: 1,049 ft (was 1,036), 387 homes (was 360), from $3M (was $1M). Four guides updated to match. Old values in data/corrections/2026-12-22-waldorf-astoria.json.
+- 130 Biscayne listing: added the December 2026 figures in its text (75 storeys, about 350 homes, now called 146 Biscayne); its map model and fields still follow the December 2025 filing (87 storeys, 955 ft). Change them when a new filing is public.
+- Skipped: Fortune's $50M loan for ORA (3 December, older than the window; ORA adds One United as partner, first quarter 2027 start), Cortland's Kendall sale ($134.5M).
+- Firecrawl: 5 credits (daily limit reached).

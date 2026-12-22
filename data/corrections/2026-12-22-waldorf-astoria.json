@@ -1,0 +1,22 @@
+{
+ "why": "Waldorf Astoria topped out: final height, home count and price of the remaining homes.",
+ "sources": [
+  "https://floridayimby.com/2026/12/waldorf-astoria-hotel-residences-miami-tops-out-at-1049-feet-in-downtown-miami.html",
+  "https://www.dezeen.com/2026/12/17/waldorf-astoria-miami-supertall-tops-out/",
+  "https://southfloridaagentmagazine.com/2026/12/17/waldorf-astoria-tops-off/",
+  "https://traded.co/blog/waldorf-astoria-hotel-residences-miami-tops-off-as-the-tallest-residential-tower-south-of-manhattan/"
+ ],
+ "before": {
+  "heightM": 315.8,
+  "totalUnits": 360,
+  "priceMin": 1000000,
+  "text": "Its published height is about 1,036 feet. Published prices start from $1M."
+ },
+ "after": {
+  "heightM": 319.7,
+  "totalUnits": 387,
+  "priceMin": 3000000
+ },
+ "also": "130-biscayne-boulevard: one sentence added on the December 2026 loan and the 75-storey, 350-residence figures; its own fields still show the December 2025 filing (87 storeys, 414 residences, 955 ft).",
+ "guides": "Height, home count, price and totals updated in the Downtown, tallest, branded and completing-2028 guides."
+}
