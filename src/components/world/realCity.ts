@@ -37,7 +37,7 @@ export type RealCity = {
   rail: (lines: { kind: string; line: number[][] }[] | null) => void;
   dispose: () => void;
 };
-type Rec = { site: RealSite; group: THREE.Group; model: THREE.Group; full: boolean; ok: boolean; ground: number; fixed: boolean; pos: THREE.Vector3; r: number; top: number; up: number; want: number; wait: number };
+type Rec = { site: RealSite; group: THREE.Group; model: THREE.Group; full: boolean; ok: boolean; later?: boolean; ground: number; fixed: boolean; pos: THREE.Vector3; r: number; top: number; up: number; want: number; wait: number };
 type Tag = { el: HTMLButtonElement; rec?: Rec; pin?: RealPin; pos: THREE.Vector3; hidden: boolean; eye?: THREE.Vector3; w?: number };   // eye: where the camera stood when `hidden` was last checked
 
 const GROUND = -24.5, DEG = Math.PI / 180;
@@ -147,6 +147,7 @@ export function createRealCity(box: HTMLElement, o: {
   }
   const free = (g: THREE.Object3D, p: any) => g.traverse((m: any) => { m.geometry?.dispose(); if (HERO_MODELS[p.slug]) m.material?.dispose(); });
   function setDetail(rec: Rec, full: boolean) {
+    if (!rec.ok) { rec.later = full; return; }                          // its materials are still being prepared; swapping them now would leave it unfinished
     const p = rec.site.profile; if (rec.full === full || (HERO_MODELS[p.slug] && !HERO_LITE.has(p.slug))) { rec.full = full; return; }
     const m = modelOf(p, !full); rec.group.remove(rec.model); free(rec.model, p); rec.group.add(m); rec.model = m; rec.full = full;
   }
@@ -184,10 +185,10 @@ export function createRealCity(box: HTMLElement, o: {
     tagList.push({ el: makeTag(site.name, site.tag, '', () => { select(p.slug); o.onPick(p.slug); }), rec, pos: new THREE.Vector3(), hidden: false });
     if (!lots.has(p.slug)) clearLot(site); group.visible = false; scene.add(group); recs.set(p.slug, rec);
     // speed: its materials are prepared in the background, and it starts rising once they are ready
-    const go = () => { rec.ok = true; }; renderer.compileAsync(group, camera, scene).then(go, go); return rec;
+    const go = () => { if (rec.ok) return; rec.ok = true; if (rec.later) setDetail(rec, true); }; renderer.compileAsync(group, camera, scene).then(go, go); setTimeout(go, 2500); return rec;
   }
   function takeDown(rec: Rec) {
-    scene.remove(rec.group); free(rec.model, rec.site.profile);
+    scene.remove(rec.group); const { model } = rec; if (rec.ok) free(model, rec.site.profile); else setTimeout(() => free(model, rec.site.profile), 5000);
     const i = tagList.findIndex((t) => t.rec === rec); if (i >= 0) { tagList[i].el.remove(); tagList.splice(i, 1); } recs.delete(rec.site.profile.slug);
   }
   const distTo = (s: RealSite, p: THREE.Vector3) => { const q = at(s.profile.latitude, s.profile.longitude, 0); return Math.hypot(q.x - p.x, q.z - p.z); };
@@ -250,7 +251,7 @@ export function createRealCity(box: HTMLElement, o: {
     const site = sites.get(slug); if (!site) return;
     const p = site.profile, jumped = travel(p.latitude, p.longitude), rec = recs.get(slug) || build(site); rec.want = 1; rec.wait = 0;
     if (!o.mobile || HERO_LITE.has(slug)) setDetail(rec, true); chosen = rec; rethink = jumped || !ready;
-    const d = Math.max(330, rec.top * (o.mobile ? 2.9 : 2.1)), from = jumped ? -Math.PI * 0.4 : Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
+    const d = Math.max(330, rec.top * (o.mobile ? (o.embed ? 2.9 : 3.9) : 2.1)), from = jumped ? -Math.PI * 0.4 : Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
     face(rec, d, from, jumped);
   }
   /** Stand where the tower is least hidden by its neighbours, turning as little as possible from the present view. */
@@ -373,6 +374,8 @@ export function createRealCity(box: HTMLElement, o: {
   const ro = new ResizeObserver(fit); ro.observe(box);
   const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }); io.observe(box);
   fit(); go(o.start, true);
+  // on a phone the card covers the lower part of the screen, so the picture moves up to keep the chosen tower in view
+  let raised = 0; const raise = () => { const to = o.mobile && !o.embed && chosen && !floor ? 0.1 : 0; if (Math.abs(to - raised) < 0.002) return; raised += (to - raised) * (still ? 1 : 0.12); const w = box.clientWidth, h = box.clientHeight; if (raised < 0.004 && !to) { raised = 0; camera.clearViewOffset(); } else camera.setViewOffset(w, h, 0, h * raised, w, h); };
   const dir = new THREE.Vector3(); let skip = 0, calm = 0;
   /** Loading goes in two rounds: the whole view roughly, then sharp. */
   function progress() {
@@ -404,7 +407,7 @@ export function createRealCity(box: HTMLElement, o: {
       if (!r.ok) continue; if (r.wait > 0) r.wait -= dt; else if (r.up !== r.want) r.up = still ? r.want : r.want > r.up ? Math.min(1, r.up + dt / 1.6) : Math.max(0, r.up - dt / 1.2);
       const k = 1 - Math.pow(1 - r.up, 3), inside = floor?.rec === r; r.group.visible = !inside && r.up > 0 && camera.position.distanceToSquared(r.pos) < 2.6e7; r.group.position.y = r.ground - (1 - k) * (r.top + 30);
     }
-    light(); if (tick % 4 === 0) placeTags();
+    raise(); light(); if (tick % 4 === 0) placeTags();
     if (fly) {
       fly.t = Math.min(1, fly.t + dt / 1.5); const k = fly.t * fly.t * (3 - 2 * fly.t);
       controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) { fly = null; survey(); fit(); }

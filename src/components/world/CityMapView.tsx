@@ -219,7 +219,9 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
               <p className="mt-1 text-sm text-[#506176]">{[STATUS_LABELS[p.status], floors && `${floors} floors`, p.status !== 'COMPLETED' && completionInfo(p.estCompletion, p.status).short].filter(Boolean).join(', ')}</p>
               {p.priceMin && p.status !== 'COMPLETED' && !inside ? <p className="mt-0.5 text-sm font-medium">From {shortPrice(p.priceMin)}</p> : null}
               {p.status !== 'COMPLETED' && !inside && <RealSignup key={p.id} projectId={p.id} name={p.name} />}
-              {canStand && <div className="mt-3">{FloorTools()}</div>}
+              {canStand && <div className={`mt-3 ${inside ? '' : 'hidden sm:block'}`}>{FloorTools()}</div>}
+              {/* On a phone the card stays short, so the tower is not hidden behind it */}
+              {canStand && !inside && <button type="button" onClick={() => stand(floor)} className="mt-2 w-full rounded-xl bg-[#e6ecee] py-3 text-sm font-semibold sm:hidden">See the view from floor {floor}</button>}
               {!inside && <Link href={`/properties/${p.slug}`} className="mt-3 block text-center text-sm font-medium text-[#00665C] underline underline-offset-2">See full details</Link>}
             </>
           ) : (
