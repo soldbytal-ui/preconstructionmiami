@@ -280,6 +280,14 @@ export function createRealCity(box: HTMLElement, o: {
   function leaveFloor() { if (!floor) return; const b = floor.back; floor = null; controls.enabled = true; camera.fov = FOV; camera.up.set(0, 1, 0); camera.updateProjectionMatrix(); controls.target.copy(b[0]); camera.position.copy(b[1]); controls.update(); }
 
   // a click (not a drag) on one of our towers opens its card; on a finished building we have a profile for, that one
+  // a second quick click (or tap) travels to the spot that was clicked, unless the first one already chose a tower
+  let tapped: { t: number; x: number; y: number } | null = null;
+  function dash(hit: THREE.Vector3 | null) {
+    const p = hit || new THREE.Vector3(); if (!hit) { const d = ray.ray.direction; if (d.y > -0.02) return; p.copy(ray.ray.origin).addScaledVector(d, (GROUND - ray.ray.origin.y) / d.y); }
+    const flat = p.clone().setY(controls.target.y).sub(controls.target); if (flat.length() > 5000) p.copy(controls.target).add(flat.setLength(5000));   // the horizon is a long way off
+    p.y = GROUND + 20; const back = camera.position.clone().sub(controls.target), k = Math.max(0.7, Math.min(1, 320 / back.length()));
+    goTo(p, p.clone().add(back.multiplyScalar(k)));
+  }
   let downAt: [number, number] | null = null, dragFrom: [number, number] | null = null;
   const pd = (e: PointerEvent) => { downAt = [e.clientX, e.clientY]; dragFrom = floor ? [e.clientX, e.clientY] : null; if (floor) renderer.domElement.setPointerCapture(e.pointerId); };
   const pm = (e: PointerEvent) => {
@@ -292,7 +300,10 @@ export function createRealCity(box: HTMLElement, o: {
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera);
     let best = Infinity, slug: string | null = null;
     for (const rec of recs.values()) { if (rec.up < 0.5) continue; const h = ray.intersectObject(rec.model, true)[0]; if (h && h.distance < best) { best = h.distance; slug = rec.site.profile.slug; } }
-    const wall = ray.intersectObject(tiles.group, true)[0]; if (slug && wall && wall.distance < best - 3) slug = null;
+    const wall = ray.intersectObject(tiles.group, true)[0], twice = tapped && performance.now() - tapped.t < 420 && Math.hypot(e.clientX - tapped.x, e.clientY - tapped.y) < 26;
+    if (twice) { tapped = null; return dash(wall?.point || null); }
+    if (slug && wall && wall.distance < best - 3) slug = null;
+    tapped = slug || e.button ? null : { t: performance.now(), x: e.clientX, y: e.clientY };
     if (!slug && wall) { let pin: RealPin | null = null, d = 42; for (const p of pins) if (p.kind === 'done') { const q = at(p.lat, p.lng, 0), k = Math.hypot(q.x - wall.point.x, q.z - wall.point.z); if (k < d) { d = k; pin = p; } } if (pin && wall.point.y > GROUND + 6) return o.onPin(pin); }
     if (slug) select(slug); o.onPick(slug);
   };

@@ -1920,3 +1920,7 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Research idea: sunlight. Redfin added Shadowmap's sunlight tool; we can work out sun hours and shadows per tower, side and floor from our own map at no cost (sun position is a formula). Candidate: a "Sun" slider on the city map and a line on listings such as "morning sun on the ocean side".
 - 146 Biscayne story still held: Wikimedia keeps answering 429 to this workspace. Try again tomorrow morning.
 - **Next: SEO round** (gallery photo sizes on phones, or January's blog titles). Then batch 5: EDITION Edgewater, Legacy Worldcenter, LILLI, Edge House, Jean-Georges Tropic.
+
+## 2026-12-22 16:15 UTC — Tal: "I cant double click the map to move me left/right"
+- 3D city map: double-click (double-tap on phones) flies to the spot clicked, same direction of view, a little closer from far off. A double-click whose first click chose one of our towers keeps the tower. A short how-to shows until the map is first used, and stays under Filters.
+- Left-drag still turns the view and right-drag slides it. The Map and Satellite views may do the reverse; swapping is Tal's call.

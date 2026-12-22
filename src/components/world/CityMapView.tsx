@@ -26,6 +26,8 @@ const CSS = `
 .pcm-tag.dot{height:16px;width:16px;padding:0;border-radius:50%;background:#fff;border:4px solid #081B30;box-shadow:0 1px 5px rgba(8,27,48,.5)}.pcm-tag.dot b,.pcm-tag.dot span{display:none}.pcm-tag.dot:hover{background:#64F4D0}
 .pcm-tag.rail{height:26px}.pcm-tag.rail span{display:none}.pcm-tag.rail.on{pointer-events:none}`;
 
+const HOW = (touch: boolean) => (touch ? 'Double-tap a spot to go there. Slide two fingers to move.' : 'Double-click a spot to go there. Drag to turn, right-drag to slide.');
+
 type Card = { kind: 'project'; p: MapProject } | { kind: 'building'; name: string; href: string; facts: string; img?: string; credit?: string } | { kind: 'cons'; name: string; href: string; facts: string; text: string };
 type Hit = { key: string; name: string; note: string; score: number; go: () => void };
 
@@ -201,12 +203,15 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
               <Toggle on={finished || stage === 'done'} set={setFinished} label="Finished buildings with a profile" />
               <Toggle on={cons} set={setCons} label="Other construction: offices, rentals" />
               <Toggle on={rail} set={setRail} label="Rail lines and stations" />
+              <p className="border-t border-black/10 pt-2 text-xs leading-snug text-[#506176]">{HOW(touch)}</p>
             </div>
           )}
         </div>
       )}
 
-{busy && <p role="status" className={`pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#081B30]/85 px-4 py-2 text-[13px] text-white shadow ${ready ? 'sr-only' : 'top-1/2'}`}>Loading the city…</p>}
+{/* How to move around, until the map is first used */}
+      {!embed && ready && !touched && !card && <p className="pointer-events-none absolute bottom-24 left-1/2 z-10 w-max max-w-[calc(100%-32px)] -translate-x-1/2 rounded-2xl bg-[#081B30]/85 px-4 py-2.5 text-center text-[13px] leading-snug text-white shadow">{HOW(touch)}</p>}
+      {busy && <p role="status" className={`pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#081B30]/85 px-4 py-2 text-[13px] text-white shadow ${ready ? 'sr-only' : 'top-1/2'}`}>Loading the city…</p>}
 
       {!tower && card && ready && (
         <div className={`absolute bottom-[72px] left-3 right-3 z-20 max-h-[62%] overflow-y-auto rounded-2xl bg-white p-4 shadow-xl sm:left-auto sm:w-[330px] ${inside ? '' : 'sm:max-h-[calc(100%-96px)]'}`}>
