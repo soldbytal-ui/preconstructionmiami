@@ -117,14 +117,14 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
   };
   const openPin = useRef((_: RealPin) => {});
   openPin.current = (pin) => {
-    const [k, slug] = [pin.id[0], pin.id.slice(2)]; if (k === 'p') return open.current(slug, false);
-    leave(); if (k === 'b') { const x = all.current.existing[slug]; setCard({ kind: 'building', name: x.name, href: `/buildings/${slug}`, facts: [x.yearBuilt && `Built ${x.yearBuilt}`, x.floors && `${x.floors} floors`, x.units && `${Number(x.units).toLocaleString()} residences`].filter(Boolean).join(', '), img: x.img, credit: x.credit }); }
+    const [k, slug] = [pin.id[0], pin.id.slice(2)]; if (k === 'p') { open.current(slug, false); engine.current?.frame(pin.lat, pin.lng, pin.top); return; }
+    leave(); engine.current?.frame(pin.lat, pin.lng, pin.top); if (k === 'b') { const x = all.current.existing[slug]; setCard({ kind: 'building', name: x.name, href: `/buildings/${slug}`, facts: [x.yearBuilt && `Built ${x.yearBuilt}`, x.floors && `${x.floors} floors`, x.units && `${Number(x.units).toLocaleString()} residences`].filter(Boolean).join(', '), img: x.img, credit: x.credit }); }
     if (k === 'c') { const x = all.current.cons[slug]; setCard({ kind: 'cons', name: x.name, href: `/construction/${slug}`, facts: x.facts, text: x.summary }); }
   };
   const close = () => { leave(); setCard(null); engine.current?.select(null); };
   const visit = (i: number) => { setArea(i); close(); engine.current?.go(CITY_AREAS[i]); };
   const flyTo = useRef((_: RealPin) => {});
-  flyTo.current = (pin) => { engine.current?.go({ lat: pin.lat, lng: pin.lng, from: 105, dist: 460, up: 220 }); openPin.current(pin); };
+  flyTo.current = (pin) => { openPin.current(pin); };
 
   const years = useMemo(() => [...new Set(projects.filter((p) => p.status !== 'COMPLETED').map((p) => tagFor(p).year))].filter((y) => y !== NO_DATE).sort(), [projects]);
   const hits = useMemo<Hit[]>(() => {

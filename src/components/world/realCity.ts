@@ -33,6 +33,8 @@ export type RealCity = {
   addSites: (s: RealSite[]) => void; addPins: (p: RealPin[]) => void; showPins: (kinds: RealPin['kind'][]) => void;
   filter: (stage: Stage, year: number) => void;
   select: (slug: string | null) => void; go: (to: Spot) => void;
+  /** Fly close to a building that is in the photographs. */
+  frame: (lat: number, lng: number, topM: number) => void;
   floorView: (heightM: number | null, bearing?: number) => void;
   rail: (lines: { kind: string; line: number[][] }[] | null) => void;
   dispose: () => void;
@@ -254,6 +256,13 @@ export function createRealCity(box: HTMLElement, o: {
     const d = Math.max(330, rec.top * (o.mobile ? (o.embed ? 2.9 : 3.9) : 2.1)), from = jumped ? -Math.PI * 0.4 : Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
     face(rec, d, from, jumped);
   }
+  /** Come close to a building that is already in the photographs, so that it fills the picture. */
+  function frame(lat: number, lng: number, top: number) {
+    leaveFloor(); chosen = null; const jumped = travel(lat, lng), pos = at(lat, lng, GROUND), tag = tagList.find((t) => t.pin && t.eye && t.pin.lat === lat && t.pin.lng === lng);
+    const h = Math.max(24, Math.min(300, Math.max(tag ? tag.pos.y - GROUND : 0, top * (tag ? 0.7 : 1))));   // its real roof, once seen; until then our figure
+    const from = jumped ? -Math.PI * 0.4 : Math.atan2(camera.position.z - pos.z, camera.position.x - pos.x);
+    face({ pos, ground: GROUND, top: h, r: 30 } as Rec, Math.max(190, h * (o.mobile ? 2.6 : 1.75)), from, jumped || !ready); survey();
+  }
   /** Stand where the tower is least hidden by its neighbours, turning as little as possible from the present view. */
   function face(rec: Rec, d: number, from: number, now: boolean) {
     const eyeAt = (a: number) => new THREE.Vector3(rec.pos.x + Math.cos(a) * d, rec.ground + rec.top * 0.8, rec.pos.z + Math.sin(a) * d);
@@ -304,7 +313,7 @@ export function createRealCity(box: HTMLElement, o: {
     if (twice) { tapped = null; return dash(wall?.point || null); }
     if (slug && wall && wall.distance < best - 3) slug = null;
     tapped = slug || e.button ? null : { t: performance.now(), x: e.clientX, y: e.clientY };
-    if (!slug && wall) { let pin: RealPin | null = null, d = 42; for (const p of pins) if (p.kind === 'done') { const q = at(p.lat, p.lng, 0), k = Math.hypot(q.x - wall.point.x, q.z - wall.point.z); if (k < d) { d = k; pin = p; } } if (pin && wall.point.y > GROUND + 6) return o.onPin(pin); }
+    if (!slug && wall) { let pin: RealPin | null = null, d = 42; for (const p of pins) if (p.kind === 'done') { const q = at(p.lat, p.lng, 0), k = Math.hypot(q.x - wall.point.x, q.z - wall.point.z); if (k < d) { d = k; pin = p; } } if (pin && wall.point.y > GROUND + 6) { tapped = null; return o.onPin(pin); } }
     if (slug) select(slug); o.onPick(slug);
   };
   const cv = renderer.domElement; cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', pu);
@@ -457,7 +466,7 @@ export function createRealCity(box: HTMLElement, o: {
   return {
     addSites: (list) => { for (const s of list) sites.set(s.profile.slug, s); survey(); },
     addPins: (list) => { pins.push(...list); stockPins(); }, showPins: (k) => { kinds = k; stockPins(); },
-    filter, select, go: (to) => { chosen = null; go(to); }, floorView,
+    filter, select, go: (to) => { chosen = null; go(to); }, frame, floorView,
     rail: (lines) => { railLines = lines; drawRail(); },
     dispose() {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();

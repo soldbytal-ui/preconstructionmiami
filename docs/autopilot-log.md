@@ -1931,3 +1931,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Research idea: AVIF copies would save a little more than WebP on photos; low priority now that sizes are right. Shared script weight is the next speed target.
 - Tower count for Tal: 23 of 150 unfinished projects hand-built. About 28 of the 50 tallest (100 m and up) still to do, then mid-rises; 41 are under 35 m.
 - **Next: tower batch 5**: EDITION Edgewater, Legacy Worldcenter, LILLI, Edge House, Jean-Georges Tropic. Then batch 6, then SEO.
+
+## 2026-12-22 19:02 UTC — Tal: a profile picture for finished buildings; photos of every building with amenities?
+- 3D city map: clicking a finished building (or choosing it in search) now flies in close, so the real building fills the picture beside its card.
+- Photos today: 23 of 8,660 finished buildings, all Wikimedia Commons.
+- Offered to Tal, waiting for his choice: (1) Google's own services, shown live with credit, never stored: Street View Static for a front photo (10,000 free a month, then $7 per 1,000) and Place Photos for lobby, pool and so on where people have posted them (1,000 free a month, then $7 per 1,000). He would switch on the two services for the existing key. Place content must not be saved. (2) IDX listing photos once the feed is live. (3) Written permission from buildings and developers.
+- Free photos no longer need the storage token: small copies can ship with the site in public/ (as the gallery copies do). Wikimedia still answers 429 here.
