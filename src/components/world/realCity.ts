@@ -86,9 +86,9 @@ export function createRealCity(box: HTMLElement, o: {
   const lots = new LotsPlugin();
   tiles.registerPlugin(place); tiles.registerPlugin(lots as any); tiles.registerPlugin(new TilesFadePlugin({ fadeDuration: 220 }) as any);
   // speed: fetch only the tiles that will be drawn, not their coarser parents or their neighbours, and many at once
-  tiles.loadAncestors = false; tiles.loadSiblings = false; (tiles.downloadQueue as any).maxJobsPerOrigin = 30; (tiles as any).parseQueue.maxJobs = 12;
+  tiles.loadAncestors = false; tiles.loadSiblings = false; (tiles.downloadQueue as any).maxJobsPerOrigin = 48; (tiles as any).parseQueue.maxJobs = 16;
   tiles.errorFalloff = 14; tiles.errorFalloffDensity = 4e-4;      // speed: far-off blocks may be softer
-  const COARSE = o.mobile ? 44 : 32, BEST = o.mobile ? 21 : 12; let SHARP = BEST;
+  const COARSE = o.mobile ? 44 : 32, BEST = o.mobile ? 21 : 15, MIDDLE = o.mobile ? 34 : 28; let SHARP = BEST;
   tiles.errorTarget = COARSE;                                       // speed: the whole view first, then sharpen it
   // Room for loaded pieces. When it is full the library stops loading, which left close-up streets blurry on large
   // screens with its usual 430 MB: a sharp full-screen view needs more than that. Old pieces are also let go sooner.
@@ -223,6 +223,7 @@ export function createRealCity(box: HTMLElement, o: {
   let fly: { t: number; a: [THREE.Vector3, THREE.Vector3]; b: [THREE.Vector3, THREE.Vector3] } | null = null;
   function goTo(target: THREE.Vector3, eye: THREE.Vector3, now = false) {
     if (now || still) { controls.target.copy(target); camera.position.copy(eye); fly = null; controls.update(); return; }
+    if (ready && target.distanceTo(controls.target) > 150) tiles.errorTarget = Math.max(MIDDLE, SHARP);    // speed: on the way, and on arrival, recognisable streets first; the fine detail follows
     fly = { t: 0, a: [controls.target.clone(), camera.position.clone()], b: [target, eye] };
   }
   /** Move the scene's origin, keeping the camera and everything we added where they are on the ground. */
@@ -375,8 +376,8 @@ export function createRealCity(box: HTMLElement, o: {
   function progress() {
     if (!ready && tiles.visibleTiles.size) { ready = true; survey(); o.onReady(); }
     // speed: once most of the rough view is in, start on the sharp one instead of waiting for the last few pieces
-    if (ready && tiles.errorTarget !== SHARP && (tiles as any).loadProgress > 0.7) tiles.errorTarget = SHARP;
-    calm = ready && !(tiles as any).isLoading ? calm + 1 : 0; if (calm < 3) return;
+    if (ready && !fly && tiles.errorTarget !== SHARP && (tiles as any).loadProgress > 0.7) tiles.errorTarget = SHARP;
+    calm = ready && !fly && !(tiles as any).isLoading ? calm + 1 : 0; if (calm < 3) return;
     if (tiles.errorTarget !== SHARP) { tiles.errorTarget = SHARP; calm = 0; return; }
     if (!busy) return;
     busy = false; o.onBusy(false);
