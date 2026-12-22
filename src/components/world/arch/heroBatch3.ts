@@ -6,16 +6,16 @@ import * as THREE from 'three';
 import { nb, rrect, grow, ccw, wall, lid, ring, sweep, beam, box, shrub, palm, quad, assemble, normals, type Pt, type Buf } from './heroSurface';
 import { std, common, glazing, sheet, skyward } from './heroFive';
 
-const flatEdge = (h: number): Pt[] => [[-0.3, 0], [0, 0.02], [0, h - 0.02], [-0.3, h]];
-const lip: Pt[] = [[-0.5, 0], [0, 0.16], [0, 0.55], [-0.35, 0.7]];
-const bell = (x: number, w: number) => Math.exp(-((x / w) ** 2));
+export const flatEdge = (h: number): Pt[] => [[-0.3, 0], [0, 0.02], [0, h - 0.02], [-0.3, h]];
+export const lip: Pt[] = [[-0.5, 0], [0, 0.16], [0, 0.55], [-0.35, 0.7]];
+export const bell = (x: number, w: number) => Math.exp(-((x / w) ** 2));
 /** A rounded box as evenly spaced points, so it can be pinched and rippled. e: 2 is an ellipse, higher is squarer. */
-const round = (A: number, C: number, e: number, n: number): Pt[] => ccw(Array.from({ length: n }, (_, i) => {
+export const round = (A: number, C: number, e: number, n: number): Pt[] => ccw(Array.from({ length: n }, (_, i) => {
   // points spread by distance along the outline rather than by angle, so flat sides get their share
   const t = ((i + 0.5) / n) * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), k = (Math.abs(c / A) ** e + Math.abs(s / C) ** e) ** (-1 / e); return [c * k, s * k] as Pt;
 }));
 /** Balcony floors whose outline changes with height: glass set back, a slab edge, its underside, its top and a glass rail. */
-function floors(B: Record<string, Buf>, o: { plan: (y: number) => Pt[]; y0: number; y1: number; F: number; lite: boolean; back?: number; glass?: string; edge?: string; under?: string; tileW?: number; prof?: Pt[]; rail?: boolean; pick?: any }) {
+export function floors(B: Record<string, Buf>, o: { plan: (y: number) => Pt[]; y0: number; y1: number; F: number; lite: boolean; back?: number; glass?: string; edge?: string; under?: string; tileW?: number; prof?: Pt[]; rail?: boolean; pick?: any }) {
   const { plan, y0, y1, F, lite, back = 2, glass = 'glass', edge = 'edge', under = 'under', tileW = 22, prof = lip, rail = true, pick } = o, step = lite ? 2 : 1;
   for (let y = y0; y < y1 - F * 0.4; y += F * step) {
     const P = ccw(plan(y)), G = grow(P, -back), Y = Math.min(y1, y + F * step); wall(B[glass], G, y, Y, { tileH: F * 8, tileW, v0: 0, pick });
@@ -23,8 +23,8 @@ function floors(B: Record<string, Buf>, o: { plan: (y: number) => Pt[]; y0: numb
     ring(B[under], G, grow(P, -0.45), y - 0.33, false); ring(B[edge], G, grow(P, -0.3), y + 0.33, true); if (rail) wall(B.rail, grow(P, -0.25), y + 0.33, y + 1.4);
   }
 }
-const cap = (B, P0: Pt[], y: number, over = 0.4) => { const P = ccw(P0); sweep(B.edge, grow(P, over), y - 0.35, lip); lid(B.deck, grow(P, over - 0.3), y + 0.3); };
-const greens = (B, pts: Pt[], y: number, k = 1, lite = false) => pts.forEach(([x, z], i) => { shrub(B.leaf, x, y, z, 1.5 * k, i); if (!lite && i % 2) palm(B.leaf, B.trunk, x, y, z, 4.2 * k + (i % 3), i); });
+export const cap = (B, P0: Pt[], y: number, over = 0.4) => { const P = ccw(P0); sweep(B.edge, grow(P, over), y - 0.35, lip); lid(B.deck, grow(P, over - 0.3), y + 0.3); };
+export const greens = (B, pts: Pt[], y: number, k = 1, lite = false) => pts.forEach(([x, z], i) => { shrub(B.leaf, x, y, z, 1.5 * k, i); if (!lite && i % 2) palm(B.leaf, B.trunk, x, y, z, 4.2 * k + (i % 3), i); });
 
 /* The Residences at 1428 Brickell (ACPV Architects, Arquitectonica). The avenue side ripples: soft bulges that swell toward the
  * top, die away around the middle and return lower down; the top leans back. The west side is a flat glass wall that carries the

@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { createMercedesPlaces, createVillaMiami, createAriaReserve, createCasaBella, createDelano } from './heroFive';
 import { create888, createOra, create130Biscayne, createCipriani, createOkan } from './heroBatch2';
 import { create1428, create619, createMandarinSouth, createMandarinNorth, createBaccarat, createMiamiBeachClub } from './heroBatch3';
+import { createBentley, createStRegisSunnyIsles, createE11evenBeyond, createJem, createAnantara } from './heroBatch4';
 import { createWaldorfAstra } from './waldorfAstra';
 import { roundCorners, mirrorX, offsetPlan, walls, cap, slab, newBuf, toGeometry, facadeTexture } from './heroKit';
 
@@ -145,9 +146,10 @@ function createWaldorfModel({ night = false } = {}) {
 export const HERO_MODELS: Record<string, (o?: { night?: boolean; site?: boolean; lite?: boolean }) => THREE.Group> = { 'faena-residences-miami': createFaenaModel, 'waldorf-astoria-residences-miami': createWaldorfModel,
   'mercedes-benz-places-miami': createMercedesPlaces, 'villa-miami': createVillaMiami, 'aria-reserve-north-tower': createAriaReserve, 'casa-bella': createCasaBella, 'delano-residences-miami': createDelano,
   '888-brickell-by-dolce-gabbana': create888, 'ora-by-casa-tua': createOra, '130-biscayne-boulevard': create130Biscayne, 'cipriani-residences-miami': createCipriani, 'okan-tower': createOkan,
-  'the-residences-at-1428-brickell': create1428, '619-brickell-by-nobu': create619, 'the-residences-at-mandarin-oriental': createMandarinSouth, 'mandarin-oriental-north-tower': createMandarinNorth, 'baccarat-residences-miami': createBaccarat, 'miami-beach-club': createMiamiBeachClub };
+  'the-residences-at-1428-brickell': create1428, '619-brickell-by-nobu': create619, 'the-residences-at-mandarin-oriental': createMandarinSouth, 'mandarin-oriental-north-tower': createMandarinNorth, 'baccarat-residences-miami': createBaccarat, 'miami-beach-club': createMiamiBeachClub,
+  'bentley-residences-sunny-isles': createBentley, 'the-st-regis-residences-sunny-isles': createStRegisSunnyIsles, 'e11even-residences-beyond': createE11evenBeyond, 'jem-private-residences': createJem, 'anantara-miami-resort-residences': createAnantara };
 // Models with a lighter version for when they are far away (`lite: true`)
-export const HERO_LITE = new Set(['888-brickell-by-dolce-gabbana', 'ora-by-casa-tua', '130-biscayne-boulevard', 'cipriani-residences-miami', 'okan-tower', 'the-residences-at-1428-brickell', '619-brickell-by-nobu', 'the-residences-at-mandarin-oriental', 'mandarin-oriental-north-tower', 'baccarat-residences-miami', 'miami-beach-club']);
+export const HERO_LITE = new Set(['888-brickell-by-dolce-gabbana', 'ora-by-casa-tua', '130-biscayne-boulevard', 'cipriani-residences-miami', 'okan-tower', 'the-residences-at-1428-brickell', '619-brickell-by-nobu', 'the-residences-at-mandarin-oriental', 'mandarin-oriental-north-tower', 'baccarat-residences-miami', 'miami-beach-club', 'bentley-residences-sunny-isles', 'the-st-regis-residences-sunny-isles', 'e11even-residences-beyond', 'jem-private-residences', 'anantara-miami-resort-residences']);
 // Models whose metal and glass need a sky with contrast to mirror (heroSurface.cityEnvironment)
 export const HERO_REFLECT = new Set([...HERO_LITE, 'mercedes-benz-places-miami', 'villa-miami', 'aria-reserve-north-tower', 'casa-bella', 'delano-residences-miami']);
 // Compass bearing each model's front looks toward. Faena's V opens onto the Miami River, to the south-south-east of the site.
@@ -164,4 +166,9 @@ export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 1
   // 1428's rippled side looks over Brickell Avenue (the published front view has One Broadway, to the west, behind it).
   // 619's pavilions and turning terraces are on the bay. The Mandarin pair's broad sides look west to Brickell and east to the
   // bay (view from the bridge). Baccarat's tallest bay stands toward the river. Miami Beach Club's broad side is the ocean one.
-  'the-residences-at-1428-brickell': 103.41, '619-brickell-by-nobu': 192.34, 'the-residences-at-mandarin-oriental': 262, 'mandarin-oriental-north-tower': 262, 'baccarat-residences-miami': 101.3, 'miami-beach-club': 88.33 };
+  'the-residences-at-1428-brickell': 103.41, '619-brickell-by-nobu': 192.34, 'the-residences-at-mandarin-oriental': 262, 'mandarin-oriental-north-tower': 262, 'baccarat-residences-miami': 101.3, 'miami-beach-club': 88.33,
+  // Bentley's shields face along the beach (view north up the sand), its balconies the ocean and the city. The St. Regis pair looks
+  // at the ocean. E11EVEN Beyond's balcony ladder is on the north side (its sister tower stands to the right in that view).
+  // Anantara's ribbon is on the west side (view along 36th Street toward the causeway). JEM: front side not confirmed, kept to the
+  // lot's long side, toward the bay.
+  'bentley-residences-sunny-isles': 178, 'the-st-regis-residences-sunny-isles': 89, 'e11even-residences-beyond': 358, 'jem-private-residences': 88, 'anantara-miami-resort-residences': 271 };

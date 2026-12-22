@@ -1911,3 +1911,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - 130 Biscayne listing: added the December 2026 figures in its text (75 storeys, about 350 homes, now called 146 Biscayne); its map model and fields still follow the December 2025 filing (87 storeys, 955 ft). Change them when a new filing is public.
 - Skipped: Fortune's $50M loan for ORA (3 December, older than the window; ORA adds One United as partner, first quarter 2027 start), Cortland's Kendall sale ($134.5M).
 - Firecrawl: 5 credits (daily limit reached).
+
+## 2026-12-22 14:30 UTC round — towers, batch 4 (five)
+- Built `arch/heroBatch4.ts`: Bentley Residences Sunny Isles (triangle-cut glass shields round a dark drum), The St. Regis Residences Sunny Isles (both leaf-shaped towers with the open hoops), E11EVEN Residences Beyond, JEM, Anantara. 51,000 to 87,000 triangles close up (E11EVEN 6,500), light versions 1,600 to 10,000. References viewed only, none stored on the site: Florida YIMBY (Bentley Feb 2023, JEM Oct 2023, Anantara Apr 2026), Arquitectonica (St. Regis), our own E11EVEN main image.
+- Facing: Bentley 178, St. Regis 89, E11EVEN 358, Anantara 271 (each from a published view, approximate); JEM 88, front side not confirmed.
+- St. Regis has no published height in our data; the model uses 205 m to the roof and 228 m to the top of the hoops, an estimate. Its listing still counts one tower's 62 floors.
+- 23 towers now hand-built. Skyline pictures redrawn for the five.
+- Research idea: sunlight. Redfin added Shadowmap's sunlight tool; we can work out sun hours and shadows per tower, side and floor from our own map at no cost (sun position is a formula). Candidate: a "Sun" slider on the city map and a line on listings such as "morning sun on the ocean side".
+- 146 Biscayne story still held: Wikimedia keeps answering 429 to this workspace. Try again tomorrow morning.
+- **Next: SEO round** (gallery photo sizes on phones, or January's blog titles). Then batch 5: EDITION Edgewater, Legacy Worldcenter, LILLI, Edge House, Jean-Georges Tropic.
