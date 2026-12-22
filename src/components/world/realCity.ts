@@ -88,9 +88,12 @@ export function createRealCity(box: HTMLElement, o: {
   // speed: fetch only the tiles that will be drawn, not their coarser parents or their neighbours, and many at once
   tiles.loadAncestors = false; tiles.loadSiblings = false; (tiles.downloadQueue as any).maxJobsPerOrigin = 30; (tiles as any).parseQueue.maxJobs = 12;
   tiles.errorFalloff = 14; tiles.errorFalloffDensity = 4e-4;      // speed: far-off blocks may be softer
-  const COARSE = o.mobile ? 44 : 32, SHARP = o.mobile ? 21 : 12;
+  const COARSE = o.mobile ? 44 : 32, BEST = o.mobile ? 21 : 12; let SHARP = BEST;
   tiles.errorTarget = COARSE;                                       // speed: the whole view first, then sharpen it
-  if (o.mobile) { (tiles.lruCache as any).minBytesSize = 90e6; (tiles.lruCache as any).maxBytesSize = 160e6; }
+  // Room for loaded pieces. When it is full the library stops loading, which left close-up streets blurry on large
+  // screens with its usual 430 MB: a sharp full-screen view needs more than that. Old pieces are also let go sooner.
+  const store = tiles.lruCache as any, ram = (navigator as any).deviceMemory || 8, ROOF = o.mobile ? 300e6 : ram >= 8 ? 1300e6 : ram >= 4 ? 800e6 : 500e6;
+  store.maxBytesSize = ROOF; store.minBytesSize = ROOF * 0.6; store.unloadPercent = 0.25;
   tiles.setCamera(camera);
   // a second, wider and much coarser look at the same spot keeps the edges filled in while the visitor turns
   const scout = new THREE.PerspectiveCamera(FOV * 1.9, 1, 8, 6000); let scouting = false;
@@ -414,6 +417,11 @@ export function createRealCity(box: HTMLElement, o: {
     {
       const idle = calm > 0;
       if (tick % 30 === 0) {
+        // still full, with everything in use: settle for evenly softer pieces instead of sharp ones beside missing ones
+        const full = store.cachedBytes / ROOF;
+        if (full > 0.97 && SHARP < 40) { if (scouting) { scouting = false; tiles.deleteCamera(scout); } else SHARP *= 1.25; tiles.errorTarget = SHARP; }
+        else if (full < 0.5 && SHARP > BEST) { SHARP = Math.max(BEST, SHARP / 1.25); tiles.errorTarget = SHARP; }
+        overlay.dataset.info = `${Math.round(store.cachedBytes / 1e6)}MB of ${Math.round(ROOF / 1e6)}, detail ${tiles.errorTarget.toFixed(0)}, shown ${tiles.visibleTiles.size}`;
         const c = tiles.getAttributions().filter((a: any) => a.type === 'string').map((a: any) => a.value).join('; '); if (c !== credits) { credits = c; o.onCredits(c); }
         if (idle) { const n = [...recs.values()].filter((r) => !r.fixed && r.up === 1 && camera.position.distanceTo(r.pos) < 2600)[0]; if (n) { settle(n); n.fixed = camera.position.distanceTo(n.pos) < 1400; } }
         if (idle && !o.mobile && !fly && !nextSite()) {              // the nearest few get their full detail, one at a time
