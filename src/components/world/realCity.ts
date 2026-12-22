@@ -344,13 +344,26 @@ export function createRealCity(box: HTMLElement, o: {
   const ro = new ResizeObserver(fit); ro.observe(box);
   const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }); io.observe(box);
   fit(); go(o.start, true);
-  const dir = new THREE.Vector3();
+  const dir = new THREE.Vector3(); let skip = 0, calm = 0;
+  /** Loading goes in two rounds: the whole view roughly, then sharp. */
+  function progress() {
+    if (!ready && tiles.visibleTiles.size) { ready = true; survey(); o.onReady(); }
+    calm = ready && !(tiles as any).isLoading ? calm + 1 : 0; if (calm < 3) return;
+    if (tiles.errorTarget !== SHARP) { tiles.errorTarget = SHARP; calm = 0; return; }
+    if (!busy) return;
+    busy = false; o.onBusy(false);
+    if (!scouting) { scouting = true; tiles.setCamera(scout); fit(); }
+    if (rethink && chosen && !floor) { rethink = false; const r = chosen; face(r, camera.position.distanceTo(r.pos.clone().setY(r.ground + r.top * 0.46)), Math.atan2(camera.position.z - r.pos.z, camera.position.x - r.pos.x), false); }
+  }
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
     if (document.hidden || !onScreen) { last = now; return; }
     tick++; const active = !!fly || !!floor || now - moved < 900 || busy;
     if (!active && tick % 2) return;                                 // at rest, half the frames are enough
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    // speed: finding the next tiles takes one pass per level of detail, so on a slow machine most passes while loading
+    // only look for tiles and leave out the drawing
+    if (busy && skip > 0) { skip--; tiles.update(); progress(); last = now; return; }
+    const gap = (now - last) / 1000, dt = Math.min(0.1, gap); last = now; if (busy && (!ready || gap > 0.05)) skip = ready ? 3 : 1;
     // a slow phone or laptop gets fewer pixels rather than a stutter
     if (ready && !busy && active) { if (dt > 0.045) slow++; else quick++; if (slow + quick > 45) { if (slow > 25 && ratio > 0.8) { ratio = Math.max(0.8, ratio * 0.8); fit(); } slow = quick = 0; } }
     if (ready && tick % 2 === 0) { const s = nextSite(); if (s) build(s); }         // one tower at a time, so it never freezes
@@ -372,15 +385,9 @@ export function createRealCity(box: HTMLElement, o: {
     }
     camera.updateMatrixWorld(); if (scouting) { scout.position.copy(camera.position); scout.quaternion.copy(camera.quaternion); scout.updateMatrixWorld(); }
     tiles.update(); renderer.render(scene, camera);
-    if (tick % 6 === 0) {
-      if (!ready && tiles.visibleTiles.size) { ready = true; survey(); o.onReady(); }
-      const s = (tiles as any).stats, idle = ready && !(s.downloading + s.parsing + (s.queued || 0));
-      if (idle && tiles.errorTarget !== SHARP) tiles.errorTarget = SHARP;
-      else if (idle && busy) {
-        busy = false; o.onBusy(false);
-        if (!scouting) { scouting = true; tiles.setCamera(scout); fit(); }
-        if (rethink && chosen && !floor) { rethink = false; const r = chosen; face(r, camera.position.distanceTo(r.pos.clone().setY(r.ground + r.top * 0.46)), Math.atan2(camera.position.z - r.pos.z, camera.position.x - r.pos.x), false); }
-      }
+    progress();
+    {
+      const idle = calm > 0;
       if (tick % 30 === 0) {
         const c = tiles.getAttributions().filter((a: any) => a.type === 'string').map((a: any) => a.value).join('; '); if (c !== credits) { credits = c; o.onCredits(c); }
         if (idle) { const n = [...recs.values()].filter((r) => !r.fixed && r.up === 1 && camera.position.distanceTo(r.pos) < 2600)[0]; if (n) { settle(n); n.fixed = camera.position.distanceTo(n.pos) < 1400; } }

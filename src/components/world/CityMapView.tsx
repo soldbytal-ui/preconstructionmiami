@@ -153,7 +153,7 @@ export default function CityMapView({ tower, focus, embed, onFail }: CityMapProp
   );
 
   return (
-    <div ref={wrap} className="absolute inset-0 text-[#081B30]" onPointerDown={() => setTouched(true)}>
+    <div ref={wrap} data-busy={busy} className="absolute inset-0 text-[#081B30]" onPointerDown={() => setTouched(true)}>
       <style>{CSS}</style>
       <div ref={box} className="absolute inset-0" />
 
@@ -195,7 +195,7 @@ export default function CityMapView({ tower, focus, embed, onFail }: CityMapProp
         </div>
       )}
 
-      {busy && <p role="status" className={`pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#081B30]/85 px-4 py-2 text-[13px] text-white shadow ${ready ? 'bottom-16' : 'top-1/2'}`}>{ready ? 'Sharpening…' : 'Loading the city…'}</p>}
+{busy && <p role="status" className={`pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#081B30]/85 px-4 py-2 text-[13px] text-white shadow ${ready ? 'sr-only' : 'top-1/2'}`}>Loading the city…</p>}
 
       {!tower && card && ready && (
         <div className={`absolute bottom-[72px] left-3 right-3 z-20 max-h-[62%] overflow-y-auto rounded-2xl bg-white p-4 shadow-xl sm:left-auto sm:w-[330px] ${inside ? '' : 'sm:max-h-[calc(100%-96px)]'}`}>
