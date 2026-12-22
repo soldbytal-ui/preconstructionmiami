@@ -3,6 +3,7 @@
 // rendering and published descriptions, then checked against the rendering from a matched camera.
 // Metres, y up, front facing +z. Illustrations, not surveyed geometry.
 import * as THREE from 'three';
+import { createMercedesPlaces, createVillaMiami, createAriaReserve, createCasaBella, createDelano } from './heroFive';
 import { createWaldorfAstra } from './waldorfAstra';
 import { roundCorners, mirrorX, offsetPlan, walls, cap, slab, newBuf, toGeometry, facadeTexture } from './heroKit';
 
@@ -139,6 +140,14 @@ function createWaldorfModel({ night = false } = {}) {
   return g;
 }
 
-export const HERO_MODELS: Record<string, (o?: { night?: boolean }) => THREE.Group> = { 'faena-residences-miami': createFaenaModel, 'waldorf-astoria-residences-miami': createWaldorfModel };
+export const HERO_MODELS: Record<string, (o?: { night?: boolean; site?: boolean }) => THREE.Group> = { 'faena-residences-miami': createFaenaModel, 'waldorf-astoria-residences-miami': createWaldorfModel,
+  'mercedes-benz-places-miami': createMercedesPlaces, 'villa-miami': createVillaMiami, 'aria-reserve-north-tower': createAriaReserve, 'casa-bella': createCasaBella, 'delano-residences-miami': createDelano };
+// Models whose metal and glass need a sky with contrast to mirror (heroSurface.cityEnvironment)
+export const HERO_REFLECT = new Set(['mercedes-benz-places-miami', 'villa-miami', 'aria-reserve-north-tower', 'casa-bella', 'delano-residences-miami']);
 // Compass bearing each model's front looks toward. Faena's V opens onto the Miami River, to the south-south-east of the site.
-export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 165, 'waldorf-astoria-residences-miami': 180 };
+export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 165, 'waldorf-astoria-residences-miami': 180,
+  // Aria Reserve's broad sides look at the bay (east) and the city: flow-through homes, bay views east and sunset views west
+  // (developer fact sheet). Mercedes-Benz Places has a north and a south tower whose homes face east and west (its floor
+  // plans); the front rendering looks east over it to the bay, so that side is the west one. Villa's long side runs along
+  // 29th Street on the filed drawings. Casa Bella and Delano: front side not confirmed, so they keep the street-grid angle.
+  'mercedes-benz-places-miami': 271.4, 'villa-miami': 181.72, 'aria-reserve-north-tower': 91.63, 'casa-bella': 181.42, 'delano-residences-miami': 181.33 };

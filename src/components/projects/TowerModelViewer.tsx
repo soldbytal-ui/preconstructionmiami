@@ -26,11 +26,12 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
           const json = await fetch('/tower-models.json').then((r) => (r.ok ? r.json() : null));
           const profile = json?.projects?.find((p: any) => p.slug === slug);
           if (!profile) { if (!cancelled) setState('none'); return; }
-          const [THREE, { OrbitControls }, { buildTower }, { HERO_MODELS }] = await Promise.all([
+          const [THREE, { OrbitControls }, { buildTower }, { HERO_MODELS, HERO_REFLECT }, { towerFinish }] = await Promise.all([
             import('three'),
             import('three/examples/jsm/controls/OrbitControls.js'),
             import('@/components/world/arch/towerGeometry'),
             import('@/components/world/arch/heroModels'),
+            import('@/components/world/arch/towerFinish'),
           ]);
           if (cancelled) return;
           const hero = HERO_MODELS[slug] ? HERO_MODELS[slug]() : null;      // a hand-built model, where one exists
@@ -41,22 +42,11 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
           const scene = new THREE.Scene();
           const model = new THREE.Group();
           model.rotation.x = -Math.PI / 2;            // the builder's z is up; this scene's y is up
-          const mats: Record<string, any> = {
-            // GPT's builder groups (Dec 2026): glass, slab, frame, accent, stone, lobby, ground
-            glass: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.22, roughness: 0.25 }),
-            slab: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.06, roughness: 0.65 }),
-            frame: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.33, roughness: 0.38 }),
-            lobby: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.08, roughness: 0.34, emissive: 0xffc078, emissiveIntensity: 0.29 }),
-            ground: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 0.92 }),
-            stone: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.03, roughness: 0.78 }),
-            metal: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.3 }),
-            accent: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.35 }),
-            railing: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.25, roughness: 0.2, transparent: true, opacity: 0.48, depthWrite: false, side: THREE.DoubleSide }),
-            lit: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.3, emissive: 0xffb469, emissiveIntensity: 0.22 }),
-            pool: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.1, roughness: 0.1, emissive: 0x1d8fb5, emissiveIntensity: 0.22 }),
-            landscape: new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1 }),
-          };
-          if (hero) { model.rotation.x = 0; model.add(hero); }
+          const finish = towerFinish(), mats = finish.materials;   // same finish as on the 3D map
+          if (hero) {
+            model.rotation.x = 0; model.add(hero);
+            if (HERO_REFLECT.has(slug)) hero.traverse((o: any) => { if (o.isMesh) o.material.envMap = finish.env; });
+          }
           for (const [kind, g] of Object.entries(built ? built.groups : {}) as [string, any][]) {
             const geo = new THREE.BufferGeometry();
             geo.setAttribute('position', new THREE.BufferAttribute(g.positions, 3));
@@ -64,6 +54,7 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
             const c = g.colors;
             for (let i = 0; i < c.length; i++) c[i] = c[i] <= 0.04045 ? c[i] / 12.92 : Math.pow((c[i] + 0.055) / 1.055, 2.4);
             geo.setAttribute('color', new THREE.BufferAttribute(c, 3));
+            finish.prepare(kind, geo, built!.storey, 2);
             model.add(new THREE.Mesh(geo, mats[kind] || mats.stone));
           }
           scene.add(model);
@@ -107,7 +98,7 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
           stop = () => {
             cancelAnimationFrame(raf); ro.disconnect(); vis.disconnect(); controls.dispose();
             scene.traverse((o: any) => o.geometry?.dispose());
-            Object.values(mats).forEach((m) => m.dispose());
+            finish.dispose();
             renderer.dispose(); renderer.domElement.remove();
           };
         } catch (e) {
