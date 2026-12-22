@@ -42,9 +42,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!project) return { title: 'Project Not Found' };
 
-  const area = project.neighborhood?.name || 'Miami';
+  // A few towers stand in a town that has no area page of its own; search results name that town
+  const town = (project.address || '').split(',')[1]?.replace(/\bFL\b.*$/, '').trim();
+  const area = town && !['Miami', 'Miami Beach'].includes(town) ? town : project.neighborhood?.name || 'Miami';
   const n = project.name;
-  const title = pickTitle([
+  const title = pickTitle(project.status === 'COMPLETED' ? [
+    `${n} | New Condos in ${area}`,
+    `${n} | Condos in ${area}`,
+    `${n} | New Condos`,
+    n,
+  ] : [
     `${n} | Pre-Construction Condos in ${area}`,
     `${n} | Pre-Construction in ${area}`,
     `${n} | New Condos in ${area}`,

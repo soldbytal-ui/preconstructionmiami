@@ -1893,3 +1893,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Phones: shorter card, and the picture moves up so the chosen tower stays visible above it.
 - Research idea: published plan sets (Sunny Isles posts approved site plans as PDF) give exact elevations; use them for the next Sunny Isles and Bal Harbour towers.
 - **Next: SEO round** (last one 05:28 UTC). Then batch 4: next five by height without a hand-built model; also the two misplaced lots.
+
+## 2026-12-22 11:30 UTC round — SEO: is every listing where we say it is?
+- Prompted by the Mandarin Oriental mistake: checked all 175 listings against the US Census geocoder and county parcels. Details and counts in GEO-AUDIT-REPORT.md; old values and sources in data/corrections/2026-12-22-locations.json.
+- Moved on the map: Cassia (1.8 km), THE WELL (0.4 km; it is 1177 Kane Concourse, not 1160), Natiivo (0.3 km), Arte (0.2 km). Lots corrected: Fouquet's (Miami Design Residences), The Links Estates, Alana.
+- Areas corrected: Faena and Vista Harbor → Downtown Miami (both on the Miami River), Jean-Georges → Design District. Atelier stays under Brickell, the nearest area we have, but its text now says Coral Way.
+- Guides corrected: Miami Beach (14 projects now), Downtown (19), and three lists.
+- Not confirmed by an address record, position looks right: Icon Beach, W Pompano, Seven Park, Shoma Bay, The Standard Midtown.
+- Research: three.js forum reports WebGPURenderer slower than WebGL on scenes with many meshes (r182, r183); stay on WebGL for the city map.
+- **Next: tower batch 4** (next five by height without a hand-built model). SEO again after that: gallery photo sizes, or January's blog titles.

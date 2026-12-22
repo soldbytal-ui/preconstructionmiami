@@ -1,0 +1,1103 @@
+{
+ "why": "Check of all 175 listings: map point and lot outline against the street address (US Census) and county parcels.",
+ "sources": [
+  "US Census geocoder, Public_AR_Current",
+  "Miami-Dade County parcels (PaParcel, PaGis): 03-4120-076-0020 Cassia, 13-2227-001-3660 THE WELL, 14-2235-050-0001 Arte, 01-3124-029-0080 Fouquet's, 13-2227-129-0001 Alana, 30-4209-021-0120 The Links",
+  "Broward County parcels (BCPA) 5042-10-01-2140 Natiivo",
+  "https://floridayimby.com/category/200-west-broward-boulevard",
+  "https://profilemiamire.com/miamirealestate/2024/10/22/terra-and-lion-development-group-launch-sales-for-jean-georges-miami-tropic-residences-in-miami-design-district",
+  "https://therealdeal.com/miami/2025/11/18/kar-fortune-launch-sales-of-faena-residences-on-miami-river/",
+  "https://terragroup.com/projects/the-well-bay-harbor-islands"
+ ],
+ "before": [
+  {
+   "slug": "the-links-estates",
+   "latitude": 25.76261,
+   "longitude": -80.14528,
+   "address": "Links Dr, Fisher Island FL 33109",
+   "neighborhoodId": "nbh_fisher_island_20261211",
+   "metaTitle": "The Links Estates | Pre-Construction Condos in Miami",
+   "metaDescription": "The Links Estates is a collection of 12 single-family estates under construction on Fisher Island, developed by Heinrich von Hanau and Fisher Island Holdings and designed by Portuo",
+   "faqJson": [
+    {
+     "answer": "Published prices at The Links Estates start from $33M. Prices vary by unit, floor and view, and change over time.",
+     "question": "What is the starting price at The Links Estates?"
+    },
+    {
+     "answer": "The Links Estates is in Key Biscayne.",
+     "question": "Where is The Links Estates located?"
+    },
+    {
+     "answer": "The project has 12 residences.",
+     "question": "How many storeys and residences does The Links Estates have?"
+    },
+    {
+     "answer": "Completion is currently expected in 2028. Delivery dates for new condo projects often move.",
+     "question": "When will The Links Estates be completed?"
+    },
+    {
+     "answer": "The Links Estates is developed by Heinrich von Hanau and Fisher Island Holdings. The architect is Portuondo Perotti Architects.",
+     "question": "Who is the developer of The Links Estates?"
+    }
+   ],
+   "longDescription": "The Links Estates is a collection of 12 single-family estates under construction on Fisher Island, developed by Heinrich von Hanau and Fisher Island Holdings and designed by Portuondo Perotti Architects. The project has 12 residences. Published prices start from $33M. Completion is expected in 2028.",
+   "footprintSource": "generated",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.19343546217213,
+       25.774646968399477
+      ],
+      [
+       -80.19324714894638,
+       25.774587623852412
+      ],
+      [
+       -80.1931977232207,
+       25.774714807452664
+      ],
+      [
+       -80.19338603644646,
+       25.77477415199973
+      ],
+      [
+       -80.19343546217213,
+       25.774646968399477
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": false,
+   "hiddenBaseIds": null,
+   "description": "The Links Estates is a collection of 12 single-family estates under construction on Fisher Island, developed by Heinrich von Hanau and Fisher Island Holdings and designed by Portuondo Perotti Architects.\n\n## Building Overview\n\nThe project has 12 residences. Published prices start from $33M. Completion is expected in 2028.\n\n## Location in Key Biscayne\n\nThe Links Estates is in Key Biscayne. The nearest other new projects are The Residences at Six Fisher Island (about 50 m away) and Five Park Miami Beach (about 0.9 miles away).\n\n## Developer\n\nA partnership of Heinrich von Hanau and Fisher Island Holdings. Together they are behind The Links Estates.\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at The Links Estates."
+  },
+  {
+   "slug": "atelier-residences-miami",
+   "latitude": 25.751395,
+   "longitude": -80.215456,
+   "address": "1265 SW 22nd St, Miami FL 33135",
+   "neighborhoodId": "cmnbuec4p00003f5ov49exx07",
+   "metaTitle": "Atelier Residences Miami | Pre-Construction Condos in Brickell",
+   "metaDescription": "Atelier Residences Miami is a 10-storey pre-construction condo building at 1265 SW 22nd St in Brickell, developed by BLDG Ventures and designed by Gensler,",
+   "faqJson": [
+    {
+     "answer": "Published prices at Atelier Residences Miami start from $500,000. Prices vary by unit, floor and view, and change over time.",
+     "question": "What is the starting price at Atelier Residences Miami?"
+    },
+    {
+     "answer": "Atelier Residences Miami is at 1265 SW 22nd St, Miami FL 33135, in Brickell.",
+     "question": "Where is Atelier Residences Miami located?"
+    },
+    {
+     "answer": "The building has 10 storeys and 148 residences.",
+     "question": "How many storeys and residences does Atelier Residences Miami have?"
+    },
+    {
+     "answer": "Completion is currently expected in 2027. Delivery dates for new condo projects often move.",
+     "question": "When will Atelier Residences Miami be completed?"
+    },
+    {
+     "answer": "Atelier Residences Miami is developed by BLDG Ventures. The architect is Gensler, E. Frances Architects.",
+     "question": "Who is the developer of Atelier Residences Miami?"
+    }
+   ],
+   "longDescription": "Atelier Residences Miami is a 10-storey pre-construction condo building at 1265 SW 22nd St in Brickell, developed by BLDG Ventures and designed by Gensler, E. Frances Architects. The building has 10 storeys and 148 residences. Published prices start from $500,000. Completion is expected in 2027.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2153102,
+       25.751198
+      ],
+      [
+       -80.2157678,
+       25.7511848
+      ],
+      [
+       -80.2157671,
+       25.751471
+      ],
+      [
+       -80.2157244,
+       25.7514723
+      ],
+      [
+       -80.2157251,
+       25.7517586
+      ],
+      [
+       -80.2152057,
+       25.7517738
+      ],
+      [
+       -80.2152028,
+       25.7514876
+      ],
+      [
+       -80.2153103,
+       25.7514844
+      ],
+      [
+       -80.2153102,
+       25.751198
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Atelier Residences Miami is a 10-storey pre-construction condo building at 1265 SW 22nd St in Brickell, developed by BLDG Ventures and designed by Gensler, E. Frances Architects.\n\n## Building Overview\n\nThe building has 10 storeys and 148 residences. Published prices start from $500,000. Completion is expected in 2027.\n\n## Location in Brickell\n\nAtelier Residences Miami is at 1265 SW 22nd St, Miami FL 33135. The nearest other new projects are 2200 Brickell (about 0.9 miles away), Una Residences (about 0.9 miles away) and Colette Residences (about 1.1 miles away).\n\n## Amenities and Features\n\n- Swimming pool\n- Fitness center\n- Yoga studio\n- Caya social club with spa and IV therapy\n- Curated art installations\n- Keyless entry and smart home features\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at Atelier Residences Miami."
+  },
+  {
+   "slug": "arte-surfside",
+   "latitude": 25.8746842058675,
+   "longitude": -80.1218519233942,
+   "address": "Surfside",
+   "neighborhoodId": "cmnbueck800063f5omf7znhww",
+   "metaTitle": "Arte Surfside | Pre-Construction Condos in Surfside",
+   "metaDescription": "Arte Surfside is a completed 12-storey condo tower in Surfside, developed by Alex Sapir / Sapir Corp. The building has 12 storeys and 16 residences. Develo",
+   "faqJson": [
+    {
+     "answer": "Developer prices at Arte Surfside started from $10M. The building is finished, so current prices are resale prices.",
+     "question": "What is the starting price at Arte Surfside?"
+    },
+    {
+     "answer": "Arte Surfside is in Surfside.",
+     "question": "Where is Arte Surfside located?"
+    },
+    {
+     "answer": "The building has 12 storeys and 16 residences.",
+     "question": "How many storeys and residences does Arte Surfside have?"
+    },
+    {
+     "answer": "Arte Surfside was completed in 2019.",
+     "question": "When will Arte Surfside be completed?"
+    },
+    {
+     "answer": "Arte Surfside is developed by Alex Sapir / Sapir Corp.",
+     "question": "Who is the developer of Arte Surfside?"
+    }
+   ],
+   "longDescription": "Arte Surfside is a completed 12-storey condo tower in Surfside, developed by Alex Sapir / Sapir Corp. The building has 12 storeys and 16 residences. Developer prices started from $10M. It was completed in 2019.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1216005,
+       25.8747336
+      ],
+      [
+       -80.1215868,
+       25.8745672
+      ],
+      [
+       -80.121576,
+       25.8745677
+      ],
+      [
+       -80.1215165,
+       25.87385
+      ],
+      [
+       -80.1218888,
+       25.8738326
+      ],
+      [
+       -80.1219335,
+       25.874724
+      ],
+      [
+       -80.1216306,
+       25.8747382
+      ],
+      [
+       -80.1216005,
+       25.8747336
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Arte Surfside is a completed 12-storey condo tower in Surfside, developed by Alex Sapir / Sapir Corp.\n\n## Building Overview\n\nThe building has 12 storeys and 16 residences. Developer prices started from $10M. It was completed in 2019.\n\n## Location in Surfside\n\nArte Surfside is in Surfside. The nearest other new projects are Surf Row Residences (about 150 m away), Surf House at The Surf Club (about 200 m away) and The Delmore Surfside (about 200 m away).\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at Arte Surfside."
+  },
+  {
+   "slug": "alana-bay-harbor-islands",
+   "latitude": 25.88984,
+   "longitude": -80.133162,
+   "address": "9901 W Bay Harbor Dr, Bay Harbor Islands, FL 33154",
+   "neighborhoodId": "cmnbued3s000e3f5oucqk46cg",
+   "metaTitle": "Alana Bay Harbor Islands | Pre-Construction Condos in Bay Harbor Islan",
+   "metaDescription": "Alana Bay Harbor Islands is a completed 8-storey condo building at 9901 W Bay Harbor Dr in Bay Harbor Islands, developed by Alta Developers and designed by",
+   "faqJson": [
+    {
+     "answer": "Developer prices at Alana Bay Harbor Islands started from $1.35M. The building is finished, so current prices are resale prices.",
+     "question": "What is the starting price at Alana Bay Harbor Islands?"
+    },
+    {
+     "answer": "Alana Bay Harbor Islands is at 9901 W Bay Harbor Dr, Bay Harbor Islands, FL 33154, in Bay Harbor Islands.",
+     "question": "Where is Alana Bay Harbor Islands located?"
+    },
+    {
+     "answer": "The building has 8 storeys and 30 residences.",
+     "question": "How many storeys and residences does Alana Bay Harbor Islands have?"
+    },
+    {
+     "answer": "Alana Bay Harbor Islands was completed in 2025.",
+     "question": "When will Alana Bay Harbor Islands be completed?"
+    },
+    {
+     "answer": "Alana Bay Harbor Islands is developed by Alta Developers. The architect is Luis Revuelta.",
+     "question": "Who is the developer of Alana Bay Harbor Islands?"
+    }
+   ],
+   "longDescription": "Alana Bay Harbor Islands is a completed 8-storey condo building at 9901 W Bay Harbor Dr in Bay Harbor Islands, developed by Alta Developers and designed by Luis Revuelta. The building has 8 storeys and 30 residences. Developer prices started from $1.35M. It was completed in 2025.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1295852,
+       25.8833498
+      ],
+      [
+       -80.1304871,
+       25.8833132
+      ],
+      [
+       -80.130508,
+       25.883751
+      ],
+      [
+       -80.1296063,
+       25.8837916
+      ],
+      [
+       -80.1295852,
+       25.8833498
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Alana Bay Harbor Islands is a completed 8-storey condo building at 9901 W Bay Harbor Dr in Bay Harbor Islands, developed by Alta Developers and designed by Luis Revuelta.\n\n## Building Overview\n\nThe building has 8 storeys and 30 residences. Developer prices started from $1.35M. It was completed in 2025.\n\n## Location in Bay Harbor Islands\n\nAlana Bay Harbor Islands is at 9901 W Bay Harbor Dr, Bay Harbor Islands, FL 33154. The nearest other new projects are 9900 West (about 50 m away), THE WELL Bay Harbor Islands (about 150 m away) and Origin Residences (about 200 m away).\n\n## Amenities and Features\n\n- Bayfront pool\n- Wellness center\n- Yoga deck\n- Private boat dock\n- Rooftop lounge\n- EV charging\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at Alana Bay Harbor Islands."
+  },
+  {
+   "slug": "faena-residences-miami",
+   "latitude": 25.770948,
+   "longitude": -80.193847,
+   "address": "24 SW 4th St, Miami FL 33130",
+   "neighborhoodId": "cmnbuecao00013f5o1w2z0gb0",
+   "metaTitle": "Faena Residences Miami | Pre-Construction Condos in Miami",
+   "metaDescription": "Faena Residences Miami is a 68-storey pre-construction condo tower at 24 SW 4th St in Miami Beach, developed by Fortune International Group and KAR Propert",
+   "faqJson": [
+    {
+     "answer": "Published prices at Faena Residences Miami start from $1.2M. Prices vary by unit, floor and view, and change over time.",
+     "question": "What is the starting price at Faena Residences Miami?"
+    },
+    {
+     "answer": "Faena Residences Miami is at 24 SW 4th St, Miami FL 33130, in Miami Beach.",
+     "question": "Where is Faena Residences Miami located?"
+    },
+    {
+     "answer": "The building has 68 storeys and 434 residences. Its published height is about 802 feet.",
+     "question": "How many storeys and residences does Faena Residences Miami have?"
+    },
+    {
+     "answer": "Completion is currently expected in 2029. Delivery dates for new condo projects often move.",
+     "question": "When will Faena Residences Miami be completed?"
+    },
+    {
+     "answer": "Faena Residences Miami is developed by Fortune International Group and KAR Properties. The architect is Rafael Viñoly Architects.",
+     "question": "Who is the developer of Faena Residences Miami?"
+    }
+   ],
+   "longDescription": "Faena Residences Miami is a 68-storey pre-construction condo tower at 24 SW 4th St in Miami Beach, developed by Fortune International Group and KAR Properties and designed by Rafael Viñoly Architects. The building has 68 storeys and 434 residences. Its published height is about 802 feet. Published prices start from $1.2M. Completion is expected in 2029.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1937202,
+       25.7709613
+      ],
+      [
+       -80.1936946,
+       25.7702307
+      ],
+      [
+       -80.1945872,
+       25.7702032
+      ],
+      [
+       -80.1946137,
+       25.7709333
+      ],
+      [
+       -80.1937202,
+       25.7709613
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Faena Residences Miami is a 68-storey pre-construction condo tower at 24 SW 4th St in Miami Beach, developed by Fortune International Group and KAR Properties and designed by Rafael Viñoly Architects.\n\n## Building Overview\n\nThe building has 68 storeys and 434 residences. Its published height is about 802 feet. Published prices start from $1.2M. Completion is expected in 2029.\n\n## Location in Miami Beach\n\nFaena Residences Miami is at 24 SW 4th St, Miami FL 33130. The nearest other new projects are Baccarat Residences Miami (about 300 m away), Viceroy Brickell Residences (about 350 m away) and LOFTY Brickell (about 350 m away).\n\n## Amenities and Features\n\n- Two-storey amenity level on the sky bridge between the towers\n- Private park\n- Wellness facilities\n- Marina\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at Faena Residences Miami."
+  },
+  {
+   "slug": "cassia-residences",
+   "latitude": 25.7206305488307,
+   "longitude": -80.2693657677037,
+   "address": "4011 Salzedo St, Coral Gables FL 33146",
+   "neighborhoodId": "cmnbuecuw000a3f5oktp4hy9c",
+   "metaTitle": "Cassia Residences | Pre-Construction Condos in Coral Gables",
+   "metaDescription": "Cassia Residences is a 12-storey under-construction condo tower at 4011 Salzedo St in Coral Gables, developed by Alta Developers and designed by Behar Font",
+   "faqJson": [
+    {
+     "answer": "Published prices at Cassia Residences start from $600,000. Prices vary by unit, floor and view, and change over time.",
+     "question": "What is the starting price at Cassia Residences?"
+    },
+    {
+     "answer": "Cassia Residences is at 4011 Salzedo St, Coral Gables FL 33146, in Coral Gables.",
+     "question": "Where is Cassia Residences located?"
+    },
+    {
+     "answer": "The building has 12 storeys and 174 residences.",
+     "question": "How many storeys and residences does Cassia Residences have?"
+    },
+    {
+     "answer": "Completion is currently expected in 2027. Delivery dates for new condo projects often move.",
+     "question": "When will Cassia Residences be completed?"
+    },
+    {
+     "answer": "Cassia Residences is developed by Alta Developers. The architect is Behar Font & Partners.",
+     "question": "Who is the developer of Cassia Residences?"
+    }
+   ],
+   "longDescription": "Cassia Residences is a 12-storey under-construction condo tower at 4011 Salzedo St in Coral Gables, developed by Alta Developers and designed by Behar Font & Partners. The building has 12 storeys and 174 residences. Published prices start from $600,000. Completion is expected in 2027.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2688026,
+       25.7205394
+      ],
+      [
+       -80.2693711,
+       25.7200853
+      ],
+      [
+       -80.2695728,
+       25.7202808
+      ],
+      [
+       -80.2689988,
+       25.720733
+      ],
+      [
+       -80.2688026,
+       25.7205394
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Cassia Residences is a 12-storey under-construction condo tower at 4011 Salzedo St in Coral Gables, developed by Alta Developers and designed by Behar Font & Partners.\n\n## Building Overview\n\nThe building has 12 storeys and 174 residences. Published prices start from $600,000. Completion is expected in 2027.\n\n## Location in Coral Gables\n\nCassia Residences is at 4011 Salzedo St, Coral Gables FL 33146. The nearest other new projects are Alina Residences (about 600 m away), The Avenue Coral Gables (about 0.9 miles away) and Cora Merrick Park (about 1.0 miles away).\n\n## Amenities and Features\n\n- Executive lounge and business center\n- Fitness studio\n- Wellness center with treatment room, steam room, sauna and indoor pool\n- Outdoor pool deck with grills and lounge areas\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at Cassia Residences."
+  },
+  {
+   "slug": "miami-design-residences",
+   "latitude": 25.812736,
+   "longitude": -80.194624,
+   "address": "39 NE 39th St, Miami, FL 33137",
+   "neighborhoodId": "cmn19d46dab330lshgjat3tdt",
+   "metaTitle": "Fouquet's Hotel & Residences Miami | Pre-Construction Condos in Design District",
+   "metaDescription": "Fouquet's Hotel & Residences Miami is a 26-storey pre-construction condo tower at 39 NE 39th St in Design District, developed by Fort Partners and Raycliff",
+   "faqJson": [
+    {
+     "answer": "Published prices at Fouquet's Hotel & Residences Miami start from $1.8M. Prices vary by unit, floor and view, and change over time.",
+     "question": "What is the starting price at Fouquet's Hotel & Residences Miami?"
+    },
+    {
+     "answer": "Fouquet's Hotel & Residences Miami is at 39 NE 39th St, Miami, FL 33137, in Design District.",
+     "question": "Where is Fouquet's Hotel & Residences Miami located?"
+    },
+    {
+     "answer": "The building has 26 storeys and 143 residences.",
+     "question": "How many storeys and residences does Fouquet's Hotel & Residences Miami have?"
+    },
+    {
+     "answer": "Completion is currently expected in 2030. Delivery dates for new condo projects often move.",
+     "question": "When will Fouquet's Hotel & Residences Miami be completed?"
+    },
+    {
+     "answer": "Fouquet's Hotel & Residences Miami is developed by Fort Partners and Raycliff Capital. The architect is David Chipperfield Architects, CUBE3.",
+     "question": "Who is the developer of Fouquet's Hotel & Residences Miami?"
+    }
+   ],
+   "longDescription": "Fouquet's Hotel & Residences Miami is a 26-storey pre-construction condo tower at 39 NE 39th St in Design District, developed by Fort Partners and Raycliff Capital and designed by David Chipperfield Architects, CUBE3. The building has 26 storeys and 143 residences. Published prices start from $1.8M. Completion is expected in 2030.",
+   "footprintSource": "generated",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1876165999678,
+       25.771989205872316
+      ],
+      [
+       -80.18742419108908,
+       25.771941708905185
+      ],
+      [
+       -80.18738463362762,
+       25.772071661543478
+      ],
+      [
+       -80.18757704250633,
+       25.77211915851061
+      ],
+      [
+       -80.1876165999678,
+       25.771989205872316
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Fouquet's Hotel & Residences Miami is a 26-storey pre-construction condo tower at 39 NE 39th St in Design District, developed by Fort Partners and Raycliff Capital and designed by David Chipperfield Architects, CUBE3.\n\n## Building Overview\n\nThe building has 26 storeys and 143 residences. Published prices start from $1.8M. Completion is expected in 2030.\n\n## Location in Design District\n\nFouquet's Hotel & Residences Miami is at 39 NE 39th St, Miami, FL 33137. The nearest other new projects are Jean-Georges Miami Tropic Residences (about 400 m away), Kempinski Residences Miami (about 550 m away) and Anantara Miami Resort & Residences (about 600 m away).\n\n## Amenities and Features\n\n- 70-foot rooftop pool terrace with cabanas\n- Spa with sauna, steam room, cold plunge and jacuzzi\n- Fitness center with private training studio\n- Yoga and Pilates room\n- Two restaurants, a bar and a pâtisserie\n- Golf simulator and screening room\n- Playroom\n- Garden and courtyard\n- À la carte housekeeping, chauffeur and other services\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at Fouquet's Hotel & Residences Miami."
+  },
+  {
+   "slug": "onix-delray-beach",
+   "latitude": 26.45538,
+   "longitude": -80.0683,
+   "address": "318 SE 5th Ave, Delray Beach, FL 33483",
+   "neighborhoodId": "cmn19d46dab286ty0yamr2raj",
+   "metaTitle": "Onix Delray Beach | Pre-Construction Condos in Boca Raton",
+   "metaDescription": "Onix Delray Beach is a 4-storey pre-construction condo building at 318 SE 5th Ave in Boca Raton, developed by Savanna. The building has 4 storeys and 26 re",
+   "faqJson": [
+    {
+     "answer": "Published prices at Onix Delray Beach start from $1.57M. Prices vary by unit, floor and view, and change over time.",
+     "question": "What is the starting price at Onix Delray Beach?"
+    },
+    {
+     "answer": "Onix Delray Beach is at 318 SE 5th Ave, Delray Beach, FL 33483, in Boca Raton.",
+     "question": "Where is Onix Delray Beach located?"
+    },
+    {
+     "answer": "The building has 4 storeys and 26 residences.",
+     "question": "How many storeys and residences does Onix Delray Beach have?"
+    },
+    {
+     "answer": "Completion is currently expected in 2028. Delivery dates for new condo projects often move.",
+     "question": "When will Onix Delray Beach be completed?"
+    },
+    {
+     "answer": "Onix Delray Beach is developed by Savanna.",
+     "question": "Who is the developer of Onix Delray Beach?"
+    }
+   ],
+   "longDescription": "Onix Delray Beach is a 4-storey pre-construction condo building at 318 SE 5th Ave in Boca Raton, developed by Savanna. The building has 4 storeys and 26 residences. Published prices start from $1.57M. Completion is expected in 2028.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.0680224,
+       26.4560779
+      ],
+      [
+       -80.0680049,
+       26.4552767
+      ],
+      [
+       -80.0683748,
+       26.4552762
+      ],
+      [
+       -80.0683926,
+       26.4560902
+      ],
+      [
+       -80.0683622,
+       26.456118
+      ],
+      [
+       -80.0680685,
+       26.4561184
+      ],
+      [
+       -80.0680224,
+       26.4560779
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Onix Delray Beach is a 4-storey pre-construction condo building at 318 SE 5th Ave in Boca Raton, developed by Savanna.\n\n## Building Overview\n\nThe building has 4 storeys and 26 residences. Published prices start from $1.57M. Completion is expected in 2028.\n\n## Location in Boca Raton\n\nOnix Delray Beach is at 318 SE 5th Ave, Delray Beach, FL 33483.\n\n## Amenities and Features\n\n- Rooftop pool\n- Fitness center\n- Social lounge\n- Private storage\n- Secure parking\n\n## Developer\n\nSavanna is a New York City real estate investment and development firm founded in 1992 by Christopher Schlank and Nicholas Bienstock. Olara in West Palm Beach was its first South Florida project.\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at Onix Delray Beach."
+  },
+  {
+   "slug": "rosewood-residences-hillsboro-beach",
+   "latitude": 26.295694,
+   "longitude": -80.079352,
+   "address": "1180 Hillsboro Mile, Hillsboro Beach, FL 33062",
+   "neighborhoodId": "cmn19d46dab160uh4364792wz",
+   "metaTitle": "Rosewood Residences Hillsboro Beach | Pre-Construction in Po",
+   "metaDescription": "Rosewood Residences Hillsboro Beach is a under construction development at 1180 Hillsboro Mile in Pompano Beach, developed by Related Group & Dezer Develop",
+   "faqJson": [
+    {
+     "answer": "Residences start from about $5.95M. Pricing varies by unit type, floor and view, and changes over time.",
+     "question": "What is the starting price for Rosewood Residences Hillsboro Beach?"
+    },
+    {
+     "answer": "Rosewood Residences Hillsboro Beach is at 1180 Hillsboro Mile, Hillsboro Beach, FL 33062, in Pompano Beach.",
+     "question": "Where is Rosewood Residences Hillsboro Beach located?"
+    },
+    {
+     "answer": "The project is planned at 10 stories with 92 residences.",
+     "question": "How many residences and floors does Rosewood Residences Hillsboro Beach have?"
+    },
+    {
+     "answer": "Completion is currently expected in 2027. Delivery dates for pre-construction projects can move.",
+     "question": "When will Rosewood Residences Hillsboro Beach be completed?"
+    },
+    {
+     "answer": "Rosewood Residences Hillsboro Beach is being developed by Related Group & Dezer Development. The architect is Arquitectonica.",
+     "question": "Who is the developer of Rosewood Residences Hillsboro Beach?"
+    }
+   ],
+   "longDescription": "Rosewood Residences Hillsboro Beach is a under construction development at 1180 Hillsboro Mile in Pompano Beach, developed by Related Group & Dezer Development and designed by Arquitectonica. The building is planned at 10 stories with 92 residences, priced from $5.95M. Completion is expected in 2027. The unit mix covers residences from about 2,800 to 6,400 square feet, with interiors by Studio Piet Boon.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.0789104,
+       26.2954616
+      ],
+      [
+       -80.0798266,
+       26.2954389
+      ],
+      [
+       -80.0798224,
+       26.2959206
+      ],
+      [
+       -80.0788506,
+       26.2959447
+      ],
+      [
+       -80.0789104,
+       26.2954616
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Rosewood Residences Hillsboro Beach is a under construction development at 1180 Hillsboro Mile in Pompano Beach, developed by Related Group & Dezer Development and designed by Arquitectonica.\n\n## Building Overview\n\nThe building is planned at 10 stories with 92 residences, priced from $5.95M. Completion is expected in 2027. The unit mix covers residences from about 2,800 to 6,400 square feet, with interiors by Studio Piet Boon.\n\n## Amenities and Features\n\n- 12-acre site between the Atlantic Ocean and the Intracoastal Waterway\n- Private marina with 14 slips\n- Oceanfront and sunset-facing pools\n- Wellness center with spa, saunas, hammam and cold plunge\n- Tennis, padel, pickleball and bocce courts\n- Concierge and butler service, with amenities managed by Rosewood\n\n## Good to Know\n\nPricing, floor plans and delivery dates for pre-construction projects change as a development moves forward. Contact us for current availability at Rosewood Residences Hillsboro Beach."
+  },
+  {
+   "slug": "the-well-bay-harbor-islands",
+   "latitude": 25.8907098997382,
+   "longitude": -80.1317150984627,
+   "address": "1160 Kane Concourse, Bay Harbor Islands FL 33154",
+   "neighborhoodId": "cmnbued3s000e3f5oucqk46cg",
+   "metaTitle": "THE WELL Bay Harbor Islands | Pre-Construction Condos in Bay Harbor Is",
+   "metaDescription": "THE WELL Bay Harbor Islands is a 9-storey completed condo building at 1160 Kane Concourse in Bay Harbor Islands, developed by Terra and designed b",
+   "faqJson": [
+    {
+     "answer": "Published prices at THE WELL Bay Harbor Islands start from $900,000. Prices vary by unit, floor and view, and change over time.",
+     "question": "What is the starting price at THE WELL Bay Harbor Islands?"
+    },
+    {
+     "answer": "THE WELL Bay Harbor Islands is at 1160 Kane Concourse, Bay Harbor Islands FL 33154, in Bay Harbor Islands.",
+     "question": "Where is THE WELL Bay Harbor Islands located?"
+    },
+    {
+     "answer": "The building has 9 storeys and 66 residences.",
+     "question": "How many storeys and residences does THE WELL Bay Harbor Islands have?"
+    },
+    {
+     "answer": "Completion is currently expected in 2026. Delivery dates for new condo projects often move.",
+     "question": "When will THE WELL Bay Harbor Islands be completed?"
+    },
+    {
+     "answer": "THE WELL Bay Harbor Islands is developed by Terra. The architect is Arquitectonica.",
+     "question": "Who is the developer of THE WELL Bay Harbor Islands?"
+    }
+   ],
+   "longDescription": "THE WELL Bay Harbor Islands is a 9-storey completed condo building at 1160 Kane Concourse in Bay Harbor Islands, developed by Terra and designed by Arquitectonica. The building has 9 storeys and 66 residences. Published prices start from $900,000. Completion is expected in 2026.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1315868,
+       25.8915198
+      ],
+      [
+       -80.1315432,
+       25.8907035
+      ],
+      [
+       -80.1318754,
+       25.8906897
+      ],
+      [
+       -80.1319189,
+       25.8915045
+      ],
+      [
+       -80.1315868,
+       25.8915198
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": false,
+   "hiddenBaseIds": null,
+   "description": "THE WELL Bay Harbor Islands is a 9-storey completed condo building at 1160 Kane Concourse in Bay Harbor Islands, developed by Terra and designed by Arquitectonica.\n\n## Building Overview\n\nThe building has 9 storeys and 66 residences. Published prices start from $900,000. Completion is expected in 2026.\n\n## Location in Bay Harbor Islands\n\nTHE WELL Bay Harbor Islands is at 1160 Kane Concourse, Bay Harbor Islands FL 33154. The nearest other new projects are La Mare Bay Harbor Islands (about 150 m away), Alana Bay Harbor Islands (about 150 m away) and Bay Harbor Towers (about 200 m away).\n\n## Amenities and Features\n\n- More than 22,000 square feet of amenities\n- Fitness and wellness center\n- Rooftop pools, including a heated circular pool and a lap pool\n- Private cabanas and outdoor kitchen\n- Reading room\n- Massage, facials and acupuncture services\n- Yoga, Pilates and meditation classes\n\n## Developer\n\nTerra is a full-service real estate development company founded by David Martin, responsible for over $8 billion in projects across South Florida, known for community-centered luxury developments.\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at THE WELL Bay Harbor Islands."
+  },
+  {
+   "slug": "jean-georges-miami-tropic-residences",
+   "latitude": 25.8101521,
+   "longitude": -80.1915545,
+   "address": "3501 NE 1st Ave, Miami FL 33137",
+   "neighborhoodId": "cmnbueccl00023f5orpfahehm",
+   "metaTitle": "Jean-Georges Miami Tropic Residences | Pre-Construction Condos in Miam",
+   "metaDescription": "Jean-Georges Miami Tropic Residences is a 48-storey pre-construction condo tower at 3501 NE 1st Ave in Downtown Miami, developed by Terra and Lion Developm",
+   "faqJson": [
+    {
+     "answer": "Published prices at Jean-Georges Miami Tropic Residences start from $1.1M. Prices vary by unit, floor and view, and change over time.",
+     "question": "What is the starting price at Jean-Georges Miami Tropic Residences?"
+    },
+    {
+     "answer": "Jean-Georges Miami Tropic Residences is at 3501 NE 1st Ave, Miami FL 33137, in Downtown Miami.",
+     "question": "Where is Jean-Georges Miami Tropic Residences located?"
+    },
+    {
+     "answer": "The building has 48 storeys and 329 residences. Its published height is about 598 feet.",
+     "question": "How many storeys and residences does Jean-Georges Miami Tropic Residences have?"
+    },
+    {
+     "answer": "Completion is currently expected in 2029. Delivery dates for new condo projects often move.",
+     "question": "When will Jean-Georges Miami Tropic Residences be completed?"
+    },
+    {
+     "answer": "Jean-Georges Miami Tropic Residences is developed by Terra and Lion Development Group. The architect is Arquitectonica.",
+     "question": "Who is the developer of Jean-Georges Miami Tropic Residences?"
+    }
+   ],
+   "longDescription": "Jean-Georges Miami Tropic Residences is a 48-storey pre-construction condo tower at 3501 NE 1st Ave in Downtown Miami, developed by Terra and Lion Development Group and designed by Arquitectonica. The building has 48 storeys and 329 residences. Its published height is about 598 feet. Published prices start from $1.1M. Completion is expected in 2029.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1912397,
+       25.8099915
+      ],
+      [
+       -80.19129,
+       25.8097731
+      ],
+      [
+       -80.1914092,
+       25.8097947
+      ],
+      [
+       -80.1922501,
+       25.8099468
+      ],
+      [
+       -80.1921499,
+       25.8103819
+      ],
+      [
+       -80.1921467,
+       25.8103945
+      ],
+      [
+       -80.1921349,
+       25.8104395
+      ],
+      [
+       -80.1921347,
+       25.8104404
+      ],
+      [
+       -80.1921042,
+       25.8104414
+      ],
+      [
+       -80.192087,
+       25.810442
+      ],
+      [
+       -80.1920824,
+       25.8104421
+      ],
+      [
+       -80.1916992,
+       25.8104545
+      ],
+      [
+       -80.1912547,
+       25.8104689
+      ],
+      [
+       -80.191255,
+       25.8104799
+      ],
+      [
+       -80.1911799,
+       25.8104824
+      ],
+      [
+       -80.1911263,
+       25.8104841
+      ],
+      [
+       -80.1912397,
+       25.8099915
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Jean-Georges Miami Tropic Residences is a 48-storey pre-construction condo tower at 3501 NE 1st Ave in Downtown Miami, developed by Terra and Lion Development Group and designed by Arquitectonica.\n\n## Building Overview\n\nThe building has 48 storeys and 329 residences. Its published height is about 598 feet. Published prices start from $1.1M. Completion is expected in 2029.\n\n## Location in Downtown Miami\n\nJean-Georges Miami Tropic Residences is at 3501 NE 1st Ave, Miami FL 33137. The nearest other new projects are Anantara Miami Resort & Residences (about 300 m away), ELLE Residences Miami (about 400 m away) and Kempinski Residences Miami (about 400 m away).\n\n## Amenities and Features\n\n- Swimming pool with cabanas\n- Landscaped gardens\n- Private rooftop restaurant\n- Podcast recording studio\n- Ground-floor abc kitchens by Jean-Georges\n\n## Developer\n\nA partnership of Terra and Lion Development Group. Together they are behind Jean-Georges Miami Tropic Residences.\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at Jean-Georges Miami Tropic Residences."
+  },
+  {
+   "slug": "vista-harbor-residences-and-yacht-club",
+   "latitude": 25.779545,
+   "longitude": -80.210312,
+   "address": "555 NW S River Dr, Miami FL 33136",
+   "neighborhoodId": "cmn19d46dab024xihu69gn6ru",
+   "metaTitle": "Vista Harbor Residences & Yacht Club | Pre-Construction Condos in Miam",
+   "metaDescription": "Vista Harbor Residences & Yacht Club is a 12-storey pre-construction condo tower at 555 NW S River Dr in North Bay Village, developed by Alta Developers. T",
+   "faqJson": [
+    {
+     "answer": "Published prices at Vista Harbor Residences & Yacht Club start from $600,000. Prices vary by unit, floor and view, and change over time.",
+     "question": "What is the starting price at Vista Harbor Residences & Yacht Club?"
+    },
+    {
+     "answer": "Vista Harbor Residences & Yacht Club is at 555 NW S River Dr, Miami FL 33136, in North Bay Village.",
+     "question": "Where is Vista Harbor Residences & Yacht Club located?"
+    },
+    {
+     "answer": "The building has 12 storeys and 234 residences.",
+     "question": "How many storeys and residences does Vista Harbor Residences & Yacht Club have?"
+    },
+    {
+     "answer": "Completion is currently expected in TBD. Delivery dates for new condo projects often move.",
+     "question": "When will Vista Harbor Residences & Yacht Club be completed?"
+    },
+    {
+     "answer": "Vista Harbor Residences & Yacht Club is developed by Alta Developers.",
+     "question": "Who is the developer of Vista Harbor Residences & Yacht Club?"
+    }
+   ],
+   "longDescription": "Vista Harbor Residences & Yacht Club is a 12-storey pre-construction condo tower at 555 NW S River Dr in North Bay Village, developed by Alta Developers. The building has 12 storeys and 234 residences. Published prices start from $600,000. Completion is expected in TBD.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.2104873,
+       25.7799802
+      ],
+      [
+       -80.2102392,
+       25.7797932
+      ],
+      [
+       -80.2101407,
+       25.7799093
+      ],
+      [
+       -80.2099452,
+       25.7797546
+      ],
+      [
+       -80.2100325,
+       25.7796708
+      ],
+      [
+       -80.2099028,
+       25.7795773
+      ],
+      [
+       -80.2096937,
+       25.7794131
+      ],
+      [
+       -80.2096052,
+       25.7795106
+      ],
+      [
+       -80.2093302,
+       25.7793008
+      ],
+      [
+       -80.2092841,
+       25.7792921
+      ],
+      [
+       -80.2092561,
+       25.7792753
+      ],
+      [
+       -80.2093317,
+       25.7788216
+      ],
+      [
+       -80.2111905,
+       25.7802784
+      ],
+      [
+       -80.2105968,
+       25.7803104
+      ],
+      [
+       -80.2105444,
+       25.7803051
+      ],
+      [
+       -80.2105169,
+       25.7802949
+      ],
+      [
+       -80.2104644,
+       25.7802547
+      ],
+      [
+       -80.2103541,
+       25.7801198
+      ],
+      [
+       -80.2104873,
+       25.7799802
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Vista Harbor Residences & Yacht Club is a 12-storey pre-construction condo tower at 555 NW S River Dr in North Bay Village, developed by Alta Developers.\n\n## Building Overview\n\nThe building has 12 storeys and 234 residences. Published prices start from $600,000. Completion is expected in TBD.\n\n## Location in North Bay Village\n\nVista Harbor Residences & Yacht Club is at 555 NW S River Dr, Miami FL 33136. The nearest other new projects are Botanic Residences (about 550 m away), HUB Miami (about 0.8 miles away) and ONE W12 Residences (about 0.9 miles away).\n\n## Amenities and Features\n\n- 550-foot riverfront boardwalk\n- Resort-style swimming pool\n- Pickleball courts\n- Boat slips\n- Riverfront restaurant and club\n\n## Good to Know\n\nPrices, floor plans and delivery dates for new condo projects change as a development moves forward. Contact us for current availability at Vista Harbor Residences & Yacht Club."
+  },
+  {
+   "slug": "natiivo-fort-lauderdale",
+   "latitude": 26.121886,
+   "longitude": -80.149067,
+   "address": "200 W Broward Blvd, Fort Lauderdale, FL 33301",
+   "neighborhoodId": "cmnbuecwv000b3f5o354eq5h9",
+   "metaTitle": "Natiivo Fort Lauderdale | Pre-Construction in Fort Lauderdal",
+   "metaDescription": "Natiivo Fort Lauderdale is a pre-construction development at 200 W Broward Blvd in Fort Lauderdale, developed by Newgard Development Group and designed by ",
+   "faqJson": [
+    {
+     "answer": "Natiivo Fort Lauderdale is at 200 W Broward Blvd, Fort Lauderdale, FL 33301, in Fort Lauderdale.",
+     "question": "Where is Natiivo Fort Lauderdale located?"
+    },
+    {
+     "answer": "The project is planned at 40 stories with 384 residences.",
+     "question": "How many residences and floors does Natiivo Fort Lauderdale have?"
+    },
+    {
+     "answer": "Completion is currently expected in 2028. Delivery dates for pre-construction projects can move.",
+     "question": "When will Natiivo Fort Lauderdale be completed?"
+    },
+    {
+     "answer": "Natiivo Fort Lauderdale is being developed by Newgard Development Group. The architect is Arquitectonica.",
+     "question": "Who is the developer of Natiivo Fort Lauderdale?"
+    }
+   ],
+   "longDescription": "Natiivo Fort Lauderdale is a pre-construction development at 200 W Broward Blvd in Fort Lauderdale, developed by Newgard Development Group and designed by Arquitectonica. The building is planned at 40 stories with 384 residences. Completion is expected in 2028. The unit mix covers furnished studios to three-bedroom residences from 515 to 1,150 square feet, designed for short-term rental.",
+   "footprintSource": "parcel",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.148644,
+       26.1217172
+      ],
+      [
+       -80.1494543,
+       26.1216965
+      ],
+      [
+       -80.1494651,
+       26.122014
+      ],
+      [
+       -80.1494601,
+       26.1220372
+      ],
+      [
+       -80.1494401,
+       26.1220593
+      ],
+      [
+       -80.1494104,
+       26.1220691
+      ],
+      [
+       -80.1488117,
+       26.1220844
+      ],
+      [
+       -80.1486518,
+       26.1219484
+      ],
+      [
+       -80.148644,
+       26.1217172
+      ]
+     ]
+    ]
+   },
+   "massingConfirmed": true,
+   "hiddenBaseIds": null,
+   "description": "Natiivo Fort Lauderdale is a pre-construction development at 200 W Broward Blvd in Fort Lauderdale, developed by Newgard Development Group and designed by Arquitectonica.\n\n## Building Overview\n\nThe building is planned at 40 stories with 384 residences. Completion is expected in 2028. The unit mix covers furnished studios to three-bedroom residences from 515 to 1,150 square feet, designed for short-term rental.\n\n## Amenities and Features\n\n- Turnkey, fully furnished residences\n- More than 45,000 square feet of amenities\n- Resort-style pool deck with bar\n- Coworking space with meeting rooms\n- Fitness and wellness studio with sauna and steam\n- Signature restaurant\n\n## Good to Know\n\nPricing, floor plans and delivery dates for pre-construction projects change as a development moves forward. Contact us for current availability at Natiivo Fort Lauderdale."
+  }
+ ],
+ "neighbourSentences": [
+  {
+   "slug": "619-brickell-by-nobu",
+   "before": "The nearest other new projects are Mandarin Oriental North Tower (about 200 m away), Viceroy Brickell Residences (about 300 m away) and Baccarat Residences Miami (about 350 m away)."
+  },
+  {
+   "slug": "888-brickell-by-dolce-gabbana",
+   "before": "The nearest other new projects are ORA by Casa Tua (about 300 m away), The Residences at Mandarin Oriental (about 400 m away) and 619 Brickell by Nobu (about 450 m away)."
+  },
+  {
+   "slug": "9900-west",
+   "before": "The nearest other new projects are Alana Bay Harbor Islands (about 50 m away), Origin Residences (about 150 m away) and THE WELL Bay Harbor Islands (about 250 m away)."
+  },
+  {
+   "slug": "alana-bay-harbor-islands",
+   "before": "The nearest other new projects are 9900 West (about 50 m away), THE WELL Bay Harbor Islands (about 150 m away) and Origin Residences (about 200 m away)."
+  },
+  {
+   "slug": "alina-residences",
+   "before": "The nearest other new projects are Cassia Residences (about 600 m away), The Avenue Coral Gables (about 900 m away) and Cora Merrick Park (about 0.7 miles away)."
+  },
+  {
+   "slug": "arte-surfside",
+   "before": "The nearest other new projects are Surf Row Residences (about 150 m away), Surf House at The Surf Club (about 200 m away) and The Delmore Surfside (about 200 m away)."
+  },
+  {
+   "slug": "baccarat-residences-miami",
+   "before": "The nearest other new projects are Viceroy Brickell Residences (about 50 m away), Mandarin Oriental North Tower (about 150 m away) and Faena Residences Miami (about 300 m away)."
+  },
+  {
+   "slug": "bay-harbor-towers",
+   "before": "The nearest other new projects are Bay Villas (about 50 m away), THE WELL Bay Harbor Islands (about 200 m away) and La Mare Bay Harbor Islands (about 250 m away)."
+  },
+  {
+   "slug": "bay-villas",
+   "before": "The nearest other new projects are Bay Harbor Towers (about 50 m away), THE WELL Bay Harbor Islands (about 200 m away) and Onda Residences (about 200 m away)."
+  },
+  {
+   "slug": "cassia-residences",
+   "before": "The nearest other new projects are Alina Residences (about 600 m away), The Avenue Coral Gables (about 0.9 miles away) and Cora Merrick Park (about 1.0 miles away)."
+  },
+  {
+   "slug": "cipriani-residences-miami",
+   "before": "The nearest other new projects are The Residences at 1428 Brickell (about 150 m away), ORA by Casa Tua (about 250 m away) and The Residences at Mandarin Oriental (about 250 m away)."
+  },
+  {
+   "slug": "cora",
+   "before": "The nearest other new projects are The Avenue Coral Gables (about 250 m away), Alina Residences (about 0.7 miles away) and The Village at Coral Gables (about 0.8 miles away)."
+  },
+  {
+   "slug": "la-mare-bay-harbor-islands",
+   "before": "The nearest other new projects are THE WELL Bay Harbor Islands (about 150 m away), Bay Harbor Towers (about 250 m away) and Alana Bay Harbor Islands (about 250 m away)."
+  },
+  {
+   "slug": "mandarin-oriental-north-tower",
+   "before": "The nearest other new projects are Viceroy Brickell Residences (about 150 m away), Baccarat Residences Miami (about 150 m away) and 619 Brickell by Nobu (about 200 m away)."
+  },
+  {
+   "slug": "ombelle-residences",
+   "before": "The nearest other new projects are Viceroy Residences Fort Lauderdale (about 200 m away), Andare Residences by Pininfarina (about 650 m away) and Sixth & Rio (about 0.6 miles away)."
+  },
+  {
+   "slug": "onda-residences",
+   "before": "The nearest other new projects are Bay Villas (about 200 m away), Bay Harbor Towers (about 250 m away) and THE WELL Bay Harbor Islands (about 350 m away)."
+  },
+  {
+   "slug": "ora-by-casa-tua",
+   "before": "The nearest other new projects are The Residences at Mandarin Oriental (about 200 m away), Cipriani Residences Miami (about 250 m away) and The Residences at 1428 Brickell (about 250 m away)."
+  },
+  {
+   "slug": "origin-residences",
+   "before": "The nearest other new projects are 9900 West (about 150 m away), Alana Bay Harbor Islands (about 200 m away) and THE WELL Bay Harbor Islands (about 350 m away)."
+  },
+  {
+   "slug": "ponce-park",
+   "before": "The nearest other new projects are The Village at Coral Gables (about 650 m away), Villa Valencia (about 700 m away) and Alhambra Parc (about 0.7 miles away)."
+  },
+  {
+   "slug": "surf-house-at-the-surf-club",
+   "before": "The nearest other new projects are Arte Surfside (about 200 m away), Surf Row Residences (about 300 m away) and The Delmore Surfside (about 350 m away)."
+  },
+  {
+   "slug": "surf-row-residences",
+   "before": "The nearest other new projects are The Delmore Surfside (about 50 m away), Arte Surfside (about 150 m away) and Surf House at The Surf Club (about 300 m away)."
+  },
+  {
+   "slug": "the-avenue-coral-gables",
+   "before": "The nearest other new projects are Cora Merrick Park (about 250 m away), Alina Residences (about 900 m away) and The Village at Coral Gables (about 0.8 miles away)."
+  },
+  {
+   "slug": "the-delmore-surfside",
+   "before": "The nearest other new projects are Surf Row Residences (about 50 m away), Arte Surfside (about 200 m away) and Surf House at The Surf Club (about 350 m away)."
+  },
+  {
+   "slug": "the-residences-at-1428-brickell",
+   "before": "The nearest other new projects are Cipriani Residences Miami (about 150 m away), ORA by Casa Tua (about 250 m away) and The Residences at Mandarin Oriental (about 350 m away)."
+  },
+  {
+   "slug": "the-residences-at-mandarin-oriental",
+   "before": "The nearest other new projects are Mercedes-Benz Places Miami (about 200 m away), ORA by Casa Tua (about 200 m away) and Cipriani Residences Miami (about 250 m away)."
+  },
+  {
+   "slug": "the-village-at-coral-gables",
+   "before": "The nearest other new projects are Villa Valencia (about 550 m away), Ponce Park (about 650 m away) and The Avenue Coral Gables (about 0.8 miles away)."
+  },
+  {
+   "slug": "the-well-bay-harbor-islands",
+   "before": "The nearest other new projects are La Mare Bay Harbor Islands (about 150 m away), Alana Bay Harbor Islands (about 150 m away) and Bay Harbor Towers (about 200 m away)."
+  },
+  {
+   "slug": "viceroy-brickell-residences",
+   "before": "The nearest other new projects are Baccarat Residences Miami (about 50 m away), Mandarin Oriental North Tower (about 150 m away) and 619 Brickell by Nobu (about 300 m away)."
+  },
+  {
+   "slug": "viceroy-residences-fort-lauderdale",
+   "before": "The nearest other new projects are Ombelle Residences (about 200 m away), Andare Residences by Pininfarina (about 500 m away) and Sixth & Rio (about 850 m away)."
+  }
+ ]
+}

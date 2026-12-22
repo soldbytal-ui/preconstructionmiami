@@ -334,3 +334,10 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Found: area and developer summaries said "Expected completion dates run from 2025/2026"; stored listing text and FAQ answers said "expected in 2026" on projects that are finished, undated or overdue.
 - Fixed at display: only years still ahead count as expected; stored completion sentences follow the project's present date and stage (also in llms-full.txt).
 - Open for January: ten older blog titles with 2026, the "Finishing in 2026" guide.
+
+## 2026-12-22 11:30 UTC: location accuracy (address, area, GeoCoordinates) on all 175 listings
+- Method: every listing's coordinates and lot outline compared with its street address (US Census batch geocoder; Miami-Dade and Broward parcels for the rest).
+- Found: 3 listings filed in the wrong area, which put a false place in titles, descriptions, FAQ data and area pages (Faena Residences Miami in "Miami Beach", Vista Harbor in "North Bay Village", Jean-Georges in "Downtown Miami"); 4 points 130 m to 1.8 km off (Cassia, Natiivo, THE WELL, Arte); 3 lot outlines up to 5 km away; 2 wrong addresses or ZIP codes and 1 missing address; "nearest project" sentences on 29 listings built on the old points.
+- Fixed all of these, plus five guides that repeated the wrong areas. Titles of finished towers no longer say "Pre-Construction". Towers in Delray Beach and Hillsboro Beach are named by their own town.
+- Kept: scripts/check-locations.py, to run whenever listings are added.
+- Score: structured data 98 (unchanged; the values in it are now right), content quality 85 → 86.
