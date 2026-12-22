@@ -1924,3 +1924,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 ## 2026-12-22 16:15 UTC — Tal: "I cant double click the map to move me left/right"
 - 3D city map: double-click (double-tap on phones) flies to the spot clicked, same direction of view, a little closer from far off. A double-click whose first click chose one of our towers keeps the tower. A short how-to shows until the map is first used, and stays under Filters.
 - Left-drag still turns the view and right-drag slides it. The Map and Satellite views may do the reverse; swapping is Tal's call.
+
+## 2026-12-22 17:31 UTC round — SEO: gallery photos on phones; Tal's listing-map fix
+- Tal, 12:37: "clicking on other listings wont work" on a listing's 3D map. Clicking another tower there now shows its name, stage, price, "Open this listing" and "Back to ..."; the floor tools and "Open the full map" follow the tower chosen.
+- Small gallery copies: scripts/gallery-small.py (run it with the new photos' names whenever gallery photos are added; without a copy the original is used). Measurements in GEO-AUDIT-REPORT.md.
+- Research idea: AVIF copies would save a little more than WebP on photos; low priority now that sizes are right. Shared script weight is the next speed target.
+- Tower count for Tal: 23 of 150 unfinished projects hand-built. About 28 of the 50 tallest (100 m and up) still to do, then mid-rises; 41 are under 35 m.
+- **Next: tower batch 5**: EDITION Edgewater, Legacy Worldcenter, LILLI, Edge House, Jean-Georges Tropic. Then batch 6, then SEO.

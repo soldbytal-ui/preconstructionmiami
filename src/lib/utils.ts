@@ -1,3 +1,4 @@
+import GALLERY_SMALL from './gallery-small.json';
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -61,6 +62,9 @@ const NO_SMALL_COPY = new Set(['600-miami-worldcenter', 'hyde-resort-and-residen
 export function thumbUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   if (NO_SMALL_COPY.has(url.match(/\/projects\/([^/]+)\/main/)?.[1] || '')) return url;
+  // Gallery photos: the small copies ship with the site (scripts/gallery-small.py)
+  const g = url.match(/\/listing-media\/projects\/([^/]+)\/(g-[^/]+)\.webp$/);
+  if (g) return (GALLERY_SMALL as Record<string, string>)[g[1]]?.split(',').includes(g[2]) ? `/gallery/${g[1]}/${g[2]}.webp` : url;
   return /(\/listing-media\/projects\/[^/]+\/main(-b)?|preconstructionmiami\.net\/projects\/[^/]+\/main)\.webp$/.test(url) ? url.replace(/\.webp$/, '-720.webp') : url;
 }
 

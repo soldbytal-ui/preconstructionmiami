@@ -341,3 +341,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Fixed all of these, plus five guides that repeated the wrong areas. Titles of finished towers no longer say "Pre-Construction". Towers in Delray Beach and Hillsboro Beach are named by their own town.
 - Kept: scripts/check-locations.py, to run whenever listings are added.
 - Score: structured data 98 (unchanged; the values in it are now right), content quality 85 → 86.
+
+## 2026-12-22 17:31 UTC: page speed, gallery photos on phones (local build, single runs, 390 px wide)
+- Gallery photos had no small copies, so phones loaded originals of up to 400 KB. 605 copies, 720 px wide, now ship with the site (public/gallery, 23 MB) and are used by galleries, listing headers, cards and blog images.
+- Photo weight on first load: Cipriani 1,394 → 289 KB, Faena 753 → 193 KB, The Perigon 718 → 143 KB; /new-condos 415 → 240 KB.
+- audit:pages: 834 pages, 0 errors, 0 warnings. Score: page speed 96 → 97.
+- Open: about 13 photos still hosted by Onda's own site; script weight 435–497 KB on every page is now the largest part.

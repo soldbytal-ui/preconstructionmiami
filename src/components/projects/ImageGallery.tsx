@@ -1,5 +1,6 @@
 'use client';
 
+import { thumbUrl } from '@/lib/utils';
 import { useState, useCallback, useEffect } from 'react';
 
 type ImageItem = { url: string; alt?: string; type?: 'rendering' | 'photo' | 'aerial' };
@@ -37,6 +38,7 @@ export default function ImageGallery({ images, projectName }: { images: ImageIte
             >
               <img
                 src={img.url}
+                {...(thumbUrl(img.url) !== img.url ? { srcSet: `${thumbUrl(img.url)} 720w, ${img.url} 1600w`, sizes: '(min-width: 768px) 280px, 45vw' } : {})}
                 alt={img.alt || `${projectName} - Image ${i + 1}`}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"

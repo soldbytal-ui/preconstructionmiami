@@ -58,7 +58,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
       engine.current = mod.createRealCity(el, {
         apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY!, mobile, start: first, embed,
         onReady: () => setReady(true), onBusy: setBusy, onCredits: setCredits, onFail, onLook: setBearing,
-        onPick: (slug) => { if (tower) return; if (slug) open.current(slug, false); else setCard(null); },
+        onPick: (slug) => { if (slug) open.current(slug, false); else if (!tower) setCard(null); },     // a listing's map always has one tower chosen
         onPin: (p) => { if (!tower) openPin.current(p); },
       });
       const [d, models, filed, place] = await data; if (gone || !d) return;
@@ -158,6 +158,17 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
     </div>
   );
 
+  // Another tower was clicked on this listing's map: beside the floor tools, or along the bottom on a phone
+  const other = tower && p && p.slug !== tower.slug && !inside ? (
+            <div className="rounded-xl bg-white p-3 shadow-lg">
+              <span className="block text-[15px] font-semibold leading-tight text-[#081B30]">{p.name}</span>
+              <span className="mt-1 block text-xs leading-snug text-[#506176]">{[STATUS_LABELS[p.status], floors && `${floors} floors`, p.status !== 'COMPLETED' && completionInfo(p.estCompletion, p.status).short].filter(Boolean).join(', ')}</span>
+              {p.priceMin && p.status !== 'COMPLETED' ? <span className="mt-0.5 block text-xs font-semibold text-[#081B30]">From {shortPrice(p.priceMin)}</span> : null}
+              <Link href={`/properties/${p.slug}`} className="mt-2.5 block rounded-lg bg-[#00665C] py-2.5 text-center text-[13px] font-semibold" style={{ color: '#fff', textDecoration: 'none' }}>Open this listing</Link>
+              <button type="button" onClick={() => open.current(tower.slug, true)} className="mt-1.5 block w-full py-1.5 text-center text-xs font-medium text-[#506176] underline underline-offset-2">Back to {tower.name}</button>
+            </div>
+  ) : null;
+
   return (
     <div ref={wrap} data-busy={busy} className="absolute inset-0 text-[#081B30]" onPointerDown={() => setTouched(true)}>
       <style>{CSS}</style>
@@ -238,11 +249,14 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
 
       {embed && ready && (
         <div className="absolute right-3 top-3 z-30 w-[250px] max-w-[calc(100%-24px)] space-y-2">
-          <Link href={tower ? `/miami-3d?project=${tower.slug}` : '/miami-3d'} className="ml-auto block w-fit rounded-full bg-white px-4 py-2 text-[13px] font-semibold shadow-lg">Open the full map</Link>
+          <Link href={tower ? `/miami-3d?project=${p?.slug || tower.slug}` : '/miami-3d'} className="ml-auto block w-fit rounded-full bg-white px-4 py-2 text-[13px] font-semibold shadow-lg">Open the full map</Link>
+          {other && <div className="hidden sm:block">{other}</div>}
           {tower && canStand && <div className="hidden rounded-xl shadow-lg sm:block">{FloorTools()}</div>}
           {tower && canStand && <button type="button" onClick={() => { setTouched(true); if (inside) leave(); else stand(floor); }} className="ml-auto block w-fit rounded-full bg-[#081B30] px-4 py-2 text-[13px] font-semibold text-white shadow-lg sm:hidden">{inside ? 'Step back' : `View from floor ${floor}`}</button>}
         </div>
       )}
+
+      {embed && ready && other && <div className="absolute inset-x-3 bottom-[76px] z-30 sm:hidden">{other}</div>}
 
       {/* Google requires its name and the data credits on screen, readable and kept apart from anyone else's */}
       {ready && (
