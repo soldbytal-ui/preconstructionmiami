@@ -4,8 +4,8 @@ import dynamic from 'next/dynamic';
 
 // Not indexed: each opening of this view is a paid Google load, so it should be reached by people, not crawlers.
 export const metadata: Metadata = {
-  title: { absolute: 'Realistic view of Brickell | PreConstructionMiami' },
-  description: 'Planned and under-construction towers standing in a photographed 3D view of Brickell and Downtown Miami.',
+  title: { absolute: 'Realistic view of Miami | PreConstructionMiami' },
+  description: 'Planned and under-construction towers standing in a photographed 3D view of Brickell, Downtown, Edgewater and Miami Beach.',
   robots: { index: false, follow: true },
   alternates: { canonical: 'https://preconstructionmiami.net/miami-3d' },
 };
