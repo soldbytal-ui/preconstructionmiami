@@ -293,7 +293,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                     <div className="sectitle"><div><h2>{project.name} in the real city</h2></div></div>
                     <p>{project.status === 'COMPLETED' ? 'Drag to look around the building and its surroundings.' : 'See where the tower will stand, then choose a floor to look at the view from there.'}</p>
                     <div className="relative mt-4 h-[460px] overflow-hidden rounded-[16px] sm:h-[560px]">
-                      <CityMap embed tower={{ slug: project.slug, name: project.name, lat: Number(project.latitude), lng: Number(project.longitude), heightM: (project.floors || 15) * 3.5 }} fallback={<div className="absolute inset-0 overflow-y-auto"><TowerModelViewer slug={project.slug} name={project.name} /></div>} />
+                      <CityMap embed tower={{ slug: project.slug, name: project.name, lat: Number(project.latitude), lng: Number(project.longitude), heightM: (project.floors || 15) * 3.5 }} otherLabel="Model" fallback={<div className="p-4 pt-16"><TowerModelViewer slug={project.slug} name={project.name} /></div>} />
                     </div>
                   </>
                 ) : <TowerModelViewer slug={project.slug} name={project.name} />}

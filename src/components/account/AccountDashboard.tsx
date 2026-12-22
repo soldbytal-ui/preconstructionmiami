@@ -75,7 +75,7 @@ export default function AccountDashboard() {
             <div className="saved">
               {[
                 ['Find a tower', 'Open any project on the list or the 3D map.', '/new-condos', 'Browse new condos'],
-                ['Press Follow', 'It takes a name and an email. No password to remember.', '/miami-3d', 'Open the 3D map'],
+                ['Press Follow', 'It takes a name and an email. No password to remember.', '/preconstruction-3d', 'Open the 3D map'],
                 ['Compare them here', 'Your towers sit together on this page, and you can ask for prices on any of them.', '/tallest-buildings', 'See the tallest'],
               ].map(([t, d, href, label]) => (
                 <div key={t} className="!items-start">

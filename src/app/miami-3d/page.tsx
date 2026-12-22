@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { DEFAULT_OG } from '@/lib/seo';
 import Link from 'next/link';
-import DynamicWorld from '@/components/world/DynamicWorld';
-import CityMap from '@/components/world/CityMap';
+import MapSwitch from '@/components/world/MapSwitch';
 import ReactDOM from 'react-dom';
 
 export const metadata: Metadata = {
@@ -51,7 +50,7 @@ export default function Miami3DPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://preconstructionmiami.net' }, { '@type': 'ListItem', position: 2, name: 'Miami 3D', item: 'https://preconstructionmiami.net/miami-3d' }] }) }} />
       <h1 className="sr-only">Miami 3D: pre-construction towers on a 3D map of Miami</h1>
       <div className="relative h-[calc(100dvh-56px)] min-[1140px]:h-[calc(100dvh-70px)] min-h-[520px] w-full">
-        <CityMap fallback={<DynamicWorld />} />
+        <MapSwitch />
       </div>
 
       {/* Biscayne redesign: the guide under the map */}
@@ -84,6 +83,7 @@ export default function Miami3DPage() {
             </div>
           </section>
           <div className="chips mt-10">
+            <Link href="/preconstruction-3d">Pre-construction 3D</Link>
             <Link href="/tallest-buildings">Tallest buildings</Link>
             <Link href="/construction">All construction</Link>
             <Link href="/areas">Neighbourhoods</Link>

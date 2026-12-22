@@ -215,7 +215,7 @@ export default async function NeighborhoodPage({ params }: Props) {
 
           {/* The 3D city map, opened on this neighbourhood */}
           <div className="theme-dark relative h-[56vh] min-h-[400px] overflow-hidden rounded-[16px] bg-bg">
-            <CityMap embed focus={{ lat: mapCenter[0], lng: mapCenter[1], name: neighborhood.name }} fallback={<DynamicMap lazy focus={{ lat: mapCenter[0], lng: mapCenter[1], zoom: mapZoom, name: neighborhood.name }} />} />
+            <CityMap embed otherLabel="Night map" focus={{ lat: mapCenter[0], lng: mapCenter[1], name: neighborhood.name }} fallback={<DynamicMap lazy focus={{ lat: mapCenter[0], lng: mapCenter[1], zoom: mapZoom, name: neighborhood.name }} />} />
           </div>
 
           {projectCount > 0 && (

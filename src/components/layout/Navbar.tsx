@@ -75,6 +75,7 @@ export default function Navbar() {
         <div className="hidden min-[1140px]:flex flex-1 items-center gap-3 min-[1280px]:gap-5 whitespace-nowrap pl-5 justify-end">
           <Link href="/new-condos" className={navCls("/new-condos")} aria-current={isActive("/new-condos") ? 'page' : undefined}>Properties</Link>
           <Link href="/miami-3d" className={navCls("/miami-3d")} aria-current={isActive("/miami-3d") ? 'page' : undefined}>Miami 3D</Link>
+          <Link href="/preconstruction-3d" className={navCls("/preconstruction-3d")} aria-current={isActive("/preconstruction-3d") ? 'page' : undefined}>Precon 3D</Link>
           <Link href="/tallest-buildings" className={navCls("/tallest-buildings")} aria-current={isActive("/tallest-buildings") ? 'page' : undefined}>Tallest</Link>
           <div
             className="relative flex items-center"
@@ -123,6 +124,7 @@ export default function Navbar() {
           <div className="container-main py-4 space-y-1">
             <Link href="/new-condos" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Properties</Link>
             <Link href="/miami-3d" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Miami 3D</Link>
+            <Link href="/preconstruction-3d" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Pre-construction 3D</Link>
             <Link href="/tallest-buildings" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Tallest buildings</Link>
             <Link href="/miami-condos-that-allow-airbnb" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Condos that allow Airbnb</Link>
             <Link href="/developers" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Developers</Link>

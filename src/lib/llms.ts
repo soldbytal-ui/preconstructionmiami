@@ -38,6 +38,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push('## Key pages', '');
   L.push(`- [All new condos](${SITE}/new-condos): every project, filterable by status, category and price`);
   L.push(`- [Miami 3D](${SITE}/miami-3d): 3D map of Miami with every new tower in place and the view from any floor`);
+  L.push(`- [Pre-construction 3D](${SITE}/preconstruction-3d): a night 3D map of only the new towers, coloured by stage`);
   L.push(`- [Developers](${SITE}/developers): developer profiles and their projects`);
   L.push(`- [Existing condo buildings](${SITE}/buildings): profiles of finished South Florida condo buildings (address, ZIP, floors and nearest rail where known), searchable by name, address or ZIP`);
   L.push(`- [Tallest buildings](${SITE}/tallest-buildings): the tallest towers planned or under construction in South Florida, drawn to scale and ranked by height`);

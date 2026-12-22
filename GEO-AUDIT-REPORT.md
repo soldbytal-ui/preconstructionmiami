@@ -329,3 +329,8 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Fixed: four listings whose cards pointed at a small photo that does not exist.
 - Other templates measured (areas, new-condos, construction, architects, buildings): largest paint 0.9–2.2 s, layout shift 0.
 - Open: gallery photos have no small copies. Score: page speed 95 → 96.
+
+## 2026-12-22 05:30 UTC: year rollover (site built as if it were 5 January 2027)
+- Found: area and developer summaries said "Expected completion dates run from 2025/2026"; stored listing text and FAQ answers said "expected in 2026" on projects that are finished, undated or overdue.
+- Fixed at display: only years still ahead count as expected; stored completion sentences follow the project's present date and stage (also in llms-full.txt).
+- Open for January: ten older blog titles with 2026, the "Finishing in 2026" guide.

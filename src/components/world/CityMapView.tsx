@@ -23,17 +23,18 @@ const CSS = `
 .pcm-tag b{font-size:12.5px;font-weight:600;max-width:166px;overflow:hidden;text-overflow:ellipsis}.pcm-tag span{font-size:11px;font-weight:500;color:#64F4D0}
 .pcm-tag.on{opacity:1;visibility:visible;pointer-events:auto}.pcm-tag:hover,.pcm-tag.sel{background:#64F4D0;color:#081B30}.pcm-tag:hover span,.pcm-tag.sel span{color:#00453e}
 .pcm-tag.pin{height:34px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.94);color:#081B30;border-color:rgba(8,27,48,.18);box-shadow:0 2px 8px rgba(8,27,48,.2)}.pcm-tag.pin b{font-size:11.5px}.pcm-tag.pin span{font-size:10.5px;color:#506176}
+.pcm-tag.dot{height:16px;width:16px;padding:0;border-radius:50%;background:#fff;border:4px solid #081B30;box-shadow:0 1px 5px rgba(8,27,48,.5)}.pcm-tag.dot b,.pcm-tag.dot span{display:none}.pcm-tag.dot:hover{background:#64F4D0}
 .pcm-tag.rail{height:26px}.pcm-tag.rail span{display:none}.pcm-tag.rail.on{pointer-events:none}`;
 
-type Card = { kind: 'project'; p: MapProject } | { kind: 'building'; name: string; href: string; facts: string } | { kind: 'cons'; name: string; href: string; facts: string; text: string };
+type Card = { kind: 'project'; p: MapProject } | { kind: 'building'; name: string; href: string; facts: string; img?: string; credit?: string } | { kind: 'cons'; name: string; href: string; facts: string; text: string };
 type Hit = { key: string; name: string; note: string; score: number; go: () => void };
 
-export default function CityMapView({ tower, focus, embed, onFail }: CityMapProps & { onFail: () => void }) {
+export default function CityMapView({ tower, focus, embed, onFail, onGround, shown = true }: CityMapProps & { onFail: () => void }) {
   const box = useRef<HTMLDivElement>(null), engine = useRef<RealCity | null>(null), wrap = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false), [busy, setBusy] = useState(true), [credits, setCredits] = useState('');
   const [projects, setProjects] = useState<MapProject[]>([]), [card, setCard] = useState<Card | null>(null);
   const [area, setArea] = useState(0), [stage, setStage] = useState<Stage>('all'), [year, setYear] = useState(NO_DATE);
-  const [finished, setFinished] = useState(false), [cons, setCons] = useState(false), [rail, setRail] = useState(false);
+  const [finished, setFinished] = useState(true), [cons, setCons] = useState(false), [rail, setRail] = useState(false);
   const [q, setQ] = useState(''), [at, setAt] = useState(0), [options, setOptions] = useState(false);
   const [floor, setFloor] = useState(20), [inside, setInside] = useState(false), [bearing, setBearing] = useState(90);
   const [touched, setTouched] = useState(false);
@@ -76,7 +77,7 @@ export default function CityMapView({ tower, focus, embed, onFail }: CityMapProp
         for (const x of c.constructionProjects) { all.current.cons[x.slug] = { ...x, facts: `${c.STATUS_LABEL[x.status]}, ${c.USE_LABEL[x.use].toLowerCase()}, ${c.sizeLine(x)}` }; pins.push({ id: 'c:' + x.slug, kind: 'cons', name: x.name, note: c.STATUS_LABEL[x.status], lat: x.latitude, lng: x.longitude, top: 30 }); }
         all.current.pins = pins; engine.current?.addPins(pins);
         const u = new URLSearchParams(window.location.search), id = u.has('building') ? 'b:' + u.get('building') : u.has('construction') ? 'c:' + u.get('construction') : ''; if (!embed && id) { const pin = pins.find((x) => x.id === id); if (pin) { if (id[0] === 'c') setCons(true); flyTo.current(pin); } }
-      }, /[?&](building|construction)=/.test(window.location.search) ? 0 : 3500);
+      }, /[?&](building|construction)=/.test(window.location.search) ? 0 : 1200);
     })();
     boot.catch((e) => { console.warn('city map', e); if (!gone) onFail(); });
     return () => { gone = true; engine.current?.dispose(); engine.current = null; };
@@ -85,10 +86,13 @@ export default function CityMapView({ tower, focus, embed, onFail }: CityMapProp
 
   useEffect(() => { if (embed) return; if (card) document.body.dataset.mapcard = '1'; else delete document.body.dataset.mapcard; return () => { delete document.body.dataset.mapcard; }; }, [card, embed]);
   useEffect(() => { engine.current?.filter(stage, year); }, [stage, year, projects]);
-  useEffect(() => { engine.current?.showPins([...(finished || stage === 'done' ? ['done' as const] : []), ...(cons ? ['cons' as const] : []), ...(rail ? ['rail' as const] : [])]); }, [finished, cons, rail, stage]);
+  useEffect(() => { engine.current?.showPins([...(finished || stage === 'done' ? ['done' as const] : []), ...(cons ? ['cons' as const] : []), ...(rail ? ['rail' as const] : [])]); }, [finished, cons, rail, stage, ready]);
   useEffect(() => { if (!embed && new URLSearchParams(window.location.search).get('transit') === '1') setRail(true); }, [embed]);
   // The address follows the chosen tower, so it can be copied and shared
-  useEffect(() => { if (embed || !ready || !projects.length) return; const u = new URL(window.location.href); if (card) { u.searchParams.delete('building'); u.searchParams.delete('construction'); } if (card?.kind === 'project') u.searchParams.set('project', card.p.slug); else u.searchParams.delete('project'); window.history.replaceState(window.history.state, '', u.pathname + u.search); }, [card, embed, ready, projects]);
+  useEffect(() => { if (embed || !shown || !ready || !projects.length) return; const u = new URL(window.location.href); if (card) { u.searchParams.delete('building'); u.searchParams.delete('construction'); } if (card?.kind === 'project') u.searchParams.set('project', card.p.slug); else u.searchParams.delete('project'); window.history.replaceState(window.history.state, '', u.pathname + u.search); }, [card, embed, ready, projects, shown]);
+  // Back from one of the other maps: open whatever was chosen there
+  const was = useRef(shown);
+  useEffect(() => { if (shown && !was.current) { const s = new URLSearchParams(window.location.search).get('project'); if (s) open.current(s, true); } was.current = shown; }, [shown]);
   const railAsked = useRef<any>(null);
   useEffect(() => {
     if (!rail) { engine.current?.rail(null); return; }
@@ -112,7 +116,7 @@ export default function CityMapView({ tower, focus, embed, onFail }: CityMapProp
   const openPin = useRef((_: RealPin) => {});
   openPin.current = (pin) => {
     const [k, slug] = [pin.id[0], pin.id.slice(2)]; if (k === 'p') return open.current(slug, false);
-    leave(); if (k === 'b') { const x = all.current.existing[slug]; setCard({ kind: 'building', name: x.name, href: `/buildings/${slug}`, facts: [x.yearBuilt && `Built ${x.yearBuilt}`, x.floors && `${x.floors} floors`, x.units && `${Number(x.units).toLocaleString()} residences`].filter(Boolean).join(', ') }); }
+    leave(); if (k === 'b') { const x = all.current.existing[slug]; setCard({ kind: 'building', name: x.name, href: `/buildings/${slug}`, facts: [x.yearBuilt && `Built ${x.yearBuilt}`, x.floors && `${x.floors} floors`, x.units && `${Number(x.units).toLocaleString()} residences`].filter(Boolean).join(', '), img: x.img, credit: x.credit }); }
     if (k === 'c') { const x = all.current.cons[slug]; setCard({ kind: 'cons', name: x.name, href: `/construction/${slug}`, facts: x.facts, text: x.summary }); }
   };
   const close = () => { leave(); setCard(null); engine.current?.select(null); };
@@ -177,6 +181,13 @@ export default function CityMapView({ tower, focus, embed, onFail }: CityMapProp
           <select aria-label="Go to an area" value={area} onChange={(e) => { visit(Number(e.target.value)); setOptions(false); }} className="mt-2 w-full rounded-lg border border-black/15 bg-white px-2.5 py-2 text-sm">
             {CITY_AREAS.map((a, i) => <option key={a.name} value={i}>{a.name}</option>)}
           </select>
+          {onGround && (
+            <div role="group" aria-label="Map type" className="mt-2 grid grid-cols-3 gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-[13px] font-medium">
+              <button type="button" aria-pressed className="rounded-[7px] bg-white py-1.5 shadow-sm">3D city</button>
+              <button type="button" aria-pressed={false} onClick={() => onGround('map')} className="rounded-[7px] py-1.5 text-[#506176]">Map</button>
+              <button type="button" aria-pressed={false} onClick={() => onGround('satellite')} className="rounded-[7px] py-1.5 text-[#506176]">Satellite</button>
+            </div>
+          )}
           {options && (
             <div className="mt-2.5 space-y-2">
               <div role="group" aria-label="Construction stage" className="grid grid-cols-4 gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-[11.5px] font-medium">
@@ -187,7 +198,7 @@ export default function CityMapView({ tower, focus, embed, onFail }: CityMapProp
                   <select value={year} onChange={(e) => { close(); setYear(Number(e.target.value)); }} className="mt-1 w-full rounded-lg border border-black/15 bg-white px-2.5 py-2 text-sm text-[#081B30]"><option value={NO_DATE}>Any year</option>{years.map((y) => <option key={y} value={y}>End of {y}</option>)}</select>
                 </label>
               )}
-              <Toggle on={finished || stage === 'done'} set={setFinished} label="Names of finished buildings" />
+              <Toggle on={finished || stage === 'done'} set={setFinished} label="Finished buildings with a profile" />
               <Toggle on={cons} set={setCons} label="Other construction: offices, rentals" />
               <Toggle on={rail} set={setRail} label="Rail lines and stations" />
             </div>
@@ -212,7 +223,7 @@ export default function CityMapView({ tower, focus, embed, onFail }: CityMapProp
               {!inside && <Link href={`/properties/${p.slug}`} className="mt-3 block text-center text-sm font-medium text-[#00665C] underline underline-offset-2">See full details</Link>}
             </>
           ) : (
-            <><p className="mt-1 text-sm text-[#506176]">{(card as any).facts}</p>{card.kind === 'cons' && <p className="mt-2 line-clamp-4 text-sm leading-snug">{card.text}</p>}
+            <>{card.kind === 'building' && card.img && <figure className="mt-2">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={card.img} alt={`${card.name}, Miami`} loading="lazy" className="h-36 w-full rounded-xl object-cover" />{card.credit && <figcaption className="mt-1 text-[10px] text-[#506176]">Photo: {card.credit}</figcaption>}</figure>}<p className="mt-1 text-sm text-[#506176]">{(card as any).facts}</p>{card.kind === 'cons' && <p className="mt-2 line-clamp-4 text-sm leading-snug">{card.text}</p>}
               <Link href={(card as any).href} className="mt-3 block rounded-xl bg-[#00665C] py-3 text-center text-sm font-semibold text-white">{card.kind === 'cons' ? 'Open profile and sources' : 'Open building profile'}</Link></>
           )}
         </div>

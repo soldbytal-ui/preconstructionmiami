@@ -18,9 +18,12 @@ export type CityMapProps = {
   /** A neighbourhood page: open here */ focus?: { lat: number; lng: number; name: string };
   /** Sits inside a page, below other content */ embed?: boolean;
   /** The previous map, for when Google's is not available */ fallback?: ReactNode;
+  /** Offer that previous map as a second choice, under this name */ otherLabel?: string;
+  /** The 3D map page: switch to one of the other maps */ onGround?: (g: 'map' | 'satellite') => void; shown?: boolean;
 };
 
-export default function CityMap({ fallback = null, ...props }: CityMapProps) {
+export default function CityMap({ fallback = null, otherLabel, ...props }: CityMapProps) {
+  const [other, setOther] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'wait' | 'on' | 'off'>(process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ? 'wait' : 'off');
   useEffect(() => {
@@ -34,10 +37,16 @@ export default function CityMap({ fallback = null, ...props }: CityMapProps) {
     on.forEach((n) => window.addEventListener(n, act, { passive: true }));
     return () => { io.disconnect(); on.forEach((n) => window.removeEventListener(n, act)); };
   }, [state, props.embed]);
-  if (state === 'off') return <>{fallback}</>;
+  if (state === 'off') return props.embed ? <div className="absolute inset-0 overflow-y-auto">{fallback}</div> : <>{fallback}</>;
   return (
     <div ref={box} className="absolute inset-0 overflow-hidden bg-gradient-to-b from-[#bfd8ea] to-[#dbe7ea]">
       {state === 'on' ? <View {...props} onFail={() => setState('off')} /> : null}
+      {other && <div className="absolute inset-0 z-40 overflow-y-auto bg-white">{fallback}</div>}
+      {otherLabel && (
+        <div role="group" aria-label="Map type" className="absolute left-3 top-3 z-50 flex gap-0.5 rounded-full bg-white p-1 text-[13px] font-semibold text-[#081B30] shadow-lg">
+          {[[false, '3D city'], [true, otherLabel]].map(([v, l]) => <button key={l as string} type="button" aria-pressed={other === v} onClick={() => setOther(v as boolean)} className={`rounded-full px-3 py-1.5 ${other === v ? 'bg-[#081B30] text-white' : ''}`}>{l}</button>)}
+        </div>
+      )}
     </div>
   );
 }

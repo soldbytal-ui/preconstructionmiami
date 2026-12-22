@@ -40,8 +40,6 @@ const nextConfig = {
       { source: '/properties/solemar-residences', destination: '/new-condos-hollywood', permanent: true },
       { source: '/properties/alba-palm-beach', destination: '/new-condos-palm-beach', permanent: true },
       // Existing redirects
-      // The night map of new towers only gave way to the one photographed 3D map (22 Dec 2026)
-      { source: '/preconstruction-3d', destination: '/miami-3d', permanent: true },
       { source: '/pre-construction', destination: '/new-condos', permanent: true },
       { source: '/pre-construction/:slug', destination: '/properties/:slug', permanent: true },
       { source: '/contact', destination: '/contact-us', permanent: true },

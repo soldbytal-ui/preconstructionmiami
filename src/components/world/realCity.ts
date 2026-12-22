@@ -36,7 +36,7 @@ export type RealCity = {
   dispose: () => void;
 };
 type Rec = { site: RealSite; group: THREE.Group; model: THREE.Group; full: boolean; shape: THREE.Mesh | null; ground: number; fixed: boolean; pos: THREE.Vector3; r: number; top: number; up: number; want: number; wait: number; beam: THREE.Group };
-type Tag = { el: HTMLButtonElement; rec?: Rec; pin?: RealPin; pos: THREE.Vector3; hidden: boolean; eye?: THREE.Vector3 };   // eye: where the camera stood when `hidden` was last checked
+type Tag = { el: HTMLButtonElement; rec?: Rec; pin?: RealPin; pos: THREE.Vector3; hidden: boolean; eye?: THREE.Vector3; w?: number };   // eye: where the camera stood when `hidden` was last checked
 
 const GROUND = -24.5, DEG = Math.PI / 180;
 const metres = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => Math.hypot((a.lng - b.lng) * 100200, (a.lat - b.lat) * 110900);
@@ -276,7 +276,7 @@ export function createRealCity(box: HTMLElement, o: {
     let best = Infinity, slug: string | null = null;
     for (const rec of recs.values()) { if (rec.up < 0.5) continue; const h = ray.intersectObject(rec.model, true)[0]; if (h && h.distance < best) { best = h.distance; slug = rec.site.profile.slug; } }
     const wall = ray.intersectObject(tiles.group, true)[0]; if (slug && wall && wall.distance < best - 3) slug = null;
-    if (!slug && wall) { let pin: RealPin | null = null, d = 30; for (const p of pins) if (p.kind === 'done') { const q = at(p.lat, p.lng, 0), k = Math.hypot(q.x - wall.point.x, q.z - wall.point.z); if (k < d) { d = k; pin = p; } } if (pin && wall.point.y > GROUND + 6) return o.onPin(pin); }
+    if (!slug && wall) { let pin: RealPin | null = null, d = 42; for (const p of pins) if (p.kind === 'done') { const q = at(p.lat, p.lng, 0), k = Math.hypot(q.x - wall.point.x, q.z - wall.point.z); if (k < d) { d = k; pin = p; } } if (pin && wall.point.y > GROUND + 6) return o.onPin(pin); }
     if (slug) select(slug); o.onPick(slug);
   };
   const cv = renderer.domElement; cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', pu);
@@ -312,24 +312,34 @@ export function createRealCity(box: HTMLElement, o: {
     return k > 0.02 && k < 0.98 && Math.hypot(c.x + dx * k - q.pos.x, c.z + dz * k - q.pos.z) < (q.site.profile.widthM || 30) * 0.45 && c.y + (to.y - c.y) * k < q.ground + q.top;
   };
   function placeTags() {
-    const w = box.clientWidth, h = box.clientHeight, top0 = o.embed ? 8 : w < 700 ? 116 : 12, max = o.mobile || o.embed ? 8 : 16;
-    const taken: number[][] = o.embed ? [] : w < 700 ? [[0, 0, w, 116]] : chosen ? [[0, 0, 350, 330], [w - 350, h - 470, w, h]] : [[0, 0, 350, 330]];
+    const w = box.clientWidth, h = box.clientHeight, top0 = o.embed ? 8 : w < 700 ? 168 : 12, max = o.mobile || o.embed ? 8 : 16;
+    const taken: number[][] = o.embed ? [[0, 0, 230, 56], [w - 270, 0, w, w < 560 ? 100 : 160]] : w < 700 ? [[0, 0, w, 168]] : chosen ? [[0, 0, 350, 210], [w - 350, h - 470, w, h]] : [[0, 0, 350, 210]];
     const seen = tagList.map((t) => {
       if (t.rec) t.pos.set(t.rec.pos.x, t.rec.ground + t.rec.top + 6, t.rec.pos.z);
       const d = t.pos.distanceTo(camera.position); v.copy(t.pos).project(camera);
       return { t, d, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, on: !floor && (t.rec ? t.rec.up > 0.9 && d < 4200 : d < 2600) && v.z < 1 && Math.abs(v.x) < 0.98 && v.y < 1 && v.y > -0.7 };
     }).sort((a, b) => (a.t.rec && a.t.rec === chosen ? -1 : b.t.rec && b.t.rec === chosen ? 1 : (a.t.pin ? 1 : 0) - (b.t.pin ? 1 : 0) || a.d - b.d));
     // our own towers are checked every time; the photographed city, which costs more, one tag at a time
-    const inView = seen.filter((s) => s.on), one = !fly && !busy && ++look % 3 === 0 ? inView.find((q) => !q.t.eye || q.t.eye.distanceToSquared(camera.position) > 900) : null;     // speed: only after the camera has moved
-    if (one) { ray.set(camera.position, v.copy(one.t.pos).sub(camera.position).normalize()); ray.far = one.d - 20; one.t.hidden = ray.intersectObject(tiles.group, true).length > 0; one.t.eye = camera.position.clone(); ray.far = Infinity; }
-    let n = 0; const mine = [...recs.values()];
+    const inView = seen.filter((s) => s.on), began = performance.now();
+    const check = (one: (typeof seen)[number]) => {
+      if (one.t.pin && !one.t.eye) {                                 // first look at a finished building: put its name on the roof in the photographs
+        ray.set(new THREE.Vector3(one.t.pos.x, 700, one.t.pos.z), new THREE.Vector3(0, -1, 0)); const roof = ray.intersectObject(tiles.group, true)[0]; if (roof && roof.point.y > GROUND - 5) one.t.pos.y = roof.point.y + 5;
+      }
+      ray.set(camera.position, v.copy(one.t.pos).sub(camera.position).normalize()); ray.far = v.copy(one.t.pos).distanceTo(camera.position) - 20; one.t.hidden = ray.intersectObject(tiles.group, true).length > 0; one.t.eye = camera.position.clone(); ray.far = Infinity;
+    };
+    // speed: new names a few at a time, never more than 4 ms a frame; the others again only after the camera has moved
+    if (!fly && !busy) { let any = false; for (const q of inView) if (!q.t.eye) { check(q); any = true; if (performance.now() - began > 4) break; } if (!any && ++look % 3 === 0) { const q = inView.find((k) => k.t.eye!.distanceToSquared(camera.position) > 900); if (q) check(q); } }
+    let n = 0, dots = 0; const mine = [...recs.values()];
     for (const s of seen) {
-      const el = s.t.el, own = !!s.t.rec && s.t.rec === chosen, W = el.offsetWidth || 130, H = s.t.pin ? 34 : 40; let top = Math.max(top0, s.y - H - 8); const x = Math.max(6, Math.min(w - W - 6, s.x - W / 2));
+      const el = s.t.el, own = !!s.t.rec && s.t.rec === chosen, W = (s.t.w ||= el.offsetWidth || 0) || 130, H = s.t.pin ? 34 : 40; let top = Math.max(top0, s.y - H - 8); const x = Math.max(6, Math.min(w - W - 6, s.x - W / 2));
       const clash = () => taken.some((t) => x - 4 < t[2] && t[0] < x + W + 4 && top - 3 < t[3] && t[1] < top + H + 3);
       if (s.t.rec) for (let i = 0; i < 2 && clash() && top > 60; i++) top -= H + 7;           // no room: move up its own beam of light
-      const ok = s.on && n < max + (s.t.pin ? 8 : 0) && (own || (!s.t.hidden && !mine.some((q) => q !== s.t.rec && q.up === 1 && standsBefore(q, s.t.pos)))) && !clash();
+      const free = s.on && (own || (!s.t.hidden && !mine.some((q) => q !== s.t.rec && q.up === 1 && standsBefore(q, s.t.pos)))), ok = free && n < max + (s.t.pin ? (o.mobile ? 5 : 14) : 0) && !clash();
+      // a profiled building whose name does not fit still gets a dot to click
+      const dot = !ok && free && s.t.pin?.kind === 'done' && dots < 40 && !taken.some((t) => s.x - 9 < t[2] && t[0] < s.x + 9 && s.y - 9 < t[3] && t[1] < s.y + 9);
+      if (dot) { dots++; el.style.transform = `translate(${Math.round(s.x - 8)}px, ${Math.round(s.y - 8)}px)`; }
       if (ok) { taken.push([x - 4, top - 3, x + W + 4, top + H + 3]); n++; el.style.transform = `translate(${Math.round(x)}px, ${Math.round(top)}px)`; }
-      el.classList.toggle('on', ok); el.classList.toggle('sel', own);
+      el.classList.toggle('on', ok || dot); el.classList.toggle('dot', dot); el.classList.toggle('sel', own);
     }
   }
 

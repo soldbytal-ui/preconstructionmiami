@@ -1,10 +1,11 @@
 'use client';
 
 // Home hero from GPT's Biscayne handoff (Dec 2026): a looping 3D-illustration flyover of Downtown Miami with three
-// tracked tower pins. Styles: biscayne.css (.home, .fly-scene, .floatpin, .filmbar).
-// Reduced motion shows the still poster.
+// tracked tower pins, and a switch to our live night map. Styles: biscayne.css (.home, .fly-scene, .floatpin, .filmbar).
+// The heavy map loads only when someone switches to it. Reduced motion shows the still poster.
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import DynamicMap from '@/components/map/DynamicMap';
 import { FLY_PINS } from './flyoverPins';
 
 const PINS = [
@@ -14,6 +15,8 @@ const PINS = [
 ];
 
 export default function HomeHero({ total, rising }: { total: number; rising: number }) {
+  const [mode, setMode] = useState<'film' | 'map'>('film');
+  const [mapUsed, setMapUsed] = useState(false);
   const [running, setRunning] = useState(false);
   const home = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -22,6 +25,8 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
   const want = useRef(true);      // the visitor's play/pause choice
   const visible = useRef(true);
 
+  // Area links (?area=) open straight onto the map, as before
+  useEffect(() => { if (new URLSearchParams(location.search).has('area')) { setMode('map'); setMapUsed(true); } }, []);
 
   useEffect(() => {
     const v = video.current; if (!v) return;
@@ -40,7 +45,7 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
     };
     const sync = () => { setRunning(!v.paused); cancelAnimationFrame(raf); paint(); };
     const apply = () => {
-      const run = want.current && visible.current && !document.hidden;
+      const run = mode === 'film' && want.current && visible.current && !document.hidden;
       if (run) { v.muted = true; v.play().catch(sync); } else v.pause();
     };
     (v as any).__apply = apply;
@@ -52,12 +57,13 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
     reduce.addEventListener('change', onReduce);
     apply(); paint();
     return () => { cancelAnimationFrame(raf); v.removeEventListener('play', sync); v.removeEventListener('pause', sync); document.removeEventListener('visibilitychange', apply); io.disconnect(); reduce.removeEventListener('change', onReduce); };
-  }, []);
+  }, [mode]);
 
+  const choose = (m: 'film' | 'map') => { setMode(m); if (m === 'map') setMapUsed(true); };
   const toggle = () => { const v = video.current; if (!v) return; want.current = v.paused; (v as any).__apply?.(); };
 
   return (
-    <section ref={home} className="scene home night flying" aria-label="Miami skyline flyover">
+    <section ref={home} className={`scene home night${mode === 'film' ? ' flying' : ''}`} aria-label="Miami skyline flyover and interactive map">
       <div className="fly-scene">
         <div className="film-inner">
           <video ref={video} id="fly" poster="/flyover/cover.webp" muted loop playsInline disablePictureInPicture preload="metadata" width={1728} height={864}
@@ -74,6 +80,7 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
           </div>
         </div>
       </div>
+      {mapUsed && <div className="absolute inset-0 z-0" hidden={mode === 'film'}><DynamicMap /></div>}
       <div className="shade" style={{ zIndex: 1 }} />
       <div className="wrap homecopy">
         <div className="eyebrow">
@@ -89,6 +96,10 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
       </div>
       <div className="wrap filmbar">
         <div className="motion-tools">
+          <div role="group" aria-label="Skyline view" className="view-switch">
+            <button type="button" aria-pressed={mode === 'film'} onClick={() => choose('film')}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c-1 0-2 1-2 2 0 3 6 5 11 5s11-2 11-5c0-1-1-2-2-2M6 16V8l6-4 6 4v8m-6-5v5M6 8l6 3 6-3" /></svg>Flyover</button>
+            <button type="button" aria-pressed={mode === 'map'} onClick={() => choose('map')}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15" /></svg>Night map</button>
+          </div>
           <button type="button" className={`playfilm${running ? ' running' : ''}`} aria-label={running ? 'Pause flyover' : 'Play flyover'} aria-controls="fly" onClick={toggle}>
             <svg viewBox="0 0 32 32" aria-hidden="true"><circle ref={ring} className="playtime" cx="16" cy="16" r="15" strokeWidth="1.8" fill="none" stroke="currentColor" pathLength={1} /><path className="stopglyph" d="M11.8 10.5h2.9v11h-2.9zm5.5 0h2.9v11h-2.9z" /><path className="playglyph" d="M12 9.8 22.2 16 12 22.2Z" /></svg>
           </button>

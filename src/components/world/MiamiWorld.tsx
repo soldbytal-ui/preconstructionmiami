@@ -140,7 +140,7 @@ function ShareLink({ name }: { name: string }) {
   );
 }
 
-export default function MiamiWorld() {
+export default function MiamiWorld({ satellite = false, onCity }: { satellite?: boolean; onCity?: () => void }) {
   const mapRef = useRef<MapRef>(null);
   const turnRef = useRef({ to: 0, at: 0 });
   const [data, setData] = useState<BuildingsData | null>(null);
@@ -163,7 +163,7 @@ export default function MiamiWorld() {
   // Night view: the same city after dark, with the new towers in their real colours
   const [night, setNight] = useState(false);
   // Aerial imagery in place of the drawn base map. Same map, same camera: only the ground changes
-  const [sat, setSat] = useState(false);
+  const [sat, setSat] = useState(satellite);
   // Rail lines and stations (county open data), drawn only when asked for; ?transit=1 opens the map with them on
   // "All construction": offices, rental towers and other big non-condo towers, drawn as their own models
   const [cons, setCons] = useState(false);
@@ -1072,7 +1072,8 @@ export default function MiamiWorld() {
             <select value={area} onChange={(e) => { goArea(Number(e.target.value)); setMore(false); }} aria-label="Jump to an area" className="mt-2 w-full rounded-lg border border-black/10 bg-white px-2.5 py-2 text-sm text-[#081B30]">
               {AREAS.map((a, i) => <option key={a.name} value={i}>{a.name}</option>)}
             </select>
-            <div role="group" aria-label="Ground" className="mt-2.5 flex gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-xs font-medium">
+            <div role="group" aria-label="Map type" className="mt-2.5 flex gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-xs font-medium">
+              {onCity && <button type="button" aria-pressed={false} onClick={onCity} className="flex-1 rounded-[7px] py-1.5 text-[#506176]">3D city</button>}
               {[[false, 'Map'], [true, 'Satellite']].map(([v, label]) => (
                 <button key={label as string} type="button" aria-pressed={sat === v} onClick={() => { setSat(v as boolean); if (v) setNight(false); }} className={`flex-1 rounded-[7px] py-1.5 ${sat === v ? 'bg-white text-[#081B30] shadow-sm' : 'text-[#506176]'}`}>{label}</button>
               ))}
