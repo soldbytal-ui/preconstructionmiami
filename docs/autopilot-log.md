@@ -1957,3 +1957,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Found, for the SEO round: four finished projects still say "Completion is expected in ..." in their description: viceroy-brickell-residences, oasis-hallandale, e11even-hotel-and-residences, the-well-bay-harbor-islands. Find a source for each finish date, correct, and change DATA_VERSION.
 - Research idea: sun by floor. Singapore's UrbanLaunches and others show direct sun for a single home; our floor view already knows the floor, height and compass direction, so a time-of-day slider there would answer "do I get morning or evening sun" from pure geometry, at no data cost.
 - **Next: SEO round** (the four texts above, then January titles or script weight). Then tower batch 7: Ombelle (two towers), 501 First, Natiivo Fort Lauderdale, 38 West Eleventh, HUB or Hyde (skip finished ones).
+
+## 2026-12-23, 02:34 UTC round: SEO, move-in ready page
+- **Correction to the last entry:** the four finished projects do not show "Completion is expected in ..." to visitors. `currentCompletion` already rewrites that sentence on the page ("It was completed in 2026"). Only the stored text is old; no database change needed.
+- Built /new-condos/move-in-ready (see GEO-AUDIT-REPORT.md). Buildings finished before 2022 (Arte, Hyde) are left out.
+- Photos missing for Flow House, Domus Brickell Park and Villa Valencia.
+- Measured scripts per page; nothing to cut.
+- Research idea: Haute Living and Condo Blackbook both refresh a yearly "finishing this year" piece every January; ours can be the 2027 completion page, which updates itself.
+- **Next:** tower batch 7: Ombelle (two towers), Natiivo Fort Lauderdale, 38 West Eleventh, HUB, 130 Biscayne neighbours by height (skip finished ones). Then the sun-by-floor idea or batch 8.

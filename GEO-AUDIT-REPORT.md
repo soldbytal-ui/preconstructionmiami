@@ -347,3 +347,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Photo weight on first load: Cipriani 1,394 → 289 KB, Faena 753 → 193 KB, The Perigon 718 → 143 KB; /new-condos 415 → 240 KB.
 - audit:pages: 834 pages, 0 errors, 0 warnings. Score: page speed 96 → 97.
 - Open: about 13 photos still hosted by Onda's own site; script weight 435–497 KB on every page is now the largest part.
+
+## 2026-12-23 02:34 UTC: keyword gap, finished new condos (local build)
+- Gap: competitors rank for "move-in ready new condos Miami"; our 25 finished projects were only reachable one by one. New page /new-condos/move-in-ready lists the 23 finished since 2022 by year, with four questions answered from our own records, ItemList, FAQ and breadcrumb data. Linked from /new-condos, the completion-year pages, every finished project's page, the sitemap and llms.txt.
+- Fixed: finished projects carried "Estimated completion" in their structured data and "When will … be completed?" in their questions; now "Completed" and "When was … completed?".
+- Closed, nothing to fix: script weight. The 435–497 KB noted on 22 Dec was not what visitors download; measured over the network a page carries 145–170 KB of script (the 3D map about 497 KB, without the older map library).
+- Score: keyword coverage 91 → 93, structured data 98 → 99.

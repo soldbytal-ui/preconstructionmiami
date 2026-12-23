@@ -103,7 +103,7 @@ export default async function PropertyDetailPage({ params }: Props) {
   // Stored text names the completion year it was written with; keep it true to the project's present date and stage
   const upToDate = (t: any) => (typeof t === 'string' ? currentCompletion(t, project.estCompletion, project.status) : t);
   project.description = upToDate(project.description); project.longDescription = upToDate(project.longDescription);
-  if (Array.isArray(project.faqJson)) project.faqJson = (project.faqJson as any[]).map((f) => ({ ...f, answer: upToDate(f.answer) }));
+  if (Array.isArray(project.faqJson)) project.faqJson = (project.faqJson as any[]).map((f) => ({ ...f, question: project.status === 'COMPLETED' && typeof f.question === 'string' ? f.question.replace(/^When will (.+) be completed\?$/, 'When was $1 completed?') : f.question, answer: upToDate(f.answer) }));
   const architectProfiles = project.architect ? await architectProfileSlugs() : new Set<string>();
 
   const { data: relatedProjects } = await supabase
@@ -275,7 +275,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <section className="gblock" id="compare">
                   <div className="sectitle"><div><h2>How it compares in {project.neighborhood.name}</h2></div></div>
                   <p>{compare.join(' ')}</p>
-                  <p><Link href={`/new-condos-${project.neighborhood.slug}`}>Compare every new project in {project.neighborhood.name}</Link>{yearHref && <> · <Link href={yearHref}>Every South Florida condo due in {dueYear}</Link></>}</p>
+                  <p><Link href={`/new-condos-${project.neighborhood.slug}`}>Compare every new project in {project.neighborhood.name}</Link>{yearHref && <> · <Link href={yearHref}>Every South Florida condo due in {dueYear}</Link></>}{project.status === 'COMPLETED' && <> · <Link href="/new-condos/move-in-ready">Every new building that is already finished</Link></>}</p>
                 </section>
               )}
 

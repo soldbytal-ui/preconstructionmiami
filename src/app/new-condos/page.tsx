@@ -151,6 +151,7 @@ export default async function NewCondosPage({ searchParams }: Props) {
             </nav>
           )}
           <div className="g"><div className="chips mb-6" aria-label="By completion year">
+            <Link href="/new-condos/move-in-ready">Move-in ready</Link>
             <Link href="/new-condos/completing/2027">Completing in 2027</Link>
             <Link href="/blog/new-miami-condos-completing-2028">Completing in 2028</Link>
             <Link href="/new-condos/completing/2029">Completing in 2029</Link>
