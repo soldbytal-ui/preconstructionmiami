@@ -1981,3 +1981,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Added from public sources (Wikipedia, OpenStreetMap): One Miami West, Two Tequesta Point, Paramount Miami Worldcenter (floors left empty: sources say 55 and 60). One Miami East got its position, height, floors, year and street address.
 - Offices, hotels and rental buildings have no profile by Tal's own rule (condos only), so they carry no name.
 - Still open: other known condo towers missing from the register list (check the tallest-buildings list against profiles); 29 duplicate profiles.
+
+## 2026-12-23, 08:37 UTC round: famous towers under their real names
+- Many well-known towers were on the map under the legal or street name from the state register. 23 profiles renamed (web addresses unchanged; the registered name stays in the note): Aston Martin Residences, Porsche Design Tower, Residences by Armani/Casa, The Mansions at Acqualina, Faena House, Miami Beach EDITION, Fendi Château, W South Beach, Eighty Seven Park, The Elser, YotelPad, Gale Miami, both St. Regis Bal Harbour records, Five Park, Viceroy Brickell, NoMad Wynwood, The Standard Midtown, Circ, 580 72nd Street, 2655 South Bayshore Drive, Harbor Villa 1 and 2.
+- Floors and year filled in only where the source gives one figure; left empty where sources disagree.
+- Continuum North Tower had the South Tower's address: now 50 S Pointe Dr. Added: Continuum South Tower, Solaris at Brickell, Biscayne Beach.
+- Old values and sources: data/corrections/2026-12-23-building-names.json.
+- Not confirmed yet: 3401 Midtown, 1100 West, 2399 Collins, Green Diamond (shares Blue Diamond's address), Fontainebleau II and III, possible Icon Brickell duplicates.
+- Research idea: let search find a building by its registered name as well as its known name.
+- **Next:** tower batch 8: Cove, Icon Beach, HQ, Domus Brickell Center, One Twenty Brickell.

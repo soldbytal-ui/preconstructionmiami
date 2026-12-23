@@ -1,0 +1,576 @@
+{
+ "why": "Condo towers listed under their legal or street name in the state register get the name people know; floors and year only where the source gives one figure.",
+ "changes": [
+  {
+   "slug": "300-biscayne-boulevard-way",
+   "name": "Aston Martin Residences",
+   "floors": 66,
+   "yearBuilt": 2024,
+   "heightM": 250,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Aston_Martin_Residences"
+   ]
+  },
+  {
+   "slug": "8701-collins-avenue",
+   "name": "Eighty Seven Park",
+   "floors": 17,
+   "yearBuilt": null,
+   "heightM": null,
+   "sources": [
+    "https://highrises.com/buildings/miami-beach_fl/eighty-seven-park_8701-collins-ave_4973"
+   ]
+  },
+  {
+   "slug": "3315-tower",
+   "name": "Faena House",
+   "floors": 16,
+   "yearBuilt": 2015,
+   "heightM": null,
+   "sources": [
+    "https://www.highrises.com/buildings/miami-beach_fl/faena-house_3315-collins-ave_4604"
+   ]
+  },
+  {
+   "slug": "398-ne-5th-street",
+   "name": "The Elser Hotel & Residences",
+   "floors": null,
+   "yearBuilt": 2022,
+   "heightM": null,
+   "sources": [
+    "https://www.miamicondolifestyle.com/english/elser.php"
+   ]
+  },
+  {
+   "slug": "18555-collins-avenue",
+   "name": "Porsche Design Tower",
+   "floors": 57,
+   "yearBuilt": 2017,
+   "heightM": null,
+   "sources": [
+    "https://www.miamicondolifestyle.com/porsche-tower.php"
+   ]
+  },
+  {
+   "slug": "18975-collins",
+   "name": "Residences by Armani/Casa",
+   "floors": null,
+   "yearBuilt": 2019,
+   "heightM": null,
+   "sources": [
+    "https://www.manhattanmiami.com/luxury-apartments-miami/armani-casa-sunny-isles"
+   ]
+  },
+  {
+   "slug": "17749-collins-avenue",
+   "name": "The Mansions at Acqualina",
+   "floors": null,
+   "yearBuilt": 2015,
+   "heightM": null,
+   "sources": [
+    "https://cervera.com/condo/mansions-acqualina"
+   ]
+  },
+  {
+   "slug": "2901-collins",
+   "name": "The Residences at The Miami Beach EDITION",
+   "floors": null,
+   "yearBuilt": 2014,
+   "heightM": null,
+   "sources": [
+    "https://www.cervera.com/condo/residences-miami-beach-edition"
+   ]
+  },
+  {
+   "slug": "chateau-ocean",
+   "name": "Fendi Château Residences",
+   "floors": null,
+   "yearBuilt": 2016,
+   "heightM": null,
+   "sources": [
+    "https://highrises.com/buildings/surfside_fl/fendi-chateau-residences_9349-collins-ave_4985"
+   ]
+  },
+  {
+   "slug": "2201-collins-avenue",
+   "name": "W South Beach",
+   "floors": 20,
+   "yearBuilt": 2009,
+   "heightM": null,
+   "sources": [
+    "https://cervera.com/condo/w-south-beach"
+   ]
+  },
+  {
+   "slug": "227-ne-2nd-street",
+   "name": "YotelPad Miami",
+   "floors": 31,
+   "yearBuilt": 2022,
+   "heightM": null,
+   "sources": [
+    "https://www.miamicondolifestyle.com/yotelpad.php"
+   ]
+  },
+  {
+   "slug": "159-ne-6th-st-within-a-portion-of-a-buildin",
+   "name": "Gale Miami Hotel & Residences",
+   "floors": 51,
+   "yearBuilt": 2024,
+   "heightM": null,
+   "sources": [
+    "https://miamicondoinvestments.com/gale-miami-hotel-residences"
+   ]
+  },
+  {
+   "slug": "bal-harbour-center",
+   "name": "St. Regis Bal Harbour Center Tower",
+   "floors": 26,
+   "yearBuilt": 2011,
+   "heightM": null,
+   "sources": [
+    "https://www.miamicondolifestyle.com/st-regis-bal-harbour.php"
+   ]
+  },
+  {
+   "slug": "bal-harbour-north-south",
+   "name": "St. Regis Bal Harbour North and South Towers",
+   "floors": 26,
+   "yearBuilt": 2011,
+   "heightM": null,
+   "sources": [
+    "https://www.miamicondolifestyle.com/st-regis-bal-harbour.php"
+   ]
+  },
+  {
+   "slug": "444-brickell-two-within-a-portion-of-a-building-o",
+   "name": "Viceroy Brickell Residences",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "sources": [
+    "https://preconstructionmiami.net/properties/viceroy-brickell-residences"
+   ]
+  },
+  {
+   "slug": "2700-nw-wynwood",
+   "name": "NoMad Wynwood",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "sources": [
+    "https://preconstructionmiami.net/properties/nomad-wynwood"
+   ]
+  },
+  {
+   "slug": "3100-ne-1st-avenue",
+   "name": "The Standard Residences Midtown",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "sources": [
+    "https://preconstructionmiami.net/properties/the-standard-residences-midtown"
+   ]
+  },
+  {
+   "slug": "park-residences-within-a-portion-of-a-building-or",
+   "name": "Five Park Miami Beach",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "sources": [
+    "https://preconstructionmiami.net/properties/five-park-miami-beach"
+   ]
+  },
+  {
+   "slug": "circ-residences-within-a-portion-of-a-building-or",
+   "name": "Circ Residences",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "sources": []
+  },
+  {
+   "slug": "580-72nd-street-within-a-portion-of-a-building-or",
+   "name": "580 72nd Street",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "sources": []
+  },
+  {
+   "slug": "2655-south-bayshore-drive-within-a-portion",
+   "name": "2655 South Bayshore Drive",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "sources": []
+  }
+ ],
+ "continuum": "North Tower profile had the South Tower's address (100 S Pointe Dr); moved to 50 S Pointe Dr. South Tower, Solaris at Brickell and Biscayne Beach added.",
+ "before": [
+  {
+   "slug": "continuum-on-south-beach-north-tower",
+   "name": "Continuum on South Beach North Tower",
+   "address": "100 S Pointe Dr, Miami Beach, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 213,
+   "latitude": 25.766861,
+   "longitude": -80.13287,
+   "note": "The condominium was recorded with the State of Florida in 2007.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://gis-mdc.opendata.arcgis.com/datasets/7abe7f01391b4113b05030414669fef5\"]",
+   "neighborhoodId": "cmn19d46dab3beevs8omjx3ru",
+   "zip": "33139"
+  },
+  {
+   "slug": "17749-collins-avenue",
+   "name": "17749 Collins Avenue",
+   "address": "17749 Collins Ave, Sunny Isles Beach, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 86,
+   "latitude": 25.940041,
+   "longitude": -80.120526,
+   "note": "The condominium was recorded with the State of Florida in 2015.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://gis-mdc.opendata.arcgis.com/datasets/7abe7f01391b4113b05030414669fef5\"]",
+   "neighborhoodId": "cmnbuecgc00043f5oig7vrn2r",
+   "zip": "33160"
+  },
+  {
+   "slug": "emerald-at-brickell",
+   "name": "Emerald at Brickell",
+   "address": "218 SE 14th St, Miami, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 142,
+   "latitude": 25.759641,
+   "longitude": -80.190254,
+   "note": "The condominium was recorded with the State of Florida in 2006.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://gis-mdc.opendata.arcgis.com/datasets/7abe7f01391b4113b05030414669fef5\"]",
+   "neighborhoodId": "cmnbuec4p00003f5ov49exx07",
+   "zip": "33131"
+  },
+  {
+   "slug": "2700-nw-wynwood",
+   "name": "2700 NW Wynwood",
+   "address": "2700 NW 2nd Ave, Miami, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 429,
+   "latitude": 25.802715,
+   "longitude": -80.195289,
+   "note": "The condominium was recorded with the State of Florida in 2026.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://gis-mdc.opendata.arcgis.com/datasets/7abe7f01391b4113b05030414669fef5\"]",
+   "neighborhoodId": "cmnbuecsz00093f5o08k0qznv",
+   "zip": "33127"
+  },
+  {
+   "slug": "2201-collins-avenue",
+   "name": "2201 Collins Avenue",
+   "address": "2201 Collins Ave, Miami Beach, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 408,
+   "latitude": 25.797693,
+   "longitude": -80.12804,
+   "note": "The condominium was recorded with the State of Florida in 2009.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://gis-mdc.opendata.arcgis.com/datasets/7abe7f01391b4113b05030414669fef5\"]",
+   "neighborhoodId": "cmnbuecao00013f5o1w2z0gb0",
+   "zip": "33139"
+  },
+  {
+   "slug": "bal-harbour-center",
+   "name": "Bal Harbour Center",
+   "address": "9703 Collins Ave, Bal Harbour, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 474,
+   "latitude": 25.888888,
+   "longitude": -80.122675,
+   "note": "The condominium was recorded with the State of Florida in 2012.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://gis-mdc.opendata.arcgis.com/datasets/7abe7f01391b4113b05030414669fef5\"]",
+   "neighborhoodId": "cmnbuecyu000c3f5orc5bwv62",
+   "zip": "33154"
+  },
+  {
+   "slug": "18975-collins",
+   "name": "18975 Collins",
+   "address": "18975 Collins Ave, Sunny Isles Beach, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 308,
+   "latitude": 25.951806,
+   "longitude": -80.119866,
+   "note": "The condominium was recorded with the State of Florida in 2019.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://gis-mdc.opendata.arcgis.com/datasets/7abe7f01391b4113b05030414669fef5\"]",
+   "neighborhoodId": "cmnbuecgc00043f5oig7vrn2r",
+   "zip": "33160"
+  },
+  {
+   "slug": "bal-harbour-north-south",
+   "name": "Bal Harbour North South",
+   "address": "9703 Collins Avneue, Bal Harbour, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 205,
+   "latitude": 25.888321,
+   "longitude": -80.123701,
+   "note": "Recorded as a condominium with the State of Florida in 2011.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbued3s000e3f5oucqk46cg",
+   "zip": "33154"
+  },
+  {
+   "slug": "apogee-miami-beach",
+   "name": "Apogee",
+   "address": "800 S Pointe Dr, Miami Beach, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 67,
+   "latitude": 25.768205,
+   "longitude": -80.135593,
+   "note": "Recorded as a condominium with the State of Florida in 2007.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbuecao00013f5o1w2z0gb0",
+   "zip": "33139"
+  },
+  {
+   "slug": "2901-collins",
+   "name": "2901 Collins",
+   "address": "2901 Collins Ave, Miami, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 26,
+   "latitude": 25.805022,
+   "longitude": -80.124901,
+   "note": "Recorded as a condominium with the State of Florida in 2014.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbuecao00013f5o1w2z0gb0",
+   "zip": "33140"
+  },
+  {
+   "slug": "18555-collins-avenue",
+   "name": "18555 Collins Avenue",
+   "address": "18555 Collins Ave, Sunny Isles Beach, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 132,
+   "latitude": 25.947958,
+   "longitude": -80.120803,
+   "note": "Recorded as a condominium with the State of Florida in 2012.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbuecgc00043f5oig7vrn2r",
+   "zip": "33160"
+  },
+  {
+   "slug": "3315-tower",
+   "name": "3315 Tower",
+   "address": "3315 Collins Ave Management, Miami Beach, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 47,
+   "latitude": 25.807524,
+   "longitude": -80.123854,
+   "note": "Recorded as a condominium with the State of Florida in 2015.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbuecao00013f5o1w2z0gb0",
+   "zip": "33140"
+  },
+  {
+   "slug": "chateau-ocean",
+   "name": "Chateau Ocean",
+   "address": "9349 Collins Ave, Surfside, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 57,
+   "latitude": 25.882551,
+   "longitude": -80.122245,
+   "note": "Recorded as a condominium with the State of Florida in 2016.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbueck800063f5omf7znhww",
+   "zip": "33141"
+  },
+  {
+   "slug": "8701-collins-avenue",
+   "name": "8701 Collins Avenue",
+   "address": "8701 Collins Ave, Miami Beach, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 67,
+   "latitude": 25.872474,
+   "longitude": -80.121464,
+   "note": "Recorded as a condominium with the State of Florida in 2019.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbueck800063f5omf7znhww",
+   "zip": "33154"
+  },
+  {
+   "slug": "300-biscayne-boulevard-way",
+   "name": "300 Biscayne Boulevard Way",
+   "address": "300 Biscayne Blvd Way, Miami, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 393,
+   "latitude": 25.770884,
+   "longitude": -80.188388,
+   "note": "Recorded as a condominium with the State of Florida in 2024.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbuec4p00003f5ov49exx07",
+   "zip": "33131"
+  },
+  {
+   "slug": "227-ne-2nd-street",
+   "name": "227 Ne 2nd Street",
+   "address": "227 NE 2nd St, Miami, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 232,
+   "latitude": 25.776249,
+   "longitude": -80.189497,
+   "note": "Recorded as a condominium with the State of Florida in 2021.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbueccl00023f5orpfahehm",
+   "zip": "33132"
+  },
+  {
+   "slug": "2655-south-bayshore-drive-within-a-portion",
+   "name": "2655 South Bayshore Drive Within a Portion",
+   "address": "2655 S Bayshore Dr, Miami, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 95,
+   "latitude": 25.730938,
+   "longitude": -80.235533,
+   "note": "Recorded as a condominium with the State of Florida in 2024.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbuecia00053f5oa74nrxuz",
+   "zip": "33133"
+  },
+  {
+   "slug": "159-ne-6th-st-within-a-portion-of-a-buildin",
+   "name": "159 Ne 6th St Within a Portion of a Buildin",
+   "address": "159 NE 6th St, Miami, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 496,
+   "latitude": 25.78006,
+   "longitude": -80.191232,
+   "note": "Recorded as a condominium with the State of Florida in 2023. The address holds 2 condominium registrations (sections or phases).",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbueccl00023f5orpfahehm",
+   "zip": "33132"
+  },
+  {
+   "slug": "park-residences-within-a-portion-of-a-building-or",
+   "name": "Park Residences Within a Portion of a Building Or",
+   "address": "500 Alton Rd, Miami Beach, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 226,
+   "latitude": 25.77485,
+   "longitude": -80.140795,
+   "note": "Recorded as a condominium with the State of Florida in 2024. The address holds 2 condominium registrations (sections or phases).",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbuecao00013f5o1w2z0gb0",
+   "zip": "33139"
+  },
+  {
+   "slug": "398-ne-5th-street",
+   "name": "398 Ne 5th Street",
+   "address": "398 NE 5th St, Miami, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 40,
+   "latitude": 25.779102,
+   "longitude": -80.188887,
+   "note": "Recorded as a condominium with the State of Florida in 2022.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbueccl00023f5orpfahehm",
+   "zip": "33132"
+  },
+  {
+   "slug": "3100-ne-1st-avenue",
+   "name": "3100 Ne 1st Avenue",
+   "address": "3100 NE 1st Ave, Miami, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 227,
+   "latitude": null,
+   "longitude": null,
+   "note": "Recorded as a condominium with the State of Florida in 2026.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": null,
+   "zip": "33137"
+  },
+  {
+   "slug": "580-72nd-street-within-a-portion-of-a-building-or",
+   "name": "580 72nd Street Within a Portion of a Building Or",
+   "address": "580 72nd St, Miami Beach, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 206,
+   "latitude": 25.856992,
+   "longitude": -80.12399,
+   "note": "Recorded as a condominium with the State of Florida in 2024.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbuecao00013f5o1w2z0gb0",
+   "zip": "33141"
+  },
+  {
+   "slug": "444-brickell-two-within-a-portion-of-a-building-o",
+   "name": "444 Brickell Two Within a Portion of a Building O",
+   "address": "77 SE 5th St, Miami, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 498,
+   "latitude": 25.768604,
+   "longitude": -80.190698,
+   "note": "Recorded as a condominium with the State of Florida in 2026.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/Condo_MD.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbuec4p00003f5ov49exx07",
+   "zip": "33133"
+  },
+  {
+   "slug": "circ-residences-within-a-portion-of-a-building-or",
+   "name": "Circ Residences Within a Portion of a Building Or",
+   "address": "1776 Polk St, Hollywood, FL",
+   "floors": null,
+   "yearBuilt": null,
+   "heightM": null,
+   "totalUnits": 382,
+   "latitude": 26.013371,
+   "longitude": -80.142677,
+   "note": "Recorded as a condominium with the State of Florida in 2025.",
+   "sources": "[\"https://www2.myfloridalicense.com/sto/file_download/extracts/condo_PB.csv\", \"https://geocoding.geo.census.gov/geocoder/\"]",
+   "neighborhoodId": "cmnbuecm400073f5o0w35cqiu",
+   "zip": "33020"
+  }
+ ],
+ "alsoRenamed": {
+  "Harbor Villa 1 Within a Portion of a Buildi": "Harbor Villa 1",
+  "Harbor Villa 2 Within a Portion of a Buildi": "Harbor Villa 2"
+ }
+}
