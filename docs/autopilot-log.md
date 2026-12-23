@@ -1965,3 +1965,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Measured scripts per page; nothing to cut.
 - Research idea: Haute Living and Condo Blackbook both refresh a yearly "finishing this year" piece every January; ours can be the 2027 completion page, which updates itself.
 - **Next:** tower batch 7: Ombelle (two towers), Natiivo Fort Lauderdale, 38 West Eleventh, HUB, 130 Biscayne neighbours by height (skip finished ones). Then the sun-by-floor idea or batch 8.
+
+## 2026-12-23, 05:35 UTC round: tower batch 7, wrong gallery photos
+- Five more hand-built projects (`heroBatch7.ts`), each with a light version: Ombelle (both towers), Natiivo Fort Lauderdale, HUB Miami, One Twenty Brickell Signature, Palm Tree Residences. **38 of 150 unfinished projects hand-built.** Which side is the front is not confirmed for any of the five. 38 West Eleventh skipped: PMG publishes no clear full view of it.
+- **Gallery photos corrected** (data/corrections/2026-12-23-wrong-gallery-photos.json has the lists as they were): 38 West Eleventh showed the Sage Intracoastal tower, Sage showed three rooms of Bangkok hotels, Shorecrest showed its architect's portrait and a beach photo. Sage now has its own tower photo. Found by comparing every gallery photo's original file name with all other project names (148 galleries).
+- DATA_VERSION moved on so the pages refresh.
+- Seen: HUB Miami's main picture is a view of the bay, not the building; g-3 shows its base. Location check wanted: One Twenty Signature versus the first One Twenty tower (the published view suggests the rail line is on the other side).
+- Research idea: UrbanLaunches-style sun by floor still the best candidate (see 22 Dec 23:33).
+- **Next:** SEO round or the sun-by-floor idea, then tower batch 8: Cove, Icon Beach, HQ, Domus Brickell Center, One Twenty Brickell (Hyde is finished: skip). Sage Intracoastal has a clear view for a later batch.

@@ -12,7 +12,7 @@ const SUPABASE_ANON_KEY =
 // Part of the cache key on the server. Change it (today's date and time) in the same push as a correction made directly in
 // the database, so every page picks the correction up with that deployment instead of over the next 6 hours. Use it
 // sparingly: each change makes the build re-read everything once.
-const DATA_VERSION = '2026-12-22T13:25';
+const DATA_VERSION = '2026-12-23T06:00';
 
 /** Public, read-only client for listings, neighborhoods, developers and blog. */
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {

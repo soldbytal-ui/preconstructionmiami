@@ -9,6 +9,7 @@ import { create1428, create619, createMandarinSouth, createMandarinNorth, create
 import { createBentley, createStRegisSunnyIsles, createE11evenBeyond, createJem, createAnantara } from './heroBatch4';
 import { createEdgeHouse, createLegacy, createLilli, createEditionEdgewater, createMiamiTropic } from './heroBatch5';
 import { createStRegisBrickell, createLofty, createAndare, createViceroyFortLauderdale, createStandardBrickell } from './heroBatch6';
+import { createOmbelle, createNatiivoFortLauderdale, createHub, createOneTwentySignature, createPalmTree } from './heroBatch7';
 import { createWaldorfAstra } from './waldorfAstra';
 import { roundCorners, mirrorX, offsetPlan, walls, cap, slab, newBuf, toGeometry, facadeTexture } from './heroKit';
 
@@ -151,9 +152,10 @@ export const HERO_MODELS: Record<string, (o?: { night?: boolean; site?: boolean;
   'the-residences-at-1428-brickell': create1428, '619-brickell-by-nobu': create619, 'the-residences-at-mandarin-oriental': createMandarinSouth, 'mandarin-oriental-north-tower': createMandarinNorth, 'baccarat-residences-miami': createBaccarat, 'miami-beach-club': createMiamiBeachClub,
   'bentley-residences-sunny-isles': createBentley, 'the-st-regis-residences-sunny-isles': createStRegisSunnyIsles, 'e11even-residences-beyond': createE11evenBeyond, 'jem-private-residences': createJem, 'anantara-miami-resort-residences': createAnantara,
   'edition-residences-edgewater': createEditionEdgewater, 'legacy-at-miami-worldcenter': createLegacy, 'lilli-miami-edgewater': createLilli, 'edge-house-miami': createEdgeHouse, 'jean-georges-miami-tropic-residences': createMiamiTropic,
-  'st-regis-residences-brickell': createStRegisBrickell, 'lofty-brickell': createLofty, 'andare-residences-by-pininfarina': createAndare, 'viceroy-residences-fort-lauderdale': createViceroyFortLauderdale, 'the-standard-residences-brickell': createStandardBrickell };
+  'st-regis-residences-brickell': createStRegisBrickell, 'lofty-brickell': createLofty, 'andare-residences-by-pininfarina': createAndare, 'viceroy-residences-fort-lauderdale': createViceroyFortLauderdale, 'the-standard-residences-brickell': createStandardBrickell,
+  'ombelle-residences': createOmbelle, 'natiivo-fort-lauderdale': createNatiivoFortLauderdale, 'hub-miami': createHub, 'one-twenty-brickell-signature-residences': createOneTwentySignature, 'palm-tree-residences-miami': createPalmTree };
 // Models with a lighter version for when they are far away (`lite: true`)
-export const HERO_LITE = new Set(['888-brickell-by-dolce-gabbana', 'ora-by-casa-tua', '130-biscayne-boulevard', 'cipriani-residences-miami', 'okan-tower', 'the-residences-at-1428-brickell', '619-brickell-by-nobu', 'the-residences-at-mandarin-oriental', 'mandarin-oriental-north-tower', 'baccarat-residences-miami', 'miami-beach-club', 'bentley-residences-sunny-isles', 'the-st-regis-residences-sunny-isles', 'e11even-residences-beyond', 'jem-private-residences', 'anantara-miami-resort-residences', 'edition-residences-edgewater', 'legacy-at-miami-worldcenter', 'lilli-miami-edgewater', 'edge-house-miami', 'jean-georges-miami-tropic-residences', 'st-regis-residences-brickell', 'lofty-brickell', 'andare-residences-by-pininfarina', 'viceroy-residences-fort-lauderdale', 'the-standard-residences-brickell']);
+export const HERO_LITE = new Set(['888-brickell-by-dolce-gabbana', 'ora-by-casa-tua', '130-biscayne-boulevard', 'cipriani-residences-miami', 'okan-tower', 'the-residences-at-1428-brickell', '619-brickell-by-nobu', 'the-residences-at-mandarin-oriental', 'mandarin-oriental-north-tower', 'baccarat-residences-miami', 'miami-beach-club', 'bentley-residences-sunny-isles', 'the-st-regis-residences-sunny-isles', 'e11even-residences-beyond', 'jem-private-residences', 'anantara-miami-resort-residences', 'edition-residences-edgewater', 'legacy-at-miami-worldcenter', 'lilli-miami-edgewater', 'edge-house-miami', 'jean-georges-miami-tropic-residences', 'st-regis-residences-brickell', 'lofty-brickell', 'andare-residences-by-pininfarina', 'viceroy-residences-fort-lauderdale', 'the-standard-residences-brickell', 'ombelle-residences', 'natiivo-fort-lauderdale', 'hub-miami', 'one-twenty-brickell-signature-residences', 'palm-tree-residences-miami']);
 // Models whose metal and glass need a sky with contrast to mirror (heroSurface.cityEnvironment)
 export const HERO_REFLECT = new Set([...HERO_LITE, 'mercedes-benz-places-miami', 'villa-miami', 'aria-reserve-north-tower', 'casa-bella', 'delano-residences-miami']);
 // Compass bearing each model's front looks toward. Faena's V opens onto the Miami River, to the south-south-east of the site.
@@ -184,4 +186,7 @@ export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 1
   // St. Regis Brickell from the bay (skyline to its right). LOFTY's leaning terrace is on the river, to the north, its base runs south
   // to 7th Street. The Standard's published key plan puts the long side on 1st Avenue (east) and the round corner at 7th Street.
   // Andare: broad side taken as east, with the entrance corner toward Las Olas. Viceroy: taken to face Federal Highway, not confirmed.
-  'st-regis-residences-brickell': 142.72, 'lofty-brickell': 2.66, 'the-standard-residences-brickell': 85, 'andare-residences-by-pininfarina': 89, 'viceroy-residences-fort-lauderdale': 88.38 };
+  'st-regis-residences-brickell': 142.72, 'lofty-brickell': 2.66, 'the-standard-residences-brickell': 85, 'andare-residences-by-pininfarina': 89, 'viceroy-residences-fort-lauderdale': 88.38,
+  // Batch 7 sits square to each lot; which side is the front is a reading of the views, not confirmed. HUB: from the view with the
+  // federal courthouse behind it to the left. One Twenty Signature: the first tower stands behind it, to the north.
+  'ombelle-residences': 88.47, 'natiivo-fort-lauderdale': 178.41, 'hub-miami': 357.67, 'one-twenty-brickell-signature-residences': 178.39, 'palm-tree-residences-miami': 178.09 };

@@ -1,0 +1,136 @@
+{
+ "why": "Gallery photos that show another building or no building at all, though labelled as renderings of the project. Judged by the photo itself and its original file name.",
+ "removed": {
+  "38-west-eleventh-residences": [
+   "g-1 (file Sage_Intracoastal_FTL: the Sage tower, moved to Sage)"
+  ],
+  "sage-intracoastal-residences": [
+   "g-5 Capella Hotel Bangkok",
+   "g-6 and g-7 Four Seasons Hotel Bangkok"
+  ],
+  "shorecrest-west-palm-beach": [
+   "g-2 portrait of the architect",
+   "g-4 beach photo"
+  ]
+ },
+ "kept": {
+  "jean-georges-miami-tropic-residences": "g-4: file name says THE WELL, photo shows the Miami Tropic tower from the Design District"
+ },
+ "note": "Only the gallery lists changed; the image files stay in storage.",
+ "before": {
+  "38-west-eleventh-residences": {
+   "credit": {
+    "site": "https://propertymg.com",
+    "confirmed": true
+   },
+   "gallery": [
+    {
+     "alt": "38 West Eleventh Residences rendering",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/38-west-eleventh-residences/main.webp",
+     "type": "rendering",
+     "source": "https://pmg-strapi.b-cdn.net/PMG_Knuckles_06_Bar_ext_02_38_W11_168bb25978.jpg"
+    },
+    {
+     "alt": "38 West Eleventh Residences - Image 3",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/38-west-eleventh-residences/g-1.webp",
+     "type": "rendering",
+     "source": "https://propertymg.com/_next/image?url=https%3A%2F%2Fpmg-strapi.b-cdn.net%2FSage_Intracoastal_FTL_981e766a34.jpg&w=3840&q=75"
+    }
+   ]
+  },
+  "sage-intracoastal-residences": {
+   "credit": {
+    "site": "https://sageresidencesftl.com",
+    "confirmed": true
+   },
+   "gallery": [
+    {
+     "alt": "Sage Intracoastal Residences rendering 1",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sage-intracoastal-residences/main.webp",
+     "type": "rendering",
+     "source": "https://sageresidencesftl.com/wp-content/uploads/2026/07/PMG-Intercoastal-07-Unit_A_Living-02.webp"
+    },
+    {
+     "alt": "Sage Intracoastal Residences rendering 2",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sage-intracoastal-residences/g-1.webp",
+     "type": "rendering",
+     "source": "https://sageresidencesftl.com/wp-content/uploads/2026/02/yacht-in-movement.webp"
+    },
+    {
+     "alt": "Sage Intracoastal Residences rendering 3",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sage-intracoastal-residences/g-2.webp",
+     "type": "rendering",
+     "source": "https://sageresidencesftl.com/wp-content/uploads/2026/02/posterVideoBanne.webp"
+    },
+    {
+     "alt": "Sage Intracoastal Residences rendering 4",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sage-intracoastal-residences/g-3.webp",
+     "type": "rendering",
+     "source": "https://sageresidencesftl.com/wp-content/uploads/2026/02/Entrance-with-lots-of-nature-and-sports-car-in-front_1-1-1920x1080.webp"
+    },
+    {
+     "alt": "Sage Intracoastal Residences rendering 5",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sage-intracoastal-residences/g-4.webp",
+     "type": "rendering",
+     "source": "https://sageresidencesftl.com/wp-content/uploads/2026/02/room-with-a-view-full-of-nature.webp"
+    },
+    {
+     "alt": "Sage Intracoastal Residences rendering 6",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sage-intracoastal-residences/g-5.webp",
+     "type": "rendering",
+     "source": "https://sageresidencesftl.com/wp-content/uploads/2026/02/The-Capella-Hotel-Bangkok.webp"
+    },
+    {
+     "alt": "Sage Intracoastal Residences rendering 7",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sage-intracoastal-residences/g-6.webp",
+     "type": "rendering",
+     "source": "https://sageresidencesftl.com/wp-content/uploads/2026/02/FOUR-SEASONS-HOTEL-BANGKOK.webp"
+    },
+    {
+     "alt": "Sage Intracoastal Residences rendering 8",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sage-intracoastal-residences/g-7.webp",
+     "type": "rendering",
+     "source": "https://sageresidencesftl.com/wp-content/uploads/2026/02/Four-seasons-hotel-bangkok-1.webp"
+    }
+   ]
+  },
+  "shorecrest-west-palm-beach": {
+   "credit": {
+    "site": "https://shorecrestwpb.com",
+    "confirmed": false
+   },
+   "gallery": [
+    {
+     "alt": "Shorecrest West Palm Beach rendering 1",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/shorecrest-west-palm-beach/main.webp",
+     "type": "rendering",
+     "source": "https://www.shorecrestwpb.com/sites/default/files/2026-02/EXT02_Hero_B6%20%281%29.jpg"
+    },
+    {
+     "alt": "Shorecrest West Palm Beach rendering 2",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/shorecrest-west-palm-beach/g-1.webp",
+     "type": "rendering",
+     "source": "https://www.shorecrestwpb.com/sites/default/files/2026-01/EXT01_Hummingbird_B5_1.jpg"
+    },
+    {
+     "alt": "Shorecrest West Palm Beach rendering 3",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/shorecrest-west-palm-beach/g-2.webp",
+     "type": "rendering",
+     "source": "https://www.shorecrestwpb.com/sites/default/files/2024-04/RogerFerris_Portrait_DSC5898_Grayscale.png"
+    },
+    {
+     "alt": "Shorecrest West Palm Beach rendering 4",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/shorecrest-west-palm-beach/g-3.webp",
+     "type": "rendering",
+     "source": "https://www.shorecrestwpb.com/sites/default/files/2026-01/INT14_Living%20Room_B2.jpg"
+    },
+    {
+     "alt": "Shorecrest West Palm Beach rendering 5",
+     "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/shorecrest-west-palm-beach/g-4.webp",
+     "type": "rendering",
+     "source": "https://www.shorecrestwpb.com/sites/default/files/2024-05/marcus-four-season-atelier-zebulon-perron-interiors-restaurant-bar-montreal-canada_dezeen_2364_col_8-1704x1137.png"
+    }
+   ]
+  }
+ }
+}
