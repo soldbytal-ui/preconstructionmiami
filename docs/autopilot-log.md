@@ -2000,3 +2000,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Seen: opening a Fort Lauderdale tower on the 3D city leaves the area menu on "Brickell & Downtown".
 - Research idea: realtor.com's "FlyAround" circles a home slowly on Google's 3D tiles. Ours could have a "Fly around" button on each tower card; no extra data needed, but it loads more tiles, so check the cost first.
 - **Next:** SEO round (area rotation: internal links and thin pages), with the area-menu fix. Then tower batch 9 by height.
+
+## 2026-12-23, 13:00 UTC: daily news check
+- Published 3: 49-story plan at The Wharf, Fort Lauderdale (reported today); RFR's $77.5M loan for 146 Biscayne (held since yesterday for a photo); PALMA Miami Beach's $60M loan (early December, one of our listings).
+- Photos: New River (Wikimedia, CC BY 3.0); Biscayne Boulevard 2010 (Wikimedia, already on our storage); PALMA's own rendering.
+- Wikimedia: thumbnails now come from thumb.wikimedia.org. After a refusal, wait about 7 minutes and ask once more; that worked. Identify requests by the website address.
+- PALMA: December reports say from about $650,000; our listing says $700,000. Not changed: check the developer's site first.
+- Not used: NR Investments' $130M loan (7 December); Kings Meadow Apartments, Kendall, sold for $134.5M (Bisnow, 21 December), a candidate for tomorrow.
+- Firecrawl: 1 credit.
+- Photo credits on news stories were grey on dark; now white (biscayne.css).
