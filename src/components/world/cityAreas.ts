@@ -29,3 +29,9 @@ export function viewNear(lat: number, lng: number): Area {
   for (const a of CITY_AREAS) { const m = Math.hypot((a.lng - lng) * 100200, (a.lat - lat) * 110900); if (m < d) { d = m; best = a; } }
   return best || { name: '', lat, lng, from: 100, dist: 1200, up: 420 };
 }
+/** The area the menu should name for a point: always the closest one, however far. */
+export function nearestArea(lat: number, lng: number): number {
+  let best = 0, d = Infinity;
+  CITY_AREAS.forEach((a, i) => { const m = Math.hypot((a.lng - lng) * 100200, (a.lat - lat) * 110900); if (m < d) { d = m; best = i; } });
+  return best;
+}

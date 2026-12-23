@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { loadBuildings, shortPrice, type MapProject } from '@/components/map/mapShared';
 import { STATUS_LABELS, completionInfo, thumbUrl } from '@/lib/utils';
 import type { RealCity, RealPin, Stage } from './realCity';
-import { CITY_AREAS, viewNear } from './cityAreas';
+import { CITY_AREAS, nearestArea, viewNear } from './cityAreas';
 import type { CityMapProps } from './CityMap';
 import BuildingPhotos from './BuildingPhotos';
 import RealSignup from './RealSignup';
@@ -111,7 +111,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
   open.current = (slug, move, known) => {
     const p = known || projects.find((x) => x.slug === slug); if (!p) return;
     leave(); if (p.status !== 'COMPLETED' && ((stage !== 'all' && stage !== stageOf(p)) || tagFor(p).year > year)) { setStage('all'); setYear(NO_DATE); }
-    const v = CITY_AREAS.indexOf(viewNear(p.latitude, p.longitude)); if (v >= 0) setArea(v);
+    setArea(nearestArea(p.latitude, p.longitude));
     setCard({ kind: 'project', p }); setFloor(Math.max(1, Math.round((p.floors || 20) * 0.6)));
     if (!move) return;
     if (p.status === 'COMPLETED') engine.current?.go({ lat: p.latitude, lng: p.longitude, from: 105, dist: 520, up: 240 }); else engine.current?.select(slug);

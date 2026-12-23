@@ -353,3 +353,9 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Fixed: finished projects carried "Estimated completion" in their structured data and "When will … be completed?" in their questions; now "Completed" and "When was … completed?".
 - Closed, nothing to fix: script weight. The 435–497 KB noted on 22 Dec was not what visitors download; measured over the network a page carries 145–170 KB of script (the 3D map about 497 KB, without the older map library).
 - Score: keyword coverage 91 → 93, structured data 98 → 99.
+
+## 2026-12-23 14:39 UTC: internal links, thin pages (local build, every page reachable by links)
+- 2,750 pages crawled, 855 in the sitemap: 0 broken links, 0 redirected internal links. Thinnest sitemap pages: /contact-us (147 words, fine) and /preconstruction-3d (160).
+- /preconstruction-3d had one link from page content and claimed every tower is drawn "at its real height and footprint", which is not true of all. Rebuilt the text under the map: live counts, a table of 23 areas linking to the area pages and each one's tallest tower, five questions with FAQ data, an honest accuracy answer. Links added from the completion-year pages and /tallest-buildings.
+- Still low: one content link each to /construction/the-waterway-riviera-beach, /buildings/solaris-at-brickell and /architects/j-scott-architecture (all reachable from their index pages).
+- Score: thin content 97 → 98.

@@ -2009,3 +2009,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Not used: NR Investments' $130M loan (7 December); Kings Meadow Apartments, Kendall, sold for $134.5M (Bisnow, 21 December), a candidate for tomorrow.
 - Firecrawl: 1 credit.
 - Photo credits on news stories were grey on dark; now white (biscayne.css).
+
+## 2026-12-23, 14:39 UTC round: internal links and thin pages
+- Crawl clean (2,750 pages, no broken links). /preconstruction-3d rebuilt under the map; details in GEO-AUDIT-REPORT.md.
+- Fixed on the 3D city: the area menu now follows the opened tower wherever it is. It only matched areas within 2.5 km, so Sage Intracoastal left it on "Brickell & Downtown".
+- Research: Google's own 3D maps product offers camera fly-around and fly-to as built-in features. It supports the "Fly around" idea from the last round; ours would be done in our own viewer.
+- **Next:** tower batch 9 by height.

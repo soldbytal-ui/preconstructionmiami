@@ -124,7 +124,7 @@ export default async function TallestBuildingsPage() {
               maximum height the aviation authority has cleared, which the finished design may not reach.
             </p>
             <p>
-              The silhouettes are the same models you can fly around on the <Link href="/miami-3d">3D map of Miami</Link>, flattened to a side
+              The silhouettes are the same models you can fly around on the <Link href="/miami-3d">3D map of Miami</Link> or the <Link href="/preconstruction-3d">map of new towers only</Link>, flattened to a side
               view. They show each tower&apos;s overall shape and proportions, not its architectural detail.
             </p>
             <p>A supertall is a building of 300 metres (984 feet) or more. Florida does not have one yet.</p>
