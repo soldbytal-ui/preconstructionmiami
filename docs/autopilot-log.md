@@ -2032,3 +2032,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - The Origin Residences map model was shaped from the Phuket pictures: redo it from the right building ("Origin Residences by Artefacto", 9760 W Bay Harbor Dr).
 - Idea: developer sites often list more renderings in their page code than they show first. Do the same for listings with no or one photo (Cove, Tula, Faena, Origin, Bay Villas).
 - **Next:** tower batch 10: 600 Miami Worldcenter, 14 ROC, and the next with clear views.
+
+## 23 Dec 2026, 23:42 UTC: tower batch 10, and the map opens on the front
+- Hand-built models for 600 Miami Worldcenter, 14ROC, Banyan Tree Residences, Shorecrest and The Berkeley (`heroBatch10.ts`), with light versions and new skyline pictures. **53 of 150** unfinished projects now have one.
+- 3D city: arriving at a hand-built tower from a link or from far away now opens about 30 degrees off its front, on the sunnier side. Before, it always opened from the south, so towers facing north showed their back. The check for neighbours in the way still applies.
+- Fronts come from the renderings plus the site: 600 Worldcenter north-west corner, 14ROC balconies north, Shorecrest east (lagoon), Berkeley west (Clear Lake). Banyan Tree is set to Hibiscus St and is **not confirmed**.
+- Bench note: the bench reads `/home/claude/m5/models.ts` (top folder), not the copy in the batch folder.
+- **Next:** an SEO or site-health round, then batch 11 (Olara, Oasis Hallandale, Miami Design Residences, The William, South Flagler House).

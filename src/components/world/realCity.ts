@@ -253,7 +253,9 @@ export function createRealCity(box: HTMLElement, o: {
     const site = sites.get(slug); if (!site) return;
     const p = site.profile, jumped = travel(p.latitude, p.longitude), rec = recs.get(slug) || build(site); rec.want = 1; rec.wait = 0;
     if (!o.mobile || HERO_LITE.has(slug)) setDetail(rec, true); chosen = rec; rethink = jumped || !ready;
-    const d = Math.max(330, rec.top * (o.mobile ? (o.embed ? 2.9 : 3.9) : 2.1)), from = jumped ? -Math.PI * 0.4 : Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
+    const d = Math.max(330, rec.top * (o.mobile ? (o.embed ? 2.9 : 3.9) : 2.1)), front = HERO_FACING[rec.site.profile.slug];
+    // arriving fresh, open a little to the side of the front, on the sunnier (southern) side; otherwise turn from the present view
+    const b = front === undefined ? 0 : (front + (Math.sin(front * DEG) >= 0 ? 32 : -32)) * DEG, from = jumped || !ready ? (front === undefined ? -Math.PI * 0.4 : Math.atan2(Math.cos(b), -Math.sin(b))) : Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
     face(rec, d, from, jumped);
   }
   /** Come close to a building that is already in the photographs, so that it fills the picture. */
