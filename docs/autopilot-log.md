@@ -2015,3 +2015,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Fixed on the 3D city: the area menu now follows the opened tower wherever it is. It only matched areas within 2.5 km, so Sage Intracoastal left it on "Brickell & Downtown".
 - Research: Google's own 3D maps product offers camera fly-around and fly-to as built-in features. It supports the "Fly around" idea from the last round; ours would be done in our own viewer.
 - **Next:** tower batch 9 by height.
+
+## 2026-12-23, 17:40 UTC round: tower batch 9
+- Five more hand-built projects (`heroBatch9.ts`), each with a light version: Mandarin Oriental West Palm Beach, House of Wellness, The Ritz-Carlton Pompano Beach (tower and marina building), Waldorf Astoria Pompano Beach, Viceroy Aventura. **48 of 150 unfinished projects hand-built.**
+- Views used: our own galleries only. Fronts: Mandarin and Waldorf face the water; Ritz from its south view; House of Wellness north, read from its roof views; Viceroy Aventura not confirmed.
+- Wrong pictures removed: Ritz-Carlton Pompano showed two other towers from the developer's page of past work; 600 Miami Worldcenter showed a bare logo. Backup: data/corrections/2026-12-23-gallery-other-buildings.json.
+- Skipped for now (no clear full view of the tower in our gallery): Continuum Club, Four Seasons Coconut Grove, Pagani, 1250 West Avenue, One Twenty Brickell.
+- Research: Redfin and a Singapore condo site show sunlight per home (Shadowmap). Our sun-by-floor idea is worth building: we already have tower heights, facings and the floor slider.
+- **Next:** SEO or site-health round; check every listing gallery for pictures of other buildings or logos. Then tower batch 10: 600 Miami Worldcenter, 14 ROC, and the next with clear views.

@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-23",
+ "why": "Ritz-Carlton Pompano Beach: two gallery pictures came from the developer page's plate of other work and show different towers (curved with a sloped, terraced top; white honeycomb front), not the flat-topped glass tower in the project's own overall view. 600 Miami Worldcenter: a white logo on a transparent background was shown as a rendering. Files stay in storage; only the gallery entries were removed.",
+ "removed": [
+  {
+   "slug": "the-ritz-carlton-residences-pompano-beach",
+   "position": 1,
+   "entry": {
+    "alt": "The Ritz-Carlton Residences, Pompano Beach rendering 2",
+    "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-ritz-carlton-residences-pompano-beach/g-1.webp",
+    "type": "rendering",
+    "source": "https://theresidencespompanobeach.com/static/35406474941f97f2e108baf15bf0ac13/5cfff/img-plate-3_3.webp"
+   }
+  },
+  {
+   "slug": "the-ritz-carlton-residences-pompano-beach",
+   "position": 2,
+   "entry": {
+    "alt": "The Ritz-Carlton Residences, Pompano Beach rendering 3",
+    "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-ritz-carlton-residences-pompano-beach/g-2.webp",
+    "type": "rendering",
+    "source": "https://theresidencespompanobeach.com/static/f10c05778cbbdf2a98cdf72b55b6f301/5cfff/img-plate-3_2.webp"
+   }
+  },
+  {
+   "slug": "600-miami-worldcenter",
+   "position": 1,
+   "entry": {
+    "alt": "600 Miami Worldcenter - Image 3",
+    "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/600-miami-worldcenter/g-1.webp",
+    "type": "rendering",
+    "source": "https://600mwc.miami/assets/images/image01.png?v=4d5d5b57"
+   }
+  }
+ ]
+}
