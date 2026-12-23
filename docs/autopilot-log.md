@@ -1990,3 +1990,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Not confirmed yet: 3401 Midtown, 1100 West, 2399 Collins, Green Diamond (shares Blue Diamond's address), Fontainebleau II and III, possible Icon Brickell duplicates.
 - Research idea: let search find a building by its registered name as well as its known name.
 - **Next:** tower batch 8: Cove, Icon Beach, HQ, Domus Brickell Center, One Twenty Brickell.
+
+## 2026-12-23, 11:38 UTC round: tower batch 8
+- Five more hand-built projects (`heroBatch8.ts`), each with a light version: Cove Miami, Icon Beach, HQ Residences, Domus Brickell Center, Sage Intracoastal. **43 of 150 unfinished projects hand-built.**
+- Views used: Florida YIMBY's press renderings (Cove, Icon Beach), our galleries (HQ, Domus), PMG's own view (Sage). Reference only, nothing published from them. HQ keeps its county-filed tower and box sizes.
+- Sage was drawn too wide before: against its listed height the published view gives about 30 m, not 40.
+- Fronts: Cove and Sage face the water (views from it); HQ and Icon Beach are readings of the views; Domus has no clear front. Icon Beach: whether the broad side runs along the beach is not confirmed.
+- One Twenty Brickell (first tower) skipped: only close-ups of its balconies are published.
+- Seen: opening a Fort Lauderdale tower on the 3D city leaves the area menu on "Brickell & Downtown".
+- Research idea: realtor.com's "FlyAround" circles a home slowly on Google's 3D tiles. Ours could have a "Fly around" button on each tower card; no extra data needed, but it loads more tiles, so check the cost first.
+- **Next:** SEO round (area rotation: internal links and thin pages), with the area-menu fix. Then tower batch 9 by height.

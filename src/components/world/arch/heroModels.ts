@@ -10,6 +10,7 @@ import { createBentley, createStRegisSunnyIsles, createE11evenBeyond, createJem,
 import { createEdgeHouse, createLegacy, createLilli, createEditionEdgewater, createMiamiTropic } from './heroBatch5';
 import { createStRegisBrickell, createLofty, createAndare, createViceroyFortLauderdale, createStandardBrickell } from './heroBatch6';
 import { createOmbelle, createNatiivoFortLauderdale, createHub, createOneTwentySignature, createPalmTree } from './heroBatch7';
+import { createCove, createIconBeach, createHQ, createDomusBrickellCenter, createSage } from './heroBatch8';
 import { createWaldorfAstra } from './waldorfAstra';
 import { roundCorners, mirrorX, offsetPlan, walls, cap, slab, newBuf, toGeometry, facadeTexture } from './heroKit';
 
@@ -153,9 +154,10 @@ export const HERO_MODELS: Record<string, (o?: { night?: boolean; site?: boolean;
   'bentley-residences-sunny-isles': createBentley, 'the-st-regis-residences-sunny-isles': createStRegisSunnyIsles, 'e11even-residences-beyond': createE11evenBeyond, 'jem-private-residences': createJem, 'anantara-miami-resort-residences': createAnantara,
   'edition-residences-edgewater': createEditionEdgewater, 'legacy-at-miami-worldcenter': createLegacy, 'lilli-miami-edgewater': createLilli, 'edge-house-miami': createEdgeHouse, 'jean-georges-miami-tropic-residences': createMiamiTropic,
   'st-regis-residences-brickell': createStRegisBrickell, 'lofty-brickell': createLofty, 'andare-residences-by-pininfarina': createAndare, 'viceroy-residences-fort-lauderdale': createViceroyFortLauderdale, 'the-standard-residences-brickell': createStandardBrickell,
-  'ombelle-residences': createOmbelle, 'natiivo-fort-lauderdale': createNatiivoFortLauderdale, 'hub-miami': createHub, 'one-twenty-brickell-signature-residences': createOneTwentySignature, 'palm-tree-residences-miami': createPalmTree };
+  'ombelle-residences': createOmbelle, 'natiivo-fort-lauderdale': createNatiivoFortLauderdale, 'hub-miami': createHub, 'one-twenty-brickell-signature-residences': createOneTwentySignature, 'palm-tree-residences-miami': createPalmTree,
+  'cove-miami': createCove, 'icon-beach-residences': createIconBeach, 'hq-residences-miami': createHQ, 'domus-brickell-center': createDomusBrickellCenter, 'sage-intracoastal-residences': createSage };
 // Models with a lighter version for when they are far away (`lite: true`)
-export const HERO_LITE = new Set(['888-brickell-by-dolce-gabbana', 'ora-by-casa-tua', '130-biscayne-boulevard', 'cipriani-residences-miami', 'okan-tower', 'the-residences-at-1428-brickell', '619-brickell-by-nobu', 'the-residences-at-mandarin-oriental', 'mandarin-oriental-north-tower', 'baccarat-residences-miami', 'miami-beach-club', 'bentley-residences-sunny-isles', 'the-st-regis-residences-sunny-isles', 'e11even-residences-beyond', 'jem-private-residences', 'anantara-miami-resort-residences', 'edition-residences-edgewater', 'legacy-at-miami-worldcenter', 'lilli-miami-edgewater', 'edge-house-miami', 'jean-georges-miami-tropic-residences', 'st-regis-residences-brickell', 'lofty-brickell', 'andare-residences-by-pininfarina', 'viceroy-residences-fort-lauderdale', 'the-standard-residences-brickell', 'ombelle-residences', 'natiivo-fort-lauderdale', 'hub-miami', 'one-twenty-brickell-signature-residences', 'palm-tree-residences-miami']);
+export const HERO_LITE = new Set(['888-brickell-by-dolce-gabbana', 'ora-by-casa-tua', '130-biscayne-boulevard', 'cipriani-residences-miami', 'okan-tower', 'the-residences-at-1428-brickell', '619-brickell-by-nobu', 'the-residences-at-mandarin-oriental', 'mandarin-oriental-north-tower', 'baccarat-residences-miami', 'miami-beach-club', 'bentley-residences-sunny-isles', 'the-st-regis-residences-sunny-isles', 'e11even-residences-beyond', 'jem-private-residences', 'anantara-miami-resort-residences', 'edition-residences-edgewater', 'legacy-at-miami-worldcenter', 'lilli-miami-edgewater', 'edge-house-miami', 'jean-georges-miami-tropic-residences', 'st-regis-residences-brickell', 'lofty-brickell', 'andare-residences-by-pininfarina', 'viceroy-residences-fort-lauderdale', 'the-standard-residences-brickell', 'ombelle-residences', 'natiivo-fort-lauderdale', 'hub-miami', 'one-twenty-brickell-signature-residences', 'palm-tree-residences-miami', 'cove-miami', 'icon-beach-residences', 'hq-residences-miami', 'domus-brickell-center', 'sage-intracoastal-residences']);
 // Models whose metal and glass need a sky with contrast to mirror (heroSurface.cityEnvironment)
 export const HERO_REFLECT = new Set([...HERO_LITE, 'mercedes-benz-places-miami', 'villa-miami', 'aria-reserve-north-tower', 'casa-bella', 'delano-residences-miami']);
 // Compass bearing each model's front looks toward. Faena's V opens onto the Miami River, to the south-south-east of the site.
@@ -189,4 +191,8 @@ export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 1
   'st-regis-residences-brickell': 142.72, 'lofty-brickell': 2.66, 'the-standard-residences-brickell': 85, 'andare-residences-by-pininfarina': 89, 'viceroy-residences-fort-lauderdale': 88.38,
   // Batch 7 sits square to each lot; which side is the front is a reading of the views, not confirmed. HUB: from the view with the
   // federal courthouse behind it to the left. One Twenty Signature: the first tower stands behind it, to the north.
-  'ombelle-residences': 88.47, 'natiivo-fort-lauderdale': 178.41, 'hub-miami': 357.67, 'one-twenty-brickell-signature-residences': 178.39, 'palm-tree-residences-miami': 178.09 };
+  'ombelle-residences': 88.47, 'natiivo-fort-lauderdale': 178.41, 'hub-miami': 357.67, 'one-twenty-brickell-signature-residences': 178.39, 'palm-tree-residences-miami': 178.09,
+  // Cove's long side and Sage's twin stacks look east over the water (views from the bay and the Intracoastal). HQ from the north-west
+  // with the bay to the left; its box reaches south, as filed. Icon Beach: the townhouses are on the Intracoastal side, to the west.
+  // Domus Brickell Center has no clear front, kept square to its street.
+  'cove-miami': 88.24, 'icon-beach-residences': 267.35, 'hq-residences-miami': 358.55, 'domus-brickell-center': 88.49, 'sage-intracoastal-residences': 101.83 };
