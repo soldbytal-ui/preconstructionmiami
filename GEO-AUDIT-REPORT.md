@@ -359,3 +359,6 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - /preconstruction-3d had one link from page content and claimed every tower is drawn "at its real height and footprint", which is not true of all. Rebuilt the text under the map: live counts, a table of 23 areas linking to the area pages and each one's tallest tower, five questions with FAQ data, an honest accuracy answer. Links added from the completion-year pages and /tallest-buildings.
 - Still low: one content link each to /construction/the-waterway-riviera-beach, /buildings/solaris-at-brickell and /architects/j-scott-architecture (all reachable from their index pages).
 - Score: thin content 97 → 98.
+
+## 2026-12-23 20:41 UTC: listing pictures
+- 612 gallery pictures checked; 64 wrong, blank or stock entries removed on 32 listings; 72 Carlyle's blank main and share picture replaced by a real rendering with descriptive alt texts.

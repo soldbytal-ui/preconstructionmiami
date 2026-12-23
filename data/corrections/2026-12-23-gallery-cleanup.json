@@ -1,0 +1,543 @@
+{
+ "date": "2026-12-23",
+ "why": "Every gallery picture of the 150 unfinished projects looked at. Removed from the listings (files stay in storage): pictures of other projects, blanks, logos, stock people and boats, plain maps, near-copies.",
+ "removed": [
+  {
+   "slug": "origin-residences",
+   "position": 0,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/origin-residences/main.webp",
+   "source": "https://origin-residences.com/img/og.jpg",
+   "alt": "Origin Residences rendering 1",
+   "why": "other project"
+  },
+  {
+   "slug": "origin-residences",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/origin-residences/g-1.webp",
+   "source": "https://origin-residences.com/img/map.jpg",
+   "alt": "Origin Residences rendering 2",
+   "why": "other project"
+  },
+  {
+   "slug": "origin-residences",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/origin-residences/g-2.webp",
+   "source": "https://origin-residences.com/img/map_2.jpg",
+   "alt": "Origin Residences rendering 3",
+   "why": "other project"
+  },
+  {
+   "slug": "origin-residences",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/origin-residences/g-3.webp",
+   "source": "https://origin-residences.com/img/master_plan.jpg",
+   "alt": "Origin Residences rendering 4",
+   "why": "other project"
+  },
+  {
+   "slug": "bay-villas",
+   "position": 0,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/bay-villas/main.webp",
+   "source": "https://bay-villas.com/storage/uploads/ae_complexes/536/project_files/opengraph_image/snimok-ekrana-2024-02-26-v-145316.png",
+   "alt": "Bay Villas rendering 1",
+   "why": "other project"
+  },
+  {
+   "slug": "72-carlyle-miami-beach",
+   "position": 0,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/72-carlyle-miami-beach/main.webp",
+   "source": "https://72carlyle.com/img/social-image-opengraph.jpg",
+   "alt": "72 Carlyle Miami Beach - Image 1",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "72-carlyle-miami-beach",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/72-carlyle-miami-beach/g-1.webp",
+   "source": "https://72carlyle.com/img/clipart/leaf-shadow-1.webp",
+   "alt": "72 Carlyle Miami Beach - Image 2",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "avenia-aventura-by-fendi-casa",
+   "position": 6,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/avenia-aventura-by-fendi-casa/g-6.webp",
+   "source": "https://aveniaaventura.com/wp-content/uploads/2025/04/homepage_top_watercolor.jpg",
+   "alt": "Avenia Aventura by Fendi Casa rendering 7",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "avenia-aventura-by-fendi-casa",
+   "position": 7,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/avenia-aventura-by-fendi-casa/g-7.webp",
+   "source": "https://aveniaaventura.com/wp-content/uploads/2025/04/homepage_middle_watercolor.jpg",
+   "alt": "Avenia Aventura by Fendi Casa rendering 8",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "bay-harbor-towers",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/bay-harbor-towers/g-2.webp",
+   "source": "https://bayharbortowers.com/wp-content/uploads/2023/11/water-ripple-bg-1.jpg",
+   "alt": "Bay Harbor Towers rendering 3",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "bay-harbor-towers",
+   "position": 6,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/bay-harbor-towers/g-6.webp",
+   "source": "https://bayharbortowers.com/wp-content/uploads/2023/12/BHT_19-1.jpg",
+   "alt": "Bay Harbor Towers rendering 7",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "seventeen-gables",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/seventeen-gables/g-3.webp",
+   "source": "https://www.seventeengables.com/wp-content/uploads/illustration-1.png",
+   "alt": "Seventeen Gables rendering 4",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "shoma-bay",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/shoma-bay/g-1.webp",
+   "source": "https://cdn.prod.website-files.com/60be753377a701a366693799/657c68b0d57f792e5caa7057_backgroundShomaBay.jpg",
+   "alt": "Shoma Bay rendering 2",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "surf-row-residences",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/surf-row-residences/g-2.webp",
+   "source": "https://www.surfrowresidences.com/wp-content/uploads/2025/02/vision-sketch.jpg",
+   "alt": "Surf Row Residences rendering 3",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "surf-row-residences",
+   "position": 7,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/surf-row-residences/g-7.webp",
+   "source": "https://www.surfrowresidences.com/wp-content/uploads/2024/10/Surf-Row_14-scaled.jpg",
+   "alt": "Surf Row Residences rendering 8",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "the-residences-at-1428-brickell",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-residences-at-1428-brickell/g-4.webp",
+   "source": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/LDV8wmoFAc5oXmlNvCAv/media/87e0cde8-a00e-484b-8f5d-80e1d9f279fc.jpeg",
+   "alt": "The Residences at 1428 Brickell rendering 5",
+   "why": "blank or a pattern"
+  },
+  {
+   "slug": "the-lincoln-coconut-grove",
+   "position": 5,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-lincoln-coconut-grove/g-5.webp",
+   "source": "https://thelincolncoconutgrove.com/wp-content/uploads/2026/02/the-lincoln-coconut-grove-3.jpg",
+   "alt": "The Lincoln Coconut Grove rendering 6",
+   "why": "logo"
+  },
+  {
+   "slug": "andare-residences-by-pininfarina",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/andare-residences-by-pininfarina/g-3.webp",
+   "source": "https://andareresidences.com/wp-content/uploads/2023/10/ANDARE_ASLxRELATED_0738.jpg",
+   "alt": "Andare Residences by Pininfarina rendering 4",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "cove-miami",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/cove-miami/g-1.webp",
+   "source": "https://covemia.com/wp-content/uploads/2026/03/Couple-Looking-Out-Cove-Miami-Residences.jpg",
+   "alt": "Cove Miami rendering 2",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "elle-residences-miami",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/elle-residences-miami/g-3.webp",
+   "source": "https://elleresidencesmiami.com/wp-content/uploads/2024/09/toa_23_3-1-960x813.jpg",
+   "alt": "ELLE Residences Miami rendering 4",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "lofty-brickell",
+   "position": 5,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/lofty-brickell/g-6.webp",
+   "source": "https://i0.wp.com/loftybrickell.com/wp-content/uploads/city-overlook-video-poster.jpg?w=1402&quality=89&ssl=1",
+   "alt": "LOFTY Brickell rendering 7",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "oasis-hallandale-east-tower",
+   "position": 6,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/oasis-hallandale/g-5.webp",
+   "source": "https://hallandaleoasis.com/wp-content/uploads/2025/03/Oasis_Lifestyle_retail-scaled-1.jpg",
+   "alt": "Oasis Hallandale rendering",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "pagani-residences-miami",
+   "position": 5,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/pagani-residences-miami/g-7.webp",
+   "source": "https://paganiresidences.com/wp-content/uploads/Group-16530-1.jpg",
+   "alt": "Pagani Residences Miami rendering 8",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "palma-miami-beach",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/palma-miami-beach/g-3.webp",
+   "source": "https://palmamiamibeach.com/images/home/golden-girl.webp",
+   "alt": "Palma Miami Beach rendering 4",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "rivage-bal-harbour",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/rivage-bal-harbour/g-1.webp",
+   "source": "https://rivagebalharbour.com/wp-content/uploads/2026/02/Beach_Sunset.jpg",
+   "alt": "Rivage Bal Harbour rendering 2",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "rivage-bal-harbour",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/rivage-bal-harbour/g-2.webp",
+   "source": "https://rivagebalharbour.com/wp-content/uploads/2024/02/Boat.jpg",
+   "alt": "Rivage Bal Harbour rendering 3",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "rivage-bal-harbour",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/rivage-bal-harbour/g-3.webp",
+   "source": "https://rivagebalharbour.com/wp-content/uploads/2024/02/Trees.jpg",
+   "alt": "Rivage Bal Harbour rendering 4",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "rivage-bal-harbour",
+   "position": 4,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/rivage-bal-harbour/g-4.webp",
+   "source": "https://rivagebalharbour.com/wp-content/uploads/2024/02/Collins_ave.jpg",
+   "alt": "Rivage Bal Harbour rendering 5",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "sage-intracoastal-residences",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sage-intracoastal-residences/g-1.webp",
+   "source": "https://sageresidencesftl.com/wp-content/uploads/2026/02/yacht-in-movement.webp",
+   "alt": "Sage Intracoastal Residences rendering 2",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "sage-intracoastal-residences",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sage-intracoastal-residences/g-2.webp",
+   "source": "https://sageresidencesftl.com/wp-content/uploads/2026/02/posterVideoBanne.webp",
+   "alt": "Sage Intracoastal Residences rendering 3",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "season-one-brickell",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/season-one-brickell/g-2.webp",
+   "source": "https://seasononebrickell.com/assets/mosaico/03-varanda.webp",
+   "alt": "Season One Brickell rendering 3",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "season-one-brickell",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/season-one-brickell/g-3.webp",
+   "source": "https://seasononebrickell.com/assets/mosaico/04-taca.webp",
+   "alt": "Season One Brickell rendering 4",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "sixth-and-rio",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sixth-and-rio/g-1.webp",
+   "source": "https://www.sixthandrio.com/wp-content/uploads/2023/03/location-header-1.jpg",
+   "alt": "Sixth & Rio rendering 2",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "sixth-and-rio",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sixth-and-rio/g-2.webp",
+   "source": "https://sixthandrio.com/wp-content/uploads/2024/05/Group-13999.png",
+   "alt": "Sixth & Rio rendering 3",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "sixth-and-rio",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sixth-and-rio/g-3.webp",
+   "source": "https://sixthandrio.com/wp-content/uploads/2023/04/section-1.jpg",
+   "alt": "Sixth & Rio rendering 4",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "sixth-and-rio",
+   "position": 6,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/sixth-and-rio/g-6.webp",
+   "source": "https://sixthandrio.com/wp-content/uploads/2023/04/section-4.jpg",
+   "alt": "Sixth & Rio rendering 7",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "the-perigon",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-perigon/g-2.webp",
+   "source": "https://images.prismic.io/perigon-miami-beach/07900354-4e28-41df-9c17-11ec24e5202f_SHOT_011_3688_WEB.jpg?auto=compress%2Cformat&rect=186%2C0%2C2987%2C2240&w=3840&max-width=768&fit=max",
+   "alt": "The Perigon rendering 3",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "the-perigon",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-perigon/g-4.webp",
+   "source": "https://images.prismic.io/perigon-miami-beach/07900354-4e28-41df-9c17-11ec24e5202f_SHOT_011_3688_WEB.jpg?auto=compress%2Cformat&rect=0%2C175%2C3360%2C1890&w=3840&fit=max",
+   "alt": "The Perigon rendering 5",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "the-perigon",
+   "position": 4,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-perigon/g-6.webp",
+   "source": "https://images.prismic.io/perigon-miami-beach/fa553331-14f3-4c36-99c5-d9fc25464465_SHOT_010_3507_WEB.jpg?auto=compress%2Cformat&rect=184%2C0%2C2928%2C2196&w=3840&max-width=768&fit=max",
+   "alt": "The Perigon rendering 7",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "the-residences-at-1428-brickell",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-residences-at-1428-brickell/g-5.webp",
+   "source": "https://assets.cdn.filesafe.space/LDV8wmoFAc5oXmlNvCAv/media/471c4194-593d-4c8d-b915-06061d7e2aab.jpeg",
+   "alt": "The Residences at 1428 Brickell rendering 6",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "the-ritz-carlton-residences-west-palm-beach",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-ritz-carlton-residences-west-palm-beach/g-4.webp",
+   "source": "https://theresidenceswestpalmbeach.com/wp-content/uploads/2025/01/DSC07993.jpg",
+   "alt": "The Ritz-Carlton Residences, West Palm Beach rendering 4",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "the-standard-residences-brickell",
+   "position": 7,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-standard-residences-brickell/g-7.webp",
+   "source": "https://thestandardresidencesbrickell.com/wp-content/uploads/2025/10/Hires.png",
+   "alt": "The Standard Residences Brickell rendering 8",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "the-standard-residences-brickell",
+   "position": 8,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-standard-residences-brickell/g-8.webp",
+   "source": "https://thestandardresidencesbrickell.com/wp-content/uploads/2025/10/millenials.png",
+   "alt": "The Standard Residences Brickell rendering 9",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "the-well-coconut-grove",
+   "position": 5,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-well-coconut-grove/g-5.webp",
+   "source": "https://i0.wp.com/www.thewellcg.com/wp-content/uploads/3165697-1.jpg?w=1599&quality=89&ssl=1",
+   "alt": "THE WELL Coconut Grove rendering 6",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "the-well-coconut-grove",
+   "position": 6,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-well-coconut-grove/g-6.webp",
+   "source": "https://i0.wp.com/www.thewellcg.com/wp-content/uploads/Stocksy_txp4c8a6853Yvl200_Medium_1101164.jpg?w=1599&quality=89&ssl=1",
+   "alt": "THE WELL Coconut Grove rendering 7",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "faena-residences-miami",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/faena-residences-miami/g-2.webp",
+   "source": "https://cdn.prod.website-files.com/6549289db625d622593bce1b/66aaaf1950f488f80bb4909b_faena_background.jpg",
+   "alt": "Faena Residences Miami rendering 3",
+   "why": "people, boats or objects, not the project"
+  },
+  {
+   "slug": "7200-collins",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/7200-collins/g-2.webp",
+   "source": "https://7200collins.com/wp-content/uploads/2025/05/Home-Location-Map-7200-Collins-North-Beach-Miami.jpg",
+   "alt": "7200 Collins rendering 3",
+   "why": "plain map (the page has its own)"
+  },
+  {
+   "slug": "avenia-aventura-by-fendi-casa",
+   "position": 4,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/avenia-aventura-by-fendi-casa/g-4.webp",
+   "source": "https://aveniaaventura.com/wp-content/uploads/2025/01/2025_01_08_neighborhood_map_ok-1.png",
+   "alt": "Avenia Aventura by Fendi Casa rendering 5",
+   "why": "plain map (the page has its own)"
+  },
+  {
+   "slug": "one-twenty-brickell-residences",
+   "position": 6,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/one-twenty-brickell-residences/g-6.webp",
+   "source": "https://onetwentyresidences.com/wp-content/uploads/2026/08/Map-location-Desk-img-jpg-1.jpg",
+   "alt": "One Twenty Brickell Residences rendering 7",
+   "why": "plain map (the page has its own)"
+  },
+  {
+   "slug": "season-one-brickell",
+   "position": 6,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/season-one-brickell/g-6.webp",
+   "source": "https://seasononebrickell.com/assets/mapa/brickell.webp",
+   "alt": "Season One Brickell rendering 7",
+   "why": "plain map (the page has its own)"
+  },
+  {
+   "slug": "the-lincoln-coconut-grove",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-lincoln-coconut-grove/g-2.webp",
+   "source": "https://thelincolncoconutgrove.com/wp-content/uploads/2025/05/CG_Micro_Map_V06_R05_2025_05_12.jpg",
+   "alt": "The Lincoln Coconut Grove rendering 3",
+   "why": "plain map (the page has its own)"
+  },
+  {
+   "slug": "the-lincoln-coconut-grove",
+   "position": 6,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-lincoln-coconut-grove/g-6.webp",
+   "source": "https://thelincolncoconutgrove.com/wp-content/uploads/2025/08/CG_Macro_Map_POI_V08_R07_2025.08.18.jpg",
+   "alt": "The Lincoln Coconut Grove rendering 7",
+   "why": "plain map (the page has its own)"
+  },
+  {
+   "slug": "tula-residences",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/tula-residences/g-1.webp",
+   "source": "https://tularesidences.com/wp-content/uploads/2025/08/tula_map2.png",
+   "alt": "Tula Residences rendering 2",
+   "why": "plain map (the page has its own)"
+  },
+  {
+   "slug": "twenty-sixth-and-2nd-wynwood",
+   "position": 6,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/twenty-sixth-and-2nd-wynwood/g-6.webp",
+   "source": "https://www.twentysixthand2ndwynwood.com/images/factsheet/english/26&2_Fact Sheet English-page-00013.webp",
+   "alt": "Twenty Sixth & 2nd Wynwood rendering 7",
+   "why": "plain map (the page has its own)"
+  },
+  {
+   "slug": "ella-miami-beach",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/ella-miami-beach/g-1.webp",
+   "source": "https://ellamiamibeach.com/uploads/transforms/fa852d3c99f0e767db940781276fb568/1795/8c5cc8aabbc41f3cdb4f0fb588483b31_dd3b6a8916264f6ea9284420286b969c.webp",
+   "alt": "Ella Miami Beach - Image 2",
+   "why": "brand drawings"
+  },
+  {
+   "slug": "ella-miami-beach",
+   "position": 2,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/ella-miami-beach/g-2.webp",
+   "source": "https://ellamiamibeach.com/uploads/transforms/fa852d3c99f0e767db940781276fb568/1793/6f9047cc9f585dacda7d8d8b57005aa3_dd3b6a8916264f6ea9284420286b969c.webp",
+   "alt": "Ella Miami Beach - Image 3",
+   "why": "brand drawings"
+  },
+  {
+   "slug": "ella-miami-beach",
+   "position": 3,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/ella-miami-beach/g-3.webp",
+   "source": "https://ellamiamibeach.com/uploads/transforms/fa852d3c99f0e767db940781276fb568/1797/beff770777cb8a2a26301dffdb85444d_dd3b6a8916264f6ea9284420286b969c.webp",
+   "alt": "Ella Miami Beach - Image 4",
+   "why": "brand drawings"
+  },
+  {
+   "slug": "ella-miami-beach",
+   "position": 4,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/ella-miami-beach/g-4.webp",
+   "source": "https://ellamiamibeach.com/uploads/transforms/bc9e33244d2d8a7bebbefa89bb319b9f/2931/ella_vignettes-03_dd3b6a8916264f6ea9284420286b969c.webp",
+   "alt": "Ella Miami Beach - Image 5",
+   "why": "brand drawings"
+  },
+  {
+   "slug": "ella-miami-beach",
+   "position": 5,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/ella-miami-beach/g-5.webp",
+   "source": "https://ellamiamibeach.com/uploads/transforms/fa852d3c99f0e767db940781276fb568/1796/42765df2c0f88a4600c87fa24f937449_0eaabd8d8604f3e83802441549c3c702.webp",
+   "alt": "Ella Miami Beach - Image 6",
+   "why": "brand drawings"
+  },
+  {
+   "slug": "ella-miami-beach",
+   "position": 6,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/ella-miami-beach/g-6.webp",
+   "source": "https://ellamiamibeach.com/uploads/transforms/11972840b2838e14e100824a4ac41e84/895/ella_final-03_4e57d52f89dc62001fa3deff5aab68af.webp",
+   "alt": "Ella Miami Beach - Image 7",
+   "why": "brand drawings"
+  },
+  {
+   "slug": "one-twenty-brickell-residences",
+   "position": 0,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/one-twenty-brickell-residences/main.webp",
+   "source": "https://onetwentyresidences.com/wp-content/uploads/2026/08/Background-Image-Hero-Landing.webp",
+   "alt": "One Twenty Brickell Residences rendering 1",
+   "why": "near-copy of another picture"
+  },
+  {
+   "slug": "palma-miami-beach",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/palma-miami-beach/g-1.webp",
+   "source": "https://palmamiamibeach.com/images/home/hero-text.webp",
+   "alt": "Palma Miami Beach rendering 2",
+   "why": "near-copy of another picture"
+  },
+  {
+   "slug": "the-avenue-coral-gables",
+   "position": 1,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-avenue-coral-gables/g-1.webp",
+   "source": "https://cdn.sanity.io/images/o9q4633l/production/63932ce3189065748b32479f9fefe084b6abc098-6000x4000.jpg",
+   "alt": "The Avenue Coral Gables rendering 2",
+   "why": "near-copy of another picture"
+  },
+  {
+   "slug": "the-residences-at-1428-brickell",
+   "position": 0,
+   "url": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-residences-at-1428-brickell/main.webp",
+   "source": "https://assets.cdn.filesafe.space/LDV8wmoFAc5oXmlNvCAv/media/680e638ceb94a8715005c763.png",
+   "alt": "The Residences at 1428 Brickell rendering 1",
+   "why": "near-copy of another picture"
+  }
+ ],
+ "mainImageUrl": {
+  "72-carlyle-miami-beach": {
+   "before": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/72-carlyle-miami-beach/main.webp",
+   "after": null
+  },
+  "bay-villas": {
+   "before": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/bay-villas/main.webp",
+   "after": null
+  },
+  "one-twenty-brickell-residences": {
+   "before": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/one-twenty-brickell-residences/main.webp",
+   "after": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/one-twenty-brickell-residences/g-1.webp"
+  },
+  "origin-residences": {
+   "before": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/origin-residences/main.webp",
+   "after": null
+  },
+  "the-residences-at-1428-brickell": {
+   "before": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-residences-at-1428-brickell/main.webp",
+   "after": "https://fnyrtptmcazhmoztmuay.supabase.co/storage/v1/object/public/listing-media/projects/the-residences-at-1428-brickell/g-6.webp"
+  }
+ },
+ "added": {
+  "72-carlyle-miami-beach": "seven renderings from the developer's site (72carlyle.com/img), served from /listing-photos/72-carlyle/"
+ }
+}

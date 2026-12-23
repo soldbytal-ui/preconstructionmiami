@@ -2023,3 +2023,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Skipped for now (no clear full view of the tower in our gallery): Continuum Club, Four Seasons Coconut Grove, Pagani, 1250 West Avenue, One Twenty Brickell.
 - Research: Redfin and a Singapore condo site show sunlight per home (Shadowmap). Our sun-by-floor idea is worth building: we already have tower heights, facings and the floor slider.
 - **Next:** SEO or site-health round; check every listing gallery for pictures of other buildings or logos. Then tower batch 10: 600 Miami Worldcenter, 14 ROC, and the next with clear views.
+
+## 2026-12-23, 20:41 UTC round: every listing gallery looked at
+- 612 pictures on 150 unfinished projects checked by eye. 64 entries removed from 32 listings: pictures of other projects (Origin Residences showed a Phuket project, Bay Villas one in Dubai), blanks, a logo, stock people and boats, plain maps, near-copies. Files stay in storage. Backup and reasons: data/corrections/2026-12-23-gallery-cleanup.json.
+- 72 Carlyle's main photo was completely blank; now seven renderings from the developer's site, served from public/listing-photos/72-carlyle/ (this session cannot upload to storage).
+- 1428 Brickell and One Twenty Brickell: main picture is now the clean version (no title text, brighter).
+- No photos now: Origin Residences, Bay Villas (plus those that had none). Ella Miami Beach still shows the developer's drawn artwork.
+- The Origin Residences map model was shaped from the Phuket pictures: redo it from the right building ("Origin Residences by Artefacto", 9760 W Bay Harbor Dr).
+- Idea: developer sites often list more renderings in their page code than they show first. Do the same for listings with no or one photo (Cove, Tula, Faena, Origin, Bay Villas).
+- **Next:** tower batch 10: 600 Miami Worldcenter, 14 ROC, and the next with clear views.
