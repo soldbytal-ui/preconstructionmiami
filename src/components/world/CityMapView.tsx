@@ -24,7 +24,7 @@ const CSS = `
 .pcm-tag b{font-size:12.5px;font-weight:600;max-width:166px;overflow:hidden;text-overflow:ellipsis}.pcm-tag span{font-size:11px;font-weight:500;color:#64F4D0}
 .pcm-tag.on{opacity:1;visibility:visible;pointer-events:auto}.pcm-tag:hover,.pcm-tag.sel{background:#64F4D0;color:#081B30}.pcm-tag:hover span,.pcm-tag.sel span{color:#00453e}
 .pcm-tag.pin{height:34px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.94);color:#081B30;border-color:rgba(8,27,48,.18);box-shadow:0 2px 8px rgba(8,27,48,.2)}.pcm-tag.pin b{font-size:11.5px}.pcm-tag.pin span{font-size:10.5px;color:#506176}
-.pcm-tag.dot{height:16px;width:16px;padding:0;border-radius:50%;background:#fff;border:4px solid #081B30;box-shadow:0 1px 5px rgba(8,27,48,.5)}.pcm-tag.dot b,.pcm-tag.dot span{display:none}.pcm-tag.dot:hover{background:#64F4D0}
+.pcm-tag.dot{height:16px;width:16px;padding:0;border-radius:50%;background:#fff;border:4px solid #081B30;box-shadow:0 1px 5px rgba(8,27,48,.5)}.pcm-tag.dot b,.pcm-tag.dot span{display:none}.pcm-tag.dot:hover{background:#64F4D0;height:28px;width:auto;padding:0 10px;border-width:1px;border-radius:9px;z-index:5}.pcm-tag.dot:hover b{display:block}
 .pcm-tag.rail{height:26px}.pcm-tag.rail span{display:none}.pcm-tag.rail.on{pointer-events:none}`;
 
 const HOW = (touch: boolean) => (touch ? 'Double-tap a spot to go there. Slide two fingers to move.' : 'Double-click a spot to go there. Drag to turn, right-drag to slide.');
@@ -75,8 +75,8 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
       // Finished buildings can wait until the city itself is up
       if (!tower) setTimeout(async () => {
         const [ex, c] = await Promise.all([fetch('/api/existing-buildings').then((r) => r.json()).catch(() => null), import('@/lib/construction')]); if (gone) return;
-        const pins: RealPin[] = list.filter((p) => p.status === 'COMPLETED').map((p) => ({ id: 'p:' + p.slug, kind: 'done', name: p.name, note: 'Completed', lat: p.latitude, lng: p.longitude, top: all.current.heights[p.slug] || (p.floors || 10) * 3.4 }));
-        for (const f of ex?.features || []) { const x = f.properties, [lng, lat] = f.geometry.coordinates; all.current.existing[x.slug] = x; pins.push({ id: 'b:' + x.slug, kind: 'done', name: x.name, note: x.yearBuilt ? `Built ${x.yearBuilt}` : 'Finished building', lat, lng, top: Number(x.heightM) || (x.floors || 8) * 3.4 }); }
+        const pins: RealPin[] = list.filter((p) => p.status === 'COMPLETED').map((p) => ({ id: 'p:' + p.slug, kind: 'done', name: p.name, note: 'Completed', lat: p.latitude, lng: p.longitude, top: all.current.heights[p.slug] || (p.floors || 10) * 3.4, big: true }));
+        for (const f of ex?.features || []) { const x = f.properties, [lng, lat] = f.geometry.coordinates; all.current.existing[x.slug] = x; pins.push({ id: 'b:' + x.slug, kind: 'done', name: x.name, note: x.yearBuilt ? `Built ${x.yearBuilt}` : 'Finished building', lat, lng, top: Number(x.heightM) || (x.floors || 8) * 3.4, big: (x.floors || 0) >= 12 || (x.units || 0) >= 75 || (!x.units && !!x.yearBuilt) }); }
         for (const x of c.constructionProjects) { all.current.cons[x.slug] = { ...x, facts: `${c.STATUS_LABEL[x.status]}, ${c.USE_LABEL[x.use].toLowerCase()}, ${c.sizeLine(x)}` }; pins.push({ id: 'c:' + x.slug, kind: 'cons', name: x.name, note: c.STATUS_LABEL[x.status], lat: x.latitude, lng: x.longitude, top: 30 }); }
         all.current.pins = pins; engine.current?.addPins(pins);
         const u = new URLSearchParams(window.location.search), id = u.has('building') ? 'b:' + u.get('building') : u.has('construction') ? 'c:' + u.get('construction') : ''; if (!embed && id) { const pin = pins.find((x) => x.id === id); if (pin) { if (id[0] === 'c') setCons(true); flyTo.current(pin); } }

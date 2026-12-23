@@ -1973,3 +1973,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Seen: HUB Miami's main picture is a view of the bay, not the building; g-3 shows its base. Location check wanted: One Twenty Signature versus the first One Twenty tower (the published view suggests the rail line is on the other side).
 - Research idea: UrbanLaunches-style sun by floor still the best candidate (see 22 Dec 23:33).
 - **Next:** SEO round or the sun-by-floor idea, then tower batch 8: Cove, Icon Beach, HQ, Domus Brickell Center, One Twenty Brickell (Hyde is finished: skip). Sage Intracoastal has a clear view for a later batch.
+
+## 2026-12-23, 06:06 UTC: Tal, "I dont see every building labeled" (finished buildings on the 3D city map)
+- State: 8,663 profiles, 8,030 with a map position (633 without: bad or range addresses in the state register). Brickell and Downtown core: about 158. Floors and year for only 54; 23 photos; IDX tables still empty.
+- Why names were missing: at most 14 extra names and 40 dots at a time; nothing beyond 2.6 km from the camera; a street address often falls on the pavement, so the name sat at street level behind the building and was counted as hidden.
+- Changed (`realCity.ts`): names go to the building's own roof (looks up to 40 m round the address); up to 46 names and 160 dots on a large screen; buildings of 75+ homes or 12+ floors show from 4.2 km and come first, small ones from 1.5 km; pointing at a dot shows its name.
+- Added from public sources (Wikipedia, OpenStreetMap): One Miami West, Two Tequesta Point, Paramount Miami Worldcenter (floors left empty: sources say 55 and 60). One Miami East got its position, height, floors, year and street address.
+- Offices, hotels and rental buildings have no profile by Tal's own rule (condos only), so they carry no name.
+- Still open: other known condo towers missing from the register list (check the tallest-buildings list against profiles); 29 duplicate profiles.

@@ -27,7 +27,7 @@ export type Stage = 'all' | 'planned' | 'building' | 'done';
 /** One of our planned towers. `year` 9999: no date given. */
 export type RealSite = { profile: any; name: string; rings: number[][][]; tag: string; year: number; stage: Stage };
 /** A name on something that is already in the photographs, or that we have no model for. */
-export type RealPin = { id: string; kind: 'done' | 'cons' | 'rail'; name: string; note: string; lat: number; lng: number; top: number };
+export type RealPin = { id: string; kind: 'done' | 'cons' | 'rail'; name: string; note: string; lat: number; lng: number; top: number; big?: boolean };
 export type Spot = { lat: number; lng: number; from: number; dist: number; up: number };
 export type RealCity = {
   addSites: (s: RealSite[]) => void; addPins: (p: RealPin[]) => void; showPins: (kinds: RealPin['kind'][]) => void;
@@ -40,7 +40,7 @@ export type RealCity = {
   dispose: () => void;
 };
 type Rec = { site: RealSite; group: THREE.Group; model: THREE.Group; full: boolean; ok: boolean; later?: boolean; ground: number; fixed: boolean; pos: THREE.Vector3; r: number; top: number; up: number; want: number; wait: number };
-type Tag = { el: HTMLButtonElement; rec?: Rec; pin?: RealPin; pos: THREE.Vector3; hidden: boolean; eye?: THREE.Vector3; w?: number };   // eye: where the camera stood when `hidden` was last checked
+type Tag = { el: HTMLButtonElement; rec?: Rec; pin?: RealPin; pos: THREE.Vector3; roof?: boolean; probe?: { i: number; best: THREE.Vector3 | null; x: number; z: number }; hidden: boolean; eye?: THREE.Vector3; w?: number };   // eye: where the camera stood when `hidden` was last checked
 
 const GROUND = -24.5, DEG = Math.PI / 180;
 const metres = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => Math.hypot((a.lng - b.lng) * 100200, (a.lat - b.lat) * 110900);
@@ -173,7 +173,7 @@ export function createRealCity(box: HTMLElement, o: {
   const overlay = document.createElement('div'); overlay.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none'; box.appendChild(overlay);
   const tagList: Tag[] = [];
   function makeTag(name: string, note: string, cls: string, click: (() => void) | null) {
-    const el = document.createElement('button'); el.type = 'button'; el.className = 'pcm-tag ' + cls; el.tabIndex = -1;
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'pcm-tag ' + cls; el.tabIndex = -1; el.title = name;
     const n = document.createElement('b'), t = document.createElement('span'); n.textContent = name; t.textContent = note; el.append(n, t);
     if (click) el.addEventListener('click', click); overlay.appendChild(el); return el;
   }
@@ -325,7 +325,7 @@ export function createRealCity(box: HTMLElement, o: {
   function stockPins() {                                              // only the ones close by get an element on the page
     const have = new Map(tagList.filter((t) => t.pin).map((t) => [t.pin!, t]));
     for (const p of pins) {
-      const ok = kinds.includes(p.kind) && Math.hypot(at(p.lat, p.lng, 0).x - controls.target.x, at(p.lat, p.lng, 0).z - controls.target.z) < 1900, t = have.get(p);
+      const q = at(p.lat, p.lng, 0), ok = kinds.includes(p.kind) && Math.hypot(q.x - controls.target.x, q.z - controls.target.z) < (p.kind !== 'done' ? 1900 : p.big ? 3000 : 1300), t = have.get(p);
       if (ok && !t) tagList.push({ el: makeTag(p.name, p.note, 'pin ' + p.kind, p.kind === 'rail' ? null : () => o.onPin(p)), pin: p, pos: at(p.lat, p.lng, GROUND + p.top), hidden: true });
       else if (!ok && t) { t.el.remove(); tagList.splice(tagList.indexOf(t), 1); }
     }
@@ -351,31 +351,40 @@ export function createRealCity(box: HTMLElement, o: {
     return k > 0.02 && k < 0.98 && Math.hypot(c.x + dx * k - q.pos.x, c.z + dz * k - q.pos.z) < (q.site.profile.widthM || 30) * 0.45 && c.y + (to.y - c.y) * k < q.ground + q.top;
   };
   function placeTags() {
-    const w = box.clientWidth, h = box.clientHeight, top0 = o.embed ? 8 : w < 700 ? 168 : 12, max = o.mobile || o.embed ? 8 : 16;
+    const w = box.clientWidth, h = box.clientHeight, top0 = o.embed ? 8 : w < 700 ? 168 : 12, max = o.mobile || o.embed ? 8 : 16, room = Math.round(Math.min(1, (w * h) / 1.3e6) * 46);
     const taken: number[][] = o.embed ? [[0, 0, 230, 56], [w - 270, 0, w, w < 560 ? 100 : 160]] : w < 700 ? [[0, 0, w, 168]] : chosen ? [[0, 0, 350, 210], [w - 350, h - 470, w, h]] : [[0, 0, 350, 210]];
     const seen = tagList.map((t) => {
       if (t.rec) t.pos.set(t.rec.pos.x, t.rec.ground + t.rec.top + 6, t.rec.pos.z);
       const d = t.pos.distanceTo(camera.position); v.copy(t.pos).project(camera);
-      return { t, d, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, on: !floor && (t.rec ? t.rec.up > 0.9 && d < 4200 : d < 2600) && v.z < 1 && Math.abs(v.x) < 0.98 && v.y < 1 && v.y > -0.7 };
-    }).sort((a, b) => (a.t.rec && a.t.rec === chosen ? -1 : b.t.rec && b.t.rec === chosen ? 1 : (a.t.pin ? 1 : 0) - (b.t.pin ? 1 : 0) || a.d - b.d));
+      return { t, d, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, on: !floor && (t.rec ? t.rec.up > 0.9 && d < 4200 : d < (t.pin!.kind !== 'done' ? 2600 : t.pin!.big ? 4200 : 1500)) && v.z < 1 && Math.abs(v.x) < 0.98 && v.y < 1 && v.y > -0.7 };
+    }).sort((a, b) => (a.t.rec && a.t.rec === chosen ? -1 : b.t.rec && b.t.rec === chosen ? 1 : (a.t.pin ? 1 : 0) - (b.t.pin ? 1 : 0) || a.d * (a.t.pin && !a.t.pin.big ? 2 : 1) - b.d * (b.t.pin && !b.t.pin.big ? 2 : 1)));
     // our own towers are checked every time; the photographed city, which costs more, one tag at a time
     const inView = seen.filter((s) => s.on), began = performance.now();
+    // Puts a finished building's name on its roof in the photographs. A street address often falls on the pavement in front of
+    // the door, so when nothing stands at the point itself, later turns look round it in widening rings, one probe a turn.
+    const probe = (t: Tag) => {
+      const pin = t.pin!, s = (t.probe ||= { i: 0, best: null, x: t.pos.x, z: t.pos.z }), ringNo = Math.ceil(s.i / 8), a = (s.i % 8) * Math.PI / 4 + (ringNo % 2) * 0.39, R = [0, 14, 26, 40][ringNo];
+      ray.set(new THREE.Vector3(s.x + Math.cos(a) * R, 700, s.z + Math.sin(a) * R), new THREE.Vector3(0, -1, 0)); const hit = ray.intersectObject(tiles.group, true)[0];
+      if (hit && (!s.best || hit.point.y > s.best.y + 3)) s.best = hit.point.clone();
+      const enough = !!s.best && s.best.y > GROUND + (pin.big ? 32 : 6);      // houses settle for any roof; the big ones look on until a tower turns up
+      if (s.i === 0 && s.best && s.best.y > GROUND - 5) t.pos.y = s.best.y + 5;
+      if ((enough && s.i % 8 === 0) || s.i >= (pin.kind !== 'done' ? 0 : pin.big ? 24 : 8)) { t.roof = true; if (s.i && s.best && s.best.y > GROUND + 6) { t.pos.set(s.best.x, s.best.y + 5, s.best.z); t.eye = undefined; } }
+      s.i++;
+    };
     const check = (one: (typeof seen)[number]) => {
-      if (one.t.pin && !one.t.eye) {                                 // first look at a finished building: put its name on the roof in the photographs
-        ray.set(new THREE.Vector3(one.t.pos.x, 700, one.t.pos.z), new THREE.Vector3(0, -1, 0)); const roof = ray.intersectObject(tiles.group, true)[0]; if (roof && roof.point.y > GROUND - 5) one.t.pos.y = roof.point.y + 5;
-      }
+      if (one.t.pin && !one.t.probe) probe(one.t);                   // first look at a finished building: its name goes on the roof
       ray.set(camera.position, v.copy(one.t.pos).sub(camera.position).normalize()); ray.far = v.copy(one.t.pos).distanceTo(camera.position) - 20; one.t.hidden = ray.intersectObject(tiles.group, true).length > 0; one.t.eye = camera.position.clone(); ray.far = Infinity;
     };
     // speed: new names a few at a time, never more than 4 ms a frame; the others again only after the camera has moved
-    if (!fly && tiles.errorTarget <= COARSE / 2) { let any = false; for (const q of inView) if (!q.t.eye) { check(q); any = true; if (performance.now() - began > 4) break; } if (!any && ++look % 3 === 0) { const q = inView.find((k) => k.t.eye!.distanceToSquared(camera.position) > 900); if (q) check(q); } }
+    if (!fly && tiles.errorTarget <= COARSE / 2) { let any = false; for (const q of inView) if (!q.t.eye) { check(q); any = true; if (performance.now() - began > 4) break; } if (!any) { for (const q of inView) if (q.t.pin && !q.t.roof) { probe(q.t); any = true; if (performance.now() - began > 4) break; } } if (!any && ++look % 3 === 0) { const q = inView.find((k) => k.t.eye!.distanceToSquared(camera.position) > 900); if (q) check(q); } }
     let n = 0, dots = 0; const mine = [...recs.values()];
     for (const s of seen) {
       const el = s.t.el, own = !!s.t.rec && s.t.rec === chosen, W = (s.t.w ||= el.offsetWidth || 0) || 130, H = s.t.pin ? 34 : 40; let top = Math.max(top0, s.y - H - 8); const x = Math.max(6, Math.min(w - W - 6, s.x - W / 2));
       const clash = () => taken.some((t) => x - 4 < t[2] && t[0] < x + W + 4 && top - 3 < t[3] && t[1] < top + H + 3);
       if (s.t.rec) for (let i = 0; i < 2 && clash() && top > 60; i++) top -= H + 7;           // no room: move up its own beam of light
-      const free = s.on && (own || (!s.t.hidden && !mine.some((q) => q !== s.t.rec && q.up === 1 && standsBefore(q, s.t.pos)))), ok = free && n < max + (s.t.pin ? (o.mobile ? 5 : 14) : 0) && !clash();
+      const free = s.on && (own || (!s.t.hidden && !mine.some((q) => q !== s.t.rec && q.up === 1 && standsBefore(q, s.t.pos)))), ok = free && n < max + (s.t.pin ? (o.mobile ? 5 : room) : 0) && !clash();
       // a profiled building whose name does not fit still gets a dot to click
-      const dot = !ok && free && s.t.pin?.kind === 'done' && dots < 40 && !taken.some((t) => s.x - 9 < t[2] && t[0] < s.x + 9 && s.y - 9 < t[3] && t[1] < s.y + 9);
+      const dot = !ok && free && s.t.pin?.kind === 'done' && dots < (o.mobile ? 60 : 160) && !taken.some((t) => s.x - 9 < t[2] && t[0] < s.x + 9 && s.y - 9 < t[3] && t[1] < s.y + 9);
       if (dot) { dots++; el.style.transform = `translate(${Math.round(s.x - 8)}px, ${Math.round(s.y - 8)}px)`; }
       if (ok) { taken.push([x - 4, top - 3, x + W + 4, top + H + 3]); n++; el.style.transform = `translate(${Math.round(x)}px, ${Math.round(top)}px)`; }
       el.classList.toggle('on', ok || dot); el.classList.toggle('dot', dot); el.classList.toggle('sel', own);
