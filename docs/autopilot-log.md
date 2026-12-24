@@ -2101,3 +2101,4 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Lesson: aerial checks catch wrong lots but not a listing that mixes two buildings; compare main image, address and storeys together.
 - Skipped, no clear full view: Midtown Park by Proper (its own tower is only seen from far above), ELLE, ONE W12.
 - **Next:** SEO, site-health or profile round: check the other 22 finished listings against sources. Then batch 13 (W Pompano, Shoma Bay, Kempinski review, St. Regis Bahia Mar, Season One, Tula, Shell Bay).
+- **Not confirmed live on Google's city:** Vercel's bot check refused the test browser (403 on the script files), so batch 12 was checked on the bench, the test city and the live listing pages only. Check Smart Brickell Luxe and Rivage with live-map.js in a later round. live-map.js now says so at once when refused; that opening still counts in our tally though Google was not contacted.

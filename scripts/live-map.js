@@ -20,12 +20,15 @@ const { chromium, devices } = require('playwright');
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   const p = await b.newPage(phone ? devices['iPhone 13'] : { viewport: { width: 1000, height: 720 } });
+  let refused = 0; p.on('response', (r) => { if (r.headers()['x-vercel-mitigated']) refused++; });
   let roots = 0, tiles = 0, bytes = 0;
   p.on('pageerror', (e) => console.log('ERR', e.message));
   p.on('response', (r) => { if (r.url().includes('tile.googleapis.com')) { r.url().includes('/root.json') ? roots++ : tiles++; bytes += +(r.headers()['content-length'] || 0); } });
   await p.route('**/api/leads*', (r) => r.abort());
   const t0 = Date.now();
   await p.goto('https://preconstructionmiami.net' + url);
+  await p.waitForTimeout(4000);
+  if (refused) { console.log('Vercel bot check refused this browser. Do not work around it; try again in a later round. No Google request was made:', roots === 0); await b.close(); return; }
   for (const at of [15, 40, 85, 140]) {
     await p.waitForTimeout(Math.max(0, at * 1000 - (Date.now() - t0)));
     await p.screenshot({ path: path.join(out, `t${at}.png`) });
