@@ -1,0 +1,287 @@
+{
+ "date": "2026-12-25 (UTC; evening of 24 Dec in Toronto)",
+ "reason": "All 25 finished listings compared with outside sources, their photos and the aerial photo. These were wrong or incomplete; the other listings matched.",
+ "sources": {
+  "alana-bay-harbor-islands": [
+   "https://floridayimby.com/2023/04/alana-bay-harbor-islands-to-offer-30-condos-at-9901-w-bay-harbor-drive-harbor-islands-florida.html",
+   "https://cervera.com/condo/alana-bay-harbor-islands"
+  ],
+  "four-seasons-fort-lauderdale": [
+   "https://www.fourseasons.com/residences/private_residences/fort_lauderdale/ (82; The Real Deal said 83 in 2022)"
+  ],
+  "hyde-resort-and-residences": [
+   "https://www.skyscrapercenter.com/building/hyde-beach-resort-and-residences/30709",
+   "https://therealdeal.com/miami/2017/01/18/hyde-hollywood-resort-residences-debuts-with-new-restaurants-retail"
+  ],
+  "arte-surfside": [
+   "https://www.bouygues-construction.com/en/activities/luxury/luxury-residential/arte-surfside"
+  ],
+  "the-crosby-miami-worldcenter": [
+   "https://floridayimby.com/2025/04/exterior-work-nears-completion-on-the-crosby-at-miami-worldcenter.html",
+   "https://www.skyscrapercenter.com/building/the-crosby-miami/46986"
+  ],
+  "flow-house-miami": [
+   "https://www.skyscrapercenter.com/building/flow-house-condominiums/42498",
+   "https://resident.com/press-releases/2026/03/15/flow-partners-complete-flow-house-in-downtown-miami (697 N Miami Ave; 698 NE 1st Ave is Flow Miami, the rental tower)"
+  ],
+  "positions": "Aerial photo of each site, looked at only"
+ },
+ "before": {
+  "alana-bay-harbor-islands": {
+   "floors": 8,
+   "architect": "Luis Revuelta"
+  },
+  "four-seasons-fort-lauderdale": {
+   "totalUnits": 90,
+   "latitude": 26.130727,
+   "longitude": -80.103467
+  },
+  "hyde-resort-and-residences": {
+   "estCompletion": "2016",
+   "architect": null,
+   "latitude": 25.986725,
+   "longitude": -80.119178
+  },
+  "arte-surfside": {
+   "architect": null
+  },
+  "domus-brickell-park": {
+   "latitude": 25.759956,
+   "longitude": -80.197777
+  },
+  "the-crosby-miami-worldcenter": {
+   "address": "640 N Miami Ave, Miami, FL 33136",
+   "latitude": 25.780606,
+   "longitude": -80.193886,
+   "footprintSource": "parcel",
+   "footprint": [
+    [
+     -80.1939637,
+     25.7808057
+    ],
+    [
+     -80.1939529,
+     25.7805073
+    ],
+    [
+     -80.1942238,
+     25.7805088
+    ],
+    [
+     -80.1942235,
+     25.7806252
+    ],
+    [
+     -80.1941742,
+     25.780625
+    ],
+    [
+     -80.1941822,
+     25.7808044
+    ],
+    [
+     -80.1939637,
+     25.7808057
+    ]
+   ]
+  },
+  "flow-house-miami": {
+   "address": "698 NE 1st Ave, Miami FL 33132",
+   "architect": null,
+   "latitude": 25.780756,
+   "longitude": -80.192971,
+   "footprintSource": "parcel",
+   "footprint": [
+    [
+     -80.1923544,
+     25.7810401
+    ],
+    [
+     -80.1923368,
+     25.7805538
+    ],
+    [
+     -80.1924201,
+     25.7805513
+    ],
+    [
+     -80.1924216,
+     25.7805925
+    ],
+    [
+     -80.1933911,
+     25.7805626
+    ],
+    [
+     -80.1933999,
+     25.780889
+    ],
+    [
+     -80.1934049,
+     25.7808889
+    ],
+    [
+     -80.1934093,
+     25.7810087
+    ],
+    [
+     -80.1923544,
+     25.7810401
+    ]
+   ]
+  },
+  "casa-bella": {
+   "latitude": 25.789005,
+   "longitude": -80.189403,
+   "footprintSource": "parcel",
+   "footprint": [
+    [
+     -80.189272,
+     25.7890512
+    ],
+    [
+     -80.1902246,
+     25.7890297
+    ],
+    [
+     -80.1902163,
+     25.7887418
+    ],
+    [
+     -80.1905813,
+     25.7887336
+    ],
+    [
+     -80.190583,
+     25.7893778
+    ],
+    [
+     -80.1905623,
+     25.7894064
+    ],
+    [
+     -80.1905291,
+     25.7894227
+    ],
+    [
+     -80.1892998,
+     25.789449
+    ],
+    [
+     -80.1892706,
+     25.7894327
+    ],
+    [
+     -80.1892514,
+     25.7893955
+    ],
+    [
+     -80.189272,
+     25.7890512
+    ]
+   ]
+  },
+  "vita-at-grove-isle": {
+   "latitude": 25.735294,
+   "longitude": -80.220337,
+   "footprintSource": "generated",
+   "footprint": [
+    [
+     -80.2204568,
+     25.735263
+    ],
+    [
+     -80.2202701,
+     25.7351997
+    ],
+    [
+     -80.2202174,
+     25.7353258
+    ],
+    [
+     -80.2204041,
+     25.7353891
+    ],
+    [
+     -80.2204568,
+     25.735263
+    ]
+   ]
+  }
+ },
+ "wording": "Six finished listings (Crosby, District 225, Viceroy Brickell, Oasis Hallandale, E11EVEN, THE WELL) still said 'Published prices start from' and 'Completion is expected/was scheduled'; now 'Developer prices started from' and 'It was completed in', same figures.",
+ "tower_models_before": {
+  "hyde-resort-and-residences": {
+   "floors": 40,
+   "height": 137.3,
+   "latitude": 25.986725,
+   "longitude": -80.119178,
+   "rotation": -177.51,
+   "widthM": 41,
+   "depthM": 26
+  },
+  "casa-bella": {
+   "floors": 56,
+   "height": 187,
+   "latitude": 25.789005,
+   "longitude": -80.189403,
+   "rotation": -178.58,
+   "widthM": 38,
+   "depthM": 29
+  },
+  "the-crosby-miami-worldcenter": {
+   "floors": 33,
+   "height": 111.8,
+   "latitude": 25.780606,
+   "longitude": -80.193886,
+   "rotation": -88.16,
+   "widthM": 40,
+   "depthM": 26
+  },
+  "four-seasons-fort-lauderdale": {
+   "floors": 22,
+   "height": 75.1,
+   "latitude": 26.130727,
+   "longitude": -80.103467,
+   "rotation": -91.43,
+   "widthM": 51,
+   "depthM": 33
+  },
+  "vita-at-grove-isle": {
+   "floors": 7,
+   "height": 23.8,
+   "latitude": 25.735294,
+   "longitude": -80.220337,
+   "rotation": -20.51,
+   "widthM": 157,
+   "depthM": 27
+  },
+  "domus-brickell-park": {
+   "floors": 12,
+   "height": 41.5,
+   "latitude": 25.759956,
+   "longitude": -80.197777,
+   "rotation": -135.7,
+   "widthM": 57,
+   "depthM": 28
+  },
+  "flow-house-miami": {
+   "floors": 41,
+   "height": 143.6,
+   "latitude": 25.780756,
+   "longitude": -80.192971,
+   "rotation": -88.08,
+   "widthM": 48,
+   "depthM": 29
+  },
+  "alana-bay-harbor-islands": {
+   "floors": 8,
+   "height": 25.6,
+   "latitude": 25.88984,
+   "longitude": -80.133162,
+   "rotation": 2.6,
+   "widthM": 40,
+   "depthM": 32
+  }
+ }
+}

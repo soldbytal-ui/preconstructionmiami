@@ -2102,3 +2102,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Skipped, no clear full view: Midtown Park by Proper (its own tower is only seen from far above), ELLE, ONE W12.
 - **Next:** SEO, site-health or profile round: check the other 22 finished listings against sources. Then batch 13 (W Pompano, Shoma Bay, Kempinski review, St. Regis Bahia Mar, Season One, Tula, Shell Bay).
 - **Not confirmed live on Google's city:** Vercel's bot check refused the test browser (403 on the script files), so batch 12 was checked on the bench, the test city and the live listing pages only. Check Smart Brickell Luxe and Rivage with live-map.js in a later round. live-map.js now says so at once when refused; that opening still counts in our tally though Google was not contacted.
+
+## 24 Dec 2026, 23:50 UTC: all 25 finished listings checked against sources
+- Each compared with a completion article, developer page or the CTBUH database, its own main photo, and the aerial. No third mixed-up building found: 501 First, 2200 Brickell, Arbor, Aria Reserve North, District 225, E11EVEN, Five Park, NoMad, Oasis, Onda, The Standard Midtown, THE WELL, Una, Viceroy Brickell and Villa Valencia matched as they were. Five Park's 268 homes was not in the source read and stays unconfirmed.
+- Corrected: Alana 7 storeys, not 8; Four Seasons Fort Lauderdale 82 residences, not 90; Hyde Resort finished 2017, not 2016; The Crosby is at 601 N Miami Ave, not 640; Flow House is at 697 N Miami Ave (698 NE 1st Ave is its rental sister, Flow Miami). Architects added for Hyde, Flow House and Arte.
+- Pins moved: Vita was on the Grove Isle bridge, Casa Bella on the lot next door, Crosby across the avenue, Flow House between two towers, Four Seasons, Hyde and Domus Brickell Park in the road.
+- Six finished listings still talked about expected completion; reworded. Backup and sources: data/corrections/2026-12-24-finished-listings.json.
+- Noted, not changed: the blog post on Fort Lauderdale names Four Seasons (finished 2022) among top pre-construction projects.
+- Research idea: Vita's CoStar entry says 5 Grove Isle Dr, Florida YIMBY says 4; a county-records address check across all 175 projects would settle such cases in one pass.
+- **Next:** tower batch 13 (W Pompano, Shoma Bay, St. Regis Bahia Mar, Season One, Tula, Shell Bay; whichever have clear views).
