@@ -1,0 +1,256 @@
+{
+ "date": "2026-12-24",
+ "table": "projects",
+ "columns": [
+  "latitude",
+  "longitude",
+  "footprint"
+ ],
+ "reason": "Points and lot outlines did not match the buildings' real sites.",
+ "sources": {
+  "olara-west-palm-beach": "Savanna press release (site between Butler and Pine Streets, east tower at Pine and N Flagler); OpenStreetMap streets; aerial photo of the cleared site",
+  "oasis-hallandale": "Aerial photo (tower site south of the shops) and the published aerial rendering",
+  "oasis-hallandale-east-tower": "Same as the west tower",
+  "south-flagler-house": "OpenStreetMap construction site outline named South Flagler House",
+  "miami-design-residences": "County lot already on file, street layout; exact tower spot inside the block is approximate",
+  "the-william-residences": "County lot already on file; aerial photo"
+ },
+ "before": {
+  "olara-west-palm-beach": {
+   "latitude": 26.730128,
+   "longitude": -80.050488,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.0499752,
+       26.7296475
+      ],
+      [
+       -80.0511784,
+       26.7296786
+      ],
+      [
+       -80.051165,
+       26.7300772
+      ],
+      [
+       -80.0511249,
+       26.7305853
+      ],
+      [
+       -80.0496951,
+       26.7305484
+      ],
+      [
+       -80.0497025,
+       26.730507
+      ],
+      [
+       -80.0497108,
+       26.7304658
+      ],
+      [
+       -80.04972,
+       26.7304247
+      ],
+      [
+       -80.0497301,
+       26.7303838
+      ],
+      [
+       -80.0497412,
+       26.7303431
+      ],
+      [
+       -80.049836,
+       26.7300566
+      ],
+      [
+       -80.0499752,
+       26.7296475
+      ]
+     ]
+    ]
+   }
+  },
+  "oasis-hallandale": {
+   "latitude": 25.985559,
+   "longitude": -80.139259,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1388646,
+       25.9855442
+      ],
+      [
+       -80.1388426,
+       25.984722
+      ],
+      [
+       -80.1392991,
+       25.9847127
+      ],
+      [
+       -80.1393211,
+       25.9855356
+      ],
+      [
+       -80.1388646,
+       25.9855442
+      ]
+     ]
+    ]
+   }
+  },
+  "oasis-hallandale-east-tower": {
+   "latitude": 25.984952,
+   "longitude": -80.137084,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.138315,
+       25.9855561
+      ],
+      [
+       -80.1381356,
+       25.9855599
+      ],
+      [
+       -80.1380102,
+       25.9855447
+      ],
+      [
+       -80.1380101,
+       25.9855392
+      ],
+      [
+       -80.1378884,
+       25.9855418
+      ],
+      [
+       -80.1378885,
+       25.9855473
+      ],
+      [
+       -80.1372146,
+       25.9855617
+      ],
+      [
+       -80.1372138,
+       25.9855307
+      ],
+      [
+       -80.1370312,
+       25.9855346
+      ],
+      [
+       -80.1370325,
+       25.9855835
+      ],
+      [
+       -80.1359831,
+       25.9856041
+      ],
+      [
+       -80.1359379,
+       25.9840299
+      ],
+      [
+       -80.1361523,
+       25.9840254
+      ],
+      [
+       -80.1361688,
+       25.9846091
+      ],
+      [
+       -80.1380869,
+       25.9845648
+      ],
+      [
+       -80.1380761,
+       25.9841811
+      ],
+      [
+       -80.1381323,
+       25.9841798
+      ],
+      [
+       -80.1381261,
+       25.983983
+      ],
+      [
+       -80.1382707,
+       25.9839799
+      ],
+      [
+       -80.138315,
+       25.9855561
+      ]
+     ]
+    ]
+   }
+  },
+  "south-flagler-house": {
+   "latitude": 26.701174,
+   "longitude": -80.051492,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.0505065,
+       26.7015818
+      ],
+      [
+       -80.0505283,
+       26.7008534
+      ],
+      [
+       -80.0522152,
+       26.7008936
+      ],
+      [
+       -80.0522037,
+       26.7012789
+      ],
+      [
+       -80.0522343,
+       26.7012797
+      ],
+      [
+       -80.0522292,
+       26.7014503
+      ],
+      [
+       -80.0516168,
+       26.701438
+      ],
+      [
+       -80.0516117,
+       26.7016085
+      ],
+      [
+       -80.0505065,
+       26.7015818
+      ]
+     ]
+    ]
+   }
+  },
+  "miami-design-residences": {
+   "latitude": 25.812889,
+   "longitude": -80.194573
+  },
+  "the-william-residences": {
+   "latitude": 25.925475,
+   "longitude": -80.158951
+  }
+ }
+}

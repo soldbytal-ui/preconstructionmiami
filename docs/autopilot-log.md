@@ -2048,3 +2048,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Research: Condo Black Book publishes a monthly "preconstruction condo updates" post and fills page one for that search; that is where the month page came from.
 - Next SEO ideas: share cards for the 376 building pages (from the 3D model), addresses for the 5 buildings without one.
 - **Next:** tower batch 11 (Olara, Oasis Hallandale, Miami Design Residences, The William, South Flagler House).
+
+## 24 Dec 2026, 05:44 UTC: tower batch 11, and six positions corrected
+- Hand-built models for Olara, Oasis Hallandale (west and east towers), Miami Design Residences, The William and South Flagler House (`heroBatch11.ts`), with light versions and new skyline pictures. **59 of 150**.
+- Corrected in the database (backup: data/corrections/2026-12-24-tower-positions.json): Olara stood on Pine Street, the west Oasis point was across NE 10th Avenue, the east one on the shops, Miami Design Residences on 39th Street. Lot outlines replaced for four of them. `SPOT` in placeProfiles.ts pins these towers, because the 3D map otherwise uses the middle of the lot outline.
+- Checking method worth repeating: OpenStreetMap streets plus an aerial photo (looked at, never published) against the published aerial rendering.
+- Not confirmed: the exact spot of Miami Design Residences inside its block; where Shorecrest's tower sits on its lot (its point is the lot middle, the tower may be nearer the lagoon).
+- **Next:** an SEO, site-health or profile round; worth doing: the same position check for the other West Palm Beach and Broward projects. Then batch 12.

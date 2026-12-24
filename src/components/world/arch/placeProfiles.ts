@@ -7,6 +7,10 @@ import { fitToFiled } from './fitFiled';
 
 const SELF_STACKING = ['waldorf-astoria-residences-miami', 'alchemy-wynwood-residences'];     // the builder stacks and shifts these itself
 
+// Hand-built towers whose spot was measured (street layout, aerial photo and the published aerial view), because the lot's middle is
+// not where the tower stands
+const SPOT: Record<string, [number, number]> = { 'olara-west-palm-beach': [26.730445, -80.050248], 'oasis-hallandale': [25.984365, -80.13762], 'oasis-hallandale-east-tower': [25.984365, -80.136761], 'south-flagler-house': [26.701056, -80.051349], 'miami-design-residences': [25.813135, -80.194679], 'the-william-residences': [25.925545, -80.15899] };
+
 export function placeProfiles(models: any[], data: BuildingsData, detail: Record<string, any>, filed: Record<string, any>): any[] {
   const bySlug: Record<string, MapProject> = {};
   for (const p of Object.values(data.projects)) bySlug[p.slug] = p;
@@ -28,7 +32,8 @@ export function placeProfiles(models: any[], data: BuildingsData, detail: Record
   return models.filter((m) => bySlug[m.slug] && !detail[bySlug[m.slug].id]).map((m) => {
     const id = bySlug[m.slug].id;
     if (filed[id]) return { ...fitToFiled(m, filed[id], { baseOnly: SELF_STACKING.includes(m.slug) }), id };
-    return { ...m, id, ...seat(bySlug[m.slug]) };
+    const spot = SPOT[m.slug];
+    return { ...m, id, ...(spot ? { latitude: spot[0], longitude: spot[1] } : seat(bySlug[m.slug])) };
   });
 }
 

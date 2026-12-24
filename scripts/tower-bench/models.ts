@@ -1,3 +1,3 @@
-import * as F from '@/components/world/arch/heroBatch10';
+import * as F from '@/components/world/arch/heroBatch11';
 const S=new URLSearchParams(location.search), o={lite:S.get('lite')==='1',night:S.get('night')==='1'};
-export const NEW_MODELS:any={'600-miami-worldcenter':()=>F.createSixHundredWorldcenter(o),'14roc-miami':()=>F.create14ROC(o),'banyan-tree-residences-west-palm-beach':()=>F.createBanyanTree(o),'shorecrest-west-palm-beach':()=>F.createShorecrest(o),'the-berkeley-west-palm-beach':()=>F.createBerkeley(o)};
+export const NEW_MODELS:any={'olara-west-palm-beach':()=>F.createOlara(o),'oasis-hallandale':()=>F.createOasisWest(o),'oasis-hallandale-east-tower':()=>F.createOasisEast(o),'miami-design-residences':()=>F.createMiamiDesignResidences(o),'the-william-residences':()=>F.createWilliam(o),'south-flagler-house':()=>F.createSouthFlaglerHouse(o)};
