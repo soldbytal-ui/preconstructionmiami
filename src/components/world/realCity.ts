@@ -267,20 +267,26 @@ export function createRealCity(box: HTMLElement, o: {
   }
   /** Stand where the tower is least hidden by its neighbours, turning as little as possible from the present view. */
   function face(rec: Rec, d: number, from: number, now: boolean) {
-    const eyeAt = (a: number) => new THREE.Vector3(rec.pos.x + Math.cos(a) * d, rec.ground + rec.top * 0.8, rec.pos.z + Math.sin(a) * d);
+    const eyeAt = (a: number, lift = 0.8) => new THREE.Vector3(rec.pos.x + Math.cos(a) * d, rec.ground + rec.top * lift, rec.pos.z + Math.sin(a) * d);
     // every planned tower nearby counts, also those not put up yet, so the camera never starts inside one
     const ours = [...sites.values()].filter((s) => s !== rec.site && wanted(s) && recs.get(s.profile.slug) !== rec).map((s) => recs.get(s.profile.slug) || ({ site: s, pos: at(s.profile.latitude, s.profile.longitude, GROUND), ground: GROUND, top: s.profile.height, r: Math.max(s.profile.widthM, s.profile.depthM) / 2 + 6, want: 1 } as Rec)).filter((q) => Math.hypot(q.pos.x - rec.pos.x, q.pos.z - rec.pos.z) < d + 90);
     const inside = (eye: THREE.Vector3) => ours.some((q) => eye.y < q.ground + q.top + 12 && Math.hypot(q.pos.x - eye.x, q.pos.z - eye.z) < q.r + 34);
-    let best = from, cost = Infinity;
-    for (let i = 0; i < 10; i++) {
-      const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 5), eye = eyeAt(from + turn); let c = Math.abs(turn) * (now ? 0.05 : 0.35) + (inside(eye) ? 9 : 0);
+    let best = from, high = 0.8, cost = Infinity;
+    // first from just under the roof; if every side is walled in, from above the neighbours
+    for (const lift of [0.8, 1.35]) { if (lift > 1 && cost < 2) break; for (let i = 0; i < 10; i++) {
+      const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 5), eye = eyeAt(from + turn, lift); let c = (lift > 1 ? 0.8 : 0) + Math.abs(turn) * (now ? 0.05 : 0.35) + (inside(eye) ? 9 : 0);
       for (const [h, side] of [[0.25, 0], [0.55, -1], [0.55, 1], [0.9, 0]]) {
         const at = new THREE.Vector3(rec.pos.x - Math.sin(from + turn) * side * rec.r * 0.5, rec.ground + rec.top * h, rec.pos.z + Math.cos(from + turn) * side * rec.r * 0.5), dir = at.clone().sub(eye), far = dir.length() - rec.r * 1.3;
-        ray.set(eye, dir.normalize()); ray.far = far; if (ours.some((q) => standsBefore(q, at, eye)) || ray.intersectObject(tiles.group, true).length) c += h > 0.4 ? 1.6 : 0.6; ray.far = Infinity; if (c >= cost) break;
+        dir.normalize();
+        // look both ways: photographed walls only register from outside, so from an eye inside a building nothing seems to be in the way
+        ray.far = far; ray.set(eye, dir); const ahead = ray.intersectObject(tiles.group, true)[0]; ray.set(at.clone().addScaledVector(dir, -rec.r * 1.3), dir.clone().negate()); const back = ray.intersectObject(tiles.group, true).pop(); ray.far = Infinity;
+        if (ours.some((q) => standsBefore(q, at, eye)) || ahead || back) c += h > 0.4 ? 1.6 : 0.6;
+        if ((ahead && ahead.distance < 70) || (back && far - back.distance < 40)) c += 3;   // nose against a wall, or inside one
+        if (c >= cost) break;
       }
-      if (c < cost) { cost = c; best = from + turn; }
-    }
-    goTo(new THREE.Vector3(rec.pos.x, rec.ground + rec.top * 0.46, rec.pos.z), eyeAt(best), now);
+      if (c < cost) { cost = c; best = from + turn; high = lift; }
+    } }
+    goTo(new THREE.Vector3(rec.pos.x, rec.ground + rec.top * 0.46, rec.pos.z), eyeAt(best, high), now);
   }
 
   // ---- the view from a floor of the chosen tower: stand there and look around
