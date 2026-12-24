@@ -50,7 +50,7 @@ export default function NewsMonthPage({ month: m }: { month: NewsMonth }) {
                   <article className="blogcard news" key={a.slug}>
                     <figure className="art">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={a.image.src} srcSet={newsSrcSet(a.image)} sizes="(max-width: 760px) 100vw, 400px" alt={a.image.alt} width={a.image.width} height={a.image.height} loading="lazy" decoding="async" />
+                      <img src={a.image.src} srcSet={newsSrcSet(a.image)} sizes="(max-width: 760px) 66vw, 400px" alt={a.image.alt} width={a.image.width} height={a.image.height} loading="lazy" decoding="async" />
                     </figure>
                     <div>
                       <span className="eyebrow">{a.area} · {a.eventDateLabel} {newsDate(a.eventDate)}</span>

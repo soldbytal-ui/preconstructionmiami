@@ -374,3 +374,11 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 ## 2026-12-24 11:46 UTC: keyword gap, boutique buildings (local build)
 - Gap: "boutique condos Miami" had no page here. New /new-condos/boutique lists every unfinished building with 50 residences or fewer (37 today), grouped by number of homes, with four questions answered from our own records, ItemList, FAQ and breadcrumb data. Linked from /new-condos, the completion-year pages, each small building's page, the sitemap and llms.txt. It updates itself.
 - Score: keyword coverage 94 → 95.
+
+## Page speed and llms.txt, pages added since 19 Dec — 24 Dec 2026 (autopilot, local build, phone size)
+- Measured 15 page types. All between 320 and 990 KB except /news (1,628 KB): phones picked the 1600 px photos, one of them 585 KB.
+- Fixed: phones now pick the 800 px copies on /news, month pages and "more news"; the three heaviest photos re-saved smaller. /news 1,628 to 643 KB, /news/december-2026 725 to 452 KB. No layout shift on any page.
+- /miami-3d asked for the finished buildings and the filed drawings twice when it fell back to, or switched to, the second map. Now each is downloaded once.
+- llms.txt: complete, includes the new pages. Finished projects said "est. completion 2025"; now "completed 2025". "TBD" no longer printed.
+- Facts: Alina Residences was listed in Coral Gables by OKO Group; it is in Boca Raton by El-Ad National Properties. See data/corrections/2026-12-24-alina-residences.json.
+- Scores: page speed 95 → 96; AI discoverability 97 (unchanged).

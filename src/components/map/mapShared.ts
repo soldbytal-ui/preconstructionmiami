@@ -74,6 +74,12 @@ export function loadBuildings(): Promise<BuildingsData | null> {
   return cache;
 }
 
+/** Finished buildings and the filed tower drawings, each downloaded once however many maps ask (switching maps, or falling back). */
+const once: Record<string, Promise<any> | undefined> = {};
+export function loadOnce(path: '/api/existing-buildings' | '/api/tower-detail'): Promise<any> {
+  return (once[path] ||= fetch(path).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => { if (!d) delete once[path]; return d; }));
+}
+
 /** Dark context buildings from Mapbox's own data, under our coloured towers. */
 export function addCityBuildings(map: any, id: string) {
   if (map.getLayer(id)) return;

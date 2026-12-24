@@ -7,7 +7,7 @@ import { EXISTING_DETAIL } from '@/lib/existing-detail';
 import mapboxgl from 'mapbox-gl';
 import Map, { Source, Layer, NavigationControl } from 'react-map-gl/mapbox';
 import type { MapMouseEvent, MapRef } from 'react-map-gl/mapbox';
-import { type BuildingsData, type MapProject, loadBuildings, shortPrice } from '@/components/map/mapShared';
+import { type BuildingsData, type MapProject, loadBuildings, loadOnce, shortPrice } from '@/components/map/mapShared';
 import { thumbUrl, STATUS_LABELS, completionInfo } from '@/lib/utils';
 import { RESIDENTIAL_FLOOR_M } from '@/lib/massing';
 import { constructionProjects, constructionBySlug, USE_LABEL as C_USE, USE_COLOR as C_COLOR, STATUS_LABEL as C_STATUS, sizeLine as cSize, type ConstructionProject } from '@/lib/construction';
@@ -224,9 +224,9 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
       setDetail(built);
       // ?filed=plain on the map's address draws those projects the earlier way, as plain glass volumes, for comparison
       const plain = new URLSearchParams(window.location.search).get('filed') === 'plain';
-      fetch('/api/tower-detail').then((r) => r.json()).then((d) => { if (!alive || !d || typeof d !== 'object') return; if (plain) setDetail({ ...d, ...built }); else setFiled(d); }).catch(() => {});
+      loadOnce('/api/tower-detail').then((d) => { if (!alive || !d || typeof d !== 'object') return; if (plain) setDetail({ ...d, ...built }); else setFiled(d); }).catch(() => {});
     }
-    fetch('/api/existing-buildings').then((r) => r.json()).then((d) => { if (alive) setExisting(d); }).catch(() => {});
+    loadOnce('/api/existing-buildings').then((d) => { if (alive && d) setExisting(d); }).catch(() => {});
     return () => { alive = false; };
   }, []);
 

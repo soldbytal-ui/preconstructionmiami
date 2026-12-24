@@ -52,7 +52,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </div>
           <h3><Link href={`/properties/${project.slug}`}>{project.name}</Link></h3>
           <div className="muted">{[project.neighborhood?.name, project.developer ? `by ${project.developer.name}` : null].filter(Boolean).join(' · ')}</div>
-          <strong>{project.soldOut ? 'Sold out' : project.priceMin ? `From ${formatPrice(project.priceMin)}` : 'Price not yet published'}</strong>
+          <strong>{project.soldOut ? 'Sold out' : project.priceMin ? `From ${formatPrice(project.priceMin)}` : project.status === 'COMPLETED' ? 'Resale prices vary' : 'Price not yet published'}</strong>
           <div className="bottom">
             {project.totalUnits ? <span>{project.totalUnits} Units</span> : null}
             {project.floors ? <span>{project.floors} Floors</span> : null}

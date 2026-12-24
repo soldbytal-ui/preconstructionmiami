@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-24",
+ "reason": "The listing used the photos and website of ALINA Residences in Boca Raton but carried a Coral Gables address, OKO Group as developer, and a storey count, home count, year and starting price with no source. One real project matches the website and photos: ALINA, 200-220 SE Mizner Blvd, Boca Raton.",
+ "sources": [
+  "https://prnewswire.com/news-releases/el-ad-national-properties-announces-alina-210-in-downtown-boca-raton-receives-temporary-certificate-of-occupancy-tco-302210432.html",
+  "https://www.miamilivingmagazine.com/post/alina-220-in-downtown-boca-raton-receives-temporary-certificate-of-occupancy",
+  "https://floridayimby.com/2023/10/el-ad-national-properties-reaches-new-milestones-on-second-phase-of-alina-residences-in-boca-raton.html",
+  "https://www2.myfloridalicense.com/sto/file_download/extracts/condo_PB.csv"
+ ],
+ "before": {
+  "projects/alina-residences": {
+   "address": "4747 Ponce De Leon Blvd, Coral Gables FL", "neighborhoodId": "cmnbuecuw000a3f5oktp4hy9c", "developerId": "cmnbuey6x006s3f5o8u66hx56",
+   "architect": "Arquitectonica", "estCompletion": "2023", "totalUnits": 192, "floors": 14, "priceMin": 1000000, "latitude": 25.724716, "longitude": -80.265391, "footprintSource": "parcel", "amenities": null,
+   "footprint": {"type": "Polygon", "coordinates": [[[-80.2646732,25.7253629],[-80.2662149,25.7241215],[-80.2663835,25.7243337],[-80.2665006,25.7245054],[-80.2665621,25.724632],[-80.2651468,25.7257658],[-80.2651115,25.7257783],[-80.2650837,25.7257722],[-80.2646732,25.7253629]]]},
+   "metaTitle": "Alina Residences | Pre-Construction Condos in Coral Gables",
+   "longDescription": "Alina Residences is a completed 14-storey condo tower at 4747 Ponce De Leon Blvd in Coral Gables, developed by OKO Group and designed by Arquitectonica. The building has 14 storeys and 192 residences. Developer prices started from $1M. It was completed in 2023.",
+   "description / metaDescription / faqJson": "Same facts as longDescription, template wording, plus the OKO Group developer paragraph and distances to The Avenue Coral Gables, Cora Merrick Park and Cassia Residences."
+  },
+  "neighborhoods/coral-gables.description": "Pre-construction projects include Villa Valencia, Alina Residences, and Alhambra Parc, ...",
+  "neighborhoods/boca-raton": {"description": "... Alina Residences leads the pre-construction market.", "metaDescription": "Discover new pre-construction condos in Boca Raton, FL. Alina Residences and luxury developments. From $800K."},
+  "buildings/alina-boca-raton, alina-210-boca-raton, alina-220-boca-raton": "floors, yearBuilt, architect, developerId were null"
+ },
+ "added": "developers row el-ad-national-properties"
+}

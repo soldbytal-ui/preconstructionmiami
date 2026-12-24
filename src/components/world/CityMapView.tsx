@@ -3,7 +3,7 @@
 /** Search, filters and cards around the city map (realCity.ts). Started by CityMap.tsx. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { loadBuildings, shortPrice, type MapProject } from '@/components/map/mapShared';
+import { loadBuildings, loadOnce, shortPrice, type MapProject } from '@/components/map/mapShared';
 import { STATUS_LABELS, completionInfo, thumbUrl } from '@/lib/utils';
 import type { RealCity, RealPin, Stage } from './realCity';
 import { CITY_AREAS, nearestArea, viewNear } from './cityAreas';
@@ -49,7 +49,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
     let gone = false;
     const mobile = touch || window.innerWidth < 700, want = tower?.slug || new URLSearchParams(window.location.search).get('project');
     const start = tower ? { lat: tower.lat, lng: tower.lng, from: 105, dist: Math.max(420, tower.heightM * 2.6), up: Math.max(150, tower.heightM * 0.95) } : focus ? viewNear(focus.lat, focus.lng) : CITY_AREAS[0];
-    const data = Promise.all([loadBuildings(), fetch('/tower-models.json').then((r) => r.json()), fetch('/api/tower-detail').then((r) => r.json()).catch(() => ({})), import('./arch/placeProfiles')]);
+    const data = Promise.all([loadBuildings(), fetch('/tower-models.json').then((r) => r.json()), loadOnce('/api/tower-detail').then((d) => d || {}), import('./arch/placeProfiles')]);
     // The city starts downloading straight away; the towers join it as soon as their data is here
     const boot = (async () => {
       const mod = await import('./realCity');
@@ -74,7 +74,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
       if (want && bySlug.has(want)) open.current(want, true, bySlug.get(want));
       // Finished buildings can wait until the city itself is up
       if (!tower) setTimeout(async () => {
-        const [ex, c] = await Promise.all([fetch('/api/existing-buildings').then((r) => r.json()).catch(() => null), import('@/lib/construction')]); if (gone) return;
+        const [ex, c] = await Promise.all([loadOnce('/api/existing-buildings'), import('@/lib/construction')]); if (gone) return;
         const pins: RealPin[] = list.filter((p) => p.status === 'COMPLETED').map((p) => ({ id: 'p:' + p.slug, kind: 'done', name: p.name, note: 'Completed', lat: p.latitude, lng: p.longitude, top: all.current.heights[p.slug] || (p.floors || 10) * 3.4, big: true }));
         for (const f of ex?.features || []) { const x = f.properties, [lng, lat] = f.geometry.coordinates; all.current.existing[x.slug] = x; pins.push({ id: 'b:' + x.slug, kind: 'done', name: x.name, note: x.yearBuilt ? `Built ${x.yearBuilt}` : 'Finished building', lat, lng, top: Number(x.heightM) || (x.floors || 8) * 3.4, big: (x.floors || 0) >= 12 || (x.units || 0) >= 75 || (!x.units && !!x.yearBuilt) }); }
         for (const x of c.constructionProjects) { all.current.cons[x.slug] = { ...x, facts: `${c.STATUS_LABEL[x.status]}, ${c.USE_LABEL[x.use].toLowerCase()}, ${c.sizeLine(x)}` }; pins.push({ id: 'c:' + x.slug, kind: 'cons', name: x.name, note: c.STATUS_LABEL[x.status], lat: x.latitude, lng: x.longitude, top: 30 }); }

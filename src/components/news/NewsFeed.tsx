@@ -16,7 +16,7 @@ function Card({ a, lead = false }: { a: NewsCard; lead?: boolean }) {
       {a.image && (
         <figure className="art">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={a.image.src} srcSet={newsSrcSet(a.image)} sizes={lead ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 760px) 100vw, 400px'} alt={a.image.alt} width={a.image.width} height={a.image.height} {...(lead ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} decoding="async" />
+          <img src={a.image.src} srcSet={newsSrcSet(a.image)} sizes={lead ? '(max-width: 900px) 66vw, 60vw' : '(max-width: 760px) 66vw, 400px'} alt={a.image.alt} width={a.image.width} height={a.image.height} {...(lead ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} decoding="async" />
         </figure>
       )}
       <div>

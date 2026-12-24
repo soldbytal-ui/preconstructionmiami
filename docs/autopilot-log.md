@@ -2085,3 +2085,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 ## 2026-12-24 16:55 UTC — Daily map task set up
 - Tal asked for a daily task on the 3D map's functions and speed, without running up Google costs. Runbook: docs/MAP-DAILY.md; daily 06:10 Toronto, first run 25 Dec.
 - **All rounds:** open the live 3D city only with `scripts/live-map.js` (counts every opening; stops at 3 a day, 60 a month). The older live1/live5 scripts are retired.
+
+## 24 Dec 2026, 17:48 UTC: page speed, llms.txt, and a listing in the wrong city
+- Page speed and llms.txt audit: see GEO-AUDIT-REPORT.md.
+- **Alina Residences** carried a Coral Gables address, OKO Group, 14 storeys, 192 homes and "$1M", with the photos and website of ALINA in Boca Raton. Corrected from the developer's releases: 200-220 SE Mizner Blvd, El-Ad National Properties, Garcia Stromberg, three nine-storey buildings, 303 homes, finished 2021 to January 2025. Unsourced price removed. New developer row (El-Ad). The three ALINA building profiles gained storeys, year, architect and developer. Coral Gables and Boca Raton area texts no longer name it wrongly.
+- Earlier status and position checks only covered unfinished projects. Looked over the addresses and developers of all 25 finished listings: no other mismatch seen by eye, but only Alina, 501 First and E11EVEN were compared with outside sources this round.
+- Finished projects without a price now say "Resale prices vary", not "Not yet published".
+- Research: Condo Black Book now posts monthly Miami-Dade updates for both November and December 2026; our month page covers the same search.
+- **Next:** tower batch 12. Then check the other 22 finished listings against sources (units, storeys, year, developer).

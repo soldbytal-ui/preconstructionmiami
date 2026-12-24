@@ -74,7 +74,7 @@ export async function buildLlms(full: boolean): Promise<string> {
       p.floors ? `${p.floors} storeys` : null,
       p.totalUnits ? `${p.totalUnits} residences` : null,
       money(p.priceMin) ? `from ${money(p.priceMin)}` : null,
-      p.estCompletion ? `est. completion ${p.estCompletion}` : null,
+      p.estCompletion && p.estCompletion !== 'TBD' ? `${p.status === 'COMPLETED' ? 'completed' : 'est. completion'} ${p.estCompletion}` : null,
     ].filter(Boolean).join(', ');
     L.push(`- [${p.name}](${SITE}/properties/${p.slug}): ${facts}`);
     if (full) {

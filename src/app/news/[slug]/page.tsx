@@ -129,7 +129,7 @@ export default function NewsArticlePage({ params }: Props) {
                     {n.image && (
                       <figure className="art">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={n.image.src} srcSet={newsSrcSet(n.image)} sizes="(max-width: 760px) 100vw, 400px" alt={n.image.alt} width={n.image.width} height={n.image.height} loading="lazy" decoding="async" />
+                        <img src={n.image.src} srcSet={newsSrcSet(n.image)} sizes="(max-width: 760px) 66vw, 400px" alt={n.image.alt} width={n.image.width} height={n.image.height} loading="lazy" decoding="async" />
                       </figure>
                     )}
                     <div>

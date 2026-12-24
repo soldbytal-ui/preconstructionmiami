@@ -220,7 +220,7 @@ export default async function PropertyDetailPage({ params }: Props) {
           </header>
 
           <dl className="stats">
-            <div><dt>Price</dt><dd>{project.soldOut ? 'Sold out' : project.priceMin ? formatPriceRange(project.priceMin, project.priceMax) : 'Not yet published'}</dd></div>
+            <div><dt>Price</dt><dd>{project.soldOut ? 'Sold out' : project.priceMin ? formatPriceRange(project.priceMin, project.priceMax) : project.status === 'COMPLETED' ? 'Resale prices vary' : 'Not yet published'}</dd></div>
             <div><dt>Total Units</dt><dd>{project.totalUnits ? `${project.totalUnits} Residences` : 'Not yet published'}</dd></div>
             <div><dt>Floors</dt><dd>{project.floors ? `${project.floors} Stories` : 'Not yet published'}</dd></div>
             <div><dt>{ci.label}</dt><dd>{ci.value}</dd></div>
