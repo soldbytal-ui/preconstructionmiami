@@ -1,0 +1,175 @@
+{
+ "date": "2026-12-24",
+ "table": "projects",
+ "columns": [
+  "latitude",
+  "longitude",
+  "footprint"
+ ],
+ "reason": "Position check of 37 projects north of Sunny Isles against an aerial photo with street names.",
+ "sources": {
+  "waldorf-astoria-pompano-beach": "The Real Deal, 26 Sep 2023 (1.8 vacant oceanfront acres, bought 2011); aerial photo: the only empty oceanfront lot there. Our outline was the road itself.",
+  "the-ritz-carlton-residences-pompano-beach": "Aerial photo: cleared construction land on both sides of A1A, matching its beach and marina towers. Our point was on a standing building to the south.",
+  "andare-residences-by-pininfarina": "Florida YIMBY, May 2025 (0.65 acres, next to Tunnel Top Park); aerial photo. Our point was on an existing office tower.",
+  "gaia-residences-hollywood": "Address (400 block of N Federal Hwy, east side) and aerial photo. Our tower stood across Federal Highway.",
+  "sereno-fort-lauderdale": "Middle of the lot already on file; the point was in the street."
+ },
+ "before": {
+  "gaia-residences-hollywood": {
+   "latitude": 26.014594,
+   "longitude": -80.142897,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.142793,
+       26.014409
+      ],
+      [
+       -80.1429908,
+       26.0144036
+      ],
+      [
+       -80.1430009,
+       26.0147785
+      ],
+      [
+       -80.1428031,
+       26.0147839
+      ],
+      [
+       -80.142793,
+       26.014409
+      ]
+     ]
+    ]
+   }
+  },
+  "waldorf-astoria-pompano-beach": {
+   "latitude": 26.218936,
+   "longitude": -80.091552,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.0913131,
+       26.2197858
+      ],
+      [
+       -80.0917821,
+       26.2176075
+      ],
+      [
+       -80.0919876,
+       26.2176053
+      ],
+      [
+       -80.0915186,
+       26.2197837
+      ],
+      [
+       -80.0913131,
+       26.2197858
+      ]
+     ]
+    ]
+   }
+  },
+  "the-ritz-carlton-residences-pompano-beach": {
+   "latitude": 26.217199,
+   "longitude": -80.091247,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.0906937,
+       26.2167935
+      ],
+      [
+       -80.0919601,
+       26.2167803
+      ],
+      [
+       -80.0917821,
+       26.2176075
+      ],
+      [
+       -80.0905489,
+       26.2176203
+      ],
+      [
+       -80.0906937,
+       26.2167935
+      ]
+     ]
+    ]
+   }
+  },
+  "andare-residences-by-pininfarina": {
+   "latitude": 26.120101,
+   "longitude": -80.138155,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1378228,
+       26.11966
+      ],
+      [
+       -80.1378157,
+       26.1193301
+      ],
+      [
+       -80.1379897,
+       26.1193256
+      ],
+      [
+       -80.1379997,
+       26.1196515
+      ],
+      [
+       -80.1385425,
+       26.1196354
+      ],
+      [
+       -80.1385748,
+       26.1205903
+      ],
+      [
+       -80.1385697,
+       26.1206097
+      ],
+      [
+       -80.1385551,
+       26.1206247
+      ],
+      [
+       -80.1385304,
+       26.120632
+      ],
+      [
+       -80.1377951,
+       26.1206509
+      ],
+      [
+       -80.1377765,
+       26.1197988
+      ],
+      [
+       -80.1378228,
+       26.11966
+      ]
+     ]
+    ]
+   }
+  },
+  "sereno-fort-lauderdale": {
+   "latitude": 26.137446,
+   "longitude": -80.105612
+  }
+ }
+}

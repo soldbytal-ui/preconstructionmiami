@@ -2055,3 +2055,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checking method worth repeating: OpenStreetMap streets plus an aerial photo (looked at, never published) against the published aerial rendering.
 - Not confirmed: the exact spot of Miami Design Residences inside its block; where Shorecrest's tower sits on its lot (its point is the lot middle, the tower may be nearer the lagoon).
 - **Next:** an SEO, site-health or profile round; worth doing: the same position check for the other West Palm Beach and Broward projects. Then batch 12.
+
+## 24 Dec 2026, 08:45 UTC: position check, West Palm Beach to Sunny Isles
+- Checked all 37 unfinished projects north of 25.95 (lot outline and tower drawn on an aerial photo with street names; tool: scripts/position-check.py). 32 were right or close enough.
+- Corrected five (backup and sources: data/corrections/2026-12-24-broward-positions.json): Waldorf Astoria Pompano stood on the A1A road, Ritz-Carlton Pompano on a neighbour's building, Andare on an office tower, Gaia across Federal Highway, Sereno's point in the street.
+- Not settled: The Residences at Shell Bay (our spot is the existing building at 501 Diplomat Pkwy; the rendering shows the tower beside the marina), St. Regis Bahia Mar (still a placeholder outline).
+- Tal's Google question (New York project): 23,806 requests are tiles, not billed; only root requests are (Google's usage page, 10,000 a day).
+- Research: nothing new worth adopting in 3d-tiles-renderer this round.
+- **Next:** SEO or outreach round, then the same position check for Miami-Dade (about 110 projects), then tower batch 12.
