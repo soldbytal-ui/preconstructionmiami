@@ -1,0 +1,36 @@
+# Daily 3D map work
+
+Tal, 24 Dec 2026: "set up a daily task to work on the 3D map functions, speed, etc. With of course making sure we're not using too much google api credits and will cost $$". Daily at 06:10 Toronto. The 3-hourly site rounds keep doing towers and SEO; this one is only about how the map works and how fast it is.
+
+## Google spending rules
+- One billed request = one opening of the 3D city (covers about 3 hours of tiles). Tiles themselves are not billed. 1,000 openings a month free, then about $6 per 1,000 (checked 22 Dec 2026).
+- **Autopilot opens the live 3D city only through `scripts/live-map.js`**: it logs each opening in `data/google-map-openings.csv` and refuses after 3 a day or 60 a month, all rounds together. Commit the CSV. Never raise the limits, edit the CSV or go around the script without Tal's say-so. At most one opening per 15 minutes (Vercel's bot check).
+- Everything else is tested on the local build with the fictional tile city, which costs nothing.
+- No change may raise billed requests per visit: one per map start, no automatic start for crawlers, no start on listing pages before the visitor reaches the map, no second start when switching maps or listings. Check `realCity.ts` and `CityMap.tsx` for this in every change that touches them. If live-map.js reports more than 1 billed request in an opening, fixing that comes first; if the last deploy caused it, revert it.
+- No new paid Google service, no quota or billing change, no new key: ask Tal. Street View and Places field masks stay as they are.
+- The workspace cannot see Google's bill. The true count is in Google Cloud > Google Maps Platform > Metrics. Never state a visitor count or a cost that was not read there or measured.
+- Google trial ends about 21 March 2027. During it nothing is charged. If Tal upgrades, the daily quota for 3D Tiles root requests should be set to about 30 the same day (30 x 31 = 930, inside the free 1,000). Remind him in early March.
+
+## Each day
+1. Reschedule tomorrow. Pull main; confirm Supabase answers; `node scripts/live-map.js --status`; read the end of docs/autopilot-log.md.
+2. Pick ONE item from the list below (or something Tal has reported, which goes first). Alternate speed and functions.
+3. Measure before, build, measure after with the same test. No improvement or worse: do not ship; log what was tried.
+4. Check at 1440 and 390: no page errors, all three maps (3D city first, Map, Satellite), search, tower cards, switching listings, double-click move, sign-up form (leads intercepted). tsc, npm test, chk.js.
+5. Push, confirm the deployment, then at most one counted live opening when the change can only be judged on Google's real tiles.
+6. Log it; tell Tal in 3 to 5 lines: what changed, before and after numbers, Google openings used by us today and this month.
+
+Never remove a map or feature without asking. This workspace draws in software, so its frame rates do not represent real devices: compare download size, request counts, time to first towers, triangles and draw calls instead.
+
+## List
+Speed
+- Count map openings by visitors on our side, without a database change, so the Google cost can be followed.
+- Time to first towers and first labels on the city map; what is downloaded before the map can be used.
+- Towers: triangles, draw calls and memory with many hand-built models near; light versions for the first seven (Faena, Waldorf, Mercedes, Villa Miami, Aria, Casa Bella, Delano).
+- Pause drawing when nothing moves, the tab is hidden or the map is off screen.
+- Phone profile: memory, tile detail, and a speed budget later rounds must not break.
+Functions
+- "Fly around" button on a tower card (loads more tiles, not more billed requests; confirm that).
+- Sun by floor slider (own geometry, no data cost).
+- Search by a building's registered name.
+- Easier moving around on touch screens; keyboard control.
+- Labels: fewer overlaps in Brickell and Downtown.

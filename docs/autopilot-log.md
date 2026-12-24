@@ -2081,3 +2081,7 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Position check is done for every unfinished project.
 - **Next:** an SEO or site-health round, then tower batch 12.
 - Same round, found on the live check: opening The Standard put the camera against a neighbouring building. The spot was picked while the city out of view was still rough, and never checked again. `sight()` / `face()` in realCity.ts now look both ways, check again on arrival (up to three moves, remembering blocked sides) and end above the roofs if every side is walled in. Moving the map yourself stops this.
+
+## 2026-12-24 16:55 UTC — Daily map task set up
+- Tal asked for a daily task on the 3D map's functions and speed, without running up Google costs. Runbook: docs/MAP-DAILY.md; daily 06:10 Toronto, first run 25 Dec.
+- **All rounds:** open the live 3D city only with `scripts/live-map.js` (counts every opening; stops at 3 a day, 60 a month). The older live1/live5 scripts are retired.
