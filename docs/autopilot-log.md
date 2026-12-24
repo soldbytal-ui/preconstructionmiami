@@ -2069,3 +2069,6 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Supabase's management tool answered "Bad Gateway" this round while the database itself worked, so the addresses of the 5 buildings without one still wait.
 - Outreach: still on hold, 12 drafts unsent.
 - **Next:** position check for Miami-Dade projects (scripts/position-check.py), or tower batch 12.
+
+## 24 Dec 2026, 13:00 UTC: daily news check
+- Published: Bar Invest buys 480 Kendall apartments ($134.5M); Coastal Construction moves its headquarters to 2600 Biscayne. Passed over: 3YOURMIND's move from Michigan to Miami (Dec. 8, no address or jobs given). Firecrawl: 4 credits. The December month page picks both up by itself.
