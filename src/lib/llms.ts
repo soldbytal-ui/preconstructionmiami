@@ -7,7 +7,7 @@ import { plainText } from '@/lib/seo';
 import { indexableDevelopers } from '@/lib/developerIndex';
 import { allRows, isRegisterOnly } from '@/lib/buildings';
 import { cityOf, feet } from '@/lib/buildingFormat';
-import { newsArticles } from '@/lib/development-news';
+import { newsArticles, newsMonths } from '@/lib/development-news';
 
 const SITE = 'https://preconstructionmiami.net';
 const money = (n: number | null) => (n ? (n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M` : `$${Math.round(n / 1000)}K`) : null);
@@ -52,6 +52,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Architects](${SITE}/architects): the firms behind Miami's new towers and their projects`);
   L.push(`- [Neighborhood guides](${SITE}/areas): every South Florida neighborhood with new condos, with project counts and links to each area's page`);
   L.push(`- [Development news](${SITE}/news): dated, source-linked South Florida stories on project financing, land deals, new projects, zoning votes and companies moving to Miami, updated daily`);
+  newsMonths.slice(0, 3).forEach((m) => L.push(`- [Development news, ${m.name}](${SITE}/news/${m.slug}): ${m.articles.length} stories from the month in one table, with area, key figure and status`));
   L.push(`- [Blog](${SITE}/blog): buyer guides and market reports`);
   L.push(`- [About and methodology](${SITE}/about): how the data is collected (developer-published facts and public filings), how the 3D towers are modelled to scale, and how to report a correction`);
   L.push(`- [Contact](${SITE}/contact-us): office address, hours and an inquiry form`, '');

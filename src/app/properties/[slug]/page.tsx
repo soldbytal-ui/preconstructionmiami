@@ -1,3 +1,4 @@
+import SHARE_CARDS from '@/lib/share-cards.json';
 import { rentalForPath } from '@/lib/rentalPolicies';
 import RentalRuleCard from '@/components/rentals/RentalRuleCard';
 // Cached and refreshed in the background every 5 minutes.
@@ -67,6 +68,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     completionInfo(project.estCompletion, project.status).sentence,
     'Photos, facts and its place on the 3D map.',
   ].filter(Boolean).join(' '), 160);
+  // no photo yet: share a card with our own tower illustration (scripts/share-cards.py)
+  const share = project.mainImageUrl || ((SHARE_CARDS as string[]).includes(slug) ? `https://preconstructionmiami.net/share/${slug}.jpg` : '');
   return {
     title: { absolute: title },
     description,
@@ -79,13 +82,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: `https://preconstructionmiami.net/properties/${slug}`,
       type: 'website',
-      ...(project.mainImageUrl && { images: [{ url: project.mainImageUrl, alt: project.name }] }),
+      ...(share && { images: [{ url: share, alt: project.name }] }),
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      ...(project.mainImageUrl && { images: [project.mainImageUrl] }),
+      ...(share && { images: [share] }),
     },
   };
 }

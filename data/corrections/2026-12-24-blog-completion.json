@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-24",
+ "table": "blog_posts",
+ "reason": "Sentences written when 2025 was ahead; brought in line with our own listing records (stage and completion).",
+ "changes": [
+  {
+   "slug": "new-miami-condos-under-500k",
+   "old": "[The Crosby] ... Nearly complete, with completion expected in 2025.",
+   "new": "[The Crosby] ... The building is finished."
+  },
+  {
+   "slug": "best-new-condos-bay-harbor-islands-2027",
+   "old": "(La Baia Bay Harbor, twice) Nearly complete, with completion expected in 2025.",
+   "new": "Nearly complete; completion was scheduled for 2025."
+  },
+  {
+   "slug": "best-new-condos-bay-harbor-islands-2027",
+   "old": "(Indian Creek Residences) Sold out, with completion expected in 2025.",
+   "new": "Sold out; completion was scheduled for 2025."
+  }
+ ]
+}

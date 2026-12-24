@@ -2039,3 +2039,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Fronts come from the renderings plus the site: 600 Worldcenter north-west corner, 14ROC balconies north, Shorecrest east (lagoon), Berkeley west (Clear Lake). Banyan Tree is set to Hibiscus St and is **not confirmed**.
 - Bench note: the bench reads `/home/claude/m5/models.ts` (top folder), not the copy in the batch folder.
 - **Next:** an SEO or site-health round, then batch 11 (Olara, Oasis Hallandale, Miami Design Residences, The William, South Flagler House).
+
+## 24 Dec 2026, 02:43 UTC: SEO audit, month pages, share cards
+- Audited titles, descriptions, headings, structured data, share pictures and stale wording on all 855 sitemap pages (details in GEO-AUDIT-REPORT.md).
+- New: /news/december-2026 (10 stories in one table). Made by code from development-news.json; a month needs five stories (by event date). The daily news check needs no extra step.
+- New: share cards for 27 listings with no photo. Rerun `python3 scripts/share-cards.py list.json` if a listing's tower model changes or a new listing has no photo.
+- Corrected in the database: four sentences in two guides (data/corrections/2026-12-24-blog-completion.json).
+- Research: Condo Black Book publishes a monthly "preconstruction condo updates" post and fills page one for that search; that is where the month page came from.
+- Next SEO ideas: share cards for the 376 building pages (from the 3D model), addresses for the 5 buildings without one.
+- **Next:** tower batch 11 (Olara, Oasis Hallandale, Miami Design Residences, The William, South Flagler House).

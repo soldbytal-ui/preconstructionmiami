@@ -4547,7 +4547,7 @@
    "summary": "A 14-storey office building at 800 NW 15th St, Miami, from Miami-Dade County building permit records. A name and design have not been confirmed from a public source yet.",
    "sources": [
     {
-     "label": "Miami-Dade County building permit 2026003873 (issued 2025-10-17): 14 storeys, 1 units",
+     "label": "Miami-Dade County building permit 2026003873 (issued 2025-10-17): 14 storeys, 1 unit",
      "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/miamidade_permit_data/FeatureServer/0/query?where=PermitNumber%3D%272026003873%27&outFields=%2A&f=html",
      "date": "2025-10-17"
     }

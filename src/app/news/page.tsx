@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import NewsFeed from '@/components/news/NewsFeed';
-import { newsArticles, latestNewsDate } from '@/lib/development-news';
+import { newsArticles, newsMonths, latestNewsDate } from '@/lib/development-news';
 import { newsDate } from '@/lib/development-news-data';
 import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
 
@@ -39,6 +39,12 @@ export default function NewsPage() {
             </div>
           </header>
           <NewsFeed articles={cards} />
+          {newsMonths.length > 0 && (
+            <section className="gblock" id="months">
+              <div className="sectitle"><div><h2>Month by month</h2></div></div>
+              <div className="chips">{newsMonths.map((m) => <Link key={m.slug} href={`/news/${m.slug}`}>{m.name}: {m.articles.length} stories</Link>)}</div>
+            </section>
+          )}
           <section className="gblock" id="next">
             <div className="sectitle"><div><h2>Follow the pipeline</h2></div></div>
             <p>The projects behind the headlines, with stage, height and completion for each.</p>

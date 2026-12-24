@@ -362,3 +362,11 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 
 ## 2026-12-23 20:41 UTC: listing pictures
 - 612 gallery pictures checked; 64 wrong, blank or stock entries removed on 32 listings; 72 Carlyle's blank main and share picture replaced by a real rendering with descriptive alt texts.
+
+## 2026-12-24 02:43 UTC: titles, descriptions, structured data and share pictures (local build, all 855 sitemap pages)
+- Clean: no duplicate or over-long titles or descriptions, one H1 each, canonicals right, structured data parses with its required fields, every image has alt text.
+- Fixed: 27 listings without a photo shared the site logo when posted or messaged; they now have a share card with our own tower illustration, labelled as such (scripts/share-cards.py). Origin Residences and Bay Villas still use the logo, because their map models may be shaped from the wrong buildings.
+- Fixed: two guides still said "completion expected in 2025" about four entries (three buildings).
+- Keyword gap: "Miami new development update, December 2026" is held by competitors' monthly posts. New page /news/december-2026, built from our own stories (table, key figures, status, sources), linked from /news, each story, the sitemap and llms.txt. Later months appear by themselves once they have five stories.
+- Open: 5 buildings have no street address in their data (Plaza on Brickell I and II, Missoni Baia, Reach, Rise). 376 building pages and 109 construction pages still share the logo picture.
+- Score: titles and social tags 97 → 98, keyword coverage 93 → 94.

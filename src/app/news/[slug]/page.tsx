@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { findNewsArticle, newsArticles } from '@/lib/development-news';
+import { findNewsArticle, findNewsMonth, monthOf, newsArticles, newsMonths } from '@/lib/development-news';
+import NewsMonthPage, { monthSummary, monthTitle } from '@/components/news/NewsMonthPage';
 import { newsDate, newsSrcSet } from '@/lib/development-news-data';
 import { DEFAULT_OG, fitDesc, fitTitle, generateBreadcrumbSchema } from '@/lib/seo';
 
@@ -11,9 +12,18 @@ const arrow = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
-export function generateStaticParams() { return newsArticles.map((a) => ({ slug: a.slug })); }
+export function generateStaticParams() { return [...newsArticles, ...newsMonths].map((a) => ({ slug: a.slug })); }
 
 export function generateMetadata({ params }: Props): Metadata {
+  const m = findNewsMonth(params.slug);
+  if (m) {
+    const title = monthTitle(m), description = fitDesc(monthSummary(m)), im = m.articles[0].image;
+    return {
+      title: { absolute: title }, description, alternates: { canonical: `${base}/news/${m.slug}` },
+      openGraph: { title, description, url: `${base}/news/${m.slug}`, type: 'website', images: [{ url: `${base}${im.src}`, width: im.width, height: im.height, alt: im.alt }] },
+      twitter: { card: 'summary_large_image', title, description, images: [`${base}${im.src}`] },
+    };
+  }
   const a = findNewsArticle(params.slug);
   if (!a) return { title: 'News story not found', robots: { index: false } };
   const url = `${base}/news/${a.slug}`;
@@ -26,8 +36,11 @@ export function generateMetadata({ params }: Props): Metadata {
 
 // Biscayne layout (as the blog article, handoff page 22): crumb / intro / reading grid with an at-a-glance panel
 export default function NewsArticlePage({ params }: Props) {
+  const m = findNewsMonth(params.slug);
+  if (m) return <NewsMonthPage month={m} />;
   const a = findNewsArticle(params.slug);
   if (!a) notFound();
+  const month = monthOf(a);
   const url = `${base}/news/${a.slug}`;
   const org = { '@type': 'Organization', name: 'PreConstructionMiami.net', url: base };
   const schema = {
@@ -128,7 +141,7 @@ export default function NewsArticlePage({ params }: Props) {
                   </article>
                 ))}
               </div>
-              <div><Link href="/news">← All development news</Link></div>
+              <div><Link href="/news">← All development news</Link>{month && <> · <Link href={`/news/${month.slug}`}>All stories from {month.name}</Link></>}</div>
             </section>
           )}
         </div>
