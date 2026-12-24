@@ -1,0 +1,320 @@
+{
+ "date": "2026-12-24",
+ "table": "projects",
+ "columns": [
+  "latitude",
+  "longitude",
+  "footprint",
+  "massing"
+ ],
+ "reason": "Position check of 110 unfinished projects in Miami-Dade against aerial photos.",
+ "sources": {
+  "the-standard-residences-brickell / lofty-brickell": "Florida YIMBY, March 2025: LOFTY on the northern, river side; The Standard on SW 7th Street; shared site. City of Miami UDRB file 13436 already on file held both towers.",
+  "the-residences-at-six-fisher-island": "The developer's renderings (Government Cut on one side, a yacht slip at the end) and the aerial photo of the cleared waterfront site. Our outline covered finished villas by the marina.",
+  "7200-collins": "Florida YIMBY, March 2026 (0.57 acres, former shops) and the renderings (bike lane of 72nd Street and the city car park opposite): south side of 72nd Street. Our outline was the city car park. The exact lot depth is worked out from the area.",
+  "map pins": "Middle of the lot outline already on file; the pin was in the street."
+ },
+ "before": {
+  "seven-park": {
+   "latitude": 25.978158,
+   "longitude": -80.144754
+  },
+  "the-delmore-surfside": {
+   "latitude": 25.873008,
+   "longitude": -80.121302
+  },
+  "parkside-brickell": {
+   "latitude": 25.759274,
+   "longitude": -80.198747
+  },
+  "okan-tower": {
+   "latitude": 25.779478,
+   "longitude": -80.193752
+  },
+  "armani-casa-residences-pompano-beach": {
+   "latitude": 26.251711,
+   "longitude": -80.08553
+  },
+  "kempinski-residences-miami": {
+   "latitude": 25.813164,
+   "longitude": -80.189133
+  },
+  "colette-residences": {
+   "latitude": 25.754772,
+   "longitude": -80.197633
+  },
+  "seventeen-gables": {
+   "latitude": 25.755074,
+   "longitude": -80.254688
+  },
+  "indian-creek-residences-and-yacht-club": {
+   "latitude": 25.881963,
+   "longitude": -80.130855
+  },
+  "vista-harbor-residences-and-yacht-club": {
+   "latitude": 25.779545,
+   "longitude": -80.210312
+  },
+  "twenty-sixth-and-2nd-wynwood": {
+   "latitude": 25.801509,
+   "longitude": -80.199185
+  },
+  "14roc-miami": {
+   "latitude": 25.788409,
+   "longitude": -80.191388
+  },
+  "the-well-coconut-grove": {
+   "latitude": 25.730381,
+   "longitude": -80.239128
+  },
+  "surf-row-residences": {
+   "latitude": 25.87327,
+   "longitude": -80.121451
+  },
+  "the-residences-at-six-fisher-island": {
+   "latitude": 25.761976,
+   "longitude": -80.145116,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1446581,
+       25.7616441
+      ],
+      [
+       -80.1446546,
+       25.7615479
+      ],
+      [
+       -80.1446243,
+       25.7615487
+      ],
+      [
+       -80.1446151,
+       25.761293
+      ],
+      [
+       -80.1446667,
+       25.7612915
+      ],
+      [
+       -80.1446611,
+       25.7611348
+      ],
+      [
+       -80.1446094,
+       25.7611363
+      ],
+      [
+       -80.1445929,
+       25.7606743
+      ],
+      [
+       -80.144691,
+       25.7606719
+      ],
+      [
+       -80.1446792,
+       25.7602814
+      ],
+      [
+       -80.144512,
+       25.7602858
+      ],
+      [
+       -80.1451001,
+       25.7596422
+      ],
+      [
+       -80.1454196,
+       25.7598776
+      ],
+      [
+       -80.1451899,
+       25.7601648
+      ],
+      [
+       -80.1452282,
+       25.760799
+      ],
+      [
+       -80.1451137,
+       25.7610833
+      ],
+      [
+       -80.1451953,
+       25.7621873
+      ],
+      [
+       -80.1451241,
+       25.7622838
+      ],
+      [
+       -80.1450173,
+       25.7624601
+      ],
+      [
+       -80.144936,
+       25.7625489
+      ],
+      [
+       -80.1449159,
+       25.762036
+      ],
+      [
+       -80.1446386,
+       25.7619487
+      ],
+      [
+       -80.1446277,
+       25.761645
+      ],
+      [
+       -80.1446581,
+       25.7616441
+      ]
+     ]
+    ]
+   }
+  },
+  "7200-collins": {
+   "latitude": 25.857181,
+   "longitude": -80.120624,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1210173,
+       25.8583374
+      ],
+      [
+       -80.1209978,
+       25.8581923
+      ],
+      [
+       -80.1209593,
+       25.8580328
+      ],
+      [
+       -80.1209032,
+       25.8578777
+      ],
+      [
+       -80.1208101,
+       25.8576885
+      ],
+      [
+       -80.1207463,
+       25.8575395
+      ],
+      [
+       -80.1206997,
+       25.8573854
+      ],
+      [
+       -80.1206732,
+       25.8572466
+      ],
+      [
+       -80.1222483,
+       25.8572044
+      ],
+      [
+       -80.1222289,
+       25.8573459
+      ],
+      [
+       -80.1221912,
+       25.8575039
+      ],
+      [
+       -80.1221661,
+       25.8575815
+      ],
+      [
+       -80.1220575,
+       25.8578566
+      ],
+      [
+       -80.1220233,
+       25.8579891
+      ],
+      [
+       -80.1220022,
+       25.8581512
+      ],
+      [
+       -80.1220021,
+       25.8583008
+      ],
+      [
+       -80.1210173,
+       25.8583374
+      ]
+     ]
+    ]
+   }
+  },
+  "the-standard-residences-brickell": {
+   "latitude": 25.7679,
+   "longitude": -80.196227,
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.196636,
+       25.7682881
+      ],
+      [
+       -80.196474,
+       25.7684141
+      ],
+      [
+       -80.1962899,
+       25.7683847
+      ],
+      [
+       -80.1957361,
+       25.7684512
+      ],
+      [
+       -80.1957281,
+       25.7682005
+      ],
+      [
+       -80.1958502,
+       25.7682049
+      ],
+      [
+       -80.1958782,
+       25.7681884
+      ],
+      [
+       -80.1958883,
+       25.7681639
+      ],
+      [
+       -80.1958615,
+       25.7673759
+      ],
+      [
+       -80.196608,
+       25.7673518
+      ],
+      [
+       -80.196636,
+       25.7682881
+      ]
+     ]
+    ]
+   },
+   "massing": "no 'filed' part before"
+  },
+  "lofty-brickell": {
+   "massing": "filed.volumes held 5 entries: podium, south tower (2), north tower (2). The two south-tower entries now sit in the-standard-residences-brickell, unchanged; 'towers' was 2."
+  }
+ }
+}

@@ -48,7 +48,7 @@ export function createLofty({ night = false, lite = false } = {}) {
   const B = buffers('black', 'blue', 'dark', 'wood', 'led'), P = rrect(31, 46, 7.5, n, 0, CZ);
   const prof: Pt[] = lite ? [[-0.2, 0], [0, 1.4]] : [[-0.6, 0], [0, 0.2], [0, 1.15], [-0.35, 1.35]];
   // glassier floors by the river down to the ground, then the ribbons
-  const low = rrect(34, 40, 6, n, 0, CZ + 6); floors(B, { plan: () => low, y0: 6, y1: POD, F: 4, lite, back: 1.4, tileW: 20, prof: slim }); wall(B.glow, grow(low, -2.5), 0, 6); lid(B.under, low, 5.6, false); cap(B, low, POD, 0.1);
+  const low = rrect(34, 50, 6, n, 0, CZ + 1); floors(B, { plan: () => low, y0: 6, y1: POD, F: 4, lite, back: 1.4, tileW: 20, prof: slim }); wall(B.glow, grow(low, -2.5), 0, 6); lid(B.under, low, 5.6, false); cap(B, low, POD, 0.1);
   floors(B, { plan: () => P, y0: POD + 3.4, y1: CUT, F, lite, back: 1.9, tileW: 20, prof }); wall(B.dark, grow(P, -3), POD, POD + 3.4); lid(B.under, P, POD + 3, false);
   wall(B.dark, grow(P, -2.6), CUT, CUT + 3.6); sweep(B.edge, P, CUT - 0.35, prof); lid(B.deck, grow(P, -0.3), CUT + 0.5); floors(B, { plan: () => P, y0: CUT + 3.6, y1: TOP, F, lite, back: 1.9, tileW: 20, prof }); lid(B.under, P, CUT + 3.2, false);
   // the leaning terrace over the river
@@ -56,10 +56,8 @@ export function createLofty({ night = false, lite = false } = {}) {
   // roof: loop, garden corner, plant room
   sweep(B.edge, P, TOP - 0.35, prof); lid(B.deck, grow(P, -0.3), TOP + 0.6); const inner = rrect(23, 26, 3, n, 2, CZ - 7); wall(B.glass, inner, TOP, H - 2.6, { tileH: F * 8, tileW: 18 }); lid(B.roof, inner, H - 2.6); const L = grow(P, 0.3), I = grow(P, -3.4); sweep(B.black, L, H - 2.6, [[-0.3, 0], [0, 0.4], [0, 2.3], [-0.3, 2.6]]); ring(B.black, I, grow(L, -0.3), H, true); ring(B.black, I, grow(L, -0.3), H - 2.6, false); for (let i = 0; i < I.length; i++) { const a = I[i], b = I[(i + 1) % I.length], N = normals(I), p = N[i], q = N[(i + 1) % I.length]; quad(B.black, [a[0], H - 2.6, a[1]], [b[0], H - 2.6, b[1]], [b[0], H, b[1]], [a[0], H, a[1]], [-p[0], 0, -p[1]], [-q[0], 0, -q[1]], [-q[0], 0, -q[1]], [-p[0], 0, -p[1]]); }
   for (const [x, z] of [[14, CZ + 8], [14, CZ - 4], [14, CZ - 16], [-14, CZ - 4], [-14, CZ - 16], [6, CZ + 21.4]]) box(B.black, x, TOP, z, 1, H - TOP - 2, 3.4); greens(B, [[-10, CZ + 16], [-5, CZ + 18], [-11, CZ + 10], [1, CZ + 18], [-6, CZ + 13]], TOP + 0.6, 1.1, lite);
-  // base toward 7th Street
-  const pod = ccw(rrect(39, 62, 9, lite ? 3 : 8, 0, -24)); wall(B.blue, pod, 7, POD); wall(B.glow, grow(pod, -2), 0, 7); lid(B.under, pod, 7, false); lid(B.deck, pod, POD); sweep(B.edge, pod, 6.6, flatEdge(0.8)); sweep(B.dark, pod, POD - 0.4, flatEdge(1.2)); for (let i = 1; i < 6; i++) { const y = 7 + i * 5.2; sweep(B.edge, grow(pod, 0.12), y, flatEdge(0.35)); if (!lite) for (const s of [1, -1]) for (let k = 0; k < 7; k++) greens(B, [[s * 20, -47 + k * 8 + i * 1.3]], y - 0.8, 0.55, true); }
-  const scr = grow(pod, 0.5).filter(([x, z]) => x > 5 && z < -38).sort((a, b) => a[0] - b[0]); for (let i = 0; i + 1 < scr.length; i++) { const a = scr[i], b = scr[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, m: V = [(b[1] - a[1]) / l, 0, -(b[0] - a[0]) / l]; quad(B.led, [a[0], 9, a[1]], [b[0], 9, b[1]], [b[0], POD - 1, b[1]], [a[0], POD - 1, a[1]], m, m, m, m); }
-  greens(B, grow(pod, -3), POD, 1.5, lite); greens(B, grow(low, 5).filter((p) => p[1] > 40), 0, 1.4, lite); return assemble(B, M, skyward(H));
+  // the base toward 7th Street belongs to The Standard, whose own model stands there
+    greens(B, grow(low, 5).filter((p) => p[1] > 40), 0, 1.4, lite); return assemble(B, M, skyward(H));
 }
 
 /* Andare Residences by Pininfarina (Fort Lauderdale). White ribbons that ripple across the broad side, each floor's waves shifted a

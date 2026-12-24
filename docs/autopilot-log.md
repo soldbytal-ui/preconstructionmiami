@@ -2072,3 +2072,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 
 ## 24 Dec 2026, 13:00 UTC: daily news check
 - Published: Bar Invest buys 480 Kendall apartments ($134.5M); Coastal Construction moves its headquarters to 2600 Biscayne. Passed over: 3YOURMIND's move from Michigan to Miami (Dec. 8, no address or jobs given). Firecrawl: 4 credits. The December month page picks both up by itself.
+
+## 24 Dec 2026, 14:47 UTC: position check, Miami-Dade
+- Checked all 110 unfinished projects in Miami-Dade the same way as Broward. The 3D position was wrong for three, now corrected: The Standard Brickell (stood on a finished building next door; it is the south tower of LOFTY's site), Six Fisher Island (stood on villas by the marina; now on the cleared site at Government Cut), 7200 Collins (stood on the city car park; now south of 72nd Street).
+- LOFTY's filed drawing held both towers, and its model carried The Standard's base. Each listing now has its own half. `SPOT` in placeProfiles.ts also wins over filed positions now.
+- 14 map pins that sat in the street moved onto their own lots. Backup and sources: data/corrections/2026-12-24-miami-dade-positions.json.
+- Not exact: 7200 Collins' lot depth (worked out from the published 0.57 acres), The Links Estates (outline covers only the east tip of its site), Kempinski (model wider than its two lots).
+- Position check is done for every unfinished project.
+- **Next:** an SEO or site-health round, then tower batch 12.

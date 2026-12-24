@@ -192,7 +192,7 @@ export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 1
   // outline (blade on the north, pool deck to the south), less certain than the others.
   'edition-residences-edgewater': 88.42, 'legacy-at-miami-worldcenter': 87.88, 'lilli-miami-edgewater': 88.97, 'edge-house-miami': 254.34, 'jean-georges-miami-tropic-residences': 265.8,
   // St. Regis Brickell from the bay (skyline to its right). LOFTY's leaning terrace is on the river, to the north, its base runs south
-  // to 7th Street. The Standard's published key plan puts the long side on 1st Avenue (east) and the round corner at 7th Street.
+  // to 7th Street. The Standard shares LOFTY's site, to the south. Its published key plan puts the long side on 1st Avenue (east) and the round corner at 7th Street.
   // Andare: broad side taken as east, with the entrance corner toward Las Olas. Viceroy: taken to face Federal Highway, not confirmed.
   'st-regis-residences-brickell': 142.72, 'lofty-brickell': 2.66, 'the-standard-residences-brickell': 85, 'andare-residences-by-pininfarina': 89, 'viceroy-residences-fort-lauderdale': 88.38,
   // Batch 7 sits square to each lot; which side is the front is a reading of the views, not confirmed. HUB: from the view with the
