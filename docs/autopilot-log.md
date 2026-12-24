@@ -2080,4 +2080,4 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Not exact: 7200 Collins' lot depth (worked out from the published 0.57 acres), The Links Estates (outline covers only the east tip of its site), Kempinski (model wider than its two lots).
 - Position check is done for every unfinished project.
 - **Next:** an SEO or site-health round, then tower batch 12.
-- Same round, found on the live check: opening The Standard put the camera inside a neighbouring building. `face()` in realCity.ts now looks both ways (photographed walls only register from outside), avoids spots right against a wall, and looks from above the roofs when a tower is walled in on every side.
+- Same round, found on the live check: opening The Standard put the camera against a neighbouring building. The spot was picked while the city out of view was still rough, and never checked again. `sight()` / `face()` in realCity.ts now look both ways, check again on arrival (up to three moves, remembering blocked sides) and end above the roofs if every side is walled in. Moving the map yourself stops this.

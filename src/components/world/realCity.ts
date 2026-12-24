@@ -247,12 +247,12 @@ export function createRealCity(box: HTMLElement, o: {
   };
   controls.addEventListener('start', () => { fly = null; if (o.embed) controls.enableZoom = true; }); let moved = 0; controls.addEventListener('change', () => { moved = performance.now(); });
 
-  let chosen: Rec | null = null, rethink = false;
+  let chosen: Rec | null = null, rethink = 0;
   function select(slug: string | null) {
     leaveFloor(); chosen = null; if (!slug) return;
     const site = sites.get(slug); if (!site) return;
     const p = site.profile, jumped = travel(p.latitude, p.longitude), rec = recs.get(slug) || build(site); rec.want = 1; rec.wait = 0;
-    if (!o.mobile || HERO_LITE.has(slug)) setDetail(rec, true); chosen = rec; rethink = jumped || !ready;
+    if (!o.mobile || HERO_LITE.has(slug)) setDetail(rec, true); chosen = rec; rethink = jumped || !ready ? 4 : 0; tried = [];
     const d = Math.max(330, rec.top * (o.mobile ? (o.embed ? 2.9 : 3.9) : 2.1)), front = HERO_FACING[rec.site.profile.slug];
     // arriving fresh, open a little to the side of the front, on the sunnier (southern) side; otherwise turn from the present view
     const b = front === undefined ? 0 : (front + (Math.sin(front * DEG) >= 0 ? 32 : -32)) * DEG, from = jumped || !ready ? (front === undefined ? -Math.PI * 0.4 : Math.atan2(Math.cos(b), -Math.sin(b))) : Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
@@ -266,26 +266,36 @@ export function createRealCity(box: HTMLElement, o: {
     face({ pos, ground: GROUND, top: h, r: 30 } as Rec, Math.max(190, h * (o.mobile ? 2.6 : 1.75)), from, jumped || !ready); survey();
   }
   /** Stand where the tower is least hidden by its neighbours, turning as little as possible from the present view. */
-  function face(rec: Rec, d: number, from: number, now: boolean) {
-    const eyeAt = (a: number, lift = 0.8) => new THREE.Vector3(rec.pos.x + Math.cos(a) * d, rec.ground + rec.top * lift, rec.pos.z + Math.sin(a) * d);
+  let tried: number[] = [];                                       // sides that proved walled in once the photographs there had loaded
+  function sight(rec: Rec) {
     // every planned tower nearby counts, also those not put up yet, so the camera never starts inside one
-    const ours = [...sites.values()].filter((s) => s !== rec.site && wanted(s) && recs.get(s.profile.slug) !== rec).map((s) => recs.get(s.profile.slug) || ({ site: s, pos: at(s.profile.latitude, s.profile.longitude, GROUND), ground: GROUND, top: s.profile.height, r: Math.max(s.profile.widthM, s.profile.depthM) / 2 + 6, want: 1 } as Rec)).filter((q) => Math.hypot(q.pos.x - rec.pos.x, q.pos.z - rec.pos.z) < d + 90);
-    const inside = (eye: THREE.Vector3) => ours.some((q) => eye.y < q.ground + q.top + 12 && Math.hypot(q.pos.x - eye.x, q.pos.z - eye.z) < q.r + 34);
-    let best = from, high = 0.8, cost = Infinity;
-    // first from just under the roof; if every side is walled in, from above the neighbours
-    for (const lift of [0.8, 1.35]) { if (lift > 1 && cost < 2) break; for (let i = 0; i < 10; i++) {
-      const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 5), eye = eyeAt(from + turn, lift); let c = (lift > 1 ? 0.8 : 0) + Math.abs(turn) * (now ? 0.05 : 0.35) + (inside(eye) ? 9 : 0);
+    const ours = [...sites.values()].filter((s) => s !== rec.site && wanted(s) && recs.get(s.profile.slug) !== rec).map((s) => recs.get(s.profile.slug) || ({ site: s, pos: at(s.profile.latitude, s.profile.longitude, GROUND), ground: GROUND, top: s.profile.height, r: Math.max(s.profile.widthM, s.profile.depthM) / 2 + 6, want: 1 } as Rec)).filter((q) => Math.hypot(q.pos.x - rec.pos.x, q.pos.z - rec.pos.z) < 900);
+    /** How much stands between this spot and the tower: 0 is a clear view, 2 or more is a poor one. */
+    return (eye: THREE.Vector3, stop = Infinity) => {
+      let c = ours.some((q) => eye.y < q.ground + q.top + 12 && Math.hypot(q.pos.x - eye.x, q.pos.z - eye.z) < q.r + 34) ? 9 : 0;
+      const a = Math.atan2(eye.z - rec.pos.z, eye.x - rec.pos.x);
       for (const [h, side] of [[0.25, 0], [0.55, -1], [0.55, 1], [0.9, 0]]) {
-        const at = new THREE.Vector3(rec.pos.x - Math.sin(from + turn) * side * rec.r * 0.5, rec.ground + rec.top * h, rec.pos.z + Math.cos(from + turn) * side * rec.r * 0.5), dir = at.clone().sub(eye), far = dir.length() - rec.r * 1.3;
-        dir.normalize();
+        if (c >= stop) break;
+        const to = new THREE.Vector3(rec.pos.x - Math.sin(a) * side * rec.r * 0.5, rec.ground + rec.top * h, rec.pos.z + Math.cos(a) * side * rec.r * 0.5), dir = to.clone().sub(eye), far = dir.length() - rec.r * 1.3; dir.normalize();
         // look both ways: photographed walls only register from outside, so from an eye inside a building nothing seems to be in the way
-        ray.far = far; ray.set(eye, dir); const ahead = ray.intersectObject(tiles.group, true)[0]; ray.set(at.clone().addScaledVector(dir, -rec.r * 1.3), dir.clone().negate()); const back = ray.intersectObject(tiles.group, true).pop(); ray.far = Infinity;
-        if (ours.some((q) => standsBefore(q, at, eye)) || ahead || back) c += h > 0.4 ? 1.6 : 0.6;
-        if ((ahead && ahead.distance < 70) || (back && far - back.distance < 40)) c += 3;   // nose against a wall, or inside one
-        if (c >= cost) break;
+        ray.far = far; ray.set(eye, dir); const ahead = ray.intersectObject(tiles.group, true)[0]; ray.set(to.clone().addScaledVector(dir, -rec.r * 1.3), dir.clone().negate()); const back = ray.intersectObject(tiles.group, true)[0]; ray.far = Infinity;
+        if (ahead || back || ours.some((q) => standsBefore(q, to, eye))) c += h > 0.4 ? 1.6 : 0.6;
+        if (ahead && ahead.distance < 70) c += 3;                  // nose against a wall
       }
-      if (c < cost) { cost = c; best = from + turn; high = lift; }
-    } }
+      return c;
+    };
+  }
+  function face(rec: Rec, d: number, from: number, now: boolean, above = false) {
+    const eyeAt = (a: number, lift: number) => new THREE.Vector3(rec.pos.x + Math.cos(a) * d, rec.ground + Math.max(rec.top * lift, lift > 1 ? 120 : 0), rec.pos.z + Math.sin(a) * d), judge = sight(rec);
+    let best = from, high = above ? 1.45 : 0.8, cost = Infinity;
+    // first from just under the roof; if every side is walled in, from above the neighbours
+    for (const lift of above ? [1.45] : [0.8, 1.45]) {
+      if (lift > 1 && cost < 2) break;
+      for (let i = 0; i < 10; i++) {
+        const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 5), known = lift < 1 && tried.some((t) => Math.cos(t - from - turn) > 0.96), base = (lift > 1 ? 0.8 : 0) + Math.abs(turn) * (now ? 0.05 : 0.35) + (known ? 6 : 0);
+        const c = base + (base < cost ? judge(eyeAt(from + turn, lift), cost - base) : 0); if (c < cost) { cost = c; best = from + turn; high = lift; }
+      }
+    }
     goTo(new THREE.Vector3(rec.pos.x, rec.ground + rec.top * 0.46, rec.pos.z), eyeAt(best, high), now);
   }
 
@@ -414,6 +424,7 @@ export function createRealCity(box: HTMLElement, o: {
   const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }); io.observe(box);
   fit(); go(o.start, true);
   // on a phone the card covers the lower part of the screen, so the picture moves up to keep the chosen tower in view
+  controls.addEventListener('start', () => { rethink = 0; });      // once someone moves the map themselves, leave it to them
   let raised = 0; const raise = () => { const to = o.mobile && !o.embed && chosen && !floor ? 0.1 : 0; if (Math.abs(to - raised) < 0.002) return; raised += (to - raised) * (still ? 1 : 0.12); const w = box.clientWidth, h = box.clientHeight; if (raised < 0.004 && !to) { raised = 0; camera.clearViewOffset(); } else camera.setViewOffset(w, h, 0, h * raised, w, h); };
   const dir = new THREE.Vector3(); let skip = 0, calm = 0;
   /** Loading goes in two rounds: the whole view roughly, then sharp. */
@@ -427,7 +438,12 @@ export function createRealCity(box: HTMLElement, o: {
     if (!busy) return;
     busy = false; o.onBusy(false);
     if (!scouting) { scouting = true; tiles.setCamera(scout); fit(); }
-    if (rethink && chosen && !floor) { rethink = false; const r = chosen; face(r, camera.position.distanceTo(r.pos.clone().setY(r.ground + r.top * 0.46)), Math.atan2(camera.position.z - r.pos.z, camera.position.x - r.pos.x), false); }
+    // the photographs around the tower are in now: is it really in view from here? If not, move, and look again on arrival
+    if (rethink && chosen && !floor) {
+      const r = chosen, a = Math.atan2(camera.position.z - r.pos.z, camera.position.x - r.pos.x); rethink--;
+      if (sight(r)(camera.position.clone()) < 1.9) rethink = 0;
+      else if (rethink) { tried.push(a); face(r, Math.hypot(camera.position.x - r.pos.x, camera.position.z - r.pos.z), a, false, rethink === 1); busy = true; }
+    }
   }
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
