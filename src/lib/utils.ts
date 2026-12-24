@@ -71,11 +71,11 @@ export function thumbUrl(url: string | null | undefined): string | null {
 /** How to word a project's completion date. A finished project says so, and a
  *  date that has already passed on an unfinished project is never shown as an estimate. */
 export function completionInfo(est: string | null | undefined, status: string | null | undefined) {
-  const e = (est || '').trim();
+  const e = (est || '').trim().replace(/^tbd$/i, '');
   if (status === 'COMPLETED') return { label: 'Completion', value: 'Completed', short: 'Completed', sentence: '', overdue: false };
   const overdue = /^\d{4}$/.test(e) && Number(e) < new Date().getFullYear();
   if (overdue) return { label: 'Originally due', value: e, short: `Was due ${e}`, sentence: `Originally due ${e}.`, overdue };
-  return { label: 'Est. Completion', value: e || 'TBD', short: e ? `Est. ${e}` : '', sentence: e ? `Completion expected ${e}.` : '', overdue };
+  return { label: 'Est. Completion', value: e || 'Not yet published', short: e ? `Est. ${e}` : '', sentence: e ? `Completion expected ${e}.` : '', overdue };
 }
 
 /** Stored listing text carries the completion year it was written with. Bring that sentence in line with the project's present date and stage. */

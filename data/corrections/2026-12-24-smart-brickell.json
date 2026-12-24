@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-24",
+ "reason": "The listing 'Smart Brickell III' carried the renderings of Smart Brickell Luxe (the third tower) but the address, storeys, homes and status of something else, and stood where the finished first tower is. 'Smart Brickell II' stood on an empty lot across SW 9th Street.",
+ "sources": [
+  "https://commercialobserver.com/2025/05/habitat-smart-brickell-miami-condo/",
+  "https://www.condoblackbook.com/brickell/smart-brickell-lux",
+  "https://floridayimby.com/2025/10/ginard-studios-smart-brickell-luxe-shows-signs-of-vertical-construction-at-885-sw-3rd-avenue-in-miami.html",
+  "https://www.connectcre.com/stories/linkvest-secures-construction-loan-for-brickell-residential-tower/",
+  "Developer renderings and the aerial photo: towers I, II and III in one row on the north side of SW 9th Street, Luxe at SW 3rd Avenue"
+ ],
+ "before": {
+  "smart-brickell-iii": {
+   "name": "Smart Brickell III",
+   "address": "229 SW 9th St, Miami FL 33130",
+   "status": "NEAR_COMPLETION",
+   "floors": 26,
+   "totalUnits": 50,
+   "estCompletion": "2026",
+   "architect": null,
+   "priceMin": 400000,
+   "latitude": 25.765369,
+   "longitude": -80.197879,
+   "footprintSource": "parcel",
+   "footprint": [
+    [
+     -80.197897,
+     25.7657966
+    ],
+    [
+     -80.1978792,
+     25.7653853
+    ],
+    [
+     -80.1982227,
+     25.7653758
+    ],
+    [
+     -80.1982404,
+     25.765787
+    ],
+    [
+     -80.197897,
+     25.7657966
+    ]
+   ],
+   "longDescription": "Smart Brickell III is a 26-storey nearly finished condo tower at 229 SW 9th St in Brickell, developed by Habitat Group. The building has 26 storeys and 50 residences. Published prices start from $400,000. Completion is expected in 2026."
+  },
+  "smart-brickell-ii": {
+   "latitude": 25.765241,
+   "longitude": -80.198347,
+   "footprintSource": "parcel",
+   "footprint": [
+    [
+     -80.1980441,
+     25.764812
+    ],
+    [
+     -80.1983442,
+     25.764804
+    ],
+    [
+     -80.1983643,
+     25.7652283
+    ],
+    [
+     -80.1980642,
+     25.7652364
+    ],
+    [
+     -80.1980441,
+     25.764812
+    ]
+   ],
+   "longDescription": "Smart Brickell II is a 25-storey nearly finished condo tower at 258 SW 9th St in Brickell, developed by Habitat Group. The building has 25 storeys and 50 residences. Published prices start from $400,000. Completion is expected in 2026."
+  }
+ },
+ "open": "Whether II is finished: Commercial Observer (May 2025) says both I and II were completed; Connect CRE gave delivery in Q4 2025; the 11 Dec sweep found no certificate or closings. Status left as nearly finished.",
+ "blog_posts": {
+  "new-miami-condos-completing-2026": "Smart Brickell III removed from the 2026 list (due 2028): 17 to 16 projects, 2,565 to 2,515 residences, 16 of 17 to 15 of 16 priced.",
+  "best-new-condos-brickell-2027": "Row was 'Smart Brickell III | 26 | 50 | $400K | 2026 | Nearly complete'; residences 6,567 to 6,648; 24 of 26 to 23 of 26 priced."
+ }
+}

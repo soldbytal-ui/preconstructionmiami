@@ -2093,3 +2093,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Finished projects without a price now say "Resale prices vary", not "Not yet published".
 - Research: Condo Black Book now posts monthly Miami-Dade updates for both November and December 2026; our month page covers the same search.
 - **Next:** tower batch 12. Then check the other 22 finished listings against sources (units, storeys, year, developer).
+
+## 24 Dec 2026, 20:49 UTC: tower batch 12, and Smart Brickell corrected
+- Five more hand-built projects (`heroBatch12.ts`), each with a light version of 2,100 to 9,600 triangles: Rivage Bal Harbour, The Ritz-Carlton Residences West Palm Beach, Mr. C Residences West Palm Beach, Edgeworth (both towers), Smart Brickell Luxe. **64 of 150 unfinished projects hand-built.**
+- Fronts: Rivage's long south side (ocean end east), Ritz-Carlton the lagoon, Mr. C west (overhang north), Luxe SW 9th Street; all read from water, coast or street in the renderings. Edgeworth: which tower stands where on its lot is not published; ours are side by side, north and south, facing the lagoon. Mr. C's base and the backs of all five are simplified.
+- **Smart Brickell III was wrong:** the listing had Smart Brickell Luxe's pictures with another building's address, storeys and homes, and stood on the finished first tower. Now "Smart Brickell Luxe (Tower III)", 267 SW 9th St, 23 storeys, 131 units, under construction, due March 2028; unsourced $400K price removed. Smart Brickell II moved from the empty lot across the street to its place in the row. Two blog lists and two "nearest projects" lines corrected. See data/corrections/2026-12-24-smart-brickell.json. Open: is II finished? Sources disagree.
+- Lesson: aerial checks catch wrong lots but not a listing that mixes two buildings; compare main image, address and storeys together.
+- Skipped, no clear full view: Midtown Park by Proper (its own tower is only seen from far above), ELLE, ONE W12.
+- **Next:** SEO, site-health or profile round: check the other 22 finished listings against sources. Then batch 13 (W Pompano, Shoma Bay, Kempinski review, St. Regis Bahia Mar, Season One, Tula, Shell Bay).
