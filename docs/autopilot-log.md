@@ -2063,3 +2063,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Tal's Google question (New York project): 23,806 requests are tiles, not billed; only root requests are (Google's usage page, 10,000 a day).
 - Research: nothing new worth adopting in 3d-tiles-renderer this round.
 - **Next:** SEO or outreach round, then the same position check for Miami-Dade (about 110 projects), then tower batch 12.
+
+## 24 Dec 2026, 11:46 UTC: boutique buildings page
+- New: /new-condos/boutique (37 buildings with 50 homes or fewer). See GEO-AUDIT-REPORT.md.
+- Supabase's management tool answered "Bad Gateway" this round while the database itself worked, so the addresses of the 5 buildings without one still wait.
+- Outreach: still on hold, 12 drafts unsent.
+- **Next:** position check for Miami-Dade projects (scripts/position-check.py), or tower batch 12.

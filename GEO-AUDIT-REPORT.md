@@ -370,3 +370,7 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Keyword gap: "Miami new development update, December 2026" is held by competitors' monthly posts. New page /news/december-2026, built from our own stories (table, key figures, status, sources), linked from /news, each story, the sitemap and llms.txt. Later months appear by themselves once they have five stories.
 - Open: 5 buildings have no street address in their data (Plaza on Brickell I and II, Missoni Baia, Reach, Rise). 376 building pages and 109 construction pages still share the logo picture.
 - Score: titles and social tags 97 → 98, keyword coverage 93 → 94.
+
+## 2026-12-24 11:46 UTC: keyword gap, boutique buildings (local build)
+- Gap: "boutique condos Miami" had no page here. New /new-condos/boutique lists every unfinished building with 50 residences or fewer (37 today), grouped by number of homes, with four questions answered from our own records, ItemList, FAQ and breadcrumb data. Linked from /new-condos, the completion-year pages, each small building's page, the sitemap and llms.txt. It updates itself.
+- Score: keyword coverage 94 → 95.

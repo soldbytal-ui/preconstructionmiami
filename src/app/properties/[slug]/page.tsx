@@ -278,7 +278,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <section className="gblock" id="compare">
                   <div className="sectitle"><div><h2>How it compares in {project.neighborhood.name}</h2></div></div>
                   <p>{compare.join(' ')}</p>
-                  <p><Link href={`/new-condos-${project.neighborhood.slug}`}>Compare every new project in {project.neighborhood.name}</Link>{yearHref && <> · <Link href={yearHref}>Every South Florida condo due in {dueYear}</Link></>}{project.status === 'COMPLETED' && <> · <Link href="/new-condos/move-in-ready">Every new building that is already finished</Link></>}</p>
+                  <p><Link href={`/new-condos-${project.neighborhood.slug}`}>Compare every new project in {project.neighborhood.name}</Link>{yearHref && <> · <Link href={yearHref}>Every South Florida condo due in {dueYear}</Link></>}{project.status !== 'COMPLETED' && Number(project.totalUnits) > 0 && Number(project.totalUnits) <= 50 && <> · <Link href="/new-condos/boutique">Other small buildings</Link></>}{project.status === 'COMPLETED' && <> · <Link href="/new-condos/move-in-ready">Every new building that is already finished</Link></>}</p>
                 </section>
               )}
 

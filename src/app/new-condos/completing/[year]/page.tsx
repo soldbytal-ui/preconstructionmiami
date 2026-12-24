@@ -133,6 +133,7 @@ export default async function CompletingPage({ params }: { params: Promise<{ yea
                   : GUIDES[y] ? <Link key={y} href={GUIDES[y]}>Completing in {y} (guide)</Link> : null
               )}
               <Link href="/new-condos/move-in-ready">Move-in ready now</Link>
+              <Link href="/new-condos/boutique">Boutique buildings</Link>
               <Link href="/preconstruction-3d">New towers in 3D</Link>
               <Link href="/new-condos">All new condos</Link>
               <Link href="/florida-condo-buyer-rights">Buyer rights and deposits</Link>
