@@ -2119,3 +2119,4 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Map data lock** (Tal, 24 Dec): the five map data files answer only to our own site; fields the maps never use are no longer sent.
 - Tower batch 13 not started: no builds while the database is down.
 - **Next:** if this is not live yet, test and ship it first; then batch 13.
+- **Shipped 25 Dec, about 04:55 UTC.** The database came back by itself around 04:20 (no restart; about 2.5 hours down). Checks before pushing: another site's page is refused, ours reads all five files, 866 pages without errors, six towers in the test city, page weights unchanged. No enquiry was logged as unsaved during the outage and none is in the leads table for the evening.
