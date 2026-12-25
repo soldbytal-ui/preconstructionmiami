@@ -2111,3 +2111,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Noted, not changed: the blog post on Fort Lauderdale names Four Seasons (finished 2022) among top pre-construction projects.
 - Research idea: Vita's CoStar entry says 5 Grove Isle Dr, Florida YIMBY says 4; a county-records address check across all 175 projects would settle such cases in one pass.
 - **Next:** tower batch 13 (W Pompano, Shoma Bay, St. Regis Bahia Mar, Season One, Tula, Shell Bay; whichever have clear views).
+
+## 25 Dec 2026, 02:51 UTC: database outage; safety net written
+- **Outage:** the database stopped answering between 01:40 and 01:50 UTC (first few errors just before 01:00), answered briefly at 02:01, then stopped again. Requests that hour were low (538), but the day had five peaks of 3,000 to 4,600 an hour, each from a data correction: the site's build and the local test build each re-read everything.
+- **Safety net** (`src/lib/dataFetch.ts`): a read that fails or takes over 12 s is asked again under the previous data version, whose answers are still saved. Before, a data correction left pages with no saved answers, so they hung (Casa Bella). Lists read in parts now fail as a whole instead of being saved half-read. Proven in a small Next.js app against a fake database: page seen before = old copy in 3 s, then instant; old code = error.
+- **From now on:** never edit DATA_VERSION by hand or with sed. Run `node scripts/bump-data-version.mjs`, at most once a round, for all of a round's corrections together. Local builds keep `.next/cache`; never delete it.
+- **Map data lock** (Tal, 24 Dec): the five map data files answer only to our own site; fields the maps never use are no longer sent.
+- Tower batch 13 not started: no builds while the database is down.
+- **Next:** if this is not live yet, test and ship it first; then batch 13.
