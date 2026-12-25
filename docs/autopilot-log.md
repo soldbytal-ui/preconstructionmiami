@@ -2177,3 +2177,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Live check (1 opening): Ocean Terrace stands beside the existing tower across 74th Street, with the old hotels to its right, as in the developer's aerial.
 - Research idea: UrbanLaunches (Singapore) sells sun analysis per unit. Our map already has the floor view; adding "hours of direct sun, June and December" for a chosen floor and side needs no new data.
 - **Next:** SEO, site-health or content round. Then batch 15 (Riva-size and below: Shore Club, Aman, Raleigh, The Perigon, NoBe PARC, Avenia, 72 Carlyle; those with clear views).
+
+## 25 Dec 2026, round at 17:58 UTC: wrong facts in the older guides
+- Started as "take 2026 out of old titles"; found wrong law, tax and fee facts in the March guides. Seven guides corrected with sources; details in GEO-AUDIT-REPORT.md, backup and sources in data/corrections/2026-12-25-older-guides.json. Twelve search titles changed.
+- Article lists had lost their bullets and numbers since the redesign, and a second link in a sentence was pushed out of line. Fixed in biscayne.css.
+- **Needs Tal:** three investment guides state unsourced returns and rents ("expect 10-20% appreciation", "200% return on invested capital"). Suggest rewriting them from sourced figures. Not touched.
+- Recheck yearly each December: FHFA limit, estate-tax exemption, EB-5 (next change 2032). Recheck when it is decided: the FinCEN appeal (Fifth Circuit).
+- Research idea: a closing-cost calculator (price, county, loan) from the state's own rates: deed tax, title scale, mortgage tax, recording. Every number is now sourced, and buyers search for it.
+- **Next:** tower batch 15 (Shore Club, Aman, Raleigh, The Perigon, NoBe PARC, Avenia, 72 Carlyle; those with clear views). Then the closing-cost calculator.

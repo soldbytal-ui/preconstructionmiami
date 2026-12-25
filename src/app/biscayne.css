@@ -203,3 +203,5 @@
 @media(max-width:860px){:where(.g) .blogcard.lead.withimg{grid-template-columns:1fr;gap:4px}:where(.g) .newscover img{aspect-ratio:16/10}}
 :where(.g) .pnews .story .chips a{text-decoration:none;color:var(--ink)}
 :where(.g) .newsmentions{list-style:none;padding:0;margin:8px 0 0}:where(.g) .newsmentions li{border-top:1px solid var(--border);padding:12px 0;font-weight:600}:where(.g) .newsmentions small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+/* Articles: real bullets and numbers, and a second link in a sentence stays in the sentence */
+:where(.g) .story>div>div>ul:not(.chips){list-style:disc}:where(.g) .story>div>div>ol{list-style:decimal}:where(.g) .story>div>div>:is(ul,ol)>li::marker{color:var(--sea);font-weight:600}:where(.g) .story :is(p,li) a+a{display:inline;margin:0}
