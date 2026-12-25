@@ -2185,3 +2185,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Recheck yearly each December: FHFA limit, estate-tax exemption, EB-5 (next change 2032). Recheck when it is decided: the FinCEN appeal (Fifth Circuit).
 - Research idea: a closing-cost calculator (price, county, loan) from the state's own rates: deed tax, title scale, mortgage tax, recording. Every number is now sourced, and buyers search for it.
 - **Next:** tower batch 15 (Shore Club, Aman, Raleigh, The Perigon, NoBe PARC, Avenia, 72 Carlyle; those with clear views). Then the closing-cost calculator.
+
+## 25 Dec 2026, on Tal's OK: three investment guides rewritten
+- "Is Miami a good investment", "rental income" and "pre-construction vs resale" now use only published figures, each linked; our own assumptions are labelled. No promised returns. Originals in data/corrections/2026-12-25-investment-guides.json.
+- Figures to refresh each quarter: MIAMI REALTORS® median and supply, Zumper rents, Freddie Mac rate, Manhattan Miami price per square foot. Millage each autumn.
+- TSW: the map may go in the search app, but TSW work happens in its own chat. Nothing is scheduled from here. Tal has a prompt for Toronto condo profiles.

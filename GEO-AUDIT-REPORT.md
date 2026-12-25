@@ -388,5 +388,5 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 ## Accuracy of the older guides — 25 Dec 2026 (autopilot, local build, 869 pages, 0 errors)
 - The March guides carried wrong or outdated law, tax and fee facts. Corrected against statutes, IRS, FHFA, the state revenue department and the Miami-Dade clerk in seven guides: "no restrictions on foreign buyers" (Florida has restricted buyers from seven countries since July 2023); Miami-Dade deed tax (0.60%, not 0.70%); title insurance scale and the three worked examples; loan limit ($855,400 in 2027, not $766,550); estate-tax exemption; EB-5 minimums from 1 January 2027; federal cash-purchase reporting rule (struck down, under appeal); ITIN timing; and the claim that a bond must cover deposits above 10% (the law does not require one).
 - 12 search titles changed: 11 lose "2026", and all are now under 60 characters. Lists in articles show bullets and numbers again.
-- Still open, needs the owner's decision: three investment guides (is Miami a good investment, rental income, pre-construction vs resale) give unsourced returns such as "expect 10-20% appreciation".
+- Three investment guides that gave unsourced returns were rewritten the same day with sourced figures, with the owner's OK.
 - Scores (my judgement): content quality 84 → 87; titles 96 → 97.
