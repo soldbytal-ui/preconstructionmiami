@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-25",
+ "table": "projects",
+ "columns": [
+  "latitude",
+  "longitude",
+  "footprint",
+  "description"
+ ],
+ "reason": "The Residences at Shell Bay stood on a finished tower about 350 m to the south-east; The St. Regis at Bahia Mar stood on the edge of the marina dock.",
+ "sources": {
+  "the-residences-at-shell-bay": "Developer aerial rendering (witkoff.com): the tower stands beside the clubhouse, with the courts to the north-east. Aerial photo: cleared construction pad on the clubhouse's south side. Florida YIMBY, March 2026, topping-out photo: tower right next to the clubhouse. Outline is the cleared pad, traced from the aerial.",
+  "the-st-regis-resort-residences-bahia-mar": "Renderings published by Florida YIMBY, October 2024: two towers on the land side of the south marina's piers. Which spot each building takes is not published, so the outline is our approximation inside the site.",
+  "distances": "Recalculated from the corrected positions."
+ },
+ "before": {
+  "the-residences-at-shell-bay": {
+   "latitude": 25.987678,
+   "longitude": -80.128523,
+   "footprint": "[[-80.1275961,25.9883616],[-80.1283651,25.9883312],[-80.1278112,25.9879348],[-80.1278716,25.9877483],[-80.1279024,25.9875725],[-80.1279098,25.98742],[-80.1278973,25.9871426],[-80.1280706,25.9871358],[-80.1281087,25.9871673],[-80.1282912,25.9871601],[-80.1283261,25.9871257],[-80.1287438,25.9871091],[-80.1287819,25.9871407],[-80.1289644,25.9871334],[-80.1289993,25.987099],[-80.1291707,25.9870922],[-80.1291981,25.9871149],[-80.129233,25.9878354],[-80.1289149,25.9878957],[-80.1285288,25.9883247],[-80.1296513,25.9882802],[-80.1296534,25.9883229],[-80.1275734,25.9884053],[-80.1275961,25.9883616]]"
+  },
+  "the-st-regis-resort-residences-bahia-mar": {
+   "latitude": 26.1126,
+   "longitude": -80.1069,
+   "footprint": "[[-80.1074502,26.1123965],[-80.1063498,26.1123965],[-80.1063498,26.1128035],[-80.1074502,26.1128035],[-80.1074502,26.1123965]]"
+  }
+ },
+ "text": {
+  "the-residences-at-shell-bay": [
+   "Oasis Hallandale East Tower (about 900 m away), Hyde Resort & Residences (about 950 m away) and Icon Beach Residences (about 950 m away)",
+   "Oasis Hallandale East Tower (about 950 m away), Icon Beach Residences (about 0.7 miles away) and Hyde Resort & Residences (about 0.8 miles away)"
+  ],
+  "oasis-hallandale": [
+   "The Residences at Shell Bay (about 0.7 miles away)",
+   "The Residences at Shell Bay (about 0.6 miles away)"
+  ],
+  "hyde-resort-and-residences": [
+   "The Residences at Shell Bay (about 950 m away)",
+   "The Residences at Shell Bay (about 0.8 miles away)"
+  ],
+  "icon-beach-residences": [
+   "The Residences at Shell Bay (about 950 m away)",
+   "The Residences at Shell Bay (about 0.7 miles away)"
+  ],
+  "riva-residenze": [
+   "Bahia Mar (about 250 m away)",
+   "Bahia Mar (about 300 m away)"
+  ]
+ }
+}

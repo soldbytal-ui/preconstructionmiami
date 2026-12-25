@@ -2134,3 +2134,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Site health: home, a listing and the embed page all answered 200 in about 0.2 s.
 - Research idea for Miami, from the same work: any building could be clickable, by looking up the clicked position in the county's building outlines. The card would open without drawing thousands of labels.
 - Next: tower batch 13 (W Pompano, Shoma Bay, St. Regis Bahia Mar, Season One, Tula, Shell Bay; those with a clear view), and check Smart Brickell Luxe and Rivage on the live map through live-map.js.
+
+## 25 Dec 2026, round at 08:54 UTC: tower batch 13, true colours on the city map
+- Five more hand-built projects (`heroBatch13.ts`), each with a light version of 1,800 to 6,900 triangles: W Pompano Beach, Shoma Bay, Tula, The Residences at Shell Bay, St. Regis Bahia Mar (both towers). **69 of 150 unfinished projects hand-built.**
+- Fronts: W Pompano south (road west, ocean east); Shoma Bay 16 degrees to the causeway, with its garage turned 29 degrees to follow the bend; Tula the bay (west), pool deck south; Shell Bay north to the clubhouse; Bahia Mar south to the marina.
+- Not published, so approximate: which spots the two St. Regis residential towers take among the three towers in the renderings, and the exact angle of Shell Bay. Backs are simplified.
+- **Two wrong positions corrected** (missed in the 24 Dec Broward check): Shell Bay stood on a finished tower about 350 m south-east of its real site, the cleared pad beside the clubhouse; St. Regis stood on the dock edge. Pins, outlines and the distances in five descriptions updated. Backup and sources: data/corrections/2026-12-25-shell-bay-bahia-mar.json.
+- **Highlight colour fixed:** the city map added a flat mint tint to every planned tower, which turned bronze and dark glass green. The mint edge light and climbing band stay, but follow the brightness of the surface (`glow` in realCity.ts). Applies to all planned towers.
+- Skipped, no clear full view: Season One (only its base is shown).
+- Idea: Florida YIMBY reports topping-outs (Shell Bay, March 2026); a dated "topped out" milestone on listing pages would show real progress. Needs a source per project.
+- **Next:** SEO or content round. Then batch 14: Kempinski review and the next tallest without a hand-built model.

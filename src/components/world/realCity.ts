@@ -70,7 +70,9 @@ export function createRealCity(box: HTMLElement, o: {
     sh.fragmentShader = 'uniform float uScan;\nuniform float uGlowUp;\nvarying float vUp;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `{
       float rim = ${lit ? 'pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.5)' : '0.0'};
       float d = vUp - uScan, band = exp(-d * d / 60.0) + 0.35 * smoothstep(-70.0, 0.0, d) * step(d, 0.0);
-      outgoingLight += vec3(0.16, 1.0, 0.78) * (rim * 0.55 + band * 0.9 + 0.05) * uGlowUp;
+      // the edge light follows the brightness of what it falls on, or bronze and dark glass turn green
+      float own = smoothstep(0.0, 0.35, dot(outgoingLight, vec3(0.3, 0.6, 0.1)));
+      outgoingLight += vec3(0.16, 1.0, 0.78) * (rim * mix(0.12, 0.5, own) + band * 0.9 + 0.004) * uGlowUp;
     }
     #include <opaque_fragment>`);
   };
