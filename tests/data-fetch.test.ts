@@ -2,6 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dataFetch, isOutage } from '../src/lib/dataFetch';
 
+// AbortSignal.timeout does not keep Node running by itself, so without this the tests after the first are cancelled, not run
+const alive = setInterval(() => {}, 1000);
+test.after(() => clearInterval(alive));
+
 const ver = (init: any) => new Headers(init.headers).get('x-data-version');
 const opts = (base: any) => ({ version: 'new', previous: 'old', timeoutMs: 40, fallbackMs: 40, base });
 

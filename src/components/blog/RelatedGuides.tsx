@@ -1,6 +1,7 @@
 // Links to published buyer guides from hub pages (new condos, an area, tallest, construction).
 // Server component: picks posts by exact slug or by a slug fragment (an area's slug), newest first.
 import Link from 'next/link';
+import { freshGuides } from '@/lib/guide-projects';
 import { supabase } from '@/lib/supabase';
 
 type Props = { slugs?: string[]; match?: string; title?: string; limit?: number };
@@ -12,11 +13,12 @@ export default async function RelatedGuides({ slugs, match, title = 'Buyer guide
   else return null;
   const { data } = await q;
   if (!data?.length) return null;
+  const guides = await freshGuides(data as any[]);
   return (
     <section className="gblock" id="guides">
       <div className="sectitle"><div><h2>{title}</h2></div></div>
       <div className="chips">
-        {data.map((p: any) => <Link key={p.slug} href={`/blog/${p.slug}`}>{p.title}</Link>)}
+        {guides.map((p: any) => <Link key={p.slug} href={`/blog/${p.slug}`}>{p.title}</Link>)}
       </div>
     </section>
   );

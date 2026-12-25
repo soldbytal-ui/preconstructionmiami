@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-25",
+ "table": "projects",
+ "columns": [
+  "status",
+  "estCompletion",
+  "soldOut",
+  "floors",
+  "priceMin",
+  "priceMax",
+  "description"
+ ],
+ "reason": "La Baia Bay Harbor is finished and sold out; La Mare has eight storeys, not seven; 9900 West's price was from an early launch.",
+ "sources": {
+  "la-baia-bay-harbor": "TCO January 2026, 68 units, sold out: condoblackbook.com market updates January and May 2026; joshsteinrealtor.com/miami-luxury-condos/la-baia-bay-harbor/; Florida YIMBY (?p=39497).",
+  "la-mare-bay-harbor-islands": "commercialobserver.com/2025/06/31m-loan-miami-area-condos/; oftmw.com/projects/la-mar/; joshsteinrealtor.com La Mare page.",
+  "9900-west": "Florida YIMBY, December 2025: remaining homes $3.2M to $5.1M (exclusive sales and marketing appointment for 9900 West)."
+ },
+ "before": {
+  "la-baia-bay-harbor": {
+   "status": "NEAR_COMPLETION",
+   "estCompletion": "2025",
+   "soldOut": false,
+   "floors": 8,
+   "priceMin": 600000,
+   "priceMax": null,
+   "text": [
+    "nearly finished condo building",
+    "Published prices start from $600,000. Completion was scheduled for 2025.",
+    "Contact us for current availability at La Baia Bay Harbor."
+   ]
+  },
+  "la-mare-bay-harbor-islands": {
+   "floors": 7,
+   "text": [
+    "is a 7-storey",
+    "has 7 storeys"
+   ]
+  },
+  "9900-west": {
+   "priceMin": 1200000,
+   "priceMax": null,
+   "text": [
+    "Published prices start from $1.2M."
+   ]
+  }
+ }
+}

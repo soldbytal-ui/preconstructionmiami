@@ -2152,3 +2152,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Frames in the 4 s after a drag unchanged (27, 85, 23 against 26, 86, 30). Search, floor view and switching maps wake it without any pointer movement. One billed request per visit, as before.
 - No live opening used. Openings by us: 1 today, 2 this month.
 - **Next daily item (function):** "Fly around" button on a tower card.
+
+## 25 Dec 2026, round at 11:55 UTC: list guides now follow the listings
+- 15 buyer guides were lists frozen on 21 November (THE WELL still "under construction", old counts). They are now written from the live listings (`src/lib/live-guides.ts`, `src/lib/guide-projects.ts`): title, summary, facts, table, questions, date. The stored posts are untouched and are the fallback if listings cannot be read. Also used by the blog index, guide links, llms.txt and the sitemap dates.
+- "Completing in 2026" is now "New Miami Condos in 2026: What Finished and What Is Left", so it stays true after New Year. Branded projects are a hand-kept list in live-guides.ts: **add new branded projects there**.
+- Listing corrections with sources (data/corrections/2026-12-25-bay-harbor.json): La Baia Bay Harbor finished and sold out; La Mare 8 storeys, not 7; 9900 West $3.2M to $5.1M (December 2025), not from $1.2M.
+- Found by the way: four data-fetch tests were being cancelled, not run, and "# fail 0" hid it. Fixed; **from now on check "# cancelled 0" too**. 21 tests pass.
+- Not confirmed finished, so left alone: 600 Miami Worldcenter, Sixth & Rio, Ritz-Carlton Pompano, Origin, The Avenue, Village at Coral Gables, Indian Creek. Check again in January.
+- Research idea: ten older posts still say 2026 in their search titles; go through them in January.
+- **Next:** tower batch 14: Kempinski review and the next tallest without a hand-built model.

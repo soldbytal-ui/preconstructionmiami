@@ -4,6 +4,7 @@ export const revalidate = 21600;
 import Link from 'next/link';
 import { thumbUrl } from '@/lib/utils';
 import type { Metadata } from 'next';
+import { freshGuides } from '@/lib/guide-projects';
 import { supabase } from '@/lib/supabase';
 import { generateBreadcrumbSchema, DEFAULT_OG } from '@/lib/seo';
 
@@ -67,7 +68,7 @@ export default async function BlogPage() {
     .not('publishedAt', 'is', null)
     .order('publishedAt', { ascending: false });
 
-  const allPosts = posts || [];
+  const allPosts: any[] = await freshGuides(posts as any[]);
   const featured = allPosts[0];
   const rest = allPosts.slice(1);
 

@@ -5,6 +5,7 @@ export const revalidate = 3600;
 
 import { MetadataRoute } from 'next';
 import { constructionProjects, constructionChecked } from '@/lib/construction';
+import { freshGuides } from '@/lib/guide-projects';
 import { supabase } from '@/lib/supabase';
 import { allRows, isRegisterOnly } from '@/lib/buildings';
 
@@ -22,12 +23,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://preconstructionmiami.net';
   const today = new Date().toISOString().split('T')[0];
 
-  const [{ data: projects }, { data: neighborhoods }, { data: blogPosts }, { data: developers }] = await Promise.all([
+  const [{ data: projects }, { data: neighborhoods }, { data: storedPosts }, { data: developers }] = await Promise.all([
     supabase.from('projects').select('slug, updatedAt, neighborhoodId'),
     supabase.from('neighborhoods').select('id, slug, updatedAt, projects(count)'),
-    supabase.from('blog_posts').select('slug, updatedAt').not('publishedAt', 'is', null),
+    supabase.from('blog_posts').select('slug, title, updatedAt').not('publishedAt', 'is', null),
     supabase.from('developers').select('id, name, description, slug, updatedAt, projects(count), buildings(count)'),
   ]);
+  const blogPosts = await freshGuides(storedPosts as any[]);
   // Building profiles made only from the state register stay out until they carry listings or a confirmed fact
   const allBuildings = await allRows<any>((from, to) => supabase.from('buildings').select('id, slug, updatedAt, sources, floors, heightM, yearBuilt, mainImageUrl, developerId').order('id').range(from, to));
   const listed = new Set((await allRows<any>((from, to) => supabase.from('idx_listings').select('buildingId').range(from, to), 20000)).map((r) => r.buildingId));
@@ -85,7 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
-    ...(blogPosts || []).map((bp: any) => ({
+    ...blogPosts.map((bp: any) => ({
       url: `${baseUrl}/blog/${bp.slug}`,
       lastModified: toW3CDate(bp.updatedAt),
       changeFrequency: 'monthly' as const,

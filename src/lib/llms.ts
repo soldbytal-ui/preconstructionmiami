@@ -1,6 +1,7 @@
 import { currentCompletion } from './utils';
 import { allArchitects, hasProfile } from '@/lib/architects';
 import { constructionProjects } from './construction';
+import { freshGuides } from '@/lib/guide-projects';
 import { supabase } from '@/lib/supabase';
 import { STATUS_LABELS } from '@/lib/utils';
 import { plainText } from '@/lib/seo';
@@ -24,6 +25,7 @@ export async function buildLlms(full: boolean): Promise<string> {
     supabase.from('developers').select('id, name, slug, description, projects(count), buildings(count)').order('name'),
   ]);
   const P: any[] = projects || [];
+  const guides = await freshGuides(posts as any[]);
   // Counts are projects still selling or being built; finished buildings are listed but not counted as new
   const live = P.filter((p) => p.status !== 'COMPLETED');
   const done = P.length - live.length;
@@ -126,7 +128,7 @@ export async function buildLlms(full: boolean): Promise<string> {
     L.push('');
   }
   L.push('## Guides', '');
-  for (const b of (posts as any[]) || []) L.push(`- [${b.title}](${SITE}/blog/${b.slug})${full && b.excerpt ? `: ${plainText(b.excerpt).slice(0, 200)}` : ''}`);
+  for (const b of guides) L.push(`- [${b.title}](${SITE}/blog/${b.slug})${full && b.excerpt ? `: ${plainText(b.excerpt).slice(0, 200)}` : ''}`);
   L.push('');
   if (!full) L.push(`Full detail for every project: ${SITE}/llms-full.txt`, '');
   return L.join('\n');

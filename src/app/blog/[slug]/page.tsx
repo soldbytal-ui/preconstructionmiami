@@ -11,6 +11,8 @@ import type { Metadata } from 'next';
 import blogRedirects from '@/lib/blog-redirects.json';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { isLiveGuide } from '@/lib/live-guides';
+import { freshGuides } from '@/lib/guide-projects';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { thumbUrl } from '@/lib/utils';
 import { generateArticleSchema, generateBreadcrumbSchema, fitTitle, fitDesc, DEFAULT_OG } from '@/lib/seo';
@@ -107,12 +109,13 @@ function getExcerpt(post: any) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const { data: post } = await supabase
+  const { data: stored } = await supabase
     .from('blog_posts')
     .select('*')
     .eq('slug', slug)
     .single();
-  if (!post) return { title: 'Post Not Found' };
+  if (!stored) return { title: 'Post Not Found' };
+  const [post] = await freshGuides([stored as any]);
   const title = post.metaTitle || post.title;
   const description = fitDesc(post.metaDescription || getExcerpt(post) || post.title);
   return {
@@ -141,15 +144,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const { data: post, error: loadError } = await supabase
+  const { data: stored, error: loadError } = await supabase
     .from('blog_posts')
     .select('*')
     .eq('slug', slug)
     .single();
   throwIfOutage(loadError);
-  if (!post) notFound();
+  if (!stored) notFound();
+  const [post] = await freshGuides([stored as any]);
 
-  const { data: relatedPosts } = await supabase
+  const { data: related } = await supabase
     .from('blog_posts')
     .select('*')
     .neq('id', post.id)
@@ -157,6 +161,7 @@ export default async function BlogPostPage({ params }: Props) {
     .order('publishedAt', { ascending: false })
     .limit(3);
 
+  const relatedPosts = await freshGuides(related as any[]);
   const articleSchema = generateArticleSchema(post);
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', url: 'https://preconstructionmiami.net' },
@@ -177,7 +182,9 @@ export default async function BlogPostPage({ params }: Props) {
     itemListOrder: 'https://schema.org/ItemListUnordered',
     itemListElement: mentioned.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.name, url: `https://preconstructionmiami.net/properties/${m.slug}` })),
   } : null;
-  const date = post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : null;
+  // List guides are rewritten from the listings, so they show when those last changed
+  const live = isLiveGuide(post.slug), shown = live ? post.updatedAt : post.publishedAt;
+  const date = shown ? `${live ? 'Updated ' : ''}${new Date(shown).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}` : null;
   const H2 = ({ children }: { children?: React.ReactNode }) => <h2 id={slugify(textOf(children))}>{children}</h2>;
   const arrow = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>;
 
