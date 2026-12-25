@@ -63,7 +63,7 @@ export async function GET() {
   const [{ data: projects, error }, { data: neighborhoods }, { data: developers }] = await Promise.all([
     supabase
       .from('projects')
-      .select('id, name, slug, latitude, longitude, floors, totalUnits, priceMin, priceMax, status, category, address, estCompletion, description, mainImageUrl, footprint, neighborhoodId, developerId, featured, heightM, heightIsPublished, massing, massingConfirmed, hiddenBaseIds')
+      .select('id, name, slug, latitude, longitude, floors, totalUnits, priceMin, priceMax, status, address, estCompletion, description, mainImageUrl, footprint, neighborhoodId, developerId, heightM, heightIsPublished, massing, massingConfirmed, hiddenBaseIds')
       .not('latitude', 'is', null)
       .not('longitude', 'is', null),
     supabase.from('neighborhoods').select('id, name, slug'),
@@ -104,15 +104,12 @@ export async function GET() {
       priceMin: p.priceMin,
       priceMax: p.priceMax,
       status: p.status,
-      category: p.category,
       address: p.address,
       estCompletion: p.estCompletion,
       description: p.description ? String(p.description).slice(0, 220) : null,
       mainImageUrl: p.mainImageUrl,
       neighborhood: nh[p.neighborhoodId] || null,
-      neighborhoodId: p.neighborhoodId,
       developer: p.developerId && dev[p.developerId] ? { name: dev[p.developerId] } : null,
-      featured: !!p.featured,
     };
 
     // Projects with a recipe get a data-built tower in real tones; the rest
@@ -125,7 +122,6 @@ export async function GET() {
       : null;
 
     if (realistic) {
-      lookup[p.id].realistic = true;
       for (const part of realistic.parts) {
         features.push({
           type: 'Feature',

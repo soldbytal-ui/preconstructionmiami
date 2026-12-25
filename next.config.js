@@ -20,6 +20,16 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
         ],
       },
+      // Map data is for our own pages. The host answers every file with "any website may read this"; these say otherwise,
+      // so another site's map cannot load them in its visitors' browsers.
+      ...['/api/buildings-geojson', '/api/existing-buildings', '/api/tower-detail', '/tower-models.json', '/construction-models.json'].map((source) => ({
+        source,
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: 'https://preconstructionmiami.net' },
+          { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      })),
     ];
   },
   async rewrites() {

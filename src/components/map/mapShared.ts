@@ -10,16 +10,12 @@ export type MapProject = {
   priceMin: number | null;
   priceMax: number | null;
   status: string;
-  category: string;
   address: string | null;
   developer: { name: string } | null;
   neighborhood: { name: string; slug: string } | null;
-  neighborhoodId?: string | null;
   estCompletion: string | null;
   description: string | null;
   mainImageUrl: string | null;
-  featured?: boolean;
-  realistic?: boolean;
 };
 
 export type BuildingsData = GeoJSON.FeatureCollection & {

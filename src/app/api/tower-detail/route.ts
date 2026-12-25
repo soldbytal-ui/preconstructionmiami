@@ -21,7 +21,6 @@ export async function GET() {
       volumes: vols.map((v: any) => ({ ring: v.ring, baseM: v.baseM, topM: v.topM, kind: v.kind === 'podium' ? 'podium' : 'tower' })),
       colors: p.massing?.colors || {},
       podiumWall: p.massing?.podiumStyle?.wall || null,
-      source: p.massing?.filed?.source || null,
     };
   }
   return NextResponse.json(out);
