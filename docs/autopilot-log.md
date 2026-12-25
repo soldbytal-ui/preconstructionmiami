@@ -2143,4 +2143,5 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Highlight colour fixed:** the city map added a flat mint tint to every planned tower, which turned bronze and dark glass green. The mint edge light and climbing band stay, but follow the brightness of the surface (`glow` in realCity.ts). Applies to all planned towers.
 - Skipped, no clear full view: Season One (only its base is shown).
 - Idea: Florida YIMBY reports topping-outs (Shell Bay, March 2026); a dated "topped out" milestone on listing pages would show real progress. Needs a source per project.
+- Live check (1 opening): Shell Bay stands beside its clubhouse with the courts in front, as in the developer's aerial. The live map opened normally for the test browser this time.
 - **Next:** SEO or content round. Then batch 14: Kempinski review and the next tallest without a hand-built model.
