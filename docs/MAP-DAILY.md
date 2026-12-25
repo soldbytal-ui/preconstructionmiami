@@ -26,7 +26,7 @@ Speed
 - Count map openings by visitors on our side, without a database change, so the Google cost can be followed.
 - Time to first towers and first labels on the city map; what is downloaded before the map can be used.
 - Towers: triangles, draw calls and memory with many hand-built models near; light versions for the first seven (Faena, Waldorf, Mercedes, Villa Miami, Aria, Casa Bella, Delano).
-- Pause drawing when nothing moves, the tab is hidden or the map is off screen.
+- Done 25 Dec: the 3D city rests when left alone (`resting` in realCity.ts). Anything new that moves on its own must call `wake()`. The Mapbox maps (Map, Satellite) have not been checked for the same waste.
 - Phone profile: memory, tile detail, and a speed budget later rounds must not break.
 Functions
 - "Fly around" button on a tower card (loads more tiles, not more billed requests; confirm that).

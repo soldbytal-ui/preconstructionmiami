@@ -2145,3 +2145,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Idea: Florida YIMBY reports topping-outs (Shell Bay, March 2026); a dated "topped out" milestone on listing pages would show real progress. Needs a source per project.
 - Live check (1 opening): Shell Bay stands beside its clubhouse with the courts in front, as in the developer's aerial. The live map opened normally for the test browser this time.
 - **Next:** SEO or content round. Then batch 14: Kempinski review and the next tallest without a hand-built model.
+
+## 25 Dec 2026, daily 3D map work: the city rests when nobody touches it
+- Before, an untouched map redrew the whole city up to 30 times a second for as long as the page stayed open. Now, after 20 s (4 s with reduced motion), it lets the climbing light finish and then draws one picture every 2 s until something wakes it.
+- Same test, 30 s left alone, free fictional city, software drawing: desktop 30,846 draw calls to 4,770, main thread 29.5 s to 6.5 s; phone 36,645 to 1,575, 25.8 s to 1.5 s; reduced motion 31,900 to 4,329, 29.4 s to 4.9 s. Real devices will differ.
+- Frames in the 4 s after a drag unchanged (27, 85, 23 against 26, 86, 30). Search, floor view and switching maps wake it without any pointer movement. One billed request per visit, as before.
+- No live opening used. Openings by us: 1 today, 2 this month.
+- **Next daily item (function):** "Fly around" button on a tower card.

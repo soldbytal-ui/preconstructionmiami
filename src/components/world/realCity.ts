@@ -422,7 +422,7 @@ export function createRealCity(box: HTMLElement, o: {
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); camera.aspect = scout.aspect = w / h; camera.updateProjectionMatrix(); scout.updateProjectionMatrix();
     tiles.setResolution(camera, w, h); if (scouting && !fly) { scout.fov = FOV * 1.9; scout.updateProjectionMatrix(); tiles.setResolution(scout, w / 4, h / 4); }      // speed: judged by the size on the page, not by the screen's extra pixels
   };
-  const ro = new ResizeObserver(fit); ro.observe(box);
+  const ro = new ResizeObserver(() => { fit(); wake(); }); ro.observe(box);
   const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }); io.observe(box);
   fit(); go(o.start, true);
   // on a phone the card covers the lower part of the screen, so the picture moves up to keep the chosen tower in view
@@ -447,11 +447,18 @@ export function createRealCity(box: HTMLElement, o: {
       else if (rethink) { tried.push(a); face(r, Math.hypot(camera.position.x - r.pos.x, camera.position.z - r.pos.z), a, false, rethink === 1); busy = true; }
     }
   }
+  // speed and battery: left alone for a while, the map stops redrawing a picture that no longer changes. The light climbing the
+  // towers finishes its round first. Any touch, or any order from the page, wakes it on the next frame.
+  let awake = performance.now(), resting = false, drawn = 0; const wake = () => { awake = performance.now(); resting = false; };
+  const STIRS = ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown'] as const; for (const k of STIRS) box.addEventListener(k, wake, { passive: true });
+  const REST = still ? 4000 : 20000, settled = () => ready && !busy && !fly && !(tiles as any).isLoading && (still || uScan.value > 420) && ![...recs.values()].some((r) => !r.ok || r.up !== r.want) && !nextSite();
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
-    if (document.hidden || !onScreen) { last = now; return; }
-    tick++; const active = !!fly || !!floor || now - moved < 900 || busy;
-    if (!active && tick % 2) return;                                 // at rest, half the frames are enough
+    if (document.hidden || !onScreen) { last = now; wake(); return; }
+    const alone = now - Math.max(awake, moved) > REST; if (!alone) resting = false; else if (!resting) resting = settled();
+    if (resting && now - drawn < 2000) { last = now; return; }        // one picture every two seconds, for names and details still being looked up
+    drawn = now; tick++; const active = !!fly || !!floor || now - moved < 900 || busy;
+    if (!active && !resting && tick % 2) return;                                 // at rest, half the frames are enough
     // speed: finding the next tiles takes one pass per level of detail, so on a slow machine most passes while loading
     // only look for tiles and leave out the drawing
     if (busy && skip > 0) { skip--; tiles.update(); progress(); last = now; return; }
@@ -459,7 +466,7 @@ export function createRealCity(box: HTMLElement, o: {
     // a slow phone or laptop gets fewer pixels rather than a stutter
     if (ready && !busy && active) { if (dt > 0.045) slow++; else quick++; if (slow + quick > 45) { if (slow > 25 && ratio > 0.8) { ratio = Math.max(0.8, ratio * 0.8); fit(); } slow = quick = 0; } }
     if (ready && tick % 2 === 0) { const s = nextSite(); if (s) build(s); }         // one tower at a time, so it never freezes
-    uTime.value += dt; uScan.value = still ? -500 : ((uTime.value * 62) % 560) - 60;
+    if (!resting) uTime.value += dt; uScan.value = still ? -500 : ((uTime.value * 62) % 560) - 60;
     for (const r of recs.values()) {                                 // towers climb out of the ground; the photographed street hides the part still below it
       if (!r.ok) continue; if (r.wait > 0) r.wait -= dt; else if (r.up !== r.want) r.up = still ? r.want : r.want > r.up ? Math.min(1, r.up + dt / 1.6) : Math.max(0, r.up - dt / 1.2);
       const k = 1 - Math.pow(1 - r.up, 3), inside = floor?.rec === r; r.group.visible = !inside && r.up > 0 && camera.position.distanceToSquared(r.pos) < 2.6e7; r.group.position.y = r.ground - (1 - k) * (r.top + 30);
@@ -500,15 +507,17 @@ export function createRealCity(box: HTMLElement, o: {
   };
   raf = requestAnimationFrame(loop);
 
-  return {
+  const api: RealCity = {
     addSites: (list) => { for (const s of list) sites.set(s.profile.slug, s); survey(); },
     addPins: (list) => { pins.push(...list); stockPins(); }, showPins: (k) => { kinds = k; stockPins(); },
     filter, select, go: (to) => { chosen = null; go(to); }, frame, floorView,
     rail: (lines) => { railLines = lines; drawRail(); },
     dispose() {
-      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();
+      cancelAnimationFrame(raf); for (const k of STIRS) box.removeEventListener(k, wake); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();
       overlay.remove(); for (const r of recs.values()) free(r.model, r.site.profile); railLines = null; drawRail(); sea.geometry.dispose(); shafts.dispose(); rings.dispose(); shaft.dispose(); disc.dispose(); shaftMat.dispose(); ringMat.dispose();
       finish.dispose(); renderer.dispose(); renderer.domElement.remove();
     },
   };
+  for (const k of Object.keys(api) as (keyof RealCity)[]) if (k !== 'dispose') { const act = api[k] as (...a: any[]) => any; (api as any)[k] = (...a: any[]) => { wake(); return act(...a); }; }
+  return api;
 }
