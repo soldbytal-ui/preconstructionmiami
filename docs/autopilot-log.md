@@ -2128,3 +2128,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Only zekal.ai, www.zekal.ai and localhost may frame it (`FRAME_SITES` in next.config.js). Every other page of ours still refuses framing.
 - Tested with stand-in pages on a free fictional city: Zekal shows it on desktop and phone, a stranger's site is refused.
 - Zekal's side (its own security rule must allow our address) was handed to Tal as a prompt; no Zekal code touched.
+
+## 25 Dec 2026, round at 05:53 UTC
+- Time went to Tal's request: a full plan for a Toronto version of the 3D map on condowizard.ca (project doc `claude/CondoWizard 3D map plan`). No Miami code changed.
+- Site health: home, a listing and the embed page all answered 200 in about 0.2 s.
+- Research idea for Miami, from the same work: any building could be clickable, by looking up the clicked position in the county's building outlines. The card would open without drawing thousands of labels.
+- Next: tower batch 13 (W Pompano, Shoma Bay, St. Regis Bahia Mar, Season One, Tula, Shell Bay; those with a clear view), and check Smart Brickell Luxe and Rivage on the live map through live-map.js.
