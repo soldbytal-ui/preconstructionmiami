@@ -2174,5 +2174,6 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Not published, so approximate: Pagani, Riva and Kempinski heights; Kempinski's upper shape (only partial views exist); most backs.
 - Skipped, no full view found: 38 West Eleventh, One Twenty Brickell, Continuum, Midtown Park, ELLE, Season One.
 - Checks: 869 pages, 0 errors; city map on desktop and phone, one billed request per visit.
+- Live check (1 opening): Ocean Terrace stands beside the existing tower across 74th Street, with the old hotels to its right, as in the developer's aerial.
 - Research idea: UrbanLaunches (Singapore) sells sun analysis per unit. Our map already has the floor view; adding "hours of direct sun, June and December" for a chosen floor and side needs no new data.
 - **Next:** SEO, site-health or content round. Then batch 15 (Riva-size and below: Shore Club, Aman, Raleigh, The Perigon, NoBe PARC, Avenia, 72 Carlyle; those with clear views).
