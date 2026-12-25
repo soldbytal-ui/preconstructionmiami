@@ -2120,3 +2120,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Tower batch 13 not started: no builds while the database is down.
 - **Next:** if this is not live yet, test and ship it first; then batch 13.
 - **Shipped 25 Dec, about 04:55 UTC.** The database came back by itself around 04:20 (no restart; about 2.5 hours down). Checks before pushing: another site's page is refused, ours reads all five files, 866 pages without errors, six towers in the test city, page weights unchanged. No enquiry was logged as unsaved during the outage and none is in the leads table for the evening.
+
+## 25 Dec 2026, Tal's request: the 3D map inside zekal.ai
+- New page `/embed/miami-3d`: the whole map (all three views, search, listing cards, lead form) without our menu, footer or chat. Not indexed.
+- It opens behind a cover, so a page view on the other site makes no paid Google request; one click makes one.
+- Links open in a new tab. Leads arrive with the source `city_map_embed`.
+- Only zekal.ai, www.zekal.ai and localhost may frame it (`FRAME_SITES` in next.config.js). Every other page of ours still refuses framing.
+- Tested with stand-in pages on a free fictional city: Zekal shows it on desktop and phone, a stranger's site is refused.
+- Zekal's side (its own security rule must allow our address) was handed to Tal as a prompt; no Zekal code touched.

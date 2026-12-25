@@ -1,5 +1,9 @@
 const blogRedirects = require('./src/lib/blog-redirects.json');
 
+// The only other websites that may show /embed/ pages in a frame. Every other page of ours refuses to be framed.
+// localhost lets those sites' developers see the map while they build.
+const FRAME_SITES = ['https://zekal.ai', 'https://www.zekal.ai', 'http://localhost:*'];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: { ignoreDuringBuilds: true },
@@ -15,11 +19,12 @@ const nextConfig = {
         source: '/(.*)',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
         ],
       },
+      { source: '/((?!embed/).*)', headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
+      { source: '/embed/:path*', headers: [{ key: 'Content-Security-Policy', value: `frame-ancestors 'self' ${FRAME_SITES.join(' ')}` }] },
       // Map data is for our own pages. The host answers every file with "any website may read this"; these say otherwise,
       // so another site's map cannot load them in its visitors' browsers.
       ...['/api/buildings-geojson', '/api/existing-buildings', '/api/tower-detail', '/tower-models.json', '/construction-models.json'].map((source) => ({

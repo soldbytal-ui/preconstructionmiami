@@ -15,11 +15,12 @@ export default function RealSignup({ projectId, name }: { projectId: string; nam
   async function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setState('sending');
     const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>, message = `Price and availability updates for ${name}`;
+    const from = window.location.pathname.startsWith('/embed/') ? 'city_map_embed' : 'city_map';   // the map shown on another site
     setMailto(`mailto:contact@preconstructionmiami.net?subject=${encodeURIComponent(message)}&body=${encodeURIComponent([`Name: ${d.name}`, `Email: ${d.email}`, d.phone ? `Phone: ${d.phone}` : ''].filter(Boolean).join('\n'))}`);
     try {
-      const res = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, message, projectId, source: 'city_map', elapsedMs: Date.now() - since.current }) });
+      const res = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, message, projectId, source: from, elapsedMs: Date.now() - since.current }) });
       if (!res.ok) throw new Error();
-      setState('done'); trackLead('city_map');
+      setState('done'); trackLead(from);
     } catch { setState('error'); }
   }
 
