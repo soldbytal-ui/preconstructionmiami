@@ -10,7 +10,7 @@ import { buffers, slats } from './heroBatch5';
 const slim: Pt[] = [[-0.45, -0.15], [0, 0], [0, 0.4], [-0.3, 0.52]];
 const sig = (t) => { const s = Math.max(0, Math.min(1, t)); return s * s * (3 - 2 * s); };
 /** One balcony floor: slab edge, underside, top and glass rail. G is the glass line. */
-const floor = (B, P: Pt[], G: Pt[], y, lite, rail = 'clip') => {
+export const floor = (B, P: Pt[], G: Pt[], y, lite, rail = 'clip') => {
   sweep(B.edge, P, y - 0.22, lite ? flatEdge(0.75) : slim); lid(B.edge, grow(P, -0.3), y + 0.28); lid(B.under, grow(P, -0.35), y - 0.36, false);
   if (!lite && rail) wall(B[rail], grow(P, -0.3), y + 0.3, y + 1.35);
 };
@@ -21,7 +21,7 @@ const ribbon = (z: (x: number) => number, x0, x1, half, n, k): Pt[] => {
   for (let i = 0; i <= n; i++) P.push(at(x0 + ((x1 - x0) * i) / n, 1)); end(x1, 1); for (let i = n; i >= 0; i--) P.push(at(x0 + ((x1 - x0) * i) / n, -1)); end(x0, -1); return ccw(P);
 };
 /** Turn finished buffers about the origin and move them, then add them to another set. a: x' = x cos + z sin. */
-const join = (B, C, a, ox, oz) => { const c = Math.cos(a), s = Math.sin(a); for (const k of Object.keys(C)) { const f = C[k], t = (B[k] ||= { p: [], n: [], uv: [] }); for (let i = 0; i < f.p.length; i += 3) { t.p.push(f.p[i] * c + f.p[i + 2] * s + ox, f.p[i + 1], -f.p[i] * s + f.p[i + 2] * c + oz); t.n.push(f.n[i] * c + f.n[i + 2] * s, f.n[i + 1], -f.n[i] * s + f.n[i + 2] * c); } for (const u of f.uv) t.uv.push(u); } };
+export const join = (B, C, a, ox, oz) => { const c = Math.cos(a), s = Math.sin(a); for (const k of Object.keys(C)) { const f = C[k], t = (B[k] ||= { p: [], n: [], uv: [] }); for (let i = 0; i < f.p.length; i += 3) { t.p.push(f.p[i] * c + f.p[i + 2] * s + ox, f.p[i + 1], -f.p[i] * s + f.p[i + 2] * c + oz); t.n.push(f.n[i] * c + f.n[i + 2] * s, f.n[i + 1], -f.n[i] * s + f.n[i + 2] * c); } for (const u of f.uv) t.uv.push(u); } };
 
 /* W Pompano Beach (Nichols Architects). A white-edged slab that sways from the road back toward the beach, with one strip of blue
  * glass from bottom to top and an open bronze-posted ring for a crown. The base has bronze slats in the middle and white ribs that

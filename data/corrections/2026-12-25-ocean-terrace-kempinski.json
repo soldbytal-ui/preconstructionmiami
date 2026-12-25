@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-25",
+ "table": "projects",
+ "columns": [
+  "latitude",
+  "longitude",
+  "footprint",
+  "heightM",
+  "heightIsPublished",
+  "description"
+ ],
+ "reason": "Ocean Terrace Residences stood on the old hotel at the north end of its block, which stays; the tower is at the south end. Kempinski's outline covered only one of its two lots.",
+ "sources": {
+  "ocean-terrace-residences": "Developer's aerial rendering (witkoff.com): the old hotel stands at the north-east corner, the tower behind it to the south, beside the existing tower across 74th Street. Height 235 feet: miami.urbanize.city/node/28549 (26 March 2026). Outline is our approximation, traced from an aerial photo.",
+  "kempinski-residences-miami": "Address covers 3801 and 3883 Biscayne Blvd; published renderings show one tower on each side of a central drive. Outline traced from an aerial photo; the county's lot service refused the connection."
+ },
+ "before": {
+  "ocean-terrace-residences": {
+   "latitude": 25.860538,
+   "longitude": -80.120211,
+   "heightM": null,
+   "heightIsPublished": false,
+   "footprint": [
+    [
+     -80.1199931,
+     25.8606835
+    ],
+    [
+     -80.1199788,
+     25.8604093
+    ],
+    [
+     -80.1204304,
+     25.860394
+    ],
+    [
+     -80.1204436,
+     25.8606643
+    ],
+    [
+     -80.1199931,
+     25.8606835
+    ]
+   ],
+   "text": "The building is planned at 20 stories with 76 residences,"
+  },
+  "kempinski-residences-miami": {
+   "latitude": 25.813118,
+   "longitude": -80.188868,
+   "footprint": [
+    [
+     -80.1886841,
+     25.8129453
+    ],
+    [
+     -80.1890518,
+     25.8129319
+    ],
+    [
+     -80.1890178,
+     25.8132922
+    ],
+    [
+     -80.1887039,
+     25.8133045
+    ],
+    [
+     -80.1886841,
+     25.8129453
+    ]
+   ]
+  }
+ }
+}

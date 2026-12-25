@@ -2166,3 +2166,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Published: Sunset Place $178M incentive deal; ONE W12 topped out; Nora District $190M loan. Firecrawl: 2 credits. Wikimedia refused one photo twice (429), so the Nora story uses the Nora House rendering from our listing, captioned as such.
 - Held for the next days: Baccarat Residences topped out (Florida YIMBY, 20 Dec, gives 848 ft; our listing says about 835 ft), Continua's $16M Little Havana site, Related's $220M Galt East and West.
 - To check: ONE W12's storeys. Our listing says 25; Condo Black Book gives 22 and 23.
+
+## 25 Dec 2026, round at 14:57 UTC: tower batch 14
+- Five more hand-built projects (`heroBatch14.ts`), light versions of 3,200 to 5,800 triangles: Pagani, Riva Residenze, Four Seasons Coconut Grove, Ocean Terrace (both buildings), Kempinski (both towers and the planted bridge). **74 of 149 unfinished projects hand-built.**
+- Fronts: Pagani west to the bay (its key plan); Riva north to the water; Four Seasons south-east to Bayshore Drive; Ocean Terrace east; Kempinski west to Biscayne Boulevard.
+- **Positions corrected:** Ocean Terrace stood on the old hotel at the north end of its block, which stays; the tower is about 75 m south, beside 74th Street. Kempinski's outline covered one of its two lots. Ocean Terrace also gets its published height, 235 ft (Urbanize Miami). Backup and sources: data/corrections/2026-12-25-ocean-terrace-kempinski.json. Outlines traced from an aerial photo; the county lot service refused the connection.
+- Not published, so approximate: Pagani, Riva and Kempinski heights; Kempinski's upper shape (only partial views exist); most backs.
+- Skipped, no full view found: 38 West Eleventh, One Twenty Brickell, Continuum, Midtown Park, ELLE, Season One.
+- Checks: 869 pages, 0 errors; city map on desktop and phone, one billed request per visit.
+- Research idea: UrbanLaunches (Singapore) sells sun analysis per unit. Our map already has the floor view; adding "hours of direct sun, June and December" for a chosen floor and side needs no new data.
+- **Next:** SEO, site-health or content round. Then batch 15 (Riva-size and below: Shore Club, Aman, Raleigh, The Perigon, NoBe PARC, Avenia, 72 Carlyle; those with clear views).
