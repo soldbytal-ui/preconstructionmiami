@@ -2161,3 +2161,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Not confirmed finished, so left alone: 600 Miami Worldcenter, Sixth & Rio, Ritz-Carlton Pompano, Origin, The Avenue, Village at Coral Gables, Indian Creek. Check again in January.
 - Research idea: ten older posts still say 2026 in their search titles; go through them in January.
 - **Next:** tower batch 14: Kempinski review and the next tallest without a hand-built model.
+
+## 25 Dec 2026, daily news check
+- Published: Sunset Place $178M incentive deal; ONE W12 topped out; Nora District $190M loan. Firecrawl: 2 credits. Wikimedia refused one photo twice (429), so the Nora story uses the Nora House rendering from our listing, captioned as such.
+- Held for the next days: Baccarat Residences topped out (Florida YIMBY, 20 Dec, gives 848 ft; our listing says about 835 ft), Continua's $16M Little Havana site, Related's $220M Galt East and West.
+- To check: ONE W12's storeys. Our listing says 25; Condo Black Book gives 22 and 23.
