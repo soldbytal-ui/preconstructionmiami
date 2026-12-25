@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { dataFetch } from './dataFetch';
 
 const SUPABASE_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://fnyrtptmcazhmoztmuay.supabase.co';
@@ -9,10 +10,12 @@ const SUPABASE_ANON_KEY =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZueXJ0cHRtY2F6aG1venRtdWF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3NjE3MDEsImV4cCI6MjA5MDMzNzcwMX0.g-xX5_3KjesxPDcs390w2c7J35PKN0niRzaTFRcHRiI';
 
-// Part of the cache key on the server. Change it (today's date and time) in the same push as a correction made directly in
-// the database, so every page picks the correction up with that deployment instead of over the next 6 hours. Use it
-// sparingly: each change makes the build re-read everything once.
+// Part of the cache key on the server, so a correction made directly in the database reaches every page with the next
+// deployment instead of over 6 hours. Change it only with `node scripts/bump-data-version.mjs`, which also records the version
+// now live: that one's saved answers are the safety net while the database is down. Use it sparingly: each change makes the
+// build re-read everything once.
 const DATA_VERSION = '2026-12-24T23:54';
+const PREVIOUS_VERSION = '2026-12-24T21:04';
 
 /** Public, read-only client for listings, neighborhoods, developers and blog. */
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -22,11 +25,10 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     // 6 hours. The database is a free-tier instance that has frozen at the same hour on 30 Nov and 1 Dec 2026, after
     // busy mornings of ~700 pages re-reading it. Edits made through the admin tower editor or the listing pipeline
     // refresh their pages at once (POST /api/revalidate); only edits made directly in the Supabase dashboard wait.
-    fetch: (input: RequestInfo | URL, init?: RequestInit) => {
-      const headers = new Headers(init?.headers);
-      if (typeof window === 'undefined') headers.set('x-data-version', DATA_VERSION);
-      return fetch(input, { ...init, headers, next: { revalidate: 21600 } } as RequestInit);
-    },
+    fetch: (input: RequestInfo | URL, init?: RequestInit) =>
+      typeof window === 'undefined'
+        ? dataFetch(input, init, { version: DATA_VERSION, previous: PREVIOUS_VERSION })
+        : fetch(input, init),
   },
 });
 
