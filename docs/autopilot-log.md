@@ -2200,3 +2200,4 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Possible news story: Shore Club topped out (1 Dec), photo from our listing.
 - Research idea: "what will be built in front of me". For a chosen tower and floor, list the unfinished towers inside its view cone. We already have positions, heights and the floor view; no new data.
 - **Next:** closing-cost calculator. Then batch 16: Ritz-Carlton Fort Lauderdale Beach, The Delmore, The Rider, Surf House, 7200 Collins (clear views in our own galleries).
+- Live position check not done: Vercel's bot check refused the test browser. Retry next round (Raleigh first).
