@@ -8,9 +8,9 @@ import { flatEdge, greens } from './heroBatch3';
 import { buffers, slats } from './heroBatch5';
 import { floor, join } from './heroBatch13';
 
-const clip = () => std({ color: 0xdfe9ee, roughness: 0.1, metalness: 0.2, transparent: true, opacity: 0.38 });
+export const clip = () => std({ color: 0xdfe9ee, roughness: 0.1, metalness: 0.2, transparent: true, opacity: 0.38 });
 /** Replace each corner of a plan with a curve. r may differ per corner. */
-const soft = (pts: Pt[], r: number | number[], k: number): Pt[] => ccw(pts.flatMap((p, i) => {
+export const soft = (pts: Pt[], r: number | number[], k: number): Pt[] => ccw(pts.flatMap((p, i) => {
   const a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), q = Math.min(Array.isArray(r) ? r[i] : r, la * 0.48, lb * 0.48);
   if (q < 0.2) return [p]; const A = [p[0] + ((a[0] - p[0]) / la) * q, p[1] + ((a[1] - p[1]) / la) * q], C = [p[0] + ((b[0] - p[0]) / lb) * q, p[1] + ((b[1] - p[1]) / lb) * q];
   return Array.from({ length: k + 1 }, (_, j) => { const t = j / k, u = 1 - t; return [u * u * A[0] + 2 * u * t * p[0] + t * t * C[0], u * u * A[1] + 2 * u * t * p[1] + t * t * C[1]] as Pt; });

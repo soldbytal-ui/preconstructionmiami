@@ -1,0 +1,6 @@
+{
+ "date": "2026-12-25", "table": "projects",
+ "reason": "Shore Club Private Collection topped out; developer's announcement gives 20 storeys and 2028.",
+ "sources": ["https://traded.co/blog/witkoff-and-monroe-capital-top-off-120m-penthouse-project-at-miami-beach-s-shore-club/ (1 Dec 2026: 20 storeys, 49 homes, expected 2028)", "https://therealdeal.com/miami/2025/12/02/architect-robert-a-m-sterns-south-florida-developments/ (20 storeys, 49 units)", "https://zagdim.com/en/united-states/shore-club-private-collection-topping-out/ (175 ft; not used, one source and it does not fit 20 storeys well)"],
+ "before": {"shore-club-private-collection": {"floors": 18, "estCompletion": "2027", "text": "an 18-storey under-construction condo tower ... The building has 18 storeys and 49 residences. ... Completion is expected in 2027."}}
+}

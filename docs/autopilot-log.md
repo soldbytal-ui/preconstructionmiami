@@ -2190,3 +2190,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - "Is Miami a good investment", "rental income" and "pre-construction vs resale" now use only published figures, each linked; our own assumptions are labelled. No promised returns. Originals in data/corrections/2026-12-25-investment-guides.json.
 - Figures to refresh each quarter: MIAMI REALTORS® median and supply, Zumper rents, Freddie Mac rate, Manhattan Miami price per square foot. Millage each autumn.
 - TSW: the map may go in the search app, but TSW work happens in its own chat. Nothing is scheduled from here. Tal has a prompt for Toronto condo profiles.
+
+## 25 Dec 2026, round at 20:59 UTC: tower batch 15
+- Five more hand-built projects (`heroBatch15.ts`), all on the Miami Beach sand: Shore Club, Raleigh, The Perigon, Aman, Ritz-Carlton South Beach. **79 of 149 unfinished projects hand-built.**
+- **Positions corrected on the map (SPOT):** Raleigh stood on the old hotel's pool, which stays; its tower goes on the open lot to the south (in the beach view the old hotel is to its right). Aman moved 14 m east, clear of the old Versailles; The Perigon 24 m west, over its foundation pit. Read from an aerial photo and the renderings, so approximate.
+- **Shore Club facts:** 20 storeys (was 18), topped out December 2026, expected 2028 (was 2027). Sources and backup: data/corrections/2026-12-25-shore-club.json. A 175 ft height appears on one site only and does not fit 20 storeys, so not used.
+- Approximate: all five heights, most backs, the angle of The Perigon's seven towers (OMA says only that they are rotated).
+- Ritz-Carlton South Beach: a 2023 proposal gave 17 storeys and 200 ft; our 15 is the later approval. Left alone.
+- Possible news story: Shore Club topped out (1 Dec), photo from our listing.
+- Research idea: "what will be built in front of me". For a chosen tower and floor, list the unfinished towers inside its view cone. We already have positions, heights and the floor view; no new data.
+- **Next:** closing-cost calculator. Then batch 16: Ritz-Carlton Fort Lauderdale Beach, The Delmore, The Rider, Surf House, 7200 Collins (clear views in our own galleries).
