@@ -43,7 +43,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   const [finished, setFinished] = useState(true), [cons, setCons] = useState(false), [rail, setRail] = useState(false);
   const [solo, setSolo] = useState(startSolo);
   const [q, setQ] = useState(''), [at, setAt] = useState(0), [options, setOptions] = useState(false);
-  const [floor, setFloor] = useState(20), [inside, setInside] = useState(false), [bearing, setBearing] = useState(90);
+  const [spinning, setSpinning] = useState(false), [floor, setFloor] = useState(20), [inside, setInside] = useState(false), [bearing, setBearing] = useState(90);
   const [touched, setTouched] = useState(false);
   const all = useRef({ heights: {} as Record<string, number>, pins: [] as RealPin[], existing: {} as Record<string, any>, cons: {} as Record<string, any> });
   const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
@@ -62,7 +62,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
       if (gone) return;
       engine.current = mod.createRealCity(el, {
         apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY!, mobile, start: first, embed,
-        onReady: () => setReady(true), onBusy: setBusy, onCredits: setCredits, onFail, onLook: setBearing,
+        onReady: () => setReady(true), onBusy: setBusy, onCredits: setCredits, onFail, onLook: setBearing, onSpin: setSpinning,
         onPick: (slug) => { if (slug) open.current(slug, false); else if (!tower) setCard(null); },     // a listing's map always has one tower chosen
         onPin: (p) => { if (!tower) openPin.current(p); },
       });
@@ -147,6 +147,10 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   const p = card?.kind === 'project' ? card.p : null, floors = p?.floors || 0, height = p ? all.current.heights[p.slug] || 0 : 0;
   const canStand = !!p && p.status !== 'COMPLETED' && floors > 1 && height > 0, eye = Math.min(height - 1.5, (height / Math.max(1, floors)) * (floor - 1) + 1.7);
   const stand = (f: number, b?: number) => { setFloor(f); setInside(true); if (b !== undefined) setBearing(b); engine.current?.floorView(Math.min(height - 1.5, (height / floors) * (f - 1) + 1.7), b ?? (inside ? undefined : 90)); };
+  // With reduced motion the map turns a quarter at once instead of moving slowly round
+  const calm = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const round = (look: string) => <button type="button" aria-pressed={calm ? undefined : spinning} onClick={() => { setTouched(true); engine.current?.spin(!spinning); }} className={look}>{calm ? 'Turn to the next side' : spinning ? 'Stop' : 'Fly around'}</button>;
+  const wide = 'mt-2 w-full rounded-xl bg-[#e6ecee] py-3 text-sm font-semibold text-[#081B30]';
   const Toggle = ({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) => (
     <button type="button" aria-pressed={on} onClick={() => set(!on)} className={`flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-medium ${on ? 'border-[#081B30] bg-[#081B30] text-white' : 'border-black/10 text-[#081B30]'}`}><span>{label}</span><span className={on ? 'text-white/80' : 'text-[#506176]'}>{on ? 'On' : 'Off'}</span></button>
   );
@@ -241,14 +245,16 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
             <>
               <p className="mt-1 text-sm text-[#506176]">{[STATUS_LABELS[p.status], floors && `${floors} floors`, p.status !== 'COMPLETED' && completionInfo(p.estCompletion, p.status).short].filter(Boolean).join(', ')}</p>
               {p.priceMin && p.status !== 'COMPLETED' && !inside ? <p className="mt-0.5 text-sm font-medium">From {shortPrice(p.priceMin)}</p> : null}
-              {p.status !== 'COMPLETED' && !inside && <RealSignup key={p.id} projectId={p.id} name={p.name} />}
+              {/* While it turns, the card on a phone shrinks to the name and Stop, so the tower can be seen */}
+              {p.status !== 'COMPLETED' && !inside && <div className={spinning ? 'hidden sm:block' : ''}><RealSignup key={p.id} projectId={p.id} name={p.name} /></div>}
               {canStand && <div className={`mt-3 ${inside ? '' : 'hidden sm:block'}`}>{FloorTools()}</div>}
               {/* On a phone the card stays short, so the tower is not hidden behind it */}
-              {canStand && !inside && <button type="button" onClick={() => stand(floor)} className="mt-2 w-full rounded-xl bg-[#e6ecee] py-3 text-sm font-semibold sm:hidden">See the view from floor {floor}</button>}
-              {!inside && <Link href={`/properties/${p.slug}`} className="mt-3 block text-center text-sm font-medium text-[#00665C] underline underline-offset-2">See full details</Link>}
+              {canStand && !inside && <div className="mt-2 flex gap-2"><button type="button" onClick={() => stand(floor)} className={`flex-1 rounded-xl bg-[#e6ecee] py-3 text-sm font-semibold sm:hidden ${spinning ? 'hidden' : ''}`}>View from floor {floor}</button>{round(wide.replace('mt-2 w-full', 'flex-1'))}</div>}
+              {!inside && <Link href={`/properties/${p.slug}`} className={`mt-3 text-center ${spinning ? 'hidden sm:block' : 'block'} text-sm font-medium text-[#00665C] underline underline-offset-2`}>See full details</Link>}
             </>
           ) : (
             <>{card.kind === 'building' && !card.img && card.lat && <BuildingPhotos key={card.href} name={card.name} address={card.address} lat={card.lat} lng={card.lng!} floors={card.floors} />}{card.kind === 'building' && card.img && <figure className="mt-2">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={card.img} alt={`${card.name}, Miami`} loading="lazy" className="h-36 w-full rounded-xl object-cover" />{card.credit && <figcaption className="mt-1 text-[10px] text-[#506176]">Photo: {card.credit}</figcaption>}</figure>}<p className="mt-1 text-sm text-[#506176]">{(card as any).facts}</p>{card.kind === 'cons' && <p className="mt-2 line-clamp-4 text-sm leading-snug">{card.text}</p>}
+              {round(wide)}
               <Link href={(card as any).href} className="mt-3 block rounded-xl bg-[#00665C] py-3 text-center text-sm font-semibold text-white">{card.kind === 'cons' ? 'Open profile and sources' : 'Open building profile'}</Link></>
           )}
         </div>
@@ -259,6 +265,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
           <Link href={tower ? `/miami-3d?project=${p?.slug || tower.slug}` : '/miami-3d'} className="ml-auto block w-fit rounded-full bg-white px-4 py-2 text-[13px] font-semibold shadow-lg">Open the full map</Link>
           {other && <div className="hidden sm:block">{other}</div>}
           {tower && canStand && <div className="hidden rounded-xl shadow-lg sm:block">{FloorTools()}</div>}
+          {tower && canStand && !inside && round('ml-auto block w-fit rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#081B30] shadow-lg')}
           {tower && canStand && <button type="button" onClick={() => { setTouched(true); if (inside) leave(); else stand(floor); }} className="ml-auto block w-fit rounded-full bg-[#081B30] px-4 py-2 text-[13px] font-semibold text-white shadow-lg sm:hidden">{inside ? 'Step back' : `View from floor ${floor}`}</button>}
         </div>
       )}

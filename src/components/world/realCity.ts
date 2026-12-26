@@ -38,6 +38,8 @@ export type RealCity = {
   /** New towers only: the photographed city turns pale and every tower shows the colour of its stage. */
   solo: (on: boolean) => void;
   floorView: (heightM: number | null, bearing?: number) => void;
+  /** One slow turn round the building last chosen; with reduced motion, a quarter turn at once. False when there is nothing to turn round. */
+  spin: (on: boolean) => boolean;
   rail: (lines: { kind: string; line: number[][] }[] | null) => void;
   dispose: () => void;
 };
@@ -49,7 +51,7 @@ const metres = (a: { lat: number; lng: number }, b: { lat: number; lng: number }
 
 export function createRealCity(box: HTMLElement, o: {
   apiKey: string; mobile: boolean; start: Spot; embed?: boolean;
-  onPick: (slug: string | null) => void; onPin: (p: RealPin) => void; onCredits: (text: string) => void; onReady: () => void; onBusy: (busy: boolean) => void; onFail: (why: string) => void; onLook: (bearing: number) => void;
+  onPick: (slug: string | null) => void; onPin: (p: RealPin) => void; onCredits: (text: string) => void; onReady: () => void; onBusy: (busy: boolean) => void; onFail: (why: string) => void; onLook: (bearing: number) => void; onSpin?: (on: boolean) => void;
 }): RealCity {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // speed: no logarithmic depth buffer (it switches off the graphics card's early rejection of hidden surfaces)
@@ -249,8 +251,10 @@ export function createRealCity(box: HTMLElement, o: {
   controls.minDistance = 90; controls.maxDistance = 3800; controls.maxPolarAngle = Math.PI / 2 - 0.06; controls.rotateSpeed = 0.5; controls.zoomSpeed = 0.7;
   if (o.embed) controls.enableZoom = false;                          // on a listing the wheel scrolls the page until the map is used
   let rough = false;
+  let about: Rec | null = null, round: { rec: Rec; a: number; done: number; speed: number; d: number; ys: number[] } | null = null;
   let fly: { t: number; a: [THREE.Vector3, THREE.Vector3]; b: [THREE.Vector3, THREE.Vector3] } | null = null;
   function goTo(target: THREE.Vector3, eye: THREE.Vector3, now = false) {
+    endRound();
     if (now || still) { controls.target.copy(target); camera.position.copy(eye); fly = null; controls.update(); return; }
     if (ready && target.distanceTo(controls.target) > 150) { tiles.errorTarget = Math.max(COARSE, SHARP); since = 0; }
     // speed: the destination starts loading as the flight begins, not when it lands
@@ -273,11 +277,11 @@ export function createRealCity(box: HTMLElement, o: {
     leaveFloor(); const jump = travel(to.lat, to.lng) || now, c = at(to.lat, to.lng, GROUND), b = to.from * DEG, d = to.dist * (o.mobile ? 1.25 : 1);
     goTo(new THREE.Vector3(c.x, GROUND + Math.min(90, to.up * 0.3), c.z), new THREE.Vector3(c.x - Math.sin(b) * d, GROUND + to.up, c.z + Math.cos(b) * d), jump); survey();
   };
-  controls.addEventListener('start', () => { fly = null; if (o.embed) controls.enableZoom = true; }); let moved = 0; controls.addEventListener('change', () => { moved = performance.now(); });
+  controls.addEventListener('start', () => { fly = null; endRound(); if (o.embed) controls.enableZoom = true; }); let moved = 0; controls.addEventListener('change', () => { moved = performance.now(); });
 
   let chosen: Rec | null = null, rethink = 0;
   function select(slug: string | null) {
-    leaveFloor(); chosen = null; if (!slug) return;
+    leaveFloor(); endRound(); chosen = about = null; if (!slug) return;
     const site = sites.get(slug); if (!site) return;
     const p = site.profile, jumped = travel(p.latitude, p.longitude), rec = recs.get(slug) || build(site); rec.want = 1; rec.wait = 0;
     if (!o.mobile || HERO_LITE.has(slug)) setDetail(rec, true); chosen = rec; rethink = jumped || !ready ? 4 : 0; tried = [];
@@ -285,6 +289,31 @@ export function createRealCity(box: HTMLElement, o: {
     // arriving fresh, open a little to the side of the front, on the sunnier (southern) side; otherwise turn from the present view
     const b = front === undefined ? 0 : (front + (Math.sin(front * DEG) >= 0 ? 32 : -32)) * DEG, from = jumped || !ready ? (front === undefined ? -Math.PI * 0.4 : Math.atan2(Math.cos(b), -Math.sin(b))) : Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
     face(rec, d, from, jumped);
+  }
+  // ---- one slow turn round the building on the card. No new map start, so nothing extra is billed; it ends by itself, so the
+  // map can rest again, and any drag, scroll or new choice ends it early.
+  const LAPS = 36;
+  function endRound() { if (!round) return; round = null; o.onSpin?.(false); }
+  function spin(on: boolean) {
+    endRound(); if (!on) return false; if (!about || floor || !ready) return false;
+    const rec = about, dx = camera.position.x - rec.pos.x, dz = camera.position.z - rec.pos.z, a = Math.atan2(dz, dx), d = Math.max(rec.r + 120, Math.min(Math.max(420, rec.top * 4.2), Math.hypot(dx, dz)));
+    if (still) { const e = a + Math.PI / 2; goTo(controls.target.clone(), new THREE.Vector3(rec.pos.x + Math.cos(e) * d, camera.position.y, rec.pos.z + Math.sin(e) * d), true); survey(); return true; }
+    // how high the eye must be on each stretch to pass over what stands there: our towers, and the photographed city as far as it is in
+    const low = Math.max(rec.ground + rec.top * 0.55, Math.min(camera.position.y, rec.ground + rec.top * 1.5)), need = Array.from({ length: LAPS }, (_, i) => {
+      const t = (i / LAPS) * Math.PI * 2, x = rec.pos.x + Math.cos(t) * d, z = rec.pos.z + Math.sin(t) * d; let y = low;
+      for (const q of recs.values()) if (q !== rec && q.up > 0 && Math.hypot(q.pos.x - x, q.pos.z - z) < q.r + 45) y = Math.max(y, q.ground + q.top + 35);
+      ray.set(new THREE.Vector3(x, 900, z), new THREE.Vector3(0, -1, 0)); const roof = ray.intersectObject(tiles.group, true)[0]; return roof ? Math.max(y, roof.point.y + 35) : y;
+    });
+    const ys = need.map((_, i) => Math.max(...[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((k) => low + (need[(i + k + LAPS) % LAPS] - low) * (1 - Math.max(0, Math.abs(k) - 1.5) / 4))));   // climb before the obstacle, not at it
+    fly = null; rethink = 0; round = { rec, a, done: 0, speed: 0, d, ys }; wake(); o.onSpin?.(true); return true;
+  }
+  function turnRound(dt: number) {
+    const q = round!; q.speed += (1 - q.speed) * Math.min(1, dt * 1.4); const left = Math.PI * 2 - q.done, w = 0.21 * q.speed * Math.min(1, 0.12 + left / 0.5), step = Math.min(left, w * dt); q.done += step;
+    const t = q.a + q.done, u = ((((t / (Math.PI * 2)) % 1) + 1) % 1) * LAPS, i = Math.floor(u) % LAPS, k = u - Math.floor(u), y = q.ys[i] * (1 - k) + q.ys[(i + 1) % LAPS] * k, ease = Math.min(1, dt * 1.6);
+    const now = camera.position, dist = Math.hypot(now.x - q.rec.pos.x, now.z - q.rec.pos.z), dd = dist + (q.d - dist) * ease;
+    controls.target.lerp(new THREE.Vector3(q.rec.pos.x, q.rec.ground + q.rec.top * 0.46, q.rec.pos.z), ease);
+    camera.position.set(q.rec.pos.x + Math.cos(t) * dd, now.y + (y - now.y) * ease, q.rec.pos.z + Math.sin(t) * dd);
+    if (tick % 40 === 0) survey(); if (left < 0.004) endRound();
   }
   /** Come close to a building that is already in the photographs, so that it fills the picture. */
   function frame(lat: number, lng: number, top: number) {
@@ -324,13 +353,13 @@ export function createRealCity(box: HTMLElement, o: {
         const c = base + (base < cost ? judge(eyeAt(from + turn, lift), cost - base) : 0); if (c < cost) { cost = c; best = from + turn; high = lift; }
       }
     }
-    goTo(new THREE.Vector3(rec.pos.x, rec.ground + rec.top * 0.46, rec.pos.z), eyeAt(best, high), now);
+    goTo(new THREE.Vector3(rec.pos.x, rec.ground + rec.top * 0.46, rec.pos.z), eyeAt(best, high), now); about = rec;
   }
 
   // ---- the view from a floor of the chosen tower: stand there and look around
   let floor: { rec: Rec; h: number; yaw: number; pitch: number; back: [THREE.Vector3, THREE.Vector3] } | null = null;
   function floorView(h: number | null, bearing?: number) {
-    if (h === null) return leaveFloor();
+    if (h === null) return leaveFloor(); endRound();
     if (floor) { floor.h = h; if (bearing !== undefined) floor.yaw = bearing * DEG; }
     else if (chosen) { floor = { rec: chosen, h, yaw: (bearing ?? 90) * DEG, pitch: -0.1, back: [controls.target.clone(), camera.position.clone()] }; fly = null; controls.enabled = false; camera.fov = o.mobile ? 72 : 60; camera.updateProjectionMatrix(); }
   }
@@ -482,17 +511,17 @@ export function createRealCity(box: HTMLElement, o: {
   // towers finishes its round first. Any touch, or any order from the page, wakes it on the next frame.
   let awake = performance.now(), resting = false, drawn = 0; const wake = () => { awake = performance.now(); resting = false; };
   const STIRS = ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown'] as const; for (const k of STIRS) box.addEventListener(k, wake, { passive: true });
-  const REST = still ? 4000 : 20000, settled = () => ready && !busy && !fly && !(tiles as any).isLoading && (still || uScan.value > 420) && ![...recs.values()].some((r) => !r.ok || r.up !== r.want) && !nextSite();
+  const REST = still ? 4000 : 20000, settled = () => ready && !busy && !fly && !round && !(tiles as any).isLoading && (still || uScan.value > 420) && ![...recs.values()].some((r) => !r.ok || r.up !== r.want) && !nextSite();
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
     if (document.hidden || !onScreen) { last = now; wake(); return; }
     const alone = now - Math.max(awake, moved) > REST; if (!alone) resting = false; else if (!resting) resting = settled();
     if (resting && now - drawn < 2000) { last = now; return; }        // one picture every two seconds, for names and details still being looked up
-    drawn = now; tick++; const active = !!fly || !!floor || now - moved < 900 || busy;
+    drawn = now; tick++; const active = !!fly || !!round || !!floor || now - moved < 900 || busy;
     if (!active && !resting && tick % 2) return;                                 // at rest, half the frames are enough
     // speed: finding the next tiles takes one pass per level of detail, so on a slow machine most passes while loading
     // only look for tiles and leave out the drawing
-    const filling = busy || (ready && !fly && !floor && now - moved > 900 && (tiles as any).isLoading); if (filling && skip > 0) { skip--; tiles.update(); progress(); last = now; return; }
+    const filling = busy || (ready && !fly && !round && !floor && now - moved > 900 && (tiles as any).isLoading); if (filling && skip > 0) { skip--; tiles.update(); progress(); last = now; return; }
     const gap = (now - last) / 1000, dt = Math.min(0.1, gap); last = now; if (filling && (!ready || gap > 0.05)) skip = ready ? 3 : 1;
     // a slow phone or laptop gets fewer pixels rather than a stutter
     if (ready && !busy && active) { if (dt > 0.045) slow++; else quick++; if (slow + quick > 45) { if (slow > 25 && ratio > 0.8) { ratio = Math.max(0.8, ratio * 0.8); fit(); } slow = quick = 0; } }
@@ -507,7 +536,7 @@ export function createRealCity(box: HTMLElement, o: {
     if (fly) {
       fly.t = Math.min(1, fly.t + dt / 1.5); const k = fly.t * fly.t * (3 - 2 * fly.t);
       controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) { fly = null; survey(); }
-    }
+    } else if (round) turnRound(dt);
     if (floor) {
       const f = floor, c = Math.cos(f.pitch); camera.position.set(f.rec.pos.x, f.rec.ground + f.h, f.rec.pos.z); dir.set(-Math.sin(f.yaw) * c, Math.sin(f.pitch), Math.cos(f.yaw) * c); camera.lookAt(dir.add(camera.position));
     } else {
@@ -544,7 +573,7 @@ export function createRealCity(box: HTMLElement, o: {
   const api: RealCity = {
     addSites: (list) => { for (const s of list) sites.set(s.profile.slug, s); survey(); },
     addPins: (list) => { pins.push(...list); stockPins(); }, showPins: (k) => { kinds = k; stockPins(); },
-    solo: (on) => { newOnly = on; overlay.classList.toggle('solo', on); }, filter, select, go: (to) => { chosen = null; go(to); }, frame, floorView,
+    solo: (on) => { newOnly = on; overlay.classList.toggle('solo', on); }, filter, select, go: (to) => { chosen = about = null; go(to); }, frame, floorView, spin,
     rail: (lines) => { railLines = lines; drawRail(); },
     dispose() {
       cancelAnimationFrame(raf); for (const k of STIRS) box.removeEventListener(k, wake); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();

@@ -2256,3 +2256,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Research: competitors write about checking view corridors, but the search showed no listing page that does it per floor.
 - Next idea: the same section on resale building profiles, where "will my view be blocked" matters most.
 - **Next:** batch 17 with CORA, Bungalow East and three others that have full published views. Then the pale "New towers only" look on the live city (after 27 Dec UTC).
+
+## 26 Dec 2026, daily map work: "Fly around"
+- Button on tower, finished-building and construction cards, and on listing maps: one slow turn round the building (about 30 seconds), then it stops where it began. Drag, scroll, a new choice or Stop ends it. Rises over neighbours in the way. With reduced motion it turns a quarter at once.
+- Fictional city: full circle back to the starting side at the same distance; **1 billed request before and after**, the turn adds none. It ends by itself, so the map can rest again.
+- On a phone the card shrinks to the name and Stop while it turns.
+- Not yet seen on the real city (3 of 3 live openings used on 26 Dec UTC): check that the path clears real neighbours in Brickell.
+- **Next (speed):** count visitors' map openings on our side; then the Mapbox maps for needless redraws.

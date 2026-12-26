@@ -30,7 +30,7 @@ Speed
 - Done 25 Dec: the 3D city rests when left alone (`resting` in realCity.ts). Anything new that moves on its own must call `wake()`. The Mapbox maps (Map, Satellite) have not been checked for the same waste.
 - Phone profile: memory, tile detail, and a speed budget later rounds must not break.
 Functions
-- "Fly around" button on a tower card (loads more tiles, not more billed requests; confirm that).
+- Done 26 Dec: "Fly around" button (`spin` in realCity.ts).
 - Sun by floor slider (own geometry, no data cost).
 - Search by a building's registered name.
 - Easier moving around on touch screens; keyboard control.
