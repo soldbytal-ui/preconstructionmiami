@@ -2291,3 +2291,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Merge note: the `redesign` branch also changes the area page; keep this section when merging.
 - Held: area text that describes who lives there. Tal was asked on 26 Dec whether to remove it from the live site.
 - **Next:** batch 18: PALMA, Glass House Boca Raton, Six Fisher Island, Cassia, Bungalow East.
+
+## 26 Dec 2026, round at 21:08 UTC: tower batch 18
+- New hand-built models (`heroBatch18.ts`), **94 of 149** unfinished projects: PALMA, Glass House Boca Raton, Six Fisher Island, Cassia, Bungalow East. Cassia and Bungalow East were drawn from the developers' renderings published by Florida YIMBY (looked at only, not stored).
+- All five moved onto their real lots (SPOT). Six Fisher Island now bends along the seawall instead of being a small box.
+- Our reading, no picture: the backs of PALMA and Bungalow East, Glass House's rear half, the land side of Six Fisher Island. Which street corner PALMA's picture shows (we took 71st Street and Byron Avenue).
+- PALMA's listing now opens with the tower instead of its gym (before-value in data/corrections).
+- 873 pages, 0 errors; 34 tests; 1 billed map request per visit as before. Not seen on the real city (daily test openings used).
+- Research: three.js r188 (23 Dec) is reported to add smooth changes between levels of detail. We are on r169; worth a trial for the towers when distant models swap to near ones.
+- **Next:** outreach is on hold (12 unsent drafts), so SEO/content, then batch 19. Check first which of the remaining 55 have a full published view.
