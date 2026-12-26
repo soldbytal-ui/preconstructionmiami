@@ -2218,3 +2218,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Approximate: all heights except The Delmore's roof pool (125 ft, Architectural Record). 7200 Collins: only its ocean corner is published. Its eighth-floor pool deck means part of the building is lower, but no public picture shows which part, so the model is one height. Recheck when a full view appears.
 - Research idea: three.js is at r186, we are at 0.169. Nothing in it that visitors would notice for our map, so no upgrade for now.
 - **Next:** SEO/content: monthly cost on a listing (property tax by city, association fee, loan), or "what will be built in front of me". Then batch 17: Bungalow East, CORA, Rosewood Hillsboro Beach, NoBe PARC, 72 Carlyle.
+
+## 26 Dec 2026, round at 06:02 UTC: monthly cost and property tax
+- New page /monthly-cost-calculator: price, city, how the condo is used, association fee, insurance, mortgage. 2026 adopted property tax rates for 20 cities from the three county property appraisers, in `src/lib/property-tax.ts` with tests. Fee, insurance and interest rate start empty; we do not guess them.
+- Homestead rules include **Amendment 3, passed 3 November 2026** (up to $150,000 exempt from non-school taxes in 2027, $250,000 in 2028; new residents wait).
+- Each unsold listing with a price and a known city now shows its yearly property tax and opens the calculator filled in. The city comes from the address, so Hillsboro Beach and Delray Beach listings do not use Pompano's or Boca's rate.
+- Two guides had wrong tax figures: Fort Lauderdale's rate, and the $1.5M Brickell example ($24,000 a year; the 2026 rate gives about $30,000). Corrected; backup in data/corrections/2026-12-26-property-tax-guides.json.
+- **Recheck:** each October, new rates in property-tax.ts; January 2028, homestead amount $250,000.
+- Research: Miami-Dade's own estimator covers one county and competitors use one flat rate; a table across three counties looks uncommon. Next idea: "property tax by city" line on the area pages.
+- **Next:** batch 17: Bungalow East, CORA, NoBe PARC, 72 Carlyle, Rosewood Hillsboro Beach. After that "what will be built in front of me".

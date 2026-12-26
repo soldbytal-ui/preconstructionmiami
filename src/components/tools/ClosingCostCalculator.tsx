@@ -27,7 +27,7 @@ export default function ClosingCostCalculator() {
           <label className="pick"><input type="radio" name="kind" checked={isNew} onChange={() => setKind('new')} /> New, from the developer</label>
           <label className="pick"><input type="radio" name="kind" checked={!isNew} onChange={() => setKind('resale')} /> Resale, from an owner</label>
         </fieldset>
-        <label>Price<span className="money"><input inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} onBlur={() => tidy(price, setPrice)} /></span>
+        <label>Price<span className="money"><input inputMode="numeric" value={price} onChange={(e) => { setPrice(e.target.value); setName(''); }} onBlur={() => tidy(price, setPrice)} /></span>
           {name && <small>Starting price at {name}</small>}</label>
         <label>County<select value={county} onChange={(e) => setCounty(e.target.value as County)}>{(Object.keys(COUNTY_LABEL) as County[]).map((c) => <option key={c} value={c}>{COUNTY_LABEL[c]}</option>)}</select></label>
         <label>Mortgage: {loanPct ? `${loanPct}% of the price, ${usd((p * loanPct) / 100)}` : 'none, paying cash'}<input type="range" min={0} max={80} step={5} value={loanPct} onChange={(e) => setLoanPct(Number(e.target.value))} /></label>

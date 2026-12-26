@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-26",
+ "table": "blog_posts",
+ "reason": "Two guides had property tax figures that do not match the 2026 adopted rates.",
+ "sources": [
+  "https://www.miamidadepa.gov/resources-pa/library/reports/millage/2026-adopted-millage-chart.pdf",
+  "https://bcpa.net/millage.asp"
+ ],
+ "before": {
+  "fort-lauderdale-pre-construction-condos-the-rising-alternative-to-miami": "Broward County property tax rates are slightly lower than Miami-Dade, typically 1.7-1.9% of assessed value versus Miami-Dade's approximately 2%.",
+  "foreign-buyers-guide-purchasing-pre-construction-in-miami": "property taxes (~$24,000/year), ... Total: approximately $42,000-$50,000/year before mortgage payments."
+ }
+}

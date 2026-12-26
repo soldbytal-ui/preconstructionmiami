@@ -394,3 +394,8 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 ## 2026-12-26 00:00 UTC: keyword gap, closing-cost calculator (local build, 870 pages, 0 errors)
 - "Miami closing cost calculator" was held by two brokerages; we had only an article. New /closing-cost-calculator with a working tool, a table at five prices, the rates with official sources, five questions, and WebApplication, FAQ and breadcrumb data. Every unsold listing with a starting price links to it.
 - Score (my judgement): keyword coverage 95 → 96.
+
+## 2026-12-26 06:02 UTC: keyword gap, monthly cost and property tax by city (local build, 871 pages, 0 errors)
+- New /monthly-cost-calculator with 2026 tax rates for 20 cities, official sources, Amendment 3 explained, WebApplication, FAQ and breadcrumb data. Linked from listings, guides, footer, sitemap and llms.txt.
+- Two guides with wrong tax figures corrected from county sources.
+- Score (my judgement): keyword coverage 96 → 97.

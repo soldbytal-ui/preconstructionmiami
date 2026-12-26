@@ -15,6 +15,7 @@ import type { Metadata } from 'next';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
 import { countyAt } from '@/lib/closing-costs';
+import { taxCity, yearlyTax } from '@/lib/property-tax';
 import { formatPrice, formatPriceRange, STATUS_LABELS, CATEGORY_LABELS, completionInfo, currentCompletion, thumbUrl } from '@/lib/utils';
 import { generateRealEstateListingSchema, generateBreadcrumbSchema, fitDesc, pickTitle, DEFAULT_OG } from '@/lib/seo';
 import Markdown from 'react-markdown';
@@ -116,6 +117,10 @@ export default async function PropertyDetailPage({ params }: Props) {
     .eq('neighborhoodId', project.neighborhoodId)
     .neq('id', project.id)
     .limit(3);
+
+  // 2026 property tax on the starting price, for listings still for sale in a city whose rate we have
+  const taxKey = project.priceMin && !project.soldOut ? taxCity(project.address, project.neighborhood?.slug) : null;
+  const yearTax = taxKey ? Math.round(yearlyTax(Number(project.priceMin), taxKey) / 100) * 100 : 0;
 
   // Finished condo buildings a short walk away: what a buyer can compare this project with today
   const nearby = await buildingsNear(project.latitude, project.longitude);
@@ -265,6 +270,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                   <div><dt>Height</dt><dd>{project.heightM && project.heightIsPublished ? `${Math.round(Number(project.heightM) * 3.28084).toLocaleString('en-US')} ft` : 'Not yet published'}</dd></div>
                   <div><dt>Price per sq ft</dt><dd>{project.pricePerSqft ? `$${Number(project.pricePerSqft).toLocaleString('en-US')}` : 'Price not yet published'}</dd></div>
                   {project.priceMin && !project.soldOut && project.latitude ? <div><dt>Closing costs</dt><dd><a href={`/closing-cost-calculator#price=${Math.round(Number(project.priceMin))}&county=${countyAt(Number(project.latitude))}&name=${encodeURIComponent(project.name)}`}>Estimate them from the starting price</a></dd></div> : null}
+                  {taxKey && yearTax > 0 ? <div><dt>Property tax</dt><dd>About ${yearTax.toLocaleString('en-US')} a year on the starting price if it is not your main home. <a href={`/monthly-cost-calculator#price=${Math.round(Number(project.priceMin))}&city=${taxKey}&name=${encodeURIComponent(project.name)}`}>Work out your monthly cost</a></dd></div> : null}
                   <div><dt>Residence sizes</dt><dd>{sizes || 'Not yet published'}</dd></div>
                   {project.unitTypes && <div><dt>Unit types</dt><dd>{project.unitTypes}</dd></div>}
                   <div><dt>Deposit structure</dt><dd>{project.depositStructure || 'Not yet published'}{project.depositStructure && <> <Link href="/florida-condo-buyer-rights">How Florida protects deposits</Link></>}</dd></div>

@@ -14,8 +14,8 @@ const SUPABASE_ANON_KEY =
 // deployment instead of over 6 hours. Change it only with `node scripts/bump-data-version.mjs`, which also records the version
 // now live: that one's saved answers are the safety net while the database is down. Use it sparingly: each change makes the
 // build re-read everything once.
-const DATA_VERSION = '2026-12-26T03:07';
-const PREVIOUS_VERSION = '2026-12-26T00:06';
+const DATA_VERSION = '2026-12-26T06:06';
+const PREVIOUS_VERSION = '2026-12-26T03:07';
 
 /** Public, read-only client for listings, neighborhoods, developers and blog. */
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {

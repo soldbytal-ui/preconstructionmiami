@@ -84,6 +84,7 @@ export default function Footer() {
               <Link href="/florida-condo-safety-law">Condo safety law</Link>
               <Link href="/florida-condo-buyer-rights">Buyer rights &amp; deposits</Link>
               <Link href="/closing-cost-calculator">Closing cost calculator</Link>
+              <Link href="/monthly-cost-calculator">Monthly cost &amp; property tax</Link>
             </div>
             <div>
               <b>Resources</b>

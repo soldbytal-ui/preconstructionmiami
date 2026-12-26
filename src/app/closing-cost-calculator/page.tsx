@@ -50,7 +50,7 @@ export default function Page() {
 
         <GuideSection id="calculator" title="Work out your closing costs">
           <ClosingCostCalculator />
-          <p>This is an estimate, not a quote or legal advice. For a new condo we count three months of association fees (the first month plus two for the reserve), and one month for a resale. Your contract and closing statement decide.</p>
+          <p>This is an estimate, not a quote or legal advice. For a new condo we count three months of association fees (the first month plus two for the reserve), and one month for a resale. Your contract and closing statement decide. For the costs after closing, use the <Link href="/monthly-cost-calculator">monthly cost calculator</Link>.</p>
         </GuideSection>
 
         <GuideSection id="examples" title="Costs at common prices, paying cash">
