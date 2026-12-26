@@ -2278,3 +2278,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - The workshop's `shot.js` was overwritten earlier today and restored from scripts/tower-bench.
 - Research: rival sites publish a monthly "new development update" post; ours is still waiting for Tal's OK.
 - **Next:** SEO/content round (due), then batch 18: PALMA, Glass House Boca Raton, Six Fisher Island, Cassia, Bungalow East.
+
+## 26 Dec 2026, redesign built on a branch (Tal: "build out the entire site and show me here")
+- Branch `redesign`, worktree `/home/claude/pcm-next`. **Not for main until Tal says yes.** Autopilot rounds keep working on main; merge main into the branch when it falls behind.
+- New: homepage story, project pages, heights yard, area and developer pages, own card second in results. Styles in `src/app/next.css`, parts in `src/components/next/`.
+- `src/lib/sourced.ts` holds every price, deposit plan and date with its source; `src/lib/supabase.ts` on the branch hides any price that is not in it. Area text that describes who lives there is left out at render (`placeOnly`); the same sentences are still on the live site and in the database.
+- Preview check: Vercel blocks our headless browser at random (403) when it loads fast. Film and test the local build; check the preview with single slow requests.
