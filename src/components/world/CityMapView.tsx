@@ -3,7 +3,7 @@
 /** Search, filters and cards around the city map (realCity.ts). Started by CityMap.tsx. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { loadBuildings, loadOnce, shortPrice, type MapProject } from '@/components/map/mapShared';
+import { LEGEND, loadBuildings, loadOnce, shortPrice, type MapProject } from '@/components/map/mapShared';
 import { STATUS_LABELS, completionInfo, thumbUrl } from '@/lib/utils';
 import type { RealCity, RealPin, Stage } from './realCity';
 import { CITY_AREAS, nearestArea, viewNear } from './cityAreas';
@@ -14,6 +14,8 @@ import RealSignup from './RealSignup';
 const NO_DATE = 9999;
 const STAGES: [Stage, string][] = [['all', 'All'], ['planned', 'Planned'], ['building', 'Being built'], ['done', 'Completed']];
 const stageOf = (p: MapProject): Stage => (p.status === 'COMPLETED' ? 'done' : p.status === 'UNDER_CONSTRUCTION' || p.status === 'NEAR_COMPLETION' ? 'building' : 'planned');
+/** Stage colours, the same as on our other maps. */
+const HUE: Record<string, string> = { PRE_CONSTRUCTION: LEGEND[0].color, UNDER_CONSTRUCTION: LEGEND[1].color, NEAR_COMPLETION: LEGEND[2].color };
 /** The date on a tower's tag. An estimate that has already passed is never shown as if it still stood. */
 const tagFor = (p: MapProject) => { const y = Number((p.estCompletion || '').match(/20\d\d/)?.[0]) || NO_DATE, late = y < new Date().getFullYear(); return { year: late ? NO_DATE : y, tag: y === NO_DATE || late ? (stageOf(p) === 'building' ? 'Being built now' : 'Coming soon') : `Coming ${y}` }; };
 const compass = (b: number) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((((b % 360) + 360) % 360) / 45) % 8];
@@ -25,6 +27,7 @@ const CSS = `
 .pcm-tag.on{opacity:1;visibility:visible;pointer-events:auto}.pcm-tag:hover,.pcm-tag.sel{background:#64F4D0;color:#081B30}.pcm-tag:hover span,.pcm-tag.sel span{color:#00453e}
 .pcm-tag.pin{height:34px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.94);color:#081B30;border-color:rgba(8,27,48,.18);box-shadow:0 2px 8px rgba(8,27,48,.2)}.pcm-tag.pin b{font-size:11.5px}.pcm-tag.pin span{font-size:10.5px;color:#506176}
 .pcm-tag.dot{height:16px;width:16px;padding:0;border-radius:50%;background:#fff;border:4px solid #081B30;box-shadow:0 1px 5px rgba(8,27,48,.5)}.pcm-tag.dot b,.pcm-tag.dot span{display:none}.pcm-tag.dot:hover{background:#64F4D0;height:28px;width:auto;padding:0 10px;border-width:1px;border-radius:9px;z-index:5}.pcm-tag.dot:hover b{display:block}
+.solo .pcm-tag:not(.pin){border:2px solid var(--stage,#64F4D0);box-shadow:0 0 14px var(--stage,#64F4D0)}.solo .pcm-tag:not(.pin):not(:hover):not(.sel) span{color:var(--stage,#64F4D0)}
 .pcm-tag.rail{height:26px}.pcm-tag.rail span{display:none}.pcm-tag.rail.on{pointer-events:none}`;
 
 const HOW = (touch: boolean) => (touch ? 'Double-tap a spot to go there. Slide two fingers to move.' : 'Double-click a spot to go there. Drag to turn, right-drag to slide.');
@@ -32,12 +35,13 @@ const HOW = (touch: boolean) => (touch ? 'Double-tap a spot to go there. Slide t
 type Card = { kind: 'project'; p: MapProject } | { kind: 'building'; name: string; href: string; facts: string; img?: string; credit?: string; lat?: number; lng?: number; floors?: number; address?: string } | { kind: 'cons'; name: string; href: string; facts: string; text: string };
 type Hit = { key: string; name: string; note: string; score: number; go: () => void };
 
-export default function CityMapView({ tower, focus, embed, onFail, onGround, shown = true }: CityMapProps & { onFail: () => void }) {
+export default function CityMapView({ tower, focus, embed, onFail, onGround, grounds = [['map', 'Map'], ['satellite', 'Satellite']], solo: startSolo = false, shown = true }: CityMapProps & { onFail: () => void }) {
   const box = useRef<HTMLDivElement>(null), engine = useRef<RealCity | null>(null), wrap = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false), [busy, setBusy] = useState(true), [credits, setCredits] = useState('');
   const [projects, setProjects] = useState<MapProject[]>([]), [card, setCard] = useState<Card | null>(null);
   const [area, setArea] = useState(0), [stage, setStage] = useState<Stage>('all'), [year, setYear] = useState(NO_DATE);
   const [finished, setFinished] = useState(true), [cons, setCons] = useState(false), [rail, setRail] = useState(false);
+  const [solo, setSolo] = useState(startSolo);
   const [q, setQ] = useState(''), [at, setAt] = useState(0), [options, setOptions] = useState(false);
   const [floor, setFloor] = useState(20), [inside, setInside] = useState(false), [bearing, setBearing] = useState(90);
   const [touched, setTouched] = useState(false);
@@ -68,7 +72,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
       const sites = [];
       for (const profile of place.placeProfiles(models.projects, d, {}, filed || {})) {
         const p = bySlug.get(profile.slug)!; all.current.heights[p.slug] = profile.height;
-        if (p.status !== 'COMPLETED') sites.push({ profile, name: p.name, rings: rings[p.id] || [], stage: stageOf(p), ...tagFor(p) });
+        if (p.status !== 'COMPLETED') sites.push({ profile, name: p.name, rings: rings[p.id] || [], stage: stageOf(p), hue: HUE[p.status], ...tagFor(p) });
       }
       engine.current.addSites(sites); setProjects(list);
       if (want && bySlug.has(want)) open.current(want, true, bySlug.get(want));
@@ -89,7 +93,8 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
 
   useEffect(() => { if (embed) return; if (card) document.body.dataset.mapcard = '1'; else delete document.body.dataset.mapcard; return () => { delete document.body.dataset.mapcard; }; }, [card, embed]);
   useEffect(() => { engine.current?.filter(stage, year); }, [stage, year, projects]);
-  useEffect(() => { engine.current?.showPins([...(finished || stage === 'done' ? ['done' as const] : []), ...(cons ? ['cons' as const] : []), ...(rail ? ['rail' as const] : [])]); }, [finished, cons, rail, stage, ready]);
+  useEffect(() => { engine.current?.showPins([...((finished && !solo) || stage === 'done' ? ['done' as const] : []), ...(cons ? ['cons' as const] : []), ...(rail ? ['rail' as const] : [])]); }, [finished, cons, rail, stage, ready, solo]);
+  useEffect(() => { engine.current?.solo(solo); }, [solo, ready]);
   useEffect(() => { if (!embed && new URLSearchParams(window.location.search).get('transit') === '1') setRail(true); }, [embed]);
   // The address follows the chosen tower, so it can be copied and shared
   useEffect(() => { if (embed || !shown || !ready || !projects.length) return; const u = new URL(window.location.href); if (card) { u.searchParams.delete('building'); u.searchParams.delete('construction'); } if (card?.kind === 'project') u.searchParams.set('project', card.p.slug); else u.searchParams.delete('project'); window.history.replaceState(window.history.state, '', u.pathname + u.search); }, [card, embed, ready, projects, shown]);
@@ -196,12 +201,13 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
             {CITY_AREAS.map((a, i) => <option key={a.name} value={i}>{a.name}</option>)}
           </select>
           {onGround && (
-            <div role="group" aria-label="Map type" className="mt-2 grid grid-cols-3 gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-[13px] font-medium">
+            <div role="group" aria-label="Map type" className={`mt-2 grid ${grounds.length > 1 ? 'grid-cols-3' : 'grid-cols-2'} gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-[13px] font-medium`}>
               <button type="button" aria-pressed className="rounded-[7px] bg-white py-1.5 shadow-sm">3D city</button>
-              <button type="button" aria-pressed={false} onClick={() => onGround('map')} className="rounded-[7px] py-1.5 text-[#506176]">Map</button>
-              <button type="button" aria-pressed={false} onClick={() => onGround('satellite')} className="rounded-[7px] py-1.5 text-[#506176]">Satellite</button>
+              {grounds.map(([g, l]) => <button key={g} type="button" aria-pressed={false} onClick={() => onGround(g)} className="rounded-[7px] py-1.5 text-[#506176]">{l}</button>)}
             </div>
           )}
+          <button type="button" aria-pressed={solo} onClick={() => { if (!solo) { if (stage === 'done') setStage('all'); if (card?.kind === 'building') close(); } setSolo(!solo); }} className={`mt-2 flex w-full items-center justify-between rounded-lg border px-2.5 py-2 text-[13px] font-medium ${solo ? 'border-[#081B30] bg-[#081B30] text-white' : 'border-black/15'}`}><span>New towers only</span><span className={solo ? 'text-white/80' : 'text-[#506176]'}>{solo ? 'On' : 'Off'}</span></button>
+          {solo && <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11.5px] text-[#506176]">{[['PRE_CONSTRUCTION', 'Planned'], ['UNDER_CONSTRUCTION', 'Being built'], ['NEAR_COMPLETION', 'Nearly finished']].map(([k, l]) => <li key={k} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: HUE[k] }} />{l}</li>)}</ul>}
           {options && (
             <div className="mt-2.5 space-y-2">
               <div role="group" aria-label="Construction stage" className="grid grid-cols-4 gap-0.5 rounded-[10px] bg-[#e6ecee] p-1 text-[11.5px] font-medium">
@@ -212,7 +218,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, sho
                   <select value={year} onChange={(e) => { close(); setYear(Number(e.target.value)); }} className="mt-1 w-full rounded-lg border border-black/15 bg-white px-2.5 py-2 text-sm text-[#081B30]"><option value={NO_DATE}>Any year</option>{years.map((y) => <option key={y} value={y}>End of {y}</option>)}</select>
                 </label>
               )}
-              <Toggle on={finished || stage === 'done'} set={setFinished} label="Finished buildings with a profile" />
+              <Toggle on={(finished && !solo) || stage === 'done'} set={(v) => { setFinished(v); if (v) setSolo(false); }} label="Finished buildings with a profile" />
               <Toggle on={cons} set={setCons} label="Other construction: offices, rentals" />
               <Toggle on={rail} set={setRail} label="Rail lines and stations" />
               <p className="border-t border-black/10 pt-2 text-xs leading-snug text-[#506176]">{HOW(touch)}</p>

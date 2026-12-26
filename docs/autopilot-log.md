@@ -2238,3 +2238,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - New test, never touches Google: `scripts/city-speed` (server.js, run.js). An earlier version of it let a few requests with a dummy key reach Google; they were refused, so not billed.
 - Tried, not used: skipping the middle step, sharpening the spot two steps ahead, a shorter reset on small moves. No clear gain.
 - Not measurable here: more decoding helpers on computers with many cores (library default 4).
+
+## 26 Dec 2026, Tal: one 3D map ("yes perfect, go ahead"), and close-ups still about 6 s to sharpen
+- **"New towers only"** button on the Google map: the city turns pale and grey, finished buildings lose their names, and each new tower's beam, ring and label take its stage colour (planned, being built, nearly finished).
+- **/preconstruction-3d opens on the Google map in that view.** Address, area table and questions kept, wording updated. The old dark map is the "Night" button (?view=night). Switching back does not start a second paid load.
+- **Menu:** one link, "3D Map" (/miami-3d). The Precon page is linked from the footer, map page, tallest towers and completion-year pages. Homepage and area pages keep the night map.
+- **Google cost:** opening /preconstruction-3d is now one paid opening too. Watch the count.
+- **Close-ups:** his screenshot showed the clicked tower sharpening last. While flying, streets on the way are now fetched roughly, and on landing the wider look outside the view waits until the view itself is sharp. Fictional city at 1900x1050: after landing on a building, area sharp 1.5 s → 1.0 s, whole view 2.0 s → 1.2 s.
+- Caught in testing: a name clash that would have turned the live map pale after 20 idle seconds. Fixed before publishing.
+- Check on the real city when the bot check allows: how the pale city looks in Google's photographs.

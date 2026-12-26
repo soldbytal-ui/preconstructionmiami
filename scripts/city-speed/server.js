@@ -1,7 +1,7 @@
 // fictional city over HTTP/2 with a delay and a shared bandwidth, shaped like Google's: levels halve, a new index file every 3 levels
 const h2=require('http2'),fs=require('fs');const G=fs.readFileSync(__dirname+'/t.glb'),root=[0.9853796631346425, 0.1703728836424929, 0, 0, -0.07406187995875481, 0.4283490938500166, 0.9005730907232598, 0, 0.15343323439735412, -0.8874064087650095, 0.43470462185851594, 0, 979234.0060271495, -5663561.327128692, 2755777.728083825, 1];       // Miami's place on the globe
 
-const S=16000,CX=2500,CY=4500,MAX=9,LAT=+process.env.LAT||80,BW=(+process.env.MBIT||60)*1e6/8;let free=0,log=[];
+const S=16000,CX=2500,CY=4500,MAX=+process.env.DEPTH||9,LAT=+process.env.LAT||80,BW=(+process.env.MBIT||60)*1e6/8;let free=0,log=[];
 const Q=(b)=>b+(b.includes('?')?'&':'?')+'session=abc';
 function node(d,x,y,stop){const s=S/2**d,cx=CX-S/2+(x+.5)*s,cy=CY-S/2+(y+.5)*s,h=Math.min(120,s*.05);
  const n={boundingVolume:{box:[cx,cy,h/2-24,s/2,0,0,0,s/2,0,0,0,h/2+2]},geometricError:d==MAX?0:s/12,refine:'REPLACE'};

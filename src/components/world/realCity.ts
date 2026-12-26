@@ -25,7 +25,7 @@ import { HERO_MODELS, HERO_FACING, HERO_REFLECT, HERO_LITE } from './arch/heroMo
 
 export type Stage = 'all' | 'planned' | 'building' | 'done';
 /** One of our planned towers. `year` 9999: no date given. */
-export type RealSite = { profile: any; name: string; rings: number[][][]; tag: string; year: number; stage: Stage };
+export type RealSite = { profile: any; name: string; rings: number[][][]; tag: string; year: number; stage: Stage; /** Colour of its stage, for the view of new towers only */ hue?: string };
 /** A name on something that is already in the photographs, or that we have no model for. */
 export type RealPin = { id: string; kind: 'done' | 'cons' | 'rail'; name: string; note: string; lat: number; lng: number; top: number; big?: boolean };
 export type Spot = { lat: number; lng: number; from: number; dist: number; up: number };
@@ -35,6 +35,8 @@ export type RealCity = {
   select: (slug: string | null) => void; go: (to: Spot) => void;
   /** Fly close to a building that is in the photographs. */
   frame: (lat: number, lng: number, topM: number) => void;
+  /** New towers only: the photographed city turns pale and every tower shows the colour of its stage. */
+  solo: (on: boolean) => void;
   floorView: (heightM: number | null, bearing?: number) => void;
   rail: (lines: { kind: string; line: number[][] }[] | null) => void;
   dispose: () => void;
@@ -123,7 +125,9 @@ export function createRealCity(box: HTMLElement, o: {
   const align = () => { place.transformLatLonHeightToOrigin(origin.lat * DEG, origin.lng * DEG, 0); tiles.group.updateMatrixWorld(true); toWorld.copy(tiles.group.matrixWorld); toTiles.copy(toWorld).invert(); down.set(0, -1, 0).transformDirection(toTiles); };
   align();
   const at = (lat: number, lng: number, h: number) => (tiles.ellipsoid as any).getCartographicToPosition(lat * DEG, lng * DEG, h, new THREE.Vector3()).applyMatrix4(toWorld) as THREE.Vector3;
-  tiles.addEventListener('load-model', ({ scene: s }: any) => s.traverse((m: any) => { if (m.material) { m.material.toneMapped = false; if (m.material.map) m.material.map.anisotropy = 4; } }));
+  const uSoft = { value: 0 };                                       // 0: the photographs as they are. 1: pale and grey, behind the new towers
+  const pale = (m: any) => { const was = m.onBeforeCompile; m.onBeforeCompile = (sh: any, r: any) => { was?.call(m, sh, r); sh.uniforms.uSoft = uSoft; sh.fragmentShader = 'uniform float uSoft;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = mix(outgoingLight, mix(vec3(dot(outgoingLight, vec3(0.3, 0.59, 0.11))), vec3(0.52, 0.64, 0.72), 0.5), uSoft);\n#include <opaque_fragment>'); }; m.needsUpdate = true; };
+  tiles.addEventListener('load-model', ({ scene: s }: any) => s.traverse((m: any) => { if (m.material) { pale(m.material); m.material.toneMapped = false; if (m.material.map) m.material.map.anisotropy = 4; } }));
 
   // While a patch of the city is still on its way, water shows there instead of a hole into the sky
   const sea = new THREE.Mesh(new THREE.CircleGeometry(13000, 40), new THREE.MeshBasicMaterial({ color: 0x2c6468, toneMapped: false })); sea.rotation.x = -Math.PI / 2; sea.position.y = GROUND - 16; scene.add(sea);
@@ -175,18 +179,19 @@ export function createRealCity(box: HTMLElement, o: {
   // A shaft of light over each roof and a ring on the ground, so a tower can be found from across the bay
   const shaft = new THREE.CylinderGeometry(1, 1, 1, 14, 1, true); shaft.translate(0, 0.5, 0);
   const lamp = (frag: string) => new THREE.ShaderMaterial({ uniforms: { uTime }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, toneMapped: false,
-    vertexShader: '#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec2 vQ;\nvarying float vF;\nvarying float vD;\nvoid main() { vQ = uv; vec4 e = modelViewMatrix * instanceMatrix * vec4(position, 1.0); vF = abs(dot(normalize(normalMatrix * normal), normalize(e.xyz))); vD = length(e.xyz); gl_Position = projectionMatrix * e;\n#include <logdepthbuf_vertex>\n}',
-    fragmentShader: `#include <common>\n#include <logdepthbuf_pars_fragment>\nuniform float uTime;\nvarying vec2 vQ;\nvarying float vF;\nvarying float vD;\nvoid main() {\n#include <logdepthbuf_fragment>\n${frag}\n}` });
-  const shaftMat = lamp('float a = pow(1.0 - vQ.y, 1.8) * vF * vF * 0.75 * smoothstep(350.0, 1300.0, vD); gl_FragColor = vec4(vec3(0.25, 1.0, 0.8) * a, a);');
-  const ringMat = lamp('float d = length(vQ - 0.5) * 2.0, w = fract(uTime * 0.35); float a = smoothstep(0.08, 0.0, abs(d - 0.62)) * 0.8 + smoothstep(0.1, 0.0, abs(d - 0.62 - w * 0.38)) * (1.0 - w) * 0.7; if (d > 1.0) discard; gl_FragColor = vec4(vec3(0.2, 1.0, 0.78) * a, a);');
+    vertexShader: '#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec2 vQ;\nvarying float vF;\nvarying float vD;\nvarying vec3 vC;\nvoid main() { vC = instanceColor; vQ = uv; vec4 e = modelViewMatrix * instanceMatrix * vec4(position, 1.0); vF = abs(dot(normalize(normalMatrix * normal), normalize(e.xyz))); vD = length(e.xyz); gl_Position = projectionMatrix * e;\n#include <logdepthbuf_vertex>\n}',
+    fragmentShader: `#include <common>\n#include <logdepthbuf_pars_fragment>\nuniform float uTime;\nvarying vec2 vQ;\nvarying float vF;\nvarying float vD;\nvarying vec3 vC;\nvoid main() {\n#include <logdepthbuf_fragment>\n${frag}\n}` });
+  const shaftMat = lamp('float a = pow(1.0 - vQ.y, 1.8) * vF * vF * 0.75 * smoothstep(350.0, 1300.0, vD); gl_FragColor = vec4(vC * a, a);');
+  const ringMat = lamp('float d = length(vQ - 0.5) * 2.0, w = fract(uTime * 0.35); float a = smoothstep(0.08, 0.0, abs(d - 0.62)) * 0.8 + smoothstep(0.1, 0.0, abs(d - 0.62 - w * 0.38)) * (1.0 - w) * 0.7; if (d > 1.0) discard; gl_FragColor = vec4(vC * a, a);');
   const disc = new THREE.PlaneGeometry(1, 1); disc.rotateX(-Math.PI / 2);
 
-  const ROOM = 220, shafts = new THREE.InstancedMesh(shaft, shaftMat, ROOM), rings = new THREE.InstancedMesh(disc, ringMat, ROOM), put = new THREE.Matrix4(), noTurn = new THREE.Quaternion(); let lit = '';
+  const ROOM = 220, shafts = new THREE.InstancedMesh(shaft, shaftMat, ROOM), rings = new THREE.InstancedMesh(disc, ringMat, ROOM), put = new THREE.Matrix4(), noTurn = new THREE.Quaternion(), MINT = new THREE.Color().setRGB(0.22, 1, 0.79), hue = new THREE.Color(); let lit = '', newOnly = false;
+  shafts.setColorAt(0, MINT); rings.setColorAt(0, MINT);
   shafts.frustumCulled = rings.frustumCulled = false; shafts.renderOrder = 3; rings.renderOrder = 2; shafts.count = rings.count = 0; scene.add(shafts, rings);
   function light() {                                                  // one draw for every beam and one for every ring
-    const on = floor ? [] : [...recs.values()].filter((r) => r.up > 0.9 && r.group.visible).slice(0, ROOM), sign = on.map((r) => r.site.profile.slug + r.ground.toFixed(1) + Math.round(r.pos.x)).join(); if (sign === lit) return; lit = sign;
-    on.forEach((r, i) => { shafts.setMatrixAt(i, put.compose(new THREE.Vector3(r.pos.x, r.ground + r.top, r.pos.z), noTurn, new THREE.Vector3(5, 260, 5))); rings.setMatrixAt(i, put.compose(new THREE.Vector3(r.pos.x, r.ground + 2, r.pos.z), noTurn, new THREE.Vector3(r.r * 4.6, r.r * 4.6, r.r * 4.6))); });
-    shafts.count = rings.count = on.length; shafts.instanceMatrix.needsUpdate = rings.instanceMatrix.needsUpdate = true;
+    const on = floor ? [] : [...recs.values()].filter((r) => r.up > 0.9 && r.group.visible).slice(0, ROOM), sign = newOnly + on.map((r) => r.site.profile.slug + r.ground.toFixed(1) + Math.round(r.pos.x)).join(); if (sign === lit) return; lit = sign;
+    on.forEach((r, i) => { const c = newOnly && r.site.hue ? hue.set(r.site.hue) : MINT; shafts.setColorAt(i, c); rings.setColorAt(i, c); shafts.setMatrixAt(i, put.compose(new THREE.Vector3(r.pos.x, r.ground + r.top, r.pos.z), noTurn, new THREE.Vector3(5, 260, 5))); rings.setMatrixAt(i, put.compose(new THREE.Vector3(r.pos.x, r.ground + 2, r.pos.z), noTurn, new THREE.Vector3(r.r * 4.6, r.r * 4.6, r.r * 4.6))); });
+    shafts.count = rings.count = on.length; shafts.instanceMatrix.needsUpdate = rings.instanceMatrix.needsUpdate = shafts.instanceColor!.needsUpdate = rings.instanceColor!.needsUpdate = true;
   }
 
   const overlay = document.createElement('div'); overlay.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none'; box.appendChild(overlay);
@@ -204,6 +209,7 @@ export function createRealCity(box: HTMLElement, o: {
     group.position.set(pos.x, pos.y - p.height - 30, pos.z);
     const rec: Rec = { site, group, model, full: false, ok: false, ground: pos.y, fixed: false, pos, r, top: p.height, up: 0, want: wanted(site) ? 1 : 0, wait: 0 };
     tagList.push({ el: makeTag(site.name, site.tag, '', () => { select(p.slug); o.onPick(p.slug); }), rec, pos: new THREE.Vector3(), hidden: false });
+    if (site.hue) tagList[tagList.length - 1].el.style.setProperty('--stage', site.hue);
     if (!lots.has(p.slug)) clearLot(site); group.visible = false; scene.add(group); recs.set(p.slug, rec);
     // speed: its materials are prepared in the background, and it starts rising once they are ready
     const go = () => { if (rec.ok) return; rec.ok = true; if (rec.later) setDetail(rec, true); }; renderer.compileAsync(group, camera, scene).then(go, go); setTimeout(go, 2500); return rec;
@@ -242,12 +248,15 @@ export function createRealCity(box: HTMLElement, o: {
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = false; controls.zoomToCursor = !o.mobile;
   controls.minDistance = 90; controls.maxDistance = 3800; controls.maxPolarAngle = Math.PI / 2 - 0.06; controls.rotateSpeed = 0.5; controls.zoomSpeed = 0.7;
   if (o.embed) controls.enableZoom = false;                          // on a listing the wheel scrolls the page until the map is used
+  let rough = false;
   let fly: { t: number; a: [THREE.Vector3, THREE.Vector3]; b: [THREE.Vector3, THREE.Vector3] } | null = null;
   function goTo(target: THREE.Vector3, eye: THREE.Vector3, now = false) {
     if (now || still) { controls.target.copy(target); camera.position.copy(eye); fly = null; controls.update(); return; }
     if (ready && target.distanceTo(controls.target) > 150) { tiles.errorTarget = Math.max(COARSE, SHARP); since = 0; }
     // speed: the destination starts loading as the flight begins, not when it lands
     if (ready) { scout.fov = FOV; scout.updateProjectionMatrix(); scout.position.copy(eye); scout.lookAt(target); scout.updateMatrixWorld(); if (!scouting) { scouting = true; tiles.setCamera(scout); } tiles.setResolution(scout, box.clientWidth, box.clientHeight); }
+    // speed: the streets passed on the way only need to be rough
+    tiles.setResolution(camera, box.clientWidth / 3, box.clientHeight / 3); rough = true;
     fly = { t: 0, a: [controls.target.clone(), camera.position.clone()], b: [target, eye] };
   }
   /** Move the scene's origin, keeping the camera and everything we added where they are on the ground. */
@@ -447,7 +456,11 @@ export function createRealCity(box: HTMLElement, o: {
   let raised = 0; const raise = () => { const to = o.mobile && !o.embed && chosen && !floor ? 0.1 : 0; if (Math.abs(to - raised) < 0.002) return; raised += (to - raised) * (still ? 1 : 0.12); const w = box.clientWidth, h = box.clientHeight; if (raised < 0.004 && !to) { raised = 0; camera.clearViewOffset(); } else camera.setViewOffset(w, h, 0, h * raised, w, h); };
   const dir = new THREE.Vector3(); let skip = 0, calm = 0;
   /** Loading goes in two rounds: the whole view roughly, then sharp. */
+  // speed: on landing, only what is in view loads at first; the wider look comes back once that is sharp
+  let widen = false;
   function progress() {
+    if (rough && !fly) { rough = false; if (scouting) { scouting = false; tiles.deleteCamera(scout); widen = true; } fit(); }      // landed, or stopped by the visitor on the way
+    if (widen && !fly && !(tiles as any).isLoading && tiles.errorTarget <= SHARP) { widen = false; if (!scouting) { scouting = true; tiles.setCamera(scout); fit(); } }
     aim();
     if (!ready && tiles.visibleTiles.size) { ready = true; survey(); o.onReady(); }
     // speed: a blurry block stays up until everything beneath it has arrived, so go down in steps, each showing on its
@@ -489,10 +502,11 @@ export function createRealCity(box: HTMLElement, o: {
       if (!r.ok) continue; if (r.wait > 0) r.wait -= dt; else if (r.up !== r.want) r.up = still ? r.want : r.want > r.up ? Math.min(1, r.up + dt / 1.6) : Math.max(0, r.up - dt / 1.2);
       const k = 1 - Math.pow(1 - r.up, 3), inside = floor?.rec === r; r.group.visible = !inside && r.up > 0 && camera.position.distanceToSquared(r.pos) < 2.6e7; r.group.position.y = r.ground - (1 - k) * (r.top + 30);
     }
+    const soft = newOnly && !floor ? 0.8 : 0; if (uSoft.value !== soft) uSoft.value = still || Math.abs(soft - uSoft.value) < 0.02 ? soft : uSoft.value + (soft - uSoft.value) * 0.12; uGlow.value = newOnly ? 0.35 : 1;
     raise(); light(); if (tick % 4 === 0) placeTags();
     if (fly) {
       fly.t = Math.min(1, fly.t + dt / 1.5); const k = fly.t * fly.t * (3 - 2 * fly.t);
-      controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) { fly = null; survey(); fit(); }
+      controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) { fly = null; survey(); }
     }
     if (floor) {
       const f = floor, c = Math.cos(f.pitch); camera.position.set(f.rec.pos.x, f.rec.ground + f.h, f.rec.pos.z); dir.set(-Math.sin(f.yaw) * c, Math.sin(f.pitch), Math.cos(f.yaw) * c); camera.lookAt(dir.add(camera.position));
@@ -525,12 +539,12 @@ export function createRealCity(box: HTMLElement, o: {
   };
   raf = requestAnimationFrame(loop);
   // for scripts/city-speed only: lets the speed test watch the loading
-  overlay.className = 'pcm-city'; (overlay as any).city = { tiles, renderer, controls, get toTiles() { return toTiles; }, get sharp() { return SHARP; }, get busy() { return busy; }, hop: (x: number, z: number) => { const d = new THREE.Vector3(x, 0, z); goTo(controls.target.clone().add(d), camera.position.clone().add(d)); } };
+  overlay.classList.add('pcm-city'); (overlay as any).city = { tiles, renderer, controls, get toTiles() { return toTiles; }, get sharp() { return SHARP; }, get busy() { return busy; }, hop: (x: number, z: number) => { const d = new THREE.Vector3(x, 0, z); goTo(controls.target.clone().add(d), camera.position.clone().add(d)); } };
 
   const api: RealCity = {
     addSites: (list) => { for (const s of list) sites.set(s.profile.slug, s); survey(); },
     addPins: (list) => { pins.push(...list); stockPins(); }, showPins: (k) => { kinds = k; stockPins(); },
-    filter, select, go: (to) => { chosen = null; go(to); }, frame, floorView,
+    solo: (on) => { newOnly = on; overlay.classList.toggle('solo', on); }, filter, select, go: (to) => { chosen = null; go(to); }, frame, floorView,
     rail: (lines) => { railLines = lines; drawRail(); },
     dispose() {
       cancelAnimationFrame(raf); for (const k of STIRS) box.removeEventListener(k, wake); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();

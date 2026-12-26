@@ -360,7 +360,7 @@ export default function MiamiMap({ focus }: { focus?: { lng: number; lat: number
       {focus ? (
         <div className="absolute left-3 bottom-3 z-10 glass-panel rounded-full pl-4 pr-1.5 py-1.5 flex items-center gap-3">
           <span className="text-[13px] font-medium text-text-primary">{focus.name}</span>
-          <a href="/preconstruction-3d" className="rounded-full bg-accent-green px-3 py-1.5 text-[12px] font-medium text-bg">Open the full 3D map</a>
+          <a href="/miami-3d" className="rounded-full bg-accent-green px-3 py-1.5 text-[12px] font-medium text-bg">Open the full 3D map</a>
         </div>
       ) : (
       <div className="absolute left-0 right-0 bottom-3 z-10 pl-3 pr-16 lg:pr-3 pointer-events-none">

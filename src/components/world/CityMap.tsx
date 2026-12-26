@@ -19,7 +19,8 @@ export type CityMapProps = {
   /** Sits inside a page, below other content */ embed?: boolean;
   /** The previous map, for when Google's is not available */ fallback?: ReactNode;
   /** Offer that previous map as a second choice, under this name */ otherLabel?: string;
-  /** The 3D map page: switch to one of the other maps */ onGround?: (g: 'map' | 'satellite') => void; shown?: boolean;
+  /** The 3D map page: switch to one of the other maps */ onGround?: (g: any) => void; /** Those other maps, as key and name */ grounds?: [string, string][]; shown?: boolean;
+  /** Start with the new towers only: pale city, stage colours, no names on finished buildings */ solo?: boolean;
 };
 
 export default function CityMap({ fallback = null, otherLabel, ...props }: CityMapProps) {
