@@ -2300,3 +2300,7 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - 873 pages, 0 errors; 34 tests; 1 billed map request per visit as before. Not seen on the real city (daily test openings used).
 - Research: three.js r188 (23 Dec) is reported to add smooth changes between levels of detail. We are on r169; worth a trial for the towers when distant models swap to near ones.
 - **Next:** outreach is on hold (12 unsent drafts), so SEO/content, then batch 19. Check first which of the remaining 55 have a full published view.
+
+## 26 Dec 2026, Tal: "yes might as well" (remove the lines about who lives in each area)
+- Removed or reworded in 16 area texts and 8 blog posts: families, professionals, retirees, wealth, nationality, religion, school quality, safety and crime. Places are now described by what is there. Every before and after is in data/corrections/2026-12-26-who-lives-there.json.
+- Rule from now on, for new text too: describe a place, never who lives there or who it suits. The `placeOnly` filter on the redesign branch stays as a safety net.

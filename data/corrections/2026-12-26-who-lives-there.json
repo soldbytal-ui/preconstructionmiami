@@ -1,0 +1,534 @@
+[
+ {
+  "table": "neighborhoods",
+  "slug": "aventura",
+  "field": "description",
+  "before": " The city offers a family-friendly atmosphere with excellent schools, parks, and a mix of high-rise and low-rise living.",
+  "after": " The city has parks and a mix of high-rise and low-rise buildings."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "aventura",
+  "field": "description",
+  "before": " Aventura appeals to families, international buyers, and those seeking a quieter lifestyle with easy access to both Miami Beach and Fort Lauderdale.",
+  "after": " Miami Beach and Fort Lauderdale are both a drive away."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "aventura",
+  "field": "lifestyleDescription",
+  "before": "Aventura living revolves around convenience and family lifestyle. ",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "aventura",
+  "field": "lifestyleDescription",
+  "before": "popular with joggers, cyclists, and families",
+  "after": "for jogging and cycling"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "aventura",
+  "field": "lifestyleDescription",
+  "before": "Aventura's schools are among the best in Miami-Dade County, with Aventura City of Excellence School consistently ranked in the top tier. The city is also home to several houses of worship and cultural organizations serving its diverse international community. ",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "bal-harbour",
+  "field": "description",
+  "before": "one of South Florida's most exclusive enclaves",
+  "after": "an oceanfront village"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "bal-harbour",
+  "field": "description",
+  "before": " Bal Harbour appeals to ultra-high-net-worth buyers seeking exclusivity, privacy, and proximity to world-class shopping and dining.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "bal-harbour",
+  "field": "lifestyleDescription",
+  "before": ", with most residents walking to the Shops, beach, and restaurants",
+  "after": ", with the Shops, beach, and restaurants in walking distance"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "bal-harbour",
+  "field": "lifestyleDescription",
+  "before": " The village maintains its own police force, ensuring safety and a sense of community.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "bay-harbor-islands",
+  "field": "description",
+  "before": " Bay Harbor Islands appeals to buyers seeking intimate, low-rise luxury away from the high-rise density of Miami Beach.",
+  "after": " Its buildings are mostly low-rise, unlike the towers of Miami Beach."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "bay-harbor-islands",
+  "field": "lifestyleDescription",
+  "before": "Bay Harbor Islands offers an intimate, community-oriented lifestyle. ",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "bay-harbor-islands",
+  "field": "lifestyleDescription",
+  "before": "The islands are flat and walkable, making them popular with families and seniors who enjoy a car-optional lifestyle.",
+  "after": "The islands are flat and walkable."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "bay-harbor-islands",
+  "field": "lifestyleDescription",
+  "before": " The Ruth K. Broad Bay Harbor K-8 Center is a top-rated school, and the community maintains its own police force.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "brickell",
+  "field": "description",
+  "before": " Brickell appeals to young professionals, international investors, and anyone seeking a walkable urban lifestyle with world-class amenities.",
+  "after": " Much of it can be reached on foot."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "coconut-grove",
+  "field": "description",
+  "before": ", with a focus on family-friendly living and natural beauty",
+  "after": ", with a focus on natural beauty"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "coconut-grove",
+  "field": "description",
+  "before": "The neighborhood attracts families, professionals, and anyone seeking a more relaxed pace while still being minutes from Downtown Miami.",
+  "after": "It is quieter than Downtown Miami, which is minutes away."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "coral-gables",
+  "field": "description",
+  "before": "is an established, affluent community featuring",
+  "after": "is an established city featuring"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "coral-gables",
+  "field": "description",
+  "before": " Coral Gables appeals to families and professionals who value walkable retail on Miracle Mile, proximity to the University of Miami, and a strong sense of community.",
+  "after": " Miracle Mile has walkable shops, and the University of Miami is in the city."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "coral-gables",
+  "field": "lifestyleDescription",
+  "before": "For families, Coral Gables offers top-rated schools including Coral Gables Senior High (an IB World School) and numerous private options. ",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "edgewater",
+  "field": "lifestyleDescription",
+  "before": "For families, proximity to the MAST Academy, Design and Architecture Senior High (DASH), and private schools like Cushman School makes Edgewater increasingly attractive beyond the investor crowd.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "fort-lauderdale",
+  "field": "lifestyleDescription",
+  "before": "Fort Lauderdale's public school system includes highly rated magnet programs, and the city is home to Nova Southeastern University.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "hollywood",
+  "field": "description",
+  "before": " Hollywood appeals to families, retirees, and investors seeking rental income from the steady flow of beachgoers.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "hollywood",
+  "field": "lifestyleDescription",
+  "before": " The wide, sandy beach is one of the most family-friendly in South Florida.",
+  "after": " The beach is wide and sandy."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "key-biscayne",
+  "field": "description",
+  "before": "pristine beaches, top-rated parks (Crandon Park, Bill Baggs), and family-friendly atmosphere, Key Biscayne offers an exclusive island lifestyle.",
+  "after": "beaches and parks (Crandon Park, Bill Baggs), Key Biscayne offers island living."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "key-biscayne",
+  "field": "description",
+  "before": " Key Biscayne appeals to families and affluent buyers seeking a quiet, nature-surrounded lifestyle within easy reach of Miami's urban core.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "key-biscayne",
+  "field": "lifestyleDescription",
+  "before": ", making it one of the most family-friendly communities in South Florida",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "miami-beach",
+  "field": "lifestyleDescription",
+  "before": "Miami Beach also offers excellent public and private schools, including Miami Beach Senior High and the MAST Academy on Virginia Key.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "midtown-wynwood",
+  "field": "description",
+  "before": "The neighborhood attracts young professionals, creatives, and investors looking to capitalize on the area's continued growth.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "north-miami-beach",
+  "field": "lifestyleDescription",
+  "before": "North Miami Beach offers diverse multicultural community living. ",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "palm-beach",
+  "field": "description",
+  "before": "synonymous with old-money wealth, Worth Avenue shopping, and manicured",
+  "after": "known for Worth Avenue's shops and manicured"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "palm-beach",
+  "field": "description",
+  "before": ", attracting a younger demographic alongside Palm Beach's traditional clientele",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "palm-beach",
+  "field": "lifestyleDescription",
+  "before": "the old-money elegance of Palm Beach island",
+  "after": "the estates of Palm Beach island"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "palm-beach",
+  "field": "lifestyleDescription",
+  "before": " The school system includes some of Florida's top-rated public and private institutions.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "sunny-isles-beach",
+  "field": "description",
+  "before": "Known as \"Little Moscow\" for its large Russian-speaking community, Sunny Isles has become synonymous with",
+  "after": "It is best known for"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "sunny-isles-beach",
+  "field": "description",
+  "before": " These developments cater to ultra-high-net-worth buyers seeking absolute oceanfront living with five-star hotel services.",
+  "after": " They pair oceanfront homes with hotel-style services."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "sunny-isles-beach",
+  "field": "lifestyleDescription",
+  "before": "a quieter, family-oriented atmosphere",
+  "after": "a quieter pace"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "sunny-isles-beach",
+  "field": "lifestyleDescription",
+  "before": " reflecting the neighborhood's diverse community",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "sunny-isles-beach",
+  "field": "lifestyleDescription",
+  "before": "The neighborhood provides excellent schools through the Aventura/Sunny Isles educational corridor. ",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "surfside",
+  "field": "description",
+  "before": "It offers an exclusive, boutique-scale alternative to the larger developments in neighboring areas, with a strong community feel and direct ocean access.",
+  "after": "It offers a boutique-scale alternative to the larger developments in neighboring areas, with direct ocean access."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "surfside",
+  "field": "description",
+  "before": "Surfside appeals to buyers seeking privacy, low-density living, and walkable beach access while remaining close to the restaurants and shops of Bal Harbour.",
+  "after": "The town is low-density, the beach is in walking distance, and the restaurants and shops of Bal Harbour are close by."
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "surfside",
+  "field": "lifestyleDescription",
+  "before": "The beach is wide, uncrowded, and family-friendly,",
+  "after": "The beach is wide and uncrowded,"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "surfside",
+  "field": "lifestyleDescription",
+  "before": " provide recreation for families",
+  "after": " are nearby"
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "surfside",
+  "field": "lifestyleDescription",
+  "before": "Surfside is within the highly-rated Bal Harbour/Surfside K-8 school zone, making it popular with families. ",
+  "after": ""
+ },
+ {
+  "table": "blog_posts",
+  "slug": "pre-construction-condos-in-miami-the-complete-2026-buyers-guide",
+  "field": "content",
+  "before": "Family-friendly, village atmosphere, increasingly popular",
+  "after": "Village atmosphere, low-rise streets, increasingly popular"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "top-pre-construction-condos-in-sunny-isles-beach-2026",
+  "field": "content",
+  "before": "The buyer profile here skews heavily international, with significant Russian, Latin American, and European populations. This has created a cosmopolitan atmosphere distinct from other Miami Beach communities. It is also",
+  "after": "It is"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "top-pre-construction-condos-in-sunny-isles-beach-2026",
+  "field": "content",
+  "before": " (winter months command significant premiums) and families who prefer the quieter beach environment",
+  "after": " (winter months command significant premiums)"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "top-pre-construction-condos-in-sunny-isles-beach-2026",
+  "field": "content",
+  "before": "a quieter, family-friendly beach lifestyle",
+  "after": "a quieter beach lifestyle"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "top-pre-construction-condos-in-sunny-isles-beach-2026",
+  "field": "content",
+  "before": "buildings are modern and well-maintained, and the area is safe and quiet",
+  "after": "buildings are modern and well-maintained, and the area is quiet"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "top-pre-construction-condos-in-sunny-isles-beach-2026",
+  "field": "content",
+  "before": " Families appreciate the good public and private school options in nearby Aventura.",
+  "after": ""
+ },
+ {
+  "table": "blog_posts",
+  "slug": "how-to-buy-a-pre-construction-condo-in-miami-step-by-step-process",
+  "field": "content",
+  "before": "each with its own pricing, buyer demographics, and investment characteristics",
+  "after": "each with its own pricing and investment characteristics"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "how-to-buy-a-pre-construction-condo-in-miami-step-by-step-process",
+  "field": "content",
+  "before": "Miami's densest urban core, popular with young professionals and investors",
+  "after": "Miami's densest urban core"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "how-to-buy-a-pre-construction-condo-in-miami-step-by-step-process",
+  "field": "content",
+  "before": "appeal to families and those seeking a more residential, village-like atmosphere while still investing in pre-construction",
+  "after": "are more residential and village-like, and still have new pre-construction"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "fort-lauderdale-pre-construction-condos-the-rising-alternative-to-miami",
+  "field": "content",
+  "before": "The marina component (one of the largest in South Florida) attracts a yachting clientele, creating a built-in affluent community. For",
+  "after": "The marina component is one of the largest in South Florida. For"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "fort-lauderdale-pre-construction-condos-the-rising-alternative-to-miami",
+  "field": "content",
+  "before": " For a growing segment of the market (particularly affluent retirees, remote workers, and families), this lifestyle is preferable to Miami's higher-energy urbanism.",
+  "after": ""
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "excerpt",
+  "before": "Village lifestyle, top projects, and family-friendly luxury living.",
+  "after": "Village lifestyle, top projects, and prices compared."
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "metaDescription",
+  "before": "Village lifestyle, top projects, and family-friendly luxury living.",
+  "after": "Village lifestyle, top projects, and prices compared."
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "Village lifestyle, top projects, and family-friendly luxury living.",
+  "after": "Village lifestyle, top projects, and prices compared."
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "village-style walkability, top-rated schools, and a community atmosphere rare in urban Miami",
+  "after": "and village-style walkability rare in urban Miami"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "boutique developments attracting families, downsizers, and buyers seeking refuge from",
+  "after": "boutique developments offering an alternative to"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "These neighborhoods attract a different buyer profile than [Brickell](/blog/best-pre-construction-condos-brickell-2026) or [Downtown](/blog/best-new-condos-downtown-miami-edgewater-2026): established families, affluent retirees, professionals who work from home, cultural institutions, and international buyers seeking a more residential Miami lifestyle.",
+  "after": "Both are more residential than [Brickell](/blog/best-pre-construction-condos-brickell-2026) or [Downtown](/blog/best-new-condos-downtown-miami-edgewater-2026)."
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "| Schools | Top-rated (Ransom Everglades, Carrollton) | Top-rated (Gables public, private) | Limited K-12 options |\n",
+  "after": ""
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "| Average buyer age | 35-60 | 40-65 | 25-45 |\n",
+  "after": ""
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "| International mix | Moderate | Strong (Latin American) | Very strong |\n",
+  "after": ""
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "3. **School quality** creates perpetual family demand\n4. ",
+  "after": "3. "
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": ", and the tenant profile skews toward families and professionals on longer-term leases",
+  "after": ", so longer-term leases are more common"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "**Families:** The combination of top schools, safe neighborhoods, green space, and community atmosphere makes the Grove and Gables the top choice for families in Miami-Dade County.\n\n",
+  "after": ""
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "**Downsizers:** Empty nesters moving from single-family homes in the Grove or Gables can stay in their preferred neighborhood while gaining the convenience of condo living.",
+  "after": "**Local homeowners:** Owners of single-family homes in the Grove or Gables can stay in their neighborhood while moving to a condo."
+ },
+ {
+  "table": "blog_posts",
+  "slug": "brickell-vs-edgewater-vs-downtown-miami-where-to-buy-pre-construction",
+  "field": "content",
+  "before": ", but they serve fundamentally different buyer profiles.",
+  "after": ", but they are very different places."
+ },
+ {
+  "table": "blog_posts",
+  "slug": "brickell-vs-edgewater-vs-downtown-miami-where-to-buy-pre-construction",
+  "field": "content",
+  "before": "- Young professionals working in finance, tech, or law\n- International buyers seeking a premier Miami address\n",
+  "after": "- Buyers who want to walk to offices, shops and restaurants\n"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "brickell-vs-edgewater-vs-downtown-miami-where-to-buy-pre-construction",
+  "field": "content",
+  "before": " The area attracts young professionals, couples, and small families who want bay views without Brickell pricing.",
+  "after": " It offers bay views without Brickell pricing."
+ },
+ {
+  "table": "blog_posts",
+  "slug": "brickell-vs-edgewater-vs-downtown-miami-where-to-buy-pre-construction",
+  "field": "content",
+  "before": "Downtown still has areas that feel unsafe or unkempt, particularly after dark. This limits appeal for end-users, especially families.",
+  "after": "Downtown's streets are still a work in progress."
+ },
+ {
+  "table": "blog_posts",
+  "slug": "brickell-vs-edgewater-vs-downtown-miami-where-to-buy-pre-construction",
+  "field": "content",
+  "before": "**Which area is safest?**\nBrickell has the lowest crime rates of the three, followed by Edgewater, then Downtown. All three are significantly safer than they were a decade ago, and new residential development continues to improve safety through increased foot traffic and lighting.\n\n",
+  "after": ""
+ },
+ {
+  "table": "blog_posts",
+  "slug": "best-new-condos-in-miami-beach-2026",
+  "field": "content",
+  "before": "the neighborhood's quieter, family-friendly character appeals to buyers priced out of South and Mid-Beach",
+  "after": "the neighborhood is quieter and less expensive than South and Mid-Beach"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "best-pre-construction-condos-in-brickell-2026",
+  "field": "content",
+  "before": "This project appeals to a wide buyer profile, from young professionals buying studios to investors acquiring multiple units for rental portfolios. The",
+  "after": "The"
+ },
+ {
+  "table": "blog_posts",
+  "slug": "coconut-grove-and-coral-gables-the-hidden-gems-of-miami-pre-construction",
+  "field": "content",
+  "before": "**Is Coconut Grove good for families?**\nCoconut Grove is widely considered the best family neighborhood in urban Miami-Dade County. Top-rated schools (Ransom Everglades, Carrollton School of the Sacred Heart, Coconut Grove Elementary), extensive parks and bayfront green space, safe streets, and a tight-knit community atmosphere make it the default choice for affluent families in Miami.",
+  "after": ""
+ },
+ {
+  "table": "neighborhoods",
+  "slug": "aventura",
+  "field": "metaDescription",
+  "before": "Family-friendly luxury from $600K",
+  "after": "New condos and towers"
+ }
+]
