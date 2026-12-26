@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import DynamicMap from '@/components/map/DynamicMap';
+import CityMap from '@/components/world/CityMap';
 import { FLY_PINS } from './flyoverPins';
 
 const PINS = [
@@ -15,8 +16,8 @@ const PINS = [
 ];
 
 export default function HomeHero({ total, rising }: { total: number; rising: number }) {
-  const [mode, setMode] = useState<'film' | 'map'>('film');
-  const [mapUsed, setMapUsed] = useState(false);
+  const [mode, setMode] = useState<'film' | 'city' | 'map'>('film');
+  const [mapUsed, setMapUsed] = useState(false), [cityUsed, setCityUsed] = useState(false);
   const [running, setRunning] = useState(false);
   const home = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -59,11 +60,12 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
     return () => { cancelAnimationFrame(raf); v.removeEventListener('play', sync); v.removeEventListener('pause', sync); document.removeEventListener('visibilitychange', apply); io.disconnect(); reduce.removeEventListener('change', onReduce); };
   }, [mode]);
 
-  const choose = (m: 'film' | 'map') => { setMode(m); if (m === 'map') setMapUsed(true); };
+  // The real city starts only when asked for: each start is one billed Google load and takes a few seconds
+  const choose = (m: 'film' | 'city' | 'map') => { setMode(m); if (m === 'map') setMapUsed(true); if (m === 'city') setCityUsed(true); };
   const toggle = () => { const v = video.current; if (!v) return; want.current = v.paused; (v as any).__apply?.(); };
 
   return (
-    <section ref={home} className={`scene home night${mode === 'film' ? ' flying' : ''}`} aria-label="Miami skyline flyover and interactive map">
+    <section ref={home} className={`scene home night${mode === 'film' ? ' flying' : ''}${mode === 'city' ? ' incity' : ''}`} aria-label="Miami skyline flyover and interactive map">
       <div className="fly-scene">
         <div className="film-inner">
           <video ref={video} id="fly" poster="/flyover/cover.webp" muted loop playsInline disablePictureInPicture preload="metadata" width={1728} height={864}
@@ -80,31 +82,30 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
           </div>
         </div>
       </div>
-      {mapUsed && <div className="absolute inset-0 z-0" hidden={mode === 'film'}><DynamicMap /></div>}
+      {mapUsed && <div className="absolute inset-0 z-0" hidden={mode !== 'map'}><DynamicMap /></div>}
+      {cityUsed && <div className="absolute inset-0 z-[3]" hidden={mode !== 'city'}><CityMap now embed focus={{ lat: 25.7745, lng: -80.1875, name: 'Downtown Miami' }} fallback={<DynamicMap />} /></div>}
       <div className="shade" style={{ zIndex: 1 }} />
       <div className="wrap homecopy">
-        <div className="eyebrow">
-          <svg className="sun" aria-hidden="true" viewBox="0 0 43 25" width="38" height="23" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M1 18h41M6 22h31M11 17a10.5 10.5 0 0 1 21 0M21.5 1v3M12 3l1.8 2.7M5 9l3 2M31 3l-1.8 2.7M38 9l-3 2" /></svg>
-          South Florida · New condos
-        </div>
-        <h1>See Miami&apos;s<br /> <em>next skyline</em><br /> before it&apos;s built.</h1>
+        <h1>See Miami&apos;s next skyline before it&apos;s built.</h1>
         <p>Explore {total} new pre-construction condo towers across Miami, Fort Lauderdale and Palm Beach. {rising} are already rising.</p>
         <div className="actions">
-          <Link href="/miami-3d" className="btn"><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12l9-5m-9 5L3 7" /></svg>Open the 3D map</Link>
-          <a href="#inquire" className="btn glass">Get price lists</a>
+          <button type="button" className="btn" onClick={() => choose('city')}>Fly the real city in 3D</button>
+          <a href="#buying" className="btn glass">Watch one go up</a>
+          <a href="#inquire" className="btn glass wideonly">Get price lists</a>
         </div>
       </div>
       <div className="wrap filmbar">
         <div className="motion-tools">
           <div role="group" aria-label="Skyline view" className="view-switch">
             <button type="button" aria-pressed={mode === 'film'} onClick={() => choose('film')}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c-1 0-2 1-2 2 0 3 6 5 11 5s11-2 11-5c0-1-1-2-2-2M6 16V8l6-4 6 4v8m-6-5v5M6 8l6 3 6-3" /></svg>Flyover</button>
+            <button type="button" aria-pressed={mode === 'city'} onClick={() => choose('city')}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12l9-5m-9 5L3 7" /></svg>3D city</button>
             <button type="button" aria-pressed={mode === 'map'} onClick={() => choose('map')}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15" /></svg>Night map</button>
           </div>
           <button type="button" className={`playfilm${running ? ' running' : ''}`} aria-label={running ? 'Pause flyover' : 'Play flyover'} aria-controls="fly" onClick={toggle}>
             <svg viewBox="0 0 32 32" aria-hidden="true"><circle ref={ring} className="playtime" cx="16" cy="16" r="15" strokeWidth="1.8" fill="none" stroke="currentColor" pathLength={1} /><path className="stopglyph" d="M11.8 10.5h2.9v11h-2.9zm5.5 0h2.9v11h-2.9z" /><path className="playglyph" d="M12 9.8 22.2 16 12 22.2Z" /></svg>
           </button>
         </div>
-        <small className="fly-credit">Downtown Miami <b>·</b> 3D illustration</small>
+        <small className="fly-credit">Downtown Miami, 3D illustration</small>
       </div>
     </section>
   );

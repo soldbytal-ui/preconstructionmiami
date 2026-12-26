@@ -2,6 +2,8 @@ import RelatedGuides from '@/components/blog/RelatedGuides';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getSkyline, fmtFt, fmtM } from '@/lib/skyline';
+import HeightsYard from '@/components/next/HeightsYard';
+import { yardTowers } from '@/lib/yard';
 import SkylineLineup from '@/components/skyline/SkylineLineup';
 import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
 import { lastProjectUpdate, isoDay, longDay } from '@/lib/freshness';
@@ -78,7 +80,6 @@ export default async function TallestBuildingsPage() {
           <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / Tallest buildings</nav>
           <header className="intro">
             <div>
-              <div className="eyebrow">Skyline study</div>
               <h1>The tallest towers coming to Miami</h1>
               {tallest && (
                 <p>
@@ -89,7 +90,10 @@ export default async function TallestBuildingsPage() {
             </div>
             <Link href="/miami-3d" className="btn"><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12l9-5m-9 5L3 7" /></svg>Open Miami 3D<svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg></Link>
           </header>
-          <div className="mt-6 overflow-hidden rounded-[16px]"><SkylineLineup towers={lineup} total={all.length} /></div>
+        </div>
+        <div className="n"><HeightsYard id="compare" towers={yardTowers(all)} start={['waldorf-astoria-residences-miami', 'okan-tower', 'villa-miami', 'casa-cipriani-miami-beach']} /></div>
+        <div className="wrap">
+          <div className="mt-20 overflow-hidden rounded-[16px]"><SkylineLineup towers={lineup} total={all.length} /></div>
           <section className="gblock" id="ranking">
             <div className="sectitle"><div><h2>Ranked by height</h2></div></div>
             <p>The 50 tallest towers we list that are planned or under construction. Updated {longDay(changed)}.</p>

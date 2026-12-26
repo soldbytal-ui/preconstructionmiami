@@ -8,8 +8,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-export default function TowerModelViewer({ slug, name }: { slug: string; name: string }) {
-  const box = useRef<HTMLDivElement>(null);
+export default function TowerModelViewer({ slug, name, bare = false, mark }: { slug: string; name: string; /** Only the model, filling its parent, over its still picture */ bare?: boolean; /** A line at this share of the height, with a label */ mark?: { at: number; label: string } }) {
+  const box = useRef<HTMLDivElement>(null), line = useRef<HTMLDivElement>(null), at = useRef(0);
+  at.current = mark?.at || 0;
   const [state, setState] = useState<'idle' | 'loading' | 'ready' | 'none'>('idle');
 
   useEffect(() => {
@@ -92,7 +93,11 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
           let raf = 0, visible = true;
           const vis = new IntersectionObserver((es) => { visible = es.some((e) => e.isIntersecting); });   // no drawing while off screen
           vis.observe(el);
-          const tick = () => { raf = requestAnimationFrame(tick); if (!visible) return; controls.update(); renderer.render(scene, camera); };
+          let shownAt = at.current; const spot = new THREE.Vector3();
+          const tick = () => {
+            raf = requestAnimationFrame(tick); if (!visible) return; controls.update(); renderer.render(scene, camera);
+            if (line.current) { shownAt += (at.current - shownAt) * 0.18; spot.set(0, h * shownAt, 0).project(camera); line.current.style.top = `${(1 - spot.y) * 50}%`; line.current.style.left = `${(1 + spot.x) * 50}%`; line.current.style.opacity = '1'; }
+          };
           tick();
           setState('ready');
           stop = () => {
@@ -111,6 +116,14 @@ export default function TowerModelViewer({ slug, name }: { slug: string; name: s
     return () => { cancelled = true; io.disconnect(); stop(); };
   }, [slug, name]);
 
+  if (bare) return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {state !== 'ready' && <img className="poster" src={`/skyline/${slug}.webp`} alt={`${name}, 3D illustration`} />}
+      <div ref={box} className="absolute inset-0" />
+      {mark && <div className="fline" ref={line} aria-hidden="true"><b>{mark.label}</b></div>}
+    </>
+  );
   if (state === 'none') return null;
   return (
     <div className="mb-12">

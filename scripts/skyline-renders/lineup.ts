@@ -7,8 +7,8 @@ import { towerFinish } from '@/components/world/arch/towerFinish';
 
 const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
 r.setClearColor(0x000000, 0); r.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
-const finish = towerFinish(), ROT = (32 * Math.PI) / 180, EL = (6 * Math.PI) / 180, PX = 3;
-(window as any).draw = (p) => {
+const finish = towerFinish(), ROT = (32 * Math.PI) / 180, EL = (6 * Math.PI) / 180;
+(window as any).draw = (p, tall = 0) => {
   const scene = new THREE.Scene(); scene.environment = finish.env; scene.environmentIntensity = 0.55;
   scene.add(new THREE.HemisphereLight(0xd8ecff, 0x9c9078, 1.2));
   const sun = new THREE.DirectionalLight(0xffedd3, 2.8); sun.position.set(-200, 420, 260); scene.add(sun);
@@ -29,6 +29,7 @@ const finish = towerFinish(), ROT = (32 * Math.PI) / 180, EL = (6 * Math.PI) / 1
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const v = new THREE.Vector3();
   model.traverse((o) => { if (!o.isMesh) return; const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).applyMatrix4(cam.matrixWorldInverse); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } });
   cam.left = x0; cam.right = x1; cam.top = y1; cam.bottom = y0; cam.updateProjectionMatrix();
+  const PX = tall ? tall / (y1 - y0) : 3;
   r.setSize(Math.ceil((x1 - x0) * PX), Math.ceil((y1 - y0) * PX)); r.render(scene, cam);
   const out = { png: r.domElement.toDataURL('image/png'), m: [x1 - x0, y1 - y0, box.max.y - Math.min(0, box.min.y)].map((n) => +n.toFixed(1)) };
   model.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });

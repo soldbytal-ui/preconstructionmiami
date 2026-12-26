@@ -16,20 +16,23 @@ import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
 import { countyAt } from '@/lib/closing-costs';
 import { taxCity, yearlyTax } from '@/lib/property-tax';
-import { formatPrice, formatPriceRange, STATUS_LABELS, CATEGORY_LABELS, completionInfo, currentCompletion, thumbUrl } from '@/lib/utils';
+import { formatPrice, STATUS_LABELS, CATEGORY_LABELS, completionInfo, currentCompletion, thumbUrl } from '@/lib/utils';
 import { generateRealEstateListingSchema, generateBreadcrumbSchema, fitDesc, pickTitle, DEFAULT_OG } from '@/lib/seo';
 import Markdown from 'react-markdown';
 import InquiryForm from '@/components/projects/InquiryForm';
+import { FACTS, SRC, CHECKED, fromPrice, withoutPrices } from '@/lib/sourced';
+import FloorStory from '@/components/next/FloorStory';
+import TulaPicker from '@/components/next/TulaPicker';
+import RealView from '@/components/next/RealView';
+import Money from '@/components/next/Money';
+import Steps from '@/components/next/Steps';
 import FollowButton from '@/components/account/FollowButton';
 import { getSkyline } from '@/lib/skyline';
 import ProjectCard from '@/components/projects/ProjectCard';
 import { buildingsNear } from '@/lib/buildings';
 import ImageGallery from '@/components/projects/ImageGallery';
 import verifiedSites from '../../../../data/verified-websites.json';
-import CityMap from '@/components/world/CityMap';
-import TowerModelViewer from '@/components/projects/TowerModelViewer';
 import { stationsNear, distanceText } from '@/lib/transit';
-import AroundPlan from '@/components/projects/AroundPlan';
 import { word } from '@/lib/around';
 import { aroundListing } from '@/lib/around-data';
 import FloorPlans from '@/components/projects/FloorPlans';
@@ -112,6 +115,9 @@ export default async function PropertyDetailPage({ params }: Props) {
   const upToDate = (t: any) => (typeof t === 'string' ? currentCompletion(t, project.estCompletion, project.status) : t);
   project.description = upToDate(project.description); project.longDescription = upToDate(project.longDescription);
   if (Array.isArray(project.faqJson)) project.faqJson = (project.faqJson as any[]).map((f) => ({ ...f, question: project.status === 'COMPLETED' && typeof f.question === 'string' ? f.question.replace(/^When will (.+) be completed\?$/, 'When was $1 completed?') : f.question, answer: upToDate(f.answer) }));
+  // The written text quotes prices that have no source on record: those sentences are left out
+  project.longDescription = withoutPrices(project.longDescription); project.description = withoutPrices(project.description);
+  if (Array.isArray(project.faqJson)) project.faqJson = (project.faqJson as any[]).filter((f) => !/\$\s?\d/.test(String(f.answer)) && !/price|cost/i.test(String(f.question)));
   const architectProfiles = project.architect ? await architectProfileSlugs() : new Set<string>();
 
   const { data: relatedProjects } = await supabase
@@ -190,13 +196,18 @@ export default async function PropertyDetailPage({ params }: Props) {
   // Its completion year's list across South Florida (year pages, or the written guides for 2026 and 2028)
   const dueYear = project.status !== 'COMPLETED' && !ci.overdue ? Number(String(project.estCompletion || '').match(/\b(20\d\d)\b/)?.[1]) : NaN;
   const yearHref = ({ 2026: '/blog/new-miami-condos-completing-2026', 2027: '/new-condos/completing/2027', 2028: '/blog/new-miami-condos-completing-2028', 2029: '/new-condos/completing/2029', 2030: '/new-condos/completing/2030' } as Record<number, string>)[dueYear];
-  const collage = [project.mainImageUrl ? { url: project.mainImageUrl, alt: `${project.name} rendering` } : null, ...galleryImages.filter((g) => g.url !== project.mainImageUrl)].filter(Boolean).slice(0, 3) as { url: string; alt?: string }[];
   const photoCount = new Set([project.mainImageUrl, ...galleryImages.map((g) => g.url)].filter(Boolean)).size;
-  const stageCls = project.status === 'COMPLETED' ? 'completed' : project.status === 'UNDER_CONSTRUCTION' ? 'building' : project.status === 'NEAR_COMPLETION' ? 'near' : 'planned';
   const sizes = project.sizeRangeMin && project.sizeRangeMax ? `${Number(project.sizeRangeMin).toLocaleString('en-US')} to ${Number(project.sizeRangeMax).toLocaleString('en-US')} sq ft` : null;
   const near = stationsNear(Number(project.latitude), Number(project.longitude));
   const rental = rentalForPath(`/properties/${project.slug}`);
   const faqs = project.faqJson && Array.isArray(project.faqJson) ? (project.faqJson as { question: string; answer: string }[]) : [];
+  const done = project.status === 'COMPLETED', tula = project.slug === 'tula-residences', tall = Number(project.floors) > 1 && rising.heightM > 0;
+  const hero: string | null = tula ? '/next/tula-hero.webp' : project.mainImageUrl;
+  const backdrop: string | null = galleryImages.map((x) => x.url).find((u) => u && u !== hero) || project.mainImageUrl;
+  const credit = projectImages.credit?.label ? String(projectImages.credit.label) : done ? 'Picture supplied by the developer' : 'Developer’s rendering';
+  const sourced = done ? undefined : FACTS[project.slug], source = sourced?.src ? SRC[sourced.src] : null, steps = sourced?.steps || [];
+  const stageLine: Record<string, string> = { PRE_LAUNCH: 'Construction has not started', PRE_CONSTRUCTION: 'Construction has not started', UNDER_CONSTRUCTION: 'It is under construction', NEAR_COMPLETION: 'It is nearly finished', COMPLETED: 'It is finished' };
+  const opening = `${[project.totalUnits && `${Number(project.totalUnits).toLocaleString('en-US')} homes`, project.floors && `${project.floors} ${project.floors === 1 ? 'floor' : 'floors'}`].filter(Boolean).join(' on ') || 'New homes'}${project.neighborhood ? ` in ${project.neighborhood.name}` : ''}${project.developer ? `, by ${project.developer.name}` : ''}. ${stageLine[project.status] || ''}${!done && !ci.overdue && /20\d\d/.test(ci.value) ? `, with completion expected in ${ci.value}` : ''}.`;
   const Expand = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6" /></svg>;
   const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
 
@@ -209,50 +220,64 @@ export default async function PropertyDetailPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }) }} />
       )}
 
-      <div className="g page p3 pt-14 min-[1140px]:pt-[70px]">
+      <div className="n pt-14 min-[1140px]:pt-[70px]">
+        <header className={`open${hero ? '' : ' drawn'}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {hero ? <img src={hero} alt={hero.startsWith('/next/') ? `Our 3D illustration of ${project.name}` : `${project.name}, developer’s rendering`} {...(thumbUrl(hero) !== hero ? { srcSet: `${thumbUrl(hero)} 720w, ${hero} 1600w`, sizes: '100vw' } : {})} fetchPriority="high" />
+            // eslint-disable-next-line @next/next/no-img-element
+            : <img src={`/next/tower/${project.slug}.webp`} alt={`Our 3D illustration of ${project.name}`} fetchPriority="high" />}
+          <nav aria-label="Breadcrumb" className="path"><Link href="/">Home</Link> / <Link href="/new-condos">All new condos</Link>{project.neighborhood && <> / <Link href={`/new-condos-${project.neighborhood.slug}`}>{project.neighborhood.name}</Link></>}</nav>
+          <div><h1>{project.name}</h1><p>{opening}</p>
+            <div className="row">{tall ? <a className="btn mint" href={tula ? '#plans' : '#around'}>{tula ? 'Choose a home' : 'Pick a floor'}</a> : null}<a className="btn clear" href="#inquire">Get prices and availability</a></div></div>
+          <small>{hero ? (hero.startsWith('/next/') ? 'Our 3D illustration, from published plans' : credit) : 'Our 3D illustration'}</small>
+        </header>
+        <dl className="facts">
+          <div><dt>Where</dt><dd>{project.address || project.neighborhood?.name || 'Not yet published'}</dd></div>
+          <div><dt>Price</dt><dd>{project.soldOut ? 'Sold out' : fromPrice(project.slug) && !done ? fromPrice(project.slug) : done ? 'Resale prices vary' : 'Ask for the current price'}</dd></div>
+          <div><dt>Homes and floors</dt><dd>{[project.totalUnits && `${Number(project.totalUnits).toLocaleString('en-US')} homes`, project.floors && `${project.floors} floors`].filter(Boolean).join(', ') || 'Not yet published'}</dd></div>
+          <div><dt>{ci.label === 'Est. Completion' ? 'Estimated completion' : ci.label}</dt><dd>{ci.value}</dd></div>
+          {project.developer && <div><dt>Developer</dt><dd><Link href={`/developers/${project.developer.slug}`}>{project.developer.name}</Link></dd></div>}
+          {project.architect && <div><dt>Architect</dt><dd><ArchitectLinks field={project.architect} profiles={architectProfiles} /></dd></div>}
+          <div><dt>Status</dt><dd>{project.soldOut ? 'Sold out' : STATUS_LABELS[project.status] || project.status}</dd></div>
+          <div className="keep g"><FollowButton gpt projectId={project.id} projectName={project.name} /></div>
+        </dl>
+
+        {tula && <TulaPicker />}
+        {tall && <FloorStory title={tula ? 'What rises around you.' : undefined} slug={project.slug} name={project.name} floors={Number(project.floors)} heightM={rising.heightM} towers={rising.towers} done={done}
+          lead={rising.towers.length ? `${rising.towers.length === 1 ? 'One new tower is' : `${word(rising.towers.length).replace(/^./, (c) => c.toUpperCase())} new towers are`} planned or under construction within 2,000 feet, about a seven-minute walk. Choose a floor to see which would rise above it.` : 'Move up the tower to see how high each floor stands. We track no other new tower within 2,000 feet.'} />}
+
+        {project.latitude && project.longitude
+          ? <RealView slug={project.slug} name={project.name} lat={Number(project.latitude)} lng={Number(project.longitude)} heightM={(project.floors || 15) * 3.5} pic={backdrop} credit={credit} done={done}
+              text={done ? 'Fly around the building and its surroundings.' : 'See where the tower will stand among today’s buildings, then choose a floor to look at the view from there. The city takes a few seconds to sharpen.'} />
+          : null}
+
+        {!done && !project.soldOut && (
+          <section className="band" id="price"><div className="in"><h2>What you pay, and when.</h2>
+            {sourced?.from && source
+              ? <Money types={sourced.types || [['Starting price', sourced.from]]} words={sourced.words || null} note={`starting price${sourced.note ? `, ${sourced.note}` : ''}`} plan={sourced.deposits?.plan || null} />
+              : <p className="big ask-price"><b>Ask for the current price.</b></p>}
+            {sourced?.from && source
+              ? <p className="fine cite">Price as published by <a href={source.url} target="_blank" rel="noopener nofollow">{source.name}</a>, {source.date}.{sourced.deposits && <> Deposit plan as listed by <a href={sourced.deposits.url} target="_blank" rel="noopener nofollow">{sourced.deposits.src}</a>.</>} Checked {CHECKED}. Prices move as homes sell, so ask for the current list before you decide.</p>
+              : <p className="lead">We only show a price when we can name its source, and we have not found one for {project.name} yet.</p>}
+            {!sourced?.deposits && <p className="lead">The deposit plan for {project.name} is not published here yet. These Florida rules apply to every contract for a home that is not finished.</p>}
+            <div className="law"><p><b>First 10%</b> of the price stays in escrow while the building is unfinished.</p><p><b>Above 10%</b> the developer may use your deposit for construction, but only if the contract says so in bold.</p><p><b>15 days</b> to cancel, counted from signing and receiving the developer’s documents.</p></div>
+            <p className="fine">Florida Statutes 718.202 and 718.503 (2026), checked December 15, 2026. General information, not legal advice. <Link href="/florida-condo-buyer-rights">How Florida protects deposits</Link></p>
+          </div></section>
+        )}
+
+        {steps.length > 1 && (
+          <section className="time" id="timeline"><div className="in"><h2>{done ? 'How it got here.' : 'How far along it is.'}</h2><Steps steps={steps} now={Math.max(0, steps.length - 2)} />
+            <p className="fine">Dates as published by {source ? <a href={source.url} target="_blank" rel="noopener nofollow">{source.name}</a> : 'the press'} and in <Link href="/news">our development news</Link>. Checked {CHECKED}. Completion dates often move.</p></div></section>
+        )}
+      </div>
+
+      <div className="g page p3 details">
         <div className="wrap">
-          <nav aria-label="Breadcrumb" className="crumb">
-            <Link href="/">Home</Link> / <Link href="/new-condos">All new condos</Link>
-            {project.neighborhood && <> / <Link href={`/new-condos-${project.neighborhood.slug}`}>{project.neighborhood.name}</Link></>} / {project.name}
-          </nav>
-
-          <header className="intro">
-            <div>
-              <div className="eyebrow">
-                <span className={`stage ${stageCls}`}>{project.soldOut ? 'Sold out' : STATUS_LABELS[project.status] || project.status}</span>
-                {officialSite && <a href={officialSite} target="_blank" rel="noopener nofollow" className="src">Source ↗︎</a>}
-                {' · '}{CATEGORY_LABELS[project.category] || project.category}
-              </div>
-              <h1>{project.name}</h1>
-              {project.address && <p>{project.address}</p>}
-              {project.developer && <p>by <Link href={`/developers/${project.developer.slug}`}>{project.developer.name}</Link></p>}
-            </div>
-            <FollowButton gpt projectId={project.id} projectName={project.name} />
-          </header>
-
-          <dl className="stats">
-            <div><dt>Price</dt><dd>{project.soldOut ? 'Sold out' : project.priceMin ? formatPriceRange(project.priceMin, project.priceMax) : project.status === 'COMPLETED' ? 'Resale prices vary' : 'Not yet published'}</dd></div>
-            <div><dt>Total Units</dt><dd>{project.totalUnits ? `${project.totalUnits} Residences` : 'Not yet published'}</dd></div>
-            <div><dt>Floors</dt><dd>{project.floors ? `${project.floors} Stories` : 'Not yet published'}</dd></div>
-            <div><dt>{ci.label}</dt><dd>{ci.value}</dd></div>
-          </dl>
-
-          {collage.length > 0 && (
-            <div className="collage" style={collage.length < 3 ? { gridTemplateColumns: collage.length === 1 ? '1fr' : '2fr 1fr', gridTemplateRows: '1fr' } : undefined}>
-              {collage.map((img, i) => (
-                <div className="photo" key={img.url} style={collage.length < 3 ? { gridRow: 'auto' } : undefined}>
-                  <figure className="art">
-                    <img src={img.url} alt={img.alt || `${project.name} rendering ${i + 1}`} {...(thumbUrl(img.url) !== img.url ? { srcSet: `${thumbUrl(img.url)} 720w, ${img.url} 1600w`, sizes: '(max-width: 760px) calc(100vw - 40px), 66vw' } : {})} {...(i === 0 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />
-                    {projectImages.credit?.confirmed && <figcaption>{i === 0 && projectImages.credit.label ? <>{projectImages.credit.label}{projectImages.credit.site && <> · <a href={projectImages.credit.site} target="_blank" rel="noopener nofollow">Source</a></>}</> : 'Rendering courtesy of the developer · Rights reserved'}</figcaption>}
-                  </figure>
-                  <a href="#gallery" aria-label={`Enlarge rendering ${i + 1}`} className="zoomphoto"><Expand /></a>
-                </div>
-              ))}
-            </div>
-          )}
+          <div className="sectitle"><div><h2>Everything we know about {project.name}</h2></div></div>
           <div className="actions">
             {photoCount > 0 && <a href="#gallery" className="soft">Show all {photoCount} photos<Expand /></a>}
             {tower && <Link href={`/miami-3d?project=${project.slug}`} className="soft"><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5v10m0-10L3 7" /></svg>See it on the 3D map<Out /></Link>}
+            {officialSite && <a href={officialSite} target="_blank" rel="noopener nofollow" className="soft">Official website<Out /></a>}
           </div>
           <p>Prices shown are approximate and subject to change. Verify with developer or licensed agent.{projectImages.credit?.confirmed ? ' Images are artist’s conceptual renderings and may differ from the finished building.' : ''}</p>
 
@@ -310,19 +335,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <ImageGallery images={galleryImages} projectName={project.name} />
               </section>
 
-              <section className="gblock" id="model">
-                {project.latitude && project.longitude ? (
-                  <>
-                    <div className="sectitle"><div><h2>{project.name} in the real city</h2></div></div>
-                    <p>{project.status === 'COMPLETED' ? 'Drag to look around the building and its surroundings.' : 'See where the tower will stand, then choose a floor to look at the view from there.'}</p>
-                    <div className="relative mt-4 h-[460px] overflow-hidden rounded-[16px] sm:h-[560px]">
-                      <CityMap embed tower={{ slug: project.slug, name: project.name, lat: Number(project.latitude), lng: Number(project.longitude), heightM: (project.floors || 15) * 3.5 }} otherLabel="Model" fallback={<div className="p-4 pt-16"><TowerModelViewer slug={project.slug} name={project.name} /></div>} />
-                    </div>
-                  </>
-                ) : <TowerModelViewer slug={project.slug} name={project.name} />}
-              </section>
-
-              <section className="gblock" id="plans">
+              <section className="gblock" id="floorplans">
                 {floorPlanImages.length > 0
                   ? <FloorPlans floorPlans={floorPlanImages} projectId={project.id} projectName={project.name} />
                   : <><div className="sectitle"><div><h2>Floor plans</h2></div></div><p>Floor plans are not published here yet. <a href="#inquire">Request available plans</a>.</p></>}
@@ -355,15 +368,6 @@ export default async function PropertyDetailPage({ params }: Props) {
               </div>
             </aside>
           </div>
-
-          {rising.towers.length > 0 && Number(project.floors) > 1 && rising.heightM > 0 && (
-            <section className="gblock" id="around">
-              <div className="sectitle"><div><h2>What is being built around {project.name}</h2></div></div>
-              <p>{rising.towers.length === 1 ? 'One new tower is' : `${word(rising.towers.length).replace(/^./, (c) => c.toUpperCase())} new towers are`} planned or under construction within 2,000 feet, about a seven-minute walk. Choose a floor to see which would rise above it.</p>
-              <AroundPlan name={project.name} floors={Number(project.floors)} heightM={rising.heightM} towers={rising.towers} />
-              <p><small>Counts the unfinished condo projects and other large towers we track, not every permit. Distances are in a straight line and many heights are estimated from the number of floors. Existing buildings are not counted. Plans change, so ask the developer or the city before relying on a view.</small></p>
-            </section>
-          )}
 
           {nearby.length >= 2 && (
             <section className="gblock" id="finished">

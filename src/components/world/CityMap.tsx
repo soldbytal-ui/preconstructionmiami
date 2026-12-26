@@ -14,6 +14,7 @@ const View = dynamic(load, { ssr: false });
 const CRAWLER = /bot|crawl|spider|slurp|lighthouse|pagespeed|externalhit|gpt|claude|perplexity/i;
 
 export type CityMapProps = {
+  /** The visitor just asked for it with a button: start at once */ now?: boolean;
   /** A listing: open on this tower */ tower?: { slug: string; name: string; lat: number; lng: number; heightM: number };
   /** A neighbourhood page: open here */ focus?: { lat: number; lng: number; name: string };
   /** Sits inside a page, below other content */ embed?: boolean;
@@ -30,14 +31,14 @@ export default function CityMap({ fallback = null, otherLabel, ...props }: CityM
   useEffect(() => {
     if (state !== 'wait' || CRAWLER.test(navigator.userAgent)) return;
     const begin = () => { load(); import('./realCity'); loadBuildings(); setState('on'); };
-    if (!props.embed) { begin(); return; }
+    if (!props.embed || props.now) { begin(); return; }
     let near = false, used = window.scrollY > 0;
     const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && used) begin(); }, { rootMargin: '250px 0px' });
     if (box.current) io.observe(box.current);
     const act = () => { used = true; if (near) begin(); }, on = ['scroll', 'pointermove', 'touchstart', 'keydown'];
     on.forEach((n) => window.addEventListener(n, act, { passive: true }));
     return () => { io.disconnect(); on.forEach((n) => window.removeEventListener(n, act)); };
-  }, [state, props.embed]);
+  }, [state, props.embed, props.now]);
   if (state === 'off') return props.embed ? <div className="absolute inset-0 overflow-y-auto">{fallback}</div> : <>{fallback}</>;
   return (
     <div ref={box} className="absolute inset-0 overflow-hidden bg-gradient-to-b from-[#bfd8ea] to-[#dbe7ea]">

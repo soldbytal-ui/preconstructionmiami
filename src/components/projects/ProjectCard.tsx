@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import FollowButton from '@/components/account/FollowButton';
 import SafeImage from '@/components/ui/SafeImage';
+import { fromPrice } from '@/lib/sourced';
 import { formatPrice, CATEGORY_LABELS, STATUS_LABELS, thumbUrl, completionInfo } from '@/lib/utils';
 
 type ProjectCardProps = {
@@ -36,11 +37,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 <SafeImage src={thumbUrl(project.mainImageUrl)} width={720} height={444} alt={`${project.name}, pre-construction in ${project.neighborhood?.name || 'Miami'}`} loading="lazy" />
               </figure>
             ) : (
-              // No published image: say so rather than show a stock photo of somewhere else
-              <figure className="art"><div className="artempty" style={{ height: '100%', width: '100%', aspectRatio: 'auto' }}>
-                <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9h4v12M10 21V4h4v17M15 21v-9h4v9" /></svg>
-                <small>Project image unavailable</small>
-              </div></figure>
+              // No published image: our own model, labelled, rather than a stock photo of somewhere else
+              <figure className="art drawnart"><SafeImage src={`/next/tower/${project.slug}.webp`} width={720} height={444} alt={`Our 3D illustration of ${project.name}`} loading="lazy" /><small>Our 3D illustration</small></figure>
             )}
           </Link>
           {id && <FollowButton gpt full={false} projectId={id} projectName={project.name} source="card" />}
@@ -52,7 +50,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </div>
           <h3><Link href={`/properties/${project.slug}`}>{project.name}</Link></h3>
           <div className="muted">{[project.neighborhood?.name, project.developer ? `by ${project.developer.name}` : null].filter(Boolean).join(' · ')}</div>
-          <strong>{project.soldOut ? 'Sold out' : project.priceMin ? `From ${formatPrice(project.priceMin)}` : project.status === 'COMPLETED' ? 'Resale prices vary' : 'Price not yet published'}</strong>
+          <strong>{project.soldOut ? 'Sold out' : project.priceMin ? fromPrice(project.slug) || `From ${formatPrice(project.priceMin)}` : project.status === 'COMPLETED' ? 'Resale prices vary' : 'Ask for the current price'}</strong>
           <div className="bottom">
             {project.totalUnits ? <span>{project.totalUnits} Units</span> : null}
             {project.floors ? <span>{project.floors} Floors</span> : null}

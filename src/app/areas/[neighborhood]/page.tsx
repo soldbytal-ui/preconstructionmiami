@@ -14,6 +14,13 @@ import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
 import { formatPrice } from '@/lib/utils';
 import { generateBreadcrumbSchema, generateFAQSchema, fitTitle, fitDesc, DEFAULT_OG, generateProjectListSchema } from '@/lib/seo';
+import { Fragment } from 'react';
+import { placeOnly } from '@/lib/sourced';
+import { getSkyline } from '@/lib/skyline';
+import { AREA_PICTURE } from '@/lib/area-pictures';
+import { yardTowers } from '@/lib/yard';
+import TowerRow from '@/components/next/TowerRow';
+import OwnCard from '@/components/next/OwnCard';
 import ProjectCard from '@/components/projects/ProjectCard';
 import InquiryForm from '@/components/projects/InquiryForm';
 import DynamicMap from '@/components/map/DynamicMap';
@@ -84,7 +91,8 @@ export default async function NeighborhoodPage({ params }: Props) {
       .limit(12),
   ]);
 
-  const projectList = projects || [];
+  // Unfinished first, the ones with a picture ahead, tallest first
+  const projectList = [...(projects || [])].sort((a: any, b: any) => +(a.status === 'COMPLETED') - +(b.status === 'COMPLETED') || +!a.mainImageUrl - +!b.mainImageUrl || (b.floors || 0) - (a.floors || 0));
   const projectCount = projectList.length;
 
   const allWithCount = (allNeighborhoods || []).map((n: any) => ({
@@ -177,6 +185,10 @@ export default async function NeighborhoodPage({ params }: Props) {
     .sort((x, y) => x.d - y.d)
     // Every tower filed in this area stays listed (so none is left with no link in); nearby ones from other areas fill up to 8
     .filter(({ c }, i) => i < 8 || c.area === neighborhood.name);
+  const live = projectList.filter((p: any) => p.status !== 'COMPLETED');
+  const lead: any = projectList.find((p: any) => p.slug === AREA_PICTURE[neighborhood.slug] && p.mainImageUrl) || [...(live.length ? live : projectList)].sort((x: any, y: any) => (y.floors || 0) - (x.floors || 0)).find((p: any) => p.mainImageUrl) || null;
+  const row = yardTowers((await getSkyline()).filter((t) => t.status !== 'COMPLETED' && t.neighborhoodSlug === neighborhood.slug));
+  const about = placeOnly(neighborhood.description), life = placeOnly(neighborhood.lifestyleDescription);
   const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
 
   return (
@@ -191,28 +203,29 @@ export default async function NeighborhoodPage({ params }: Props) {
         />
       )}
 
-      {/* GPT redesign (page 4): its markup and classes, styles in gpt.css */}
-      <div className="g page p4 pt-14 min-[1140px]:pt-[70px]">
+      <div className="n pt-14 min-[1140px]:pt-[70px]">
+        <header className={`open place${lead ? '' : ' drawn'}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {lead && <img src={lead.mainImageUrl} alt={`${lead.name}, developer’s rendering`} fetchPriority="high" />}
+          <nav aria-label="Breadcrumb" className="path"><Link href="/">Home</Link> / <Link href="/areas">Neighborhoods</Link> / {neighborhood.name}</nav>
+          <div><h1><span>New Pre-Construction Condos in </span>{neighborhood.name}</h1><p>{summary[0] || 'No new condo projects listed here yet.'} Updated {updated}.</p>
+            <div className="row"><a className="btn mint" href="#city">Fly over {neighborhood.name}</a>{projectCount > 0 && <a className="btn clear" href="#projects">See the projects</a>}</div></div>
+          {lead && <small>{lead.name}, developer’s rendering</small>}
+        </header>
+        {projectCount > 0 && (
+          <dl className="facts">
+            <div><dt>Active projects</dt><dd>{activeCount}</dd></div>
+            <div><dt>Completed</dt><dd>{projectCount - activeCount}</dd></div>
+            <div><dt>From</dt><dd>{lowest ? formatPrice(lowest) : 'Ask for current prices'}</dd></div>
+            <div><dt>Tallest</dt><dd>{tallestFloors ? `${tallestFloors} storeys` : 'Not yet published'}</dd></div>
+          </dl>
+        )}
+        {row.length > 1 && <section className="stand"><h2>The next skyline of {neighborhood.name}.</h2><TowerRow towers={row} /><p className="fine under">Our own 3D illustrations, drawn to one scale. They are not accurate and should not be relied on.</p></section>}
+      </div>
+
+      <div className="g page p4 details">
         <div className="wrap">
-          <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / <Link href="/areas">Neighborhoods</Link> / {neighborhood.name}</nav>
-          <header className="intro withart">
-            <div>
-              <div className="eyebrow">{neighborhood.region || 'South Florida'} · Neighborhood guide</div>
-              <h1>New Pre-Construction Condos in {neighborhood.name}</h1>
-              <p>{summary[0] || 'No new condo projects listed here yet.'} Updated {updated}.</p>
-              <Link href="/miami-3d" className="btn"><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5v10m0-10L3 7" /></svg>Open the 3D map<Out /></Link>
-            </div>
-          </header>
-
-          {projectCount > 0 && (
-            <dl className="stats">
-              <div><dt>Active projects</dt><dd>{activeCount}</dd></div>
-              <div><dt>Completed</dt><dd>{projectCount - activeCount}</dd></div>
-              <div><dt>From</dt><dd>{lowest ? formatPrice(lowest) : 'Not yet published'}</dd></div>
-              <div><dt>Tallest</dt><dd>{tallestFloors ? `${tallestFloors} storeys` : 'Not yet published'}</dd></div>
-            </dl>
-          )}
-
+          <div id="city" className="sectitle scroll-mt-24"><div><h2>{neighborhood.name} on the 3D map</h2></div><Link href="/miami-3d" className="textlink">Open the full map<Out /></Link></div>
           {/* The 3D city map, opened on this neighbourhood */}
           <div className="theme-dark relative h-[56vh] min-h-[400px] overflow-hidden rounded-[16px] bg-bg">
             <CityMap embed otherLabel="Night map" focus={{ lat: mapCenter[0], lng: mapCenter[1], name: neighborhood.name }} fallback={<DynamicMap lazy focus={{ lat: mapCenter[0], lng: mapCenter[1], zoom: mapZoom, name: neighborhood.name }} />} />
@@ -227,35 +240,26 @@ export default async function NeighborhoodPage({ params }: Props) {
             </section>
           )}
 
-          {neighborhood.description && (
+          {about && (
             <section className="gblock" id="about">
               <div className="sectitle"><div><h2>About {neighborhood.name} Real Estate</h2></div></div>
-              <div className="whitespace-pre-line" style={{ color: 'var(--muted)', lineHeight: 1.65, maxWidth: '78ch' }}>{neighborhood.description}</div>
+              <div className="whitespace-pre-line" style={{ color: 'var(--muted)', lineHeight: 1.65, maxWidth: '78ch' }}>{about}</div>
             </section>
           )}
 
           <NewsMentions href={`/new-condos-${neighborhood.slug}`} title={`${neighborhood.name} development news`} />
 
-          <section className="gblock" id="prices">
-            <div className="sectitle"><div><h2>Average price by unit type</h2></div></div>
-            <div className="averages">
-              {([['Studio', neighborhood.avgPriceStudio], ['1 bed', neighborhood.avgPrice1br], ['2 beds', neighborhood.avgPrice2br], ['3 beds', neighborhood.avgPrice3br], ['Penthouse', neighborhood.avgPricePenthouse]] as [string, number | null][]).map(([l, v]) => (
-                <div key={l}><b>{l}</b><small>{v ? formatPrice(v) : 'Price not yet published'}</small></div>
-              ))}
-            </div>
-          </section>
-
           <section className="gblock" id="projects">
             <div className="sectitle"><div><h2>All Pre-Construction Projects in {neighborhood.name} ({projectCount})</h2></div></div>
             {projectCount > 0
-              ? <div className="props">{projectList.map((project: any) => <ProjectCard key={project.id} project={project} />)}</div>
+              ? <div className="props">{projectList.map((project: any, i: number) => <Fragment key={project.id}>{i === 1 && <OwnCard />}<ProjectCard project={project} /></Fragment>)}</div>
               : <div className="empty"><h3>No projects listed in {neighborhood.name} yet</h3><p>New pre-construction launches are announced regularly. <Link href="/contact-us">Contact us</Link> to be notified of upcoming projects in {neighborhood.name}.</p></div>}
           </section>
 
-          {neighborhood.lifestyleDescription && (
+          {life && (
             <section className="gblock" id="life">
-              <div className="sectitle"><div><h2>Living in {neighborhood.name}: Lifestyle &amp; Amenities</h2></div></div>
-              <div className="whitespace-pre-line" style={{ color: 'var(--muted)', lineHeight: 1.65, maxWidth: '78ch' }}>{neighborhood.lifestyleDescription}</div>
+              <div className="sectitle"><div><h2>What is in {neighborhood.name}</h2></div></div>
+              <div className="whitespace-pre-line" style={{ color: 'var(--muted)', lineHeight: 1.65, maxWidth: '78ch' }}>{life}</div>
             </section>
           )}
 
