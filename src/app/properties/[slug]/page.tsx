@@ -29,6 +29,9 @@ import verifiedSites from '../../../../data/verified-websites.json';
 import CityMap from '@/components/world/CityMap';
 import TowerModelViewer from '@/components/projects/TowerModelViewer';
 import { stationsNear, distanceText } from '@/lib/transit';
+import AroundPlan from '@/components/projects/AroundPlan';
+import { word } from '@/lib/around';
+import { aroundListing } from '@/lib/around-data';
 import FloorPlans from '@/components/projects/FloorPlans';
 import ArchitectLinks from '@/components/projects/ArchitectLinks';
 import { architectProfileSlugs } from '@/lib/architects';
@@ -181,6 +184,8 @@ export default async function PropertyDetailPage({ params }: Props) {
     ? skyline.filter((s) => s.slug !== tower.slug && s.status !== 'COMPLETED' && s.neighborhoodSlug && s.neighborhoodSlug === tower.neighborhoodSlug).slice(0, 5)
     : [];
 
+  // Towers planned or being built close by: what may rise in front of a given floor
+  const rising = await aroundListing(project as any, skyline);
   const ci = completionInfo(project.estCompletion, project.status);
   // Its completion year's list across South Florida (year pages, or the written guides for 2026 and 2028)
   const dueYear = project.status !== 'COMPLETED' && !ci.overdue ? Number(String(project.estCompletion || '').match(/\b(20\d\d)\b/)?.[1]) : NaN;
@@ -350,6 +355,15 @@ export default async function PropertyDetailPage({ params }: Props) {
               </div>
             </aside>
           </div>
+
+          {rising.towers.length > 0 && Number(project.floors) > 1 && rising.heightM > 0 && (
+            <section className="gblock" id="around">
+              <div className="sectitle"><div><h2>What is being built around {project.name}</h2></div></div>
+              <p>{rising.towers.length === 1 ? 'One new tower is' : `${word(rising.towers.length).replace(/^./, (c) => c.toUpperCase())} new towers are`} planned or under construction within 2,000 feet, about a seven-minute walk. Choose a floor to see which would rise above it.</p>
+              <AroundPlan name={project.name} floors={Number(project.floors)} heightM={rising.heightM} towers={rising.towers} />
+              <p><small>Counts the unfinished condo projects and other large towers we track, not every permit. Distances are in a straight line and many heights are estimated from the number of floors. Existing buildings are not counted. Plans change, so ask the developer or the city before relying on a view.</small></p>
+            </section>
+          )}
 
           {nearby.length >= 2 && (
             <section className="gblock" id="finished">

@@ -2247,3 +2247,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Close-ups:** his screenshot showed the clicked tower sharpening last. While flying, streets on the way are now fetched roughly, and on landing the wider look outside the view waits until the view itself is sharp. Fictional city at 1900x1050: after landing on a building, area sharp 1.5 s → 1.0 s, whole view 2.0 s → 1.2 s.
 - Caught in testing: a name clash that would have turned the live map pale after 20 idle seconds. Fixed before publishing.
 - Check on the real city when the bot check allows: how the pale city looks in Google's photographs.
+
+## 26 Dec 2026, round at 09:03 UTC: what is being built around each project
+- New section on listings with floors, a position and at least one new tower within 2,000 ft: a north-up plan, a floor slider, and which towers would rise above that floor, with direction, distance and feet above eye level. `src/lib/around.ts` (tested), `around-data.ts`, `AroundPlan.tsx`.
+- Uses what we already hold: unfinished listings plus the 109 offices, rentals and hotels in data/construction.json. Positions include the SPOT corrections; the eye height is the same sum as "Stand on this floor".
+- Limits, stated on the page: not every permit, straight-line distances, many estimated heights, existing buildings not counted.
+- **Batch 17 not built.** No full view found in our galleries for Rosewood Hillsboro Beach, 72 Carlyle, NoBe PARC or Ella; CORA has a good one and Bungalow East partial ones. Reference pictures are in the workshop (b17/ref).
+- Research: competitors write about checking view corridors, but the search showed no listing page that does it per floor.
+- Next idea: the same section on resale building profiles, where "will my view be blocked" matters most.
+- **Next:** batch 17 with CORA, Bungalow East and three others that have full published views. Then the pale "New towers only" look on the live city (after 27 Dec UTC).
