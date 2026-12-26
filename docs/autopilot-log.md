@@ -2269,3 +2269,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Held: $30M bankruptcy sale of a Miami Beach condo-hotel (The Real Deal, 24 Dec; page not readable), Uni Dos $130M HUD loan (7 Dec, only a paywalled preview read), Baccarat, Shore Club topped out (1 Dec), Related Galt.
 - **Listing prices need checking:** Tula says $700,000 (published: from $1.995M); Twenty Sixth & 2nd says $400,000 (published in 2026: $500,000 to $1M). Many starting prices are round numbers with no stored source.
 - The 12:04 UTC autopilot round did not build: it was stopped while the redesign preview waited for approval to publish.
+
+## 26 Dec 2026, round at 15:05 UTC: tower batch 17
+- New hand-built models (`heroBatch17.ts`), **89 of 149** unfinished projects: CORA, Ocean House Surfside, La Baia North, Nora House, Twenty Sixth & 2nd. Chosen because each has a full published view.
+- Ocean House moved from the road to the beach end of its lot. Floors corrected 6 → 12 (2022 filing report, broker page, developer's rendering; one 2025 article says six). Before-values in data/corrections.
+- Our reading, no picture: the back of CORA, Nora House's back, the court side of Twenty Sixth & 2nd. Nora House is assumed to open toward Dixie Highway.
+- 873 pages, 0 errors; 33 tests; 1 billed map request per visit as before. Not seen on the real city (daily test openings used).
+- The workshop's `shot.js` was overwritten earlier today and restored from scripts/tower-bench.
+- Research: rival sites publish a monthly "new development update" post; ours is still waiting for Tal's OK.
+- **Next:** SEO/content round (due), then batch 18: PALMA, Glass House Boca Raton, Six Fisher Island, Cassia, Bungalow East.

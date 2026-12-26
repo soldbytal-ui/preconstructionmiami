@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-26",
+ "table": "projects",
+ "slug": "ocean-house-surfside",
+ "textAlso": "description, longDescription, metaDescription and faqJson: 6-storey / 6 storeys became 12-storey / 12 storeys",
+ "before": {
+  "floors": 6
+ },
+ "after": {
+  "floors": 12
+ },
+ "sources": [
+  "https://floridayimby.com/2022/12/arquitectonica-geo-designs-27-unit-complex-at-9317-collins-avenue-surfside-florida-33154.html",
+  "https://www.condoblackbook.com/surfside/ocean-house-surfside",
+  "developer's rendering on the listing (eleven floors over an open ground floor)"
+ ],
+ "note": "One 2025 article says six stories; the filing report, a broker page and the developer's rendering do not."
+}
