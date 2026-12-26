@@ -2227,3 +2227,14 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Recheck:** each October, new rates in property-tax.ts; January 2028, homestead amount $250,000.
 - Research: Miami-Dade's own estimator covers one county and competitors use one flat rate; a table across three counties looks uncommon. Next idea: "property tax by city" line on the area pages.
 - **Next:** batch 17: Bungalow East, CORA, NoBe PARC, 72 Carlyle, Rosewood Hillsboro Beach. After that "what will be built in front of me".
+
+## 26 Dec 2026, Tal: "still a little slow to render the surroundings perfectly"
+- **Cause 1:** each rough pass had to be 65% in before the next, sharper one began. Now 30%.
+- **Cause 2:** pieces were fetched nearest the camera first, so street-level foreground sharpened before the tower being looked at. Now nearest the spot looked at, and that spot stays one step sharper while the rest fills in (`aim`, `order`, LEAD in realCity.ts).
+- **Cause 3:** after a move, a slow machine drew every frame while loading. It now spends most of those turns fetching, as it already did on opening.
+- Fictional city, three runs, drawing off, 80 ms delay, 15 Mbit: sharp within 250 m on opening 3.3 s → 1.8 s; after a 760 m move 1.1 s → 0.1 s, whole view 1.4 s → 0.9 s. Whole view on opening about the same (3.6 to 3.9 s): that part is download size.
+- On a slow line (160 ms, 5 Mbit; same rule in the trial build): opening spot 5.2 → 2.2 s, but the whole view 6.0 → 6.5 s.
+- Same number of billed Google requests: one per opening.
+- New test, never touches Google: `scripts/city-speed` (server.js, run.js). An earlier version of it let a few requests with a dummy key reach Google; they were refused, so not billed.
+- Tried, not used: skipping the middle step, sharpening the spot two steps ahead, a shorter reset on small moves. No clear gain.
+- Not measurable here: more decoding helpers on computers with many cores (library default 4).

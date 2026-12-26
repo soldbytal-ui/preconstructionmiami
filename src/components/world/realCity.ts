@@ -99,6 +99,23 @@ export function createRealCity(box: HTMLElement, o: {
   const store = tiles.lruCache as any, ram = (navigator as any).deviceMemory || 8, ROOF = o.mobile ? 300e6 : ram >= 8 ? 1300e6 : ram >= 4 ? 800e6 : 500e6;
   store.maxBytesSize = ROOF; store.minBytesSize = ROOF * 0.6; store.unloadPercent = 0.25;
   tiles.setCamera(camera);
+  // speed: what the visitor is looking at comes first. Pieces around that spot are fetched ahead of the rest and stay one
+  // step sharper while the city around them is still filling in. Measured with scripts/city-speed (26 Dec 2026).
+  const focus = new THREE.Vector3(), LEAD = 2; let reach = 400;
+  const aim = () => { const [to, eye] = fly ? fly.b : [controls.target, camera.position]; focus.copy(to).applyMatrix4(toTiles); reach = Math.max(250, Math.min(900, to.distanceTo(eye) * 0.6)); };
+  const judge = (tiles as any).calculateTileViewError.bind(tiles) as (tile: any, out: any) => void;
+  (tiles as any).calculateTileViewError = (tile: any, out: any) => {
+    judge(tile, out); tile.away = tile.engineData.boundingVolume.distanceToPoint(focus);
+    if (tile.away < reach && out.inView && tiles.errorTarget > SHARP) out.error *= LEAD;
+  };
+  const order = (a: any, b: any) => {                               // 1: a goes first
+    const x = a.traversal, y = b.traversal; if (!x || !y) return 0;
+    if (x.used !== y.used) return x.used ? 1 : -1;
+    if (x.inFrustum !== y.inFrustum) return x.inFrustum ? 1 : -1;
+    if (a.internal.hasUnrenderableContent !== b.internal.hasUnrenderableContent) return a.internal.hasUnrenderableContent ? 1 : -1;   // the index files that lead to more pieces
+    return (b.away ?? 1e9) - (a.away ?? 1e9) || b.internal.depthFromRenderedParent - a.internal.depthFromRenderedParent;
+  };
+  (tiles.downloadQueue as any).priorityCallback = order; (tiles as any).parseQueue.priorityCallback = order;
   // a second, wider and much coarser look at the same spot keeps the edges filled in while the visitor turns
   const scout = new THREE.PerspectiveCamera(FOV * 1.9, 1, 8, 6000); let scouting = false;
   scene.add(tiles.group);
@@ -431,11 +448,12 @@ export function createRealCity(box: HTMLElement, o: {
   const dir = new THREE.Vector3(); let skip = 0, calm = 0;
   /** Loading goes in two rounds: the whole view roughly, then sharp. */
   function progress() {
+    aim();
     if (!ready && tiles.visibleTiles.size) { ready = true; survey(); o.onReady(); }
     // speed: a blurry block stays up until everything beneath it has arrived, so go down in steps, each showing on its
-    // own, and take the next step once most of the present one is in
+    // own, and take the next step once a third of the present one is in
     since++; const step = () => { tiles.errorTarget = Math.max(SHARP, tiles.errorTarget / 2); since = 0; calm = 0; }, idle = !(tiles as any).isLoading;
-    if (ready && tiles.errorTarget > SHARP && since > 8 && (idle || (tiles as any).loadProgress > 0.65) && (!fly || tiles.errorTarget > COARSE / 2)) step();
+    if (ready && tiles.errorTarget > SHARP && since > 8 && (idle || (tiles as any).loadProgress > 0.3) && (!fly || tiles.errorTarget > COARSE / 2)) step();
     calm = ready && !fly && idle ? calm + 1 : 0; if (calm < 3 || tiles.errorTarget > SHARP) return;
     if (!busy) return;
     busy = false; o.onBusy(false);
@@ -461,8 +479,8 @@ export function createRealCity(box: HTMLElement, o: {
     if (!active && !resting && tick % 2) return;                                 // at rest, half the frames are enough
     // speed: finding the next tiles takes one pass per level of detail, so on a slow machine most passes while loading
     // only look for tiles and leave out the drawing
-    if (busy && skip > 0) { skip--; tiles.update(); progress(); last = now; return; }
-    const gap = (now - last) / 1000, dt = Math.min(0.1, gap); last = now; if (busy && (!ready || gap > 0.05)) skip = ready ? 3 : 1;
+    const filling = busy || (ready && !fly && !floor && now - moved > 900 && (tiles as any).isLoading); if (filling && skip > 0) { skip--; tiles.update(); progress(); last = now; return; }
+    const gap = (now - last) / 1000, dt = Math.min(0.1, gap); last = now; if (filling && (!ready || gap > 0.05)) skip = ready ? 3 : 1;
     // a slow phone or laptop gets fewer pixels rather than a stutter
     if (ready && !busy && active) { if (dt > 0.045) slow++; else quick++; if (slow + quick > 45) { if (slow > 25 && ratio > 0.8) { ratio = Math.max(0.8, ratio * 0.8); fit(); } slow = quick = 0; } }
     if (ready && tick % 2 === 0) { const s = nextSite(); if (s) build(s); }         // one tower at a time, so it never freezes
@@ -506,6 +524,8 @@ export function createRealCity(box: HTMLElement, o: {
     }
   };
   raf = requestAnimationFrame(loop);
+  // for scripts/city-speed only: lets the speed test watch the loading
+  overlay.className = 'pcm-city'; (overlay as any).city = { tiles, renderer, controls, get toTiles() { return toTiles; }, get sharp() { return SHARP; }, get busy() { return busy; }, hop: (x: number, z: number) => { const d = new THREE.Vector3(x, 0, z); goTo(controls.target.clone().add(d), camera.position.clone().add(d)); } };
 
   const api: RealCity = {
     addSites: (list) => { for (const s of list) sites.set(s.profile.slug, s); survey(); },
