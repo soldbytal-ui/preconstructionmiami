@@ -39,7 +39,7 @@ export default function RiseStory() {
       const A = im[a], Z = im[z];
       if (A) { put(A, 1, at); const mix = clamp((at - T[a][0]) / (T[z][0] - T[a][0])); if (Z && mix) put(Z, at === to ? +(mix > 0.5) : ease(span(mix, 0.25, 0.75)), at); c.style.opacity = '1'; }
       drawn = at; const t = at;
-      for (const e of arts) { const p = +e.dataset.a!, q = +e.dataset.b!, v = Math.min(p ? span(t, p - 0.02, p + 0.015) : 1, 1 - span(t, q, q + 0.03)); e.style.opacity = String(v); e.style.visibility = v > 0.01 ? 'visible' : 'hidden'; }
+      for (const e of arts) { const p = +e.dataset.a!, q = +e.dataset.b!, v = Math.min(p ? span(t, p - 0.01, p + 0.017) : 1, 1 - span(t, q, q + 0.018)); e.style.opacity = String(v); e.style.visibility = v > 0.01 ? 'visible' : 'hidden'; }
       const p = 20 * span(t, 0.17, 0.22) + 10 * span(t, 0.44, 0.5) + 70 * span(t, 0.7, 0.79);
       num.textContent = Math.round(p) + '%'; bar.style.height = p + '%'; paid.style.opacity = String(span(t, 0.13, 0.17) * (1 - span(t, 0.82, 0.86))); st.style.setProperty('--v', String(1 - span(t, 0.82, 0.88)));
     };

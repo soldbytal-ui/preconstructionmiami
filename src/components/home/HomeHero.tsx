@@ -15,6 +15,9 @@ const PINS = [
   { cls: 'biscayne', href: '/properties/130-biscayne-boulevard', label: '130 Biscayne', name: '130 Biscayne Boulevard' },
 ];
 
+/** Google did not answer: show the night map instead */
+function Instead({ go }: { go: () => void }) { useEffect(() => { go(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []); return null; }
+
 export default function HomeHero({ total, rising }: { total: number; rising: number }) {
   const [mode, setMode] = useState<'film' | 'city' | 'map'>('film');
   const [mapUsed, setMapUsed] = useState(false), [cityUsed, setCityUsed] = useState(false);
@@ -83,7 +86,7 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
         </div>
       </div>
       {mapUsed && <div className="absolute inset-0 z-0" hidden={mode !== 'map'}><DynamicMap /></div>}
-      {cityUsed && <div className="absolute inset-0 z-[3]" hidden={mode !== 'city'}><CityMap now embed focus={{ lat: 25.7745, lng: -80.1875, name: 'Downtown Miami' }} fallback={<DynamicMap />} /></div>}
+      {cityUsed && <div className="absolute inset-0 z-[3]" hidden={mode !== 'city'}><CityMap now embed focus={{ lat: 25.7745, lng: -80.1875, name: 'Downtown Miami' }} fallback={<Instead go={() => choose('map')} />} /></div>}
       <div className="shade" style={{ zIndex: 1 }} />
       <div className="wrap homecopy">
         <h1>See Miami&apos;s next skyline before it&apos;s built.</h1>
