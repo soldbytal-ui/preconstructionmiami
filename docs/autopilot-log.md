@@ -2263,3 +2263,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - On a phone the card shrinks to the name and Stop while it turns.
 - Not yet seen on the real city (3 of 3 live openings used on 26 Dec UTC): check that the path clears real neighbours in Brickell.
 - **Next (speed):** count visitors' map openings on our side; then the Mapbox maps for needless redraws.
+
+## 26 Dec 2026, daily news check
+- Published: Twenty Sixth & 2nd Wynwood topped out; Continua buys the $16M Little Havana site. No Firecrawl credits used.
+- Held: $30M bankruptcy sale of a Miami Beach condo-hotel (The Real Deal, 24 Dec; page not readable), Uni Dos $130M HUD loan (7 Dec, only a paywalled preview read), Baccarat, Shore Club topped out (1 Dec), Related Galt.
+- **Listing prices need checking:** Tula says $700,000 (published: from $1.995M); Twenty Sixth & 2nd says $400,000 (published in 2026: $500,000 to $1M). Many starting prices are round numbers with no stored source.
+- The 12:04 UTC autopilot round did not build: it was stopped while the redesign preview waited for approval to publish.
