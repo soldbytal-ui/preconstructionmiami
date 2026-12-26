@@ -2209,4 +2209,4 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - The closing-costs guide never mentioned the percentage fee; added with its source. Backup in data/corrections/2026-12-26-closing-costs-guide.json.
 - Recheck each January and July (when Florida laws change): deed and mortgage tax, title bands, recording fees.
 - Research: Manhattan Miami and Hauseit have calculators; neither opens from a listing with its price. Next idea: monthly cost on a listing (property tax by city, association fee, loan).
-- **Next:** tower batch 16: Ritz-Carlton Fort Lauderdale Beach, The Delmore, The Rider, Surf House, 7200 Collins. Live position check for Raleigh still open.
+- **Next:** tower batch 16: Ritz-Carlton Fort Lauderdale Beach, The Delmore, The Rider, Surf House, 7200 Collins. Raleigh checked on the live map: clear of the old hotels, balconies toward the ocean.
