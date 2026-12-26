@@ -2210,3 +2210,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Recheck each January and July (when Florida laws change): deed and mortgage tax, title bands, recording fees.
 - Research: Manhattan Miami and Hauseit have calculators; neither opens from a listing with its price. Next idea: monthly cost on a listing (property tax by city, association fee, loan).
 - **Next:** tower batch 16: Ritz-Carlton Fort Lauderdale Beach, The Delmore, The Rider, Surf House, 7200 Collins. Raleigh checked on the live map: clear of the old hotels, balconies toward the ocean.
+
+## 26 Dec 2026, round at 03:01 UTC: tower batch 16
+- Five more hand-built projects (`heroBatch16.ts`): Ritz-Carlton Fort Lauderdale Beach (two towers on one base), The Delmore, The Rider, Surf House, 7200 Collins. **84 of 149 unfinished projects hand-built.**
+- **Positions corrected (SPOT)** from aerial photos: Ritz-Carlton Fort Lauderdale now fills its whole lot (it was one block on the middle third), The Rider 13 m south to include its rear wing, The Delmore and 7200 Collins a few metres.
+- **7200 Collins is under construction** (ground broken 11 March 2026, foundations in September); the listing said pre-construction. Sources and backup: data/corrections/2026-12-26-7200-collins.json.
+- Approximate: all heights except The Delmore's roof pool (125 ft, Architectural Record). 7200 Collins: only its ocean corner is published. Its eighth-floor pool deck means part of the building is lower, but no public picture shows which part, so the model is one height. Recheck when a full view appears.
+- Research idea: three.js is at r186, we are at 0.169. Nothing in it that visitors would notice for our map, so no upgrade for now.
+- **Next:** SEO/content: monthly cost on a listing (property tax by city, association fee, loan), or "what will be built in front of me". Then batch 17: Bungalow East, CORA, Rosewood Hillsboro Beach, NoBe PARC, 72 Carlyle.

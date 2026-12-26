@@ -1,0 +1,6 @@
+{
+ "date": "2026-12-26", "table": "projects",
+ "reason": "7200 Collins is being built; the listing still said pre-construction.",
+ "sources": ["https://floridayimby.com/2026/03/groundbreaking-held-for-12-story-222-unit-7200-collins-in-miami-beach.html (ground broken 11 March 2026)", "https://floridayimby.com/?p=41854 (2 September 2026: foundation work, late 2027)"],
+ "before": {"7200-collins": {"status": "PRE_CONSTRUCTION", "text": "a 12-storey pre-construction condo tower ... Completion is expected in 2027."}}
+}
