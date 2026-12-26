@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CITY_TAX, loanPayment, taxCity, yearlyTax } from '../src/lib/property-tax';
+import { CITY_TAX, loanPayment, taxCity, yearlyTax, areaTax } from '../src/lib/property-tax';
 const near = (a: number, b: number, d = 0.01) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`);
 
 test('tax with and without a homestead', () => {
@@ -24,3 +24,11 @@ test('the city comes from the address first, then the area', () => {
 });
 
 test('loan payment', () => { near(loanPayment(500_000, 6, 30), 2997.75); near(loanPayment(360_000, 0, 30), 1000); assert.equal(loanPayment(0, 6, 30), 0); });
+
+test('an area takes its own city rate, and an unknown area has none', () => {
+  assert.equal(areaTax('brickell')?.key, 'miami');
+  assert.equal(areaTax('south-beach')?.name, 'Miami Beach');
+  assert.equal(areaTax('key-biscayne')?.rank, 1);
+  const top = areaTax('north-bay-village'); assert.equal(top?.rank, top?.of);
+  assert.equal(areaTax('palm-beach'), null);
+});

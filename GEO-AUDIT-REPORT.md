@@ -4,6 +4,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 
 **Update, December 25, 2026 (year change).** 866 pages checked on a local build of the live data: 0 errors, 0 warnings. The 15 list guides ("All 25 Compared", "Under $500K", "Tallest") had been frozen since November 21; they are now written from the live listings on every build, with titles, counts, dates and sitemap dates to match. Content quality moves from 80 to 84 by my judgement; the other scores below are unchanged and were not re-measured.
 
+**Update, December 26, 2026 (area content).** 23 area pages gained a "Property tax in ..." section with the city's 2026 rate, the bill on $1 million of taxable value and its rank among 20 cities. 873 pages checked on a local build: 0 errors, 0 warnings. Content quality 84 → 85 by my judgement; other scores not re-measured.
+
 ## Scores
 
 | Area | Before | After fixes | Notes |

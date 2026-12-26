@@ -2284,3 +2284,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - New: homepage story, project pages, heights yard, area and developer pages, own card second in results. Styles in `src/app/next.css`, parts in `src/components/next/`.
 - `src/lib/sourced.ts` holds every price, deposit plan and date with its source; `src/lib/supabase.ts` on the branch hides any price that is not in it. Area text that describes who lives there is left out at render (`placeOnly`); the same sentences are still on the live site and in the database.
 - Preview check: Vercel blocks our headless browser at random (403) when it loads fast. Film and test the local build; check the preview with single slow requests.
+
+## 26 Dec 2026, round at 18:07 UTC: SEO and content
+- Area pages: "Property tax in ..." section on 23 of 24 areas (none for Palm Beach: no projects and no rate on file). Rates come from `src/lib/property-tax.ts`; new helper `areaTax`, tested. Update with the October rates.
+- Research: ManhattanMiami has one blog post on Miami-Dade rates by city; the county appraiser publishes the source charts. We now put the figure on each area page, across three counties.
+- Merge note: the `redesign` branch also changes the area page; keep this section when merging.
+- Held: area text that describes who lives there. Tal was asked on 26 Dec whether to remove it from the live site.
+- **Next:** batch 18: PALMA, Glass House Boca Raton, Six Fisher Island, Cassia, Bungalow East.
