@@ -205,3 +205,29 @@
 :where(.g) .newsmentions{list-style:none;padding:0;margin:8px 0 0}:where(.g) .newsmentions li{border-top:1px solid var(--border);padding:12px 0;font-weight:600}:where(.g) .newsmentions small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
 /* Articles: real bullets and numbers, and a second link in a sentence stays in the sentence */
 :where(.g) .story>div>div>ul:not(.chips){list-style:disc}:where(.g) .story>div>div>ol{list-style:decimal}:where(.g) .story>div>div>:is(ul,ol)>li::marker{color:var(--sea);font-weight:600}:where(.g) .story :is(p,li) a+a{display:inline;margin:0}
+
+/* Closing-cost calculator */
+.g .story .costcalc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff}
+.g .story .costcalc form{display:grid;gap:18px;padding:26px;align-content:start}
+.g .story .costcalc fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.g .story .costcalc label,.g .story .costcalc legend{font-size:14px;font-weight:600}
+.g .story .costcalc form>label:not(.pick){display:grid;gap:6px}
+.g .story .costcalc .pick{display:flex;gap:9px;align-items:flex-start;font-weight:450;font-size:15px;min-height:28px}
+.g .story .costcalc .pick input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--sea)}
+.g .story .costcalc :is(select,input:not([type=radio],[type=checkbox],[type=range])){width:100%;min-height:46px;border:1px solid #8a9ba3;border-radius:10px;padding:0 12px;font-size:16px;font-weight:450;background:#fff}
+.g .story .costcalc input[type=range]{width:100%;height:28px;accent-color:var(--sea)}
+.g .story .costcalc .money{position:relative;display:block}.g .story .costcalc .money:before{content:"$";position:absolute;left:13px;top:11px;font-weight:450;color:var(--muted)}.g .story .costcalc .money input:not([type=range]){padding-left:27px}
+.g .story .costcalc small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.g .story .costcalc .sum{background:#07353d;color:#fff;padding:26px}
+.g .story .costcalc .sum p{margin:0;font-size:15px}
+.g .story .costcalc .sum strong{display:block;font-family:var(--head);font-size:clamp(38px,4.4vw,56px);line-height:1.1;letter-spacing:-.03em;color:#fff}
+.g .story .costcalc .sum dl{margin:20px 0 0}.g .story .costcalc .sum dl>div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #ffffff2e;padding:11px 0}
+.g .story .costcalc .sum dt{font-size:15px}.g .story .costcalc .sum dd{font-weight:600;font-variant-numeric:tabular-nums}.g .story .costcalc .sum small{color:#c4d9d8}
+.g .story .costcalc .sum .warn{margin-top:14px;border-top:1px solid #ffffff2e;padding-top:14px;color:#ffd0b3}
+@media(max-width:1180px){.g .story .costcalc{grid-template-columns:1fr}}
+@media(max-width:760px){.g .story .costcalc form,.g .story .costcalc .sum{padding:20px}}
+.g .story .costcalc .sum :is(p,dt,dd){color:#fff}.g .story .costcalc .sum .warn{color:#ffd0b3}
+.g .story .costcalc .sum dd{white-space:nowrap;overflow-wrap:normal;margin:0;font-size:16px}
+.g .story .costcalc .pick{margin:0;padding:0;line-height:1.45}.g .story .costcalc .pick input{margin:2px 0 0;min-height:18px}
+.g .story .costtable{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.g .story .costtable :is(th,td){text-align:right;padding:11px 6px;border-bottom:1px solid var(--border)}.g .story .costtable :is(th,td):first-child{text-align:left;padding-left:0}
+@media(max-width:760px){.g .readgrid:has(.costcalc)>aside{display:none}.g .story .costtable{font-size:13.5px}}

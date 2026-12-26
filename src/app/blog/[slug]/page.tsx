@@ -287,6 +287,7 @@ export default async function BlogPostPage({ params }: Props) {
                         <Link href="/new-condos-miami-beach">Miami Beach condos</Link>
                         <Link href="/new-condos-downtown-miami">Downtown Miami</Link>
                         <Link href="/florida-condo-buyer-rights">Florida buyer rights</Link>
+                        <Link href="/closing-cost-calculator">Closing cost calculator</Link>
                       </div>
                     </div>
                     <div>

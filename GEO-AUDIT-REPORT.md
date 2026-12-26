@@ -390,3 +390,7 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - 12 search titles changed: 11 lose "2026", and all are now under 60 characters. Lists in articles show bullets and numbers again.
 - Three investment guides that gave unsourced returns were rewritten the same day with sourced figures, with the owner's OK.
 - Scores (my judgement): content quality 84 → 87; titles 96 → 97.
+
+## 2026-12-26 00:00 UTC: keyword gap, closing-cost calculator (local build, 870 pages, 0 errors)
+- "Miami closing cost calculator" was held by two brokerages; we had only an article. New /closing-cost-calculator with a working tool, a table at five prices, the rates with official sources, five questions, and WebApplication, FAQ and breadcrumb data. Every unsold listing with a starting price links to it.
+- Score (my judgement): keyword coverage 95 → 96.

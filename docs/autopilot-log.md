@@ -2201,3 +2201,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Research idea: "what will be built in front of me". For a chosen tower and floor, list the unfinished towers inside its view cone. We already have positions, heights and the floor view; no new data.
 - **Next:** closing-cost calculator. Then batch 16: Ritz-Carlton Fort Lauderdale Beach, The Delmore, The Rider, Surf House, 7200 Collins (clear views in our own galleries).
 - Live position check not done: Vercel's bot check refused the test browser. Retry next round (Raleigh first).
+
+## 26 Dec 2026, round at 00:00 UTC: closing-cost calculator
+- New page /closing-cost-calculator: price, county, mortgage, new or resale, developer's fee, association fee, own quotes. Rates from state law, the title-insurance rule and the Miami-Dade clerk; all in `src/lib/closing-costs.ts` with tests. Nothing typed is sent or stored.
+- We do not guess lawyer, lender or developer fees: those boxes start empty, with a note that many Miami developers charge a closing fee (Condo Black Book: 1.7% to 2%).
+- Each listing with a starting price opens it filled in. Linked from the footer, guides, sitemap and llms.txt.
+- The closing-costs guide never mentioned the percentage fee; added with its source. Backup in data/corrections/2026-12-26-closing-costs-guide.json.
+- Recheck each January and July (when Florida laws change): deed and mortgage tax, title bands, recording fees.
+- Research: Manhattan Miami and Hauseit have calculators; neither opens from a listing with its price. Next idea: monthly cost on a listing (property tax by city, association fee, loan).
+- **Next:** tower batch 16: Ritz-Carlton Fort Lauderdale Beach, The Delmore, The Rider, Surf House, 7200 Collins. Live position check for Raleigh still open.
