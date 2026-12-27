@@ -161,7 +161,7 @@ function developerTable(projects: GuideProject[], top = 10): string {
   const homes = (ps: GuideProject[]) => ps.reduce((n, p) => n + (p.totalUnits || 0), 0);
   const rows = [...by].filter(([, ps]) => ps.length > 1).sort((a, b) => b[1].length - a[1].length || homes(b[1]) - homes(a[1]) || a[0].localeCompare(b[0])).slice(0, top);
   if (!rows.length) return 'See [every developer we track](/developers).';
-  return ['| Developer | Unfinished projects | Homes | Under construction | Largest of them |', '|---|---|---|---|---|', ...rows.map(([d, ps]) => `| **${d}** | ${ps.length} | ${homes(ps).toLocaleString('en-US')} | ${ps.filter(rising).length} | ${[...ps].sort((a, b) => (b.totalUnits || 0) - (a.totalUnits || 0)).slice(0, 3).map(link).join(', ')} |`)].join('\n');
+  return ['| Developer | Unfinished projects | Homes | Under construction | Largest one |', '|---|---|---|---|---|', ...rows.map(([d, ps]) => `| **${d}** | ${ps.length} | ${homes(ps).toLocaleString('en-US')} | ${ps.filter(rising).length} | ${[...ps].sort((a, b) => (b.totalUnits || 0) - (a.totalUnits || 0)).slice(0, 1).map(link).join('')} |`)].join('\n');
 }
 
 /** Areas side by side: how much is being built in each */
