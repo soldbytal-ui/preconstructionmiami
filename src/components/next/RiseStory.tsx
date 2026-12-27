@@ -44,7 +44,7 @@ export default function RiseStory() {
       num.textContent = Math.round(p) + '%'; bar.style.height = p + '%'; paid.style.opacity = String(span(t, 0.13, 0.17) * (1 - span(t, 0.82, 0.86))); st.style.setProperty('--v', String(1 - span(t, 0.82, 0.88)));
     };
     root.classList.add('live'); fit();
-    const near = new IntersectionObserver((l) => { if (l.some((e) => e.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '900px 0px' }); near.observe(root);
+    const near = new IntersectionObserver((l) => { if (l.some((e) => e.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '150px 0px' }); near.observe(root);
     const vis = new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) step(); }); vis.observe(root);
     addEventListener('resize', fit);
     return () => { dead = true; cancelAnimationFrame(raf); near.disconnect(); vis.disconnect(); removeEventListener('resize', fit); };

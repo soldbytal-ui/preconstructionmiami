@@ -40,8 +40,9 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
     <section className={`scene home night ${mode === 'open' ? 'flying openview' : mode === 'city' ? 'incity' : ''}`} aria-label="Miami in 3D">
       {mode === 'open' && (
         <div className={`herophoto${seen && !failed ? ' away' : ''}`}>
+          {/* phones get a small upright crop */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/home/brickell.webp" srcSet="/home/brickell-800.webp 800w, /home/brickell.webp 1600w" sizes="100vw" width={1600} height={900} alt="Brickell towers with Biscayne Bay behind them" fetchPriority="high" />
+          <picture><source media="(max-width: 760px)" srcSet="/home/brickell-tall.webp" width={676} height={800} /><img src="/home/brickell.webp" srcSet="/home/brickell-800.webp 800w, /home/brickell.webp 1600w" sizes="100vw" width={1600} height={900} alt="Brickell towers with Biscayne Bay behind them" fetchPriority="high" /></picture>
           <small>Photo: <a href="https://commons.wikimedia.org/wiki/User:Rhododendrites" rel="noopener nofollow">Rhododendrites</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener nofollow">CC BY-SA 4.0</a>, cropped</small>
         </div>
       )}
