@@ -4,16 +4,22 @@ export const revalidate = 21600;
 import Link from 'next/link';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
-import { formatPrice } from '@/lib/utils';
 import { generateLocalBusinessSchema, generateWebSiteSchema, generateHowToSchema } from '@/lib/seo';
 import ProjectCard from '@/components/projects/ProjectCard';
 import HomeHero from '@/components/home/HomeHero';
-import SkylineLineup from '@/components/skyline/SkylineLineup';
+import { Fragment } from 'react';
+import HeightsYard from '@/components/next/HeightsYard';
+import BuySteps from '@/components/next/BuySteps';
+import CoastSlider, { type CoastArea } from '@/components/next/CoastSlider';
+import OwnCard from '@/components/next/OwnCard';
+import { AREA_PICTURE } from '@/lib/area-pictures';
+import { yardTowers } from '@/lib/yard';
+
 import InquiryForm from '@/components/projects/InquiryForm';
 
 const Arrow = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>;
 const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
-import { getSkyline, fmtFt } from '@/lib/skyline';
+import { getSkyline } from '@/lib/skyline';
 
 export default async function HomePage() {
   const featuredRes = await supabase
@@ -22,7 +28,7 @@ export default async function HomePage() {
     .eq('featured', true)
     .not('mainImageUrl', 'is', null) // home cards only show projects that have a photo
     .order('priceMin', { ascending: false })
-    .limit(6);
+    .limit(8);
 
   const neighborhoodRes = await supabase
     .from('neighborhoods')
@@ -61,7 +67,14 @@ export default async function HomePage() {
 
   const skyline = (await getSkyline()).filter((t) => t.status !== 'COMPLETED');
   const rising = skyline.filter((t) => t.status === 'UNDER_CONSTRUCTION' || t.status === 'NEAR_COMPLETION').length;
-  const tallest = skyline.find((t) => t.heightSource === 'published') || skyline[0];
+  const { data: areaRows } = await supabase.from('projects').select('name, slug, floors, status, latitude, mainImageUrl, neighborhood:neighborhoods(name, slug)').neq('status', 'COMPLETED');
+  const byArea = new Map<string, any[]>();
+  for (const r of (areaRows || []) as any[]) if (r.neighborhood) byArea.set(r.neighborhood.slug, [...(byArea.get(r.neighborhood.slug) || []), r]);
+  // North to south, each area shown by the rendering of its tallest project that has one
+  const coast: CoastArea[] = [...byArea].map(([slug, list]) => {
+    const tall = [...list].sort((a, b) => (b.floors || 0) - (a.floors || 0)), pic = tall.find((x) => x.slug === AREA_PICTURE[slug] && x.mainImageUrl) || tall.find((x) => x.mainImageUrl), lats = list.map((x) => Number(x.latitude)).filter(Boolean).sort((a, b) => a - b);
+    return { slug, name: list[0].neighborhood.name, n: list.length, building: list.filter((x) => x.status === 'UNDER_CONSTRUCTION' || x.status === 'NEAR_COMPLETION').length, pic: pic?.mainImageUrl || '', picName: pic?.name || '', tall: tall[0].name, floors: tall[0].floors || 0, lat: lats[Math.floor(lats.length / 2)] || 0 };
+  }).filter((a) => a.pic).sort((a, b) => b.lat - a.lat);
   const hoodRows = neighborhoodsWithCount.filter((n: any) => n._count.projects > 0).sort((a: any, b: any) => b._count.projects - a._count.projects).slice(0, 12);
 
   const schema = generateLocalBusinessSchema();
@@ -80,7 +93,26 @@ export default async function HomePage() {
       <div className="g page p1 pt-14 min-[1140px]:pt-[70px]">
         <HomeHero total={totalProjects} rising={rising} />
 
+      </div>
+
+      <BuySteps />
+
+      <div className="n">
+        <HeightsYard towers={yardTowers(skyline)} start={['waldorf-astoria-residences-miami', 'cipriani-residences-miami', 'bentley-residences-sunny-isles', 'jem-private-residences']} />
+        <p className="under"><Link href="/tallest-buildings" className="more">See the full ranking by height</Link></p>
+        {coast.length > 0 && <CoastSlider areas={coast} first={Math.max(0, coast.findIndex((c) => c.slug === 'brickell'))} />}
+      </div>
+
+      <div className="g page p1 after">
         <div className="wrap">
+          <section className="gblock" id="market">
+            <div className="sectitle"><div><h2>On the market now</h2></div><Link href="/new-condos" className="textlink">Browse all {totalProjects} projects<Arrow /></Link></div>
+            <div className="props">
+              {sortedFeatured.map((project: any, i: number) => <Fragment key={project.id}>{i === 1 && <OwnCard />}<ProjectCard project={project} /></Fragment>)}
+            </div>
+            <p><small>Pictures are the developers’ renderings. A price shows only when we have a published source for it. Checked December 26, 2026.</small></p>
+          </section>
+
           <div className="values">
             {[
               ['M12 3 3 8l9 5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5', 'Every tower on one map', 'Fly around a 3D model of the city and see where each project stands and what surrounds it.'],
@@ -91,39 +123,13 @@ export default async function HomePage() {
             ))}
           </div>
 
-          <section className="gblock" id="market">
-            <div className="sectitle"><div><div className="eyebrow">Featured developments</div><h2>On the market now</h2></div><Link href="/new-condos" className="textlink">Browse all {totalProjects} projects<Arrow /></Link></div>
-            <div className="props">
-              {sortedFeatured.map((project: any) => <ProjectCard key={project.id} project={project} />)}
-            </div>
-          </section>
-
-          <section className="gblock" id="skyline">
-            <div className="sectitle"><div><div className="eyebrow">Compare heights</div><h2>The tallest, drawn to one scale</h2></div><Link href="/tallest-buildings" className="textlink">See the full ranking<Arrow /></Link></div>
-            {tallest && <p>The tallest with a published height is <Link href={`/properties/${tallest.slug}`}>{tallest.name}</Link>, at {fmtFt(tallest.heightM)} feet.</p>}
-            <div className="mt-6 overflow-hidden rounded-[16px]"><SkylineLineup towers={skyline.slice(0, 40)} total={skyline.length} /></div>
-          </section>
-
-          <section className="gblock" id="areas">
-            <div className="sectitle"><div><div className="eyebrow">South Florida</div><h2>Where it&apos;s being built</h2></div><Link href="/areas" className="textlink">All {totalNeighborhoods} neighborhoods<Arrow /></Link></div>
+          <section className="gblock" id="places">
+            <div className="sectitle"><div><h2>Where it&apos;s being built</h2></div><Link href="/areas" className="textlink">All {totalNeighborhoods} neighborhoods<Arrow /></Link></div>
             <div className="areas">
               {hoodRows.map((n: any) => (
                 <Link key={n.id} href={`/new-condos-${n.slug}`}><strong>{n.name}</strong><span>{n._count.projects} {n._count.projects === 1 ? 'project' : 'projects'}</span><Out /></Link>
               ))}
             </div>
-          </section>
-
-          <section className="gblock" id="buying">
-            <div className="sectitle"><div><h2>How buying before completion works</h2></div></div>
-            <div className="steps">
-              {[
-                ['Reserve', 'A deposit holds a residence while the developer prepares contracts.'],
-                ['Sign the contract', 'You sign the purchase agreement and pay the first contract deposit.'],
-                ['Pay as it rises', 'Further deposits fall due at construction milestones such as groundbreaking and topping off.'],
-                ['Close', 'The balance is paid at closing, once the building receives its certificate of occupancy.'],
-              ].map(([h, p], i) => <div key={h}><div>{i + 1}</div><h3>{h}</h3><p>{p}</p></div>)}
-            </div>
-            <p>This is a general outline, not legal or financial advice. Deposit amounts, refund terms and timing differ between projects; read the contract with a Florida real estate attorney.</p>
           </section>
 
           {devLogos.length > 0 && (

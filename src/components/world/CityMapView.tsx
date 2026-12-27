@@ -26,16 +26,20 @@ const CSS = `
 .pcm-tag b{font-size:12.5px;font-weight:600;max-width:166px;overflow:hidden;text-overflow:ellipsis}.pcm-tag span{font-size:11px;font-weight:500;color:#64F4D0}
 .pcm-tag.on{opacity:1;visibility:visible;pointer-events:auto}.pcm-tag:hover,.pcm-tag.sel{background:#64F4D0;color:#081B30}.pcm-tag:hover span,.pcm-tag.sel span{color:#00453e}
 .pcm-tag.pin{height:34px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.94);color:#081B30;border-color:rgba(8,27,48,.18);box-shadow:0 2px 8px rgba(8,27,48,.2)}.pcm-tag.pin b{font-size:11.5px}.pcm-tag.pin span{font-size:10.5px;color:#506176}
-.pcm-tag.dot{height:16px;width:16px;padding:0;border-radius:50%;background:#fff;border:4px solid #081B30;box-shadow:0 1px 5px rgba(8,27,48,.5)}.pcm-tag.dot b,.pcm-tag.dot span{display:none}.pcm-tag.dot:hover{background:#64F4D0;height:28px;width:auto;padding:0 10px;border-width:1px;border-radius:9px;z-index:5}.pcm-tag.dot:hover b{display:block}
+.pcm-tag.dot{height:16px;width:16px;min-width:0!important;min-height:0!important;padding:0;border-radius:50%;background:#fff;border:4px solid #081B30;box-shadow:0 1px 5px rgba(8,27,48,.5)}.pcm-tag.dot b,.pcm-tag.dot span{display:none}.pcm-tag.dot:hover{background:#64F4D0;height:28px;width:auto;padding:0 10px;border-width:1px;border-radius:9px;z-index:5}.pcm-tag.dot:hover b{display:block}
 .solo .pcm-tag:not(.pin){border:2px solid var(--stage,#64F4D0);box-shadow:0 0 14px var(--stage,#64F4D0)}.solo .pcm-tag:not(.pin):not(:hover):not(.sel) span{color:var(--stage,#64F4D0)}
+.quiet .pcm-tag{height:32px;background:#fff;color:#081B30;border:0;box-shadow:0 3px 14px rgba(4,30,42,.28)}.quiet .pcm-tag{max-width:260px}.quiet .pcm-tag b{max-width:236px}.quiet .pcm-tag span{display:none}.quiet .pcm-tag:hover{background:#081B30;color:#fff}
 .pcm-tag.rail{height:26px}.pcm-tag.rail span{display:none}.pcm-tag.rail.on{pointer-events:none}`;
+
+/** The home page's opening view, over Bayside marina towards the Waldorf Astoria: Tal's own view of 26 Dec 2026, a little lower so there is sky behind the headline */
+const HOME_VIEW = (small: boolean) => (small ? { lat: 25.7752, lng: -80.1884, from: 74, dist: 900, up: 330 } : { lat: 25.7755, lng: -80.1884, from: 63, dist: 1000, up: 300 });
 
 const HOW = (touch: boolean) => (touch ? 'Double-tap a spot to go there. Slide two fingers to move.' : 'Double-click a spot to go there. Drag to turn, right-drag to slide.');
 
 type Card = { kind: 'project'; p: MapProject } | { kind: 'building'; name: string; href: string; facts: string; img?: string; credit?: string; lat?: number; lng?: number; floors?: number; address?: string } | { kind: 'cons'; name: string; href: string; facts: string; text: string };
 type Hit = { key: string; name: string; note: string; score: number; go: () => void };
 
-export default function CityMapView({ tower, focus, embed, onFail, onGround, grounds = [['map', 'Map'], ['satellite', 'Satellite']], solo: startSolo = false, shown = true }: CityMapProps & { onFail: () => void }) {
+export default function CityMapView({ tower, focus, embed, onFail, onGround, grounds = [['map', 'Map'], ['satellite', 'Satellite']], solo: startSolo = false, shown = true, backdrop = false, taken, playing = true, onShown, onDrift, onUse }: CityMapProps & { onFail: () => void }) {
   const box = useRef<HTMLDivElement>(null), engine = useRef<RealCity | null>(null), wrap = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false), [busy, setBusy] = useState(true), [credits, setCredits] = useState('');
   const [projects, setProjects] = useState<MapProject[]>([]), [card, setCard] = useState<Card | null>(null);
@@ -44,7 +48,9 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   const [solo, setSolo] = useState(startSolo);
   const [q, setQ] = useState(''), [at, setAt] = useState(0), [options, setOptions] = useState(false);
   const [spinning, setSpinning] = useState(false), [floor, setFloor] = useState(20), [inside, setInside] = useState(false), [bearing, setBearing] = useState(90);
-  const [touched, setTouched] = useState(false);
+  const [touched, setTouched] = useState(!!taken);
+  // The home page: a quiet picture first (`backdrop`), the ordinary map once the visitor takes it over
+  const quiet = useRef(backdrop), revealed = useRef(false), says = useRef({ onShown, onDrift, onUse }); says.current = { onShown, onDrift, onUse };
   const all = useRef({ heights: {} as Record<string, number>, pins: [] as RealPin[], existing: {} as Record<string, any>, cons: {} as Record<string, any> });
   const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
 
@@ -52,7 +58,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
     const el = box.current; if (!el) return;
     let gone = false;
     const mobile = touch || window.innerWidth < 700, want = tower?.slug || new URLSearchParams(window.location.search).get('project');
-    const start = tower ? { lat: tower.lat, lng: tower.lng, from: 105, dist: Math.max(420, tower.heightM * 2.6), up: Math.max(150, tower.heightM * 0.95) } : focus ? viewNear(focus.lat, focus.lng) : CITY_AREAS[0];
+    const start = tower ? { lat: tower.lat, lng: tower.lng, from: 105, dist: Math.max(420, tower.heightM * 2.6), up: Math.max(150, tower.heightM * 0.95) } : backdrop ? HOME_VIEW(mobile) : focus ? viewNear(focus.lat, focus.lng) : CITY_AREAS[0];
     const data = Promise.all([loadBuildings(), fetch('/tower-models.json').then((r) => r.json()), loadOnce('/api/tower-detail').then((d) => d || {}), import('./arch/placeProfiles')]);
     // The city starts downloading straight away; the towers join it as soon as their data is here
     const boot = (async () => {
@@ -61,9 +67,9 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
       if (want && !tower) { const [d] = await data, p = d && Object.values(d.projects).find((x) => x.slug === want); if (p?.latitude) first = { lat: p.latitude, lng: p.longitude, from: 105, dist: 600, up: 260 }; }
       if (gone) return;
       engine.current = mod.createRealCity(el, {
-        apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY!, mobile, start: first, embed,
-        onReady: () => setReady(true), onBusy: setBusy, onCredits: setCredits, onFail, onLook: setBearing, onSpin: setSpinning,
-        onPick: (slug) => { if (slug) open.current(slug, false); else if (!tower) setCard(null); },     // a listing's map always has one tower chosen
+        apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY!, mobile, start: first, embed, backdrop, onDrift: (on) => says.current.onDrift?.(on),
+        onReady: () => { setReady(true); if (backdrop) setTimeout(() => reveal.current(), 9000); }, onBusy: (b) => { setBusy(b); if (!b) reveal.current(); }, onCredits: setCredits, onFail, onLook: setBearing, onSpin: setSpinning,
+        onPick: (slug) => { if (slug) { if (quiet.current) says.current.onUse?.(); open.current(slug, quiet.current); } else if (!tower) setCard(null); },     // a listing's map always has one tower chosen
         onPin: (p) => { if (!tower) openPin.current(p); },
       });
       const [d, models, filed, place] = await data; if (gone || !d) return;
@@ -91,6 +97,11 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Shown once the view is sharp, or after nine seconds at the latest; only then does it start to move
+  const reveal = useRef(() => {}), play = useRef(playing); play.current = playing;
+  reveal.current = () => { if (revealed.current || !engine.current) return; revealed.current = true; says.current.onShown?.(); if (quiet.current && play.current) engine.current.drift(true); };
+  useEffect(() => { if (quiet.current && !backdrop) setTouched(true); quiet.current = backdrop; engine.current?.backdrop(backdrop); if (backdrop) { leave(); setCard(null); engine.current?.select(null); if (revealed.current) { engine.current?.go(HOME_VIEW(touch || window.innerWidth < 700)); } } /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [backdrop]);
+  useEffect(() => { if (revealed.current && quiet.current) engine.current?.drift(playing); }, [playing]);
   useEffect(() => { if (embed) return; if (card) document.body.dataset.mapcard = '1'; else delete document.body.dataset.mapcard; return () => { delete document.body.dataset.mapcard; }; }, [card, embed]);
   useEffect(() => { engine.current?.filter(stage, year); }, [stage, year, projects]);
   useEffect(() => { engine.current?.showPins([...((finished && !solo) || stage === 'done' ? ['done' as const] : []), ...(cons ? ['cons' as const] : []), ...(rail ? ['rail' as const] : [])]); }, [finished, cons, rail, stage, ready, solo]);
@@ -185,7 +196,8 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
       <div ref={box} className="absolute inset-0" />
 
       {/* On a phone the page must still scroll past an embedded map, so it takes a tap to start using it */}
-      {embed && touch && !touched && ready && <button type="button" onClick={() => setTouched(true)} className="absolute inset-0 z-20 flex items-center justify-center" style={{ touchAction: 'pan-y' }}><span className="rounded-full bg-[#081B30]/90 px-5 py-3 text-sm font-semibold text-white shadow-lg">Tap to explore</span></button>}
+      {backdrop && touch && <button type="button" aria-label="Explore the city in 3D" onClick={() => { setTouched(true); onUse?.(); }} className="absolute inset-0 z-20" style={{ touchAction: 'pan-y' }} />}
+      {embed && touch && !touched && ready && !backdrop && <button type="button" onClick={() => setTouched(true)} className="absolute inset-0 z-20 flex items-center justify-center" style={{ touchAction: 'pan-y' }}><span className="rounded-full bg-[#081B30]/90 px-5 py-3 text-sm font-semibold text-white shadow-lg">Tap to explore</span></button>}
 
       {!embed && !inside && (
         <div className="absolute left-3 right-3 top-3 z-10 rounded-2xl bg-white p-2.5 shadow-lg sm:right-auto sm:w-[320px] sm:p-3">
@@ -235,7 +247,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
       {!embed && ready && !touched && !card && <p className="pointer-events-none absolute bottom-24 left-1/2 z-10 w-max max-w-[calc(100%-32px)] -translate-x-1/2 rounded-2xl bg-[#081B30]/85 px-4 py-2.5 text-center text-[13px] leading-snug text-white shadow">{HOW(touch)}</p>}
       {busy && <p role="status" className={`pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#081B30]/85 px-4 py-2 text-[13px] text-white shadow ${ready ? 'sr-only' : 'top-1/2'}`}>Loading the city…</p>}
 
-      {!tower && card && ready && (
+      {!tower && card && ready && !backdrop && (
         <div className={`absolute bottom-[72px] left-3 right-3 z-20 max-h-[62%] overflow-y-auto rounded-2xl bg-white p-4 shadow-xl sm:left-auto sm:w-[330px] ${inside ? '' : 'sm:max-h-[calc(100%-96px)]'}`}>
           <button type="button" onClick={close} aria-label="Close" className="absolute right-2 top-2 z-10 h-9 w-9 rounded-full bg-white/90 text-lg hover:bg-[#e6ecee]">×</button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -260,9 +272,9 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
         </div>
       )}
 
-      {embed && ready && (
+      {embed && ready && !backdrop && (
         <div className="absolute right-3 top-3 z-30 w-[250px] max-w-[calc(100%-24px)] space-y-2">
-          <Link href={tower ? `/miami-3d?project=${p?.slug || tower.slug}` : '/miami-3d'} className="ml-auto block w-fit rounded-full bg-white px-4 py-2 text-[13px] font-semibold shadow-lg">Open the full map</Link>
+          <Link href={tower ? `/miami-3d?project=${p?.slug || tower.slug}` : '/miami-3d'} className="ml-auto block w-fit openfull rounded-full bg-white px-4 py-2 text-[13px] font-semibold shadow-lg">Open the full map</Link>
           {other && <div className="hidden sm:block">{other}</div>}
           {tower && canStand && <div className="hidden rounded-xl shadow-lg sm:block">{FloorTools()}</div>}
           {tower && canStand && !inside && round('ml-auto block w-fit rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#081B30] shadow-lg')}

@@ -1,7 +1,8 @@
 import RelatedGuides from '@/components/blog/RelatedGuides';
 export const dynamic = 'force-dynamic';
 
-import { Suspense } from 'react';
+import { Fragment, Suspense } from 'react';
+import OwnCard from '@/components/next/OwnCard';
 import Link from 'next/link';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
@@ -114,9 +115,8 @@ export default async function NewCondosPage({ searchParams }: Props) {
         <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / All new condos</nav>
         <header className="intro">
           <div>
-            <div className="eyebrow">Project directory</div>
             <h1>Every pre-construction condo, in one list</h1>
-            <p>{live.length} pre-construction towers and residences across Miami-Dade, Broward and Palm Beach. Filter by area, stage and budget.</p>
+            <p>{live.length} pre-construction towers and residences across Miami-Dade, Broward and Palm Beach. Filter by area, stage and budget. A price shows only when we can name its source.</p>
           </div>
           <Link href="/miami-3d" className="btn">
             <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5v10m0-10L3 7" /></svg>Open 3D map
@@ -131,7 +131,7 @@ export default async function NewCondosPage({ searchParams }: Props) {
 
           {projects.length > 0 ? (
             <div className="props results">
-              {pageProjects.map((project: any) => <ProjectCard key={project.id} project={project} />)}
+              {pageProjects.map((project: any, i: number) => <Fragment key={project.id}>{i === 1 && <OwnCard />}<ProjectCard project={project} /></Fragment>)}
             </div>
           ) : (
             <div className="empty">

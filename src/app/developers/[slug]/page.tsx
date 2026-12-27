@@ -12,6 +12,11 @@ import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
 import { formatPrice, formatPriceRange } from '@/lib/utils';
 import { generateBreadcrumbSchema, fitTitle, DEFAULT_OG } from '@/lib/seo';
+import { Fragment } from 'react';
+import { getSkyline } from '@/lib/skyline';
+import { yardTowers } from '@/lib/yard';
+import TowerRow from '@/components/next/TowerRow';
+import OwnCard from '@/components/next/OwnCard';
 import ProjectCard from '@/components/projects/ProjectCard';
 import DevLogo from '@/components/ui/DevLogo';
 
@@ -129,10 +134,14 @@ export default async function DeveloperProfilePage({ params }: Props) {
   const neighborhoods = [...new Set(allProjects.map((p: any) => p.neighborhood?.name).filter(Boolean))];
   const priceMinAll = Math.min(...allProjects.map((p: any) => p.priceMin).filter(Boolean));
   const priceMaxAll = Math.max(...allProjects.map((p: any) => p.priceMax).filter(Boolean));
-  const yearsActive = developer.foundedYear
-    ? new Date().getFullYear() - developer.foundedYear
-    : null;
 
+  const row = yardTowers((await getSkyline()).filter((t) => t.status !== 'COMPLETED' && allProjects.some((p: any) => p.slug === t.slug)));
+  const isDone = (p: any) => p.status === 'COMPLETED', finished = [...completedBuildings.map((b: any) => b.name), ...allProjects.filter(isDone).map((p: any) => p.name)];
+  const record = `${allProjects.filter((p: any) => !isDone(p)).length} new ${allProjects.filter((p: any) => !isDone(p)).length === 1 ? 'project' : 'projects'}${neighborhoods.length ? ` in ${neighborhoods.length === 1 ? neighborhoods[0] : `${neighborhoods.length} South Florida areas`}` : ''}${finished.length ? `, and ${new Set(finished).size} finished ${new Set(finished).size === 1 ? 'building' : 'buildings'} we have profiled` : ''}.`;
+  const trail = [
+    ...completedBuildings.filter((b: any) => b.yearBuilt).map((b: any) => ({ year: Number(b.yearBuilt), name: b.name, href: `/buildings/${b.slug}`, what: [b.neighborhood?.name, b.floors && `${b.floors} storeys`].filter(Boolean).join(', '), next: false })),
+    ...allProjects.filter((p: any) => !isDone(p) && /^20\d\d$/.test(p.estCompletion || '') && Number(p.estCompletion) >= new Date().getFullYear()).map((p: any) => ({ year: Number(p.estCompletion), name: p.name, href: `/properties/${p.slug}`, what: `Expected${p.neighborhood ? `, ${p.neighborhood.name}` : ''}`, next: true })),
+  ].sort((a, b) => a.year - b.year || a.name.localeCompare(b.name));
   // Summary, table and questions are worked out from this developer's own listings
   const facts = projectFacts(allProjects as any);
   const summary = summarySentences(`by ${developer.name} in South Florida`, facts);
@@ -162,29 +171,21 @@ export default async function DeveloperProfilePage({ params }: Props) {
       {allProjects.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateProjectListSchema(`New condo projects by ${developer.name}`, allProjects as any)) }} />}
       {faqs.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }} />}
 
-      {/* Biscayne redesign (handoff page 15): crumb / intro with identity / stats / gblock sections */}
-      <div className="g page p15 pt-14 min-[1140px]:pt-[70px]">
-      <div className="wrap">
-        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / <Link href="/developers">Developers index</Link> / {developer.name}</nav>
-        <header className="intro">
-          <div>
-            <div className="eyebrow">Developer profile</div>
-            <h1>{developer.name}</h1>
-            <p>
-              {[developer.headquarters, developer.foundedYear ? `Est. ${developer.foundedYear}` : null].filter(Boolean).join(' \u00b7 ')}
-              {developer.websiteUrl && <>{(developer.headquarters || developer.foundedYear) ? ' \u00b7 ' : ''}<a href={developer.websiteUrl} target="_blank" rel="noopener noreferrer">Website ↗︎</a></>}
-            </p>
-          </div>
-          <div className="identity [&_img]:!h-auto [&_img]:!w-full [&_img]:!rounded-[22px] [&>div]:!w-full"><DevLogo src={developer.logoUrl} name={developer.name} size={120} /></div>
+      <div className="n pt-14 min-[1140px]:pt-[70px]">
+        <header className="firmhead">
+          <nav aria-label="Breadcrumb" className="path"><Link href="/">Home</Link> / <Link href="/developers">Developers index</Link> / {developer.name}</nav>
+          <div className="mark-box"><DevLogo src={developer.logoUrl} name={developer.name} size={96} /></div>
+          <h1>{developer.name}</h1>
+          <p>{record}</p>
+          <p className="where">{[developer.headquarters, developer.foundedYear ? `Founded ${developer.foundedYear}` : null].filter(Boolean).join(', ')}{developer.websiteUrl && <>{(developer.headquarters || developer.foundedYear) ? '. ' : ''}<a href={developer.websiteUrl} target="_blank" rel="noopener noreferrer">Website</a></>}</p>
         </header>
+        {row.length > 0 && <section className="stand"><h2>{row.length === 1 ? 'What it is building.' : 'Everything it is building, side by side.'}</h2><TowerRow towers={row} /><p className="fine under">Our own 3D illustrations, drawn to one scale. They are not accurate and should not be relied on.</p></section>}
+        {trail.length > 1 && <section className="band trail"><div className="in"><h2>Track record.</h2><p className="lead">Finished buildings we have profiled, by the year each was built, and what is due next.</p>
+          <ol>{trail.map((t) => <li key={t.href} className={t.next ? 'next' : ''}><b>{t.year}</b><Link href={t.href}>{t.name}</Link><span>{t.what}</span></li>)}</ol></div></section>}
+      </div>
 
-        <dl className="stats">
-          <div><dt>Projects on this site</dt><dd>{allProjects.length}</dd></div>
-          {neighborhoods.length > 0 && <div><dt>Neighbourhoods</dt><dd>{neighborhoods.length}</dd></div>}
-          {isFinite(priceMinAll) && <div><dt>Price range</dt><dd>{formatPriceRange(priceMinAll, priceMaxAll)}</dd></div>}
-          {yearsActive && <div><dt>Founded</dt><dd>{developer.foundedYear}</dd></div>}
-        </dl>
-
+      <div className="g page p15 details">
+      <div className="wrap">
         {developer.description && (
           <section className="gblock" id="about">
             <div className="sectitle"><div><h2>About {developer.name}</h2></div></div>
@@ -228,7 +229,7 @@ export default async function DeveloperProfilePage({ params }: Props) {
         {allProjects.length > 0 && (
           <section className="gblock" id="projects">
             <div className="sectitle"><div><h2>Projects by {developer.name}</h2></div></div>
-            <div className="props">{allProjects.map((p: any) => <ProjectCard key={p.id} project={p} />)}</div>
+            <div className="props">{allProjects.map((p: any, i: number) => <Fragment key={p.id}>{i === 1 && <OwnCard />}<ProjectCard project={p} /></Fragment>)}</div>
           </section>
         )}
 

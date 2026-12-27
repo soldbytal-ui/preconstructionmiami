@@ -10,6 +10,7 @@ import { Manrope, DM_Sans, DM_Mono, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import './gpt.css';
 import './biscayne.css';
+import './next.css';
 
 // Self-hosted by Next with size-matched fallbacks, so text no longer jumps when the web fonts arrive
 // (the Google Fonts stylesheet with display=swap caused layout shift, worst on phones).

@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { dataFetch } from './dataFetch';
+import { honest } from './sourced';
 
 const SUPABASE_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://fnyrtptmcazhmoztmuay.supabase.co';
@@ -17,6 +18,15 @@ const SUPABASE_ANON_KEY =
 const DATA_VERSION = '2026-12-27T09:16';
 const PREVIOUS_VERSION = '2026-12-27T06:22';
 
+// The redesign shows a price only when lib/sourced.ts has its source, so stored ones are swapped here, once, for every page.
+const walk = (v: any): any => (Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? (() => { const o: any = {}; for (const k in v) o[k] = walk(v[k]); return 'priceMin' in o ? honest(o) : o; })() : v);
+async function sourcedOnly(res: Response): Promise<Response> {
+  if (!res.ok || res.status === 204) return res;
+  const text = await res.text(), headers = new Headers(res.headers);
+  headers.delete('content-encoding'); headers.delete('content-length');
+  return new Response(text.includes('"priceMin"') ? JSON.stringify(walk(JSON.parse(text))) : text, { status: res.status, statusText: res.statusText, headers });
+}
+
 /** Public, read-only client for listings, neighborhoods, developers and blog. */
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   global: {
@@ -25,10 +35,10 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     // 6 hours. The database is a free-tier instance that has frozen at the same hour on 30 Nov and 1 Dec 2026, after
     // busy mornings of ~700 pages re-reading it. Edits made through the admin tower editor or the listing pipeline
     // refresh their pages at once (POST /api/revalidate); only edits made directly in the Supabase dashboard wait.
-    fetch: (input: RequestInfo | URL, init?: RequestInit) =>
-      typeof window === 'undefined'
-        ? dataFetch(input, init, { version: DATA_VERSION, previous: PREVIOUS_VERSION })
-        : fetch(input, init),
+    fetch: async (input: RequestInfo | URL, init?: RequestInit) =>
+      init?.method === 'HEAD' || (init?.method && init.method !== 'GET')
+        ? (typeof window === 'undefined' ? dataFetch(input, init, { version: DATA_VERSION, previous: PREVIOUS_VERSION }) : fetch(input, init))
+        : sourcedOnly(await (typeof window === 'undefined' ? dataFetch(input, init, { version: DATA_VERSION, previous: PREVIOUS_VERSION }) : fetch(input, init))),
   },
 });
 

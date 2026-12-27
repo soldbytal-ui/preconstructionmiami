@@ -8,8 +8,8 @@ const R = 200, S = R / RADIUS_M, FIRST = 6;
 const feet = (m: number) => Math.max(10, Math.round((m * 3.28084) / 10) * 10).toLocaleString('en-US');
 
 /** A plan of the new towers around a listing, north up, that answers "which of these would rise above my floor?" */
-export default function AroundPlan({ name, floors, heightM, towers }: { name: string; floors: number; heightM: number; towers: AroundTower[] }) {
-  const [floor, setFloor] = useState(Math.max(1, Math.round(floors * 0.6))), [all, setAll] = useState(false);
+export default function AroundPlan({ name, floors, heightM, towers, at }: { name: string; floors: number; heightM: number; towers: AroundTower[]; /** The floor, when a control elsewhere on the page sets it */ at?: number }) {
+  const [own, setFloor] = useState(Math.max(1, Math.round(floors * 0.6))), [all, setAll] = useState(false), floor = at ?? own;
   const spots = useMemo(() => spread(towers, 21 / S), [towers]);
   const eye = eyeHeight(heightM, floors, floor);
   return (
@@ -30,7 +30,7 @@ export default function AroundPlan({ name, floors, heightM, towers }: { name: st
         <p className="apkey"><span><i className="me" />{name}</span><span><i className="up" />Above your floor</span><span><i />Below it</span></p>
       </div>
       <div>
-        <label className="apfloor"><span>Your floor</span><b>{floor}</b><input type="range" min={1} max={floors} value={floor} onChange={(e) => setFloor(Number(e.target.value))} aria-label="Your floor" /></label>
+        {at === undefined && <label className="apfloor"><span>Your floor</span><b>{floor}</b><input type="range" min={1} max={floors} value={floor} onChange={(e) => setFloor(Number(e.target.value))} aria-label="Your floor" /></label>}
         <p aria-live="polite" className="apsay">{sayAbove(towers, eye, floor)}</p>
         <ol>
           {towers.map((t, i) => { const d = t.topM - eye; return (

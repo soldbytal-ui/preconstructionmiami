@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default async function AreasPage() {
   const [{ data: hoods, error }, { data: projects, error: e2 }] = await Promise.all([
     supabase.from('neighborhoods').select('id, name, slug').order('name'),
-    supabase.from('projects').select('neighborhoodId, priceMin, status, floors, name'),
+    supabase.from('projects').select('slug, neighborhoodId, priceMin, status, floors, name'),
   ]);
   throwIfOutage(error);
   throwIfOutage(e2);
