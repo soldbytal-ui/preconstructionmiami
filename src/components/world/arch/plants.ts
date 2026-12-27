@@ -23,14 +23,15 @@ export function shrub(b: PlantBuf, x: number, y: number, z: number, r: number, s
 }
 
 /** A coconut or royal palm: a leaning, tapering trunk and a full crown of arched fronds folded along the middle. */
-export function palm(leaf: PlantBuf, trunk: PlantBuf, x: number, y: number, z: number, h: number, seed = 1) {
-  const lean = 0.05 + 0.05 * rnd(seed + 2), at = (t: number): V => [x + Math.sin(seed) * h * lean * t * t, y + h * t, z + Math.cos(seed) * h * lean * t * t], R = [0.3, 0.2, 0.15], S = 5;
-  for (let k = 0; k < 2; k++) { const p = at(k / 2), q = at((k + 1) / 2); for (let i = 0; i < S; i++) { const a = (i / S) * Math.PI * 2, c = ((i + 1) / S) * Math.PI * 2, na: V = [Math.cos(a), 0, Math.sin(a)], nc: V = [Math.cos(c), 0, Math.sin(c)], on = (o: V, n: V, r: number): V => [o[0] + n[0] * r, o[1], o[2] + n[2] * r]; tri(trunk, on(p, na, R[k]), on(p, nc, R[k]), on(q, nc, R[k + 1]), na, nc, nc); tri(trunk, on(p, na, R[k]), on(q, nc, R[k + 1]), on(q, na, R[k + 1]), na, nc, na); } }
-  const [X, Y, Z] = at(1), n = 15, L = Math.min(4.4, Math.max(1.6, h * 0.4));
+export function palm(leaf: PlantBuf, trunk: PlantBuf, x: number, y: number, z: number, h: number, seed = 1, /** Seen from far off: fewer, plainer fronds */ far = false) {
+  const lean = 0.05 + 0.05 * rnd(seed + 2), at = (t: number): V => [x + Math.sin(seed) * h * lean * t * t, y + h * t, z + Math.cos(seed) * h * lean * t * t], R = [0.3, 0.2, 0.15], S = far ? 3 : 5;
+  for (let k = 0; k < (far ? 1 : 2); k++) { const p = at(far ? 0 : k / 2), q = at(far ? 1 : (k + 1) / 2); for (let i = 0; i < S; i++) { const a = (i / S) * Math.PI * 2, c = ((i + 1) / S) * Math.PI * 2, na: V = [Math.cos(a), 0, Math.sin(a)], nc: V = [Math.cos(c), 0, Math.sin(c)], on = (o: V, n: V, r: number): V => [o[0] + n[0] * r, o[1], o[2] + n[2] * r]; tri(trunk, on(p, na, R[k]), on(p, nc, R[k]), on(q, nc, R[k + 1]), na, nc, nc); tri(trunk, on(p, na, R[k]), on(q, nc, R[k + 1]), on(q, na, R[k + 1]), na, nc, na); } }
+  const [X, Y, Z] = at(1), n = far ? 7 : 15, L = Math.min(4.4, Math.max(1.6, h * 0.4));
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 * 2.618 + seed, dx = Math.cos(a), dz = Math.sin(a), old = i / n, rise = 0.75 - old * 0.75, l = L * (0.82 + 0.3 * rnd(seed * 5 + i)), side: V = [-dz, 0, dx];
     // along the rib: out and up, then over and down; the leaflets hang either side
     const rib = [0, 0.36, 0.72, 1].map((t) => [X + dx * l * t * (1 - 0.12 * t), Y + l * (rise * t - (0.55 + 0.45 * old) * t * t), Z + dz * l * t * (1 - 0.12 * t)] as V), W = [0.08, 0.5, 0.42, 0.03];
+    if (far) { const w = L * 0.2, m = unit([dx * 0.3, 0.9, dz * 0.3]), e = (g: number): V => [rib[1][0] + side[0] * w * g, rib[1][1], rib[1][2] + side[2] * w * g]; tri(leaf, rib[0], e(1), e(-1), m, m, m); tri(leaf, e(1), rib[3], e(-1), m, m, m); continue; }
     for (const e of [-1, 1]) {
       const rim = rib.map((p, k) => { const w = W[k] * (L / 4); return [p[0] + side[0] * w * e, p[1] - w * 0.62, p[2] + side[2] * w * e] as V; }), m = unit([side[0] * e * 0.55 + dx * 0.2, 0.8, side[2] * e * 0.55 + dz * 0.2]);
       for (let k = 0; k < 3; k++) { tri(leaf, rib[k], rib[k + 1], rim[k + 1], m, m, m); if (k) tri(leaf, rib[k], rim[k + 1], rim[k], m, m, m); }

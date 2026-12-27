@@ -15,7 +15,7 @@ export function buildTower(profile: any, opts: { detail?: 1 | 2 } = {}): ReturnT
   const b = shell(profile, opts), full = (opts.detail ?? 2) === 2, out: Out = {}, seed = [...String(profile.slug || '')].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7);
   const to = (k: string) => (out[k] ||= { p: [], n: [], c: [] });
   const plant = (kind: 'palm' | 'shrub', x: number, y: number, z: number, size: number, s: number) => {   // grown y up, laid down z up
-    const leaf: PlantBuf = { p: [], n: [], uv: [] }, trunk: PlantBuf = { p: [], n: [], uv: [] }; if (kind === 'palm') palm(leaf, trunk, x, z, -y, size, s); else shrub(leaf, x, z, -y, size, s);
+    const leaf: PlantBuf = { p: [], n: [], uv: [] }, trunk: PlantBuf = { p: [], n: [], uv: [] }; if (kind === 'palm') palm(leaf, trunk, x, z, -y, size, s, !full); else shrub(leaf, x, z, -y, size, s);
     for (const [buf, col, key] of [[leaf, LEAF, 'landscape'], [trunk, TRUNK, 'stone']] as const) { const o = to(key), k = 0.86 + 0.28 * (Math.sin(s * 12.9) * 0.5 + 0.5); for (let i = 0; i < buf.p.length; i += 3) { o.p.push(buf.p[i], -buf.p[i + 2], buf.p[i + 1]); o.n.push(buf.n[i], -buf.n[i + 2], buf.n[i + 1]); o.c.push(col[0] * k, col[1] * k, col[2] * k); } }
   };
   const box = (key: string, x: number, y: number, z: number, w: number, d: number, h: number, col: RGB) => {
@@ -32,7 +32,7 @@ export function buildTower(profile: any, opts: { detail?: 1 | 2 } = {}): ReturnT
   if (s.x0 < s.x1) {
     const e = 1.7, W = s.x1 - s.x0, D = s.y1 - s.y0, cx = (s.x0 + s.x1) / 2, cy = (s.y0 + s.y1) / 2;
     box('ground', cx, cy, -0.12, W + 8, D + 8, 0.14, PAVE);
-    const line = (n: number, f: (t: number, i: number) => void) => { for (let i = 0; i < n; i++) f((i + 0.5) / n, i); }, gap = full ? 8.5 : 17;
+    const line = (n: number, f: (t: number, i: number) => void) => { for (let i = 0; i < n; i++) f((i + 0.5) / n, i); }, gap = full ? 8.5 : 14;
     for (const [len, at] of [[W, (t: number) => [s.x0 + W * t, s.y0 - e]], [W, (t: number) => [s.x0 + W * t, s.y1 + e]], [D, (t: number) => [s.x0 - e, s.y0 + D * t]], [D, (t: number) => [s.x1 + e, s.y0 + D * t]]] as [number, (t: number) => [number, number]][]) {
       const front = at(0)[1] === s.y0 - e && len === W, door = (t: number) => front && Math.abs(t - 0.5) * len < 5;
       line(Math.max(2, Math.round(len / gap)), (t, i) => { if (door(t)) return; const [x, y] = at(t); plant('palm', x, y, 0, 6.6 + ((seed + i * 7) % 5) * 0.75, seed + i * 3.7 + len); });
