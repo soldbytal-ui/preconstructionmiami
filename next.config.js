@@ -54,6 +54,9 @@ const nextConfig = {
       { source: '/properties/gale-fort-lauderdale', destination: '/new-condos-fort-lauderdale', permanent: true },
       { source: '/properties/solemar-residences', destination: '/new-condos-hollywood', permanent: true },
       { source: '/properties/alba-palm-beach', destination: '/new-condos-palm-beach', permanent: true },
+      // Towers that became full listings
+      { source: '/construction/75-broadway-brickell', destination: '/properties/75-broadway', permanent: true },
+      { source: '/construction/the-darwyn-wynwood', destination: '/properties/alchemy-wynwood-residences', permanent: true },
       // Existing redirects
       { source: '/pre-construction', destination: '/new-condos', permanent: true },
       { source: '/pre-construction/:slug', destination: '/properties/:slug', permanent: true },

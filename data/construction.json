@@ -1004,81 +1004,6 @@
    "modelRevised": "Illustrative shape revised by GPT (Astra 6.3), 14 Dec 2026"
   },
   {
-   "slug": "75-broadway-brickell",
-   "name": "75 Broadway (Ytech), 75 SW 15th Road",
-   "use": "condo",
-   "status": "proposed",
-   "statusNote": "Sales opened in early November 2026. Construction has not been reported as started.",
-   "address": "75 SW 15th Rd, Miami, FL",
-   "area": "Brickell",
-   "latitude": 25.759353,
-   "longitude": -80.194653,
-   "floors": 52,
-   "units": 106,
-   "developer": "Ytech",
-   "architect": "Kohn Pedersen Fox",
-   "summary": "A 52-storey condominium on Broadway (SW 15th Road) with 106 homes, no more than three to a typical floor: 99 residences and 7 penthouses. Ytech is the developer and Kohn Pedersen Fox the architect, with interiors by ACPV Architects. It was first filed in July 2025 as the 54-storey Seven Broadway.",
-   "sources": [
-    {
-     "label": "Commercial Observer: 75 Broadway sales launch and $42M loan",
-     "url": "https://commercialobserver.com/2026/11/ytech-brickell-miami-condo-75-broadway/",
-     "date": "13 Nov 2026"
-    },
-    {
-     "label": "Resident: Ytech Unveils 75 Broadway",
-     "url": "https://resident.com/real-estate/2026/11/15/ytech-75-broadway-brickell-boutique-residential-tower",
-     "date": "15 Nov 2026"
-    },
-    {
-     "label": "Florida YIMBY: Ytech Unveils 52-Story 75 Broadway Residential Tower In Brickell",
-     "url": "https://floridayimby.com/2026/11/ytech-unveils-52-story-75-broadway-residential-tower-in-brickell.html",
-     "date": "4 Nov 2026"
-    },
-    {
-     "label": "Florida YIMBY: Ytech Submits Plans to UDRB for 54-Story 'Seven Broadway' in Brickell, Miami",
-     "url": "https://floridayimby.com/2025/07/ytech-submits-plans-to-udrb-for-54-story-seven-broadway-in-brickell-miami.html",
-     "date": "14 Jul 2025"
-    }
-   ],
-   "model": {
-    "verticalFins": true,
-    "glass": "#698697",
-    "slab": "#e3e4df",
-    "accent": "#c6ac83",
-    "roof": "sloped",
-    "crownRatio": 0.068,
-    "towers": [
-     {
-      "x": -15,
-      "y": 0,
-      "widthM": 14,
-      "depthM": 23,
-      "heightRatio": 0.76,
-      "rotation": 0
-     },
-     {
-      "x": 0,
-      "y": 0,
-      "widthM": 16,
-      "depthM": 25,
-      "heightRatio": 1,
-      "rotation": 0
-     },
-     {
-      "x": 15,
-      "y": 0,
-      "widthM": 13,
-      "depthM": 22,
-      "heightRatio": 0.84,
-      "rotation": 0
-     }
-    ]
-   },
-   "modelRevised": "Illustrative shape revised by GPT (Astra 6.3), 14 Dec 2026",
-   "completion": "Late 2029",
-   "priceNote": "From $3 million (November 2026)"
-  },
-  {
    "slug": "7501-ne-2nd-avenue-little-river",
    "name": "7501 and 7553 NE 2nd Avenue",
    "use": "residential",
@@ -4883,36 +4808,6 @@
      "label": "Echo Fine Properties: Breitling-Branded Tower Proposed for Brickell",
      "url": "https://www.echofineproperties.com/b-residences-miami-breitling-branded-tower-proposed-for-brickell/",
      "date": "2 Dec 2026"
-    }
-   ]
-  },
-  {
-   "slug": "the-darwyn-wynwood",
-   "name": "The Darwyn, 18 NW 23rd Street",
-   "use": "condo",
-   "status": "proposed",
-   "statusNote": "The developers are getting ready to start sales; no opening date has been given (December 2026).",
-   "address": "18 NW 23rd St, Miami, FL",
-   "area": "Wynwood",
-   "latitude": 25.79894,
-   "longitude": -80.195425,
-   "floors": 12,
-   "units": 186,
-   "unitsNote": "condominiums",
-   "developer": "Alchemy Properties, Breakers Capital Partners and Galapagos Capital",
-   "architect": "Arquitectonica",
-   "priceNote": "From $515,000, as reported (December 2026)",
-   "summary": "A 12-storey condominium with 186 homes on the former Salvation Army site in Wynwood, with about 14,000 sq ft of shops and a rooftop pool. It was first planned as rental apartments and changed to condos in 2025.",
-   "sources": [
-    {
-     "label": "Echo Fine Properties: The Darwyn, New Wynwood Condos",
-     "url": "https://www.echofineproperties.com/the-darwyn-new-wynwood-condos-reported-from-515000/",
-     "date": "8 Dec 2026"
-    },
-    {
-     "label": "Traded: 186-unit condo on former Salvation Army site",
-     "url": "https://traded.co/blog/ny-developer-partners-plan-luxury-186-unit-condo-on-former-salvation-army-site-in-wynwood/",
-     "date": "20 Aug 2025"
     }
    ]
   },

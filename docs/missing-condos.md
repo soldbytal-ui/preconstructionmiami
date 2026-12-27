@@ -49,3 +49,8 @@ All condos those lists name as selling now have a listing here, except the ones 
 - **Alma and Mila, Bay Harbor Islands** (Islands Development Group, 9 homes each): on sale, due late 2029 (Condo Black Book, November 2026). Official source still to find.
 - Bayshore Point, Upper East Side (Stratus, 5 storeys, 20 condos, from $675,000) and The Ritz-Carlton Residences, Palm Beach Gardens (106 homes): seen on one list each; not checked.
 - The Downtown Development Authority's 3D map dates from 2016, so it is no use for this.
+
+## 27 Dec 2026: the three now have full listings
+- /properties/75-broadway and /properties/olin-palm-beach added; both construction entries that became listings redirect.
+- The Darwyn was already listed as Alchemy Wynwood Residences: renamed in place, address of the page kept. Its old "2029" had no source and is now blank (before: data/corrections/2026-12-27-darwyn-before.json).
+- OLIN is drawn as the two ocean-side buildings only; no layout is published. CondoBlackBook says 2030 for OLIN and 75 Broadway; the developers say late 2029 for 75 Broadway and nothing for OLIN.

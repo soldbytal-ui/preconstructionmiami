@@ -38,6 +38,8 @@ export const SRC: Record<string, Src> = {
   agent: { name: 'South Florida Agent Magazine', date: 'December 17, 2026', url: 'https://southfloridaagentmagazine.com/2026/12/17/waldorf-astoria-tops-off/' },
   palma: { name: 'Commercial Observer', date: 'December 2026', url: 'https://commercialobserver.com/2026/12/lefferts-palma-miami-beach-residences/' },
   nora: { name: 'Commercial Observer', date: 'December 2026', url: 'https://commercialobserver.com/2026/12/nora-district-west-palm-beach-george-florida/' },
+  broadway: { name: 'Resident', date: 'November 15, 2026', url: 'https://resident.com/real-estate/2026/11/15/ytech-75-broadway-brickell-boutique-residential-tower' },
+  olin: { name: 'Fortune', date: 'December 1, 2026', url: 'https://fortune.com/2026/12/01/olin-palm-beach-first-new-condos-20-years-billionaire-vlad-doronin-aman/' },
   tula: { name: 'Resident', date: 'April 5, 2025', url: 'https://resident.com/real-estate-news/2025/04/05/tula-residences-launches-sales-in-north-bay-village-marking-a-defining-moment-for-south-floridas-waterfront-real-estate' },
 };
 export type Sourced = {
@@ -54,6 +56,9 @@ const broke = (when: string): [string, string] => [when, 'Construction begins.']
 const top = (when: string): [string, string] => [when, 'The tower reaches its full height.'];
 const due = (when: string): [string, string] => [when, 'Completion is expected.'];
 export const FACTS: Record<string, Sourced> = {
+  '75-broadway': { from: 3000000, src: 'broadway', steps: [['November 2026', 'Sales open.'], due('Late 2029')] },
+  'alchemy-wynwood-residences': { from: 515000, src: 'dec' },
+  'olin-palm-beach': { from: 15000000, src: 'olin', steps: [['Fall 2026', 'Demolition of the old buildings is finished.'], ['December 2026', 'Sales open.']] },
   'tula-residences': { from: 1995000, src: 'tula', types: [['Two bedrooms', 1995000], ['Three bedrooms', 2995000], ['Five-bedroom penthouse', 5995000]], deposits: { plan: [[20, 'At contract'], [10, 'Six months later'], [70, 'At closing']], src: 'duPont Registry Realty and Miami Residential', url: 'https://miamiresidential.com/' },
     steps: [['2015', 'Pacific & Orient Properties buys the site for $8.3 million.'], ['2018', 'The city gives its first approvals.'], ['2023', 'Construction starts, then stalls in December.'], ['Spring 2025', 'Bayshore Grove Capital takes over. Work resumes and sales launch.'], ['December 2025', 'S3 Capital lends $67 million to finish the tower.'], ['October 2026', 'The 21-story tower reaches its full height.'], ['Q3 2027', 'Completion is expected.']] },
   'lilli-miami-edgewater': { from: 1650000, src: 'nov', steps: [['May 2026', 'Sales launch.'], ['July 2026', 'The city’s Urban Development Review Board approves the design.'], ['2027', 'Construction is planned to begin.'], due('2030')] },
