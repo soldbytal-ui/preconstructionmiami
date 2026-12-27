@@ -1170,7 +1170,7 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
           <p className="text-xs text-[#506176] mt-0.5">{cSize(selC)}</p>
           <p className="mt-2 text-sm leading-snug text-[#2a3d52] line-clamp-4">{selC.summary}</p>
           <Link href={`/construction/${selC.slug}`} className="mt-3 block text-center rounded-xl py-2.5 text-sm font-semibold text-white bg-[#081B30]">Open profile and sources</Link>
-          <p className="mt-2 text-[11px] leading-snug text-[#7a8791]">Not for sale through us. {selC.modelNote ? 'The model is an illustration fitted to the published rendering.' : `The model is a generic illustration at the ${selC.heightFt ? 'published' : 'estimated'} height.`}</p>
+          <p className="mt-2 text-[11px] leading-snug text-[#7a8791]">{selC.use === 'condo' ? '' : 'Not for sale through us. '}{selC.modelNote ? 'The model is an illustration fitted to the published rendering.' : `The model is a generic illustration at the ${selC.heightFt ? 'published' : 'estimated'} height.`}</p>
         </div>
       )}
 

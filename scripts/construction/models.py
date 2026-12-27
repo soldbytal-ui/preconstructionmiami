@@ -12,6 +12,7 @@ PALETTE = {   # glass, slab, frame, accent: one family per use, so the layer rea
   'office':      ('#5d7d93', '#c3ccd3', '#9fb0bd', '#3f5566'),
   'mixed':       ('#6a7f8c', '#cfd3d2', '#aeb6b8', '#4d5a62'),
   'rental':      ('#8a8f86', '#d9d3c7', '#bdb6a6', '#6f6a5e'),
+  'condo':       ('#8a8f86', '#d9d3c7', '#bdb6a6', '#6f6a5e'),
   'residential': ('#8a8f86', '#d9d3c7', '#bdb6a6', '#6f6a5e'),
   'hotel':       ('#7d6f8a', '#d6cfd9', '#b4a9bb', '#5b4f66'),
 }
@@ -26,7 +27,7 @@ def nearest_rotation(lat, lng):
 
 out = []
 for p in data['projects']:
-    use = p['use']; floors = p['floors']
+    use = p['use']; floors = p['floors'] or round(p['heightFt'] * 0.3048 / 4)   # no published count: only sets the base
     h = round(p['heightFt'] * 0.3048, 1) if p.get('heightFt') else round(floors * FLOOR_M.get(use, 3.4), 1)
     office = use in ('office', 'mixed')
     w, dpt = (54, 42) if office and h > 200 else (46, 34) if office else (44, 26) if floors > 20 else (70, 30)

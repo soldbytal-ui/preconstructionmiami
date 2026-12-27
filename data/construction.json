@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-12",
- "note": "Big towers under way, approved or proposed across South Florida beyond the condos listed on this site: offices, rental apartments, hotels, mixed-use and residential towers whose tenure is not stated or that we do not yet list. Every fact comes from the sources listed with it. Heights marked estimated are worked out from the storey count for the 3D illustration only.",
+ "checked": "2026-12-27",
+ "note": "Big towers under way, approved or proposed across South Florida beyond the condos listed on this site: offices, condominiums we do not list yet, rental apartments, hotels, mixed-use and residential towers whose tenure is not stated or that we do not yet list. Every fact comes from the sources listed with it. Heights marked estimated are worked out from the storey count for the 3D illustration only.",
  "projects": [
   {
    "slug": "citadel-headquarters-1201-brickell-bay",
@@ -231,7 +231,8 @@
       "heightRatio": 1,
       "rotation": 0
      }
-    ]
+    ],
+    "rotation": -87.73
    },
    "modelRevised": "Illustrative shape revised by GPT (Astra 6.3), 14 Dec 2026"
   },
@@ -854,7 +855,7 @@
   {
    "slug": "8000-east-drive-north-bay-village",
    "name": "8000 East Drive (Related Group and Macklowe)",
-   "use": "residential",
+   "use": "condo",
    "status": "proposed",
    "statusNote": "Stage as reported by Florida YIMBY on 11 Feb 2026; check the source for anything newer.",
    "address": "8000 East Dr, North Bay Village, FL",
@@ -1005,9 +1006,9 @@
   {
    "slug": "75-broadway-brickell",
    "name": "75 Broadway (Ytech), 75 SW 15th Road",
-   "use": "residential",
+   "use": "condo",
    "status": "proposed",
-   "statusNote": "Stage as reported by Florida YIMBY on 4 Nov 2026; check the source for anything newer.",
+   "statusNote": "Sales opened in early November 2026. Construction has not been reported as started.",
    "address": "75 SW 15th Rd, Miami, FL",
    "area": "Brickell",
    "latitude": 25.759353,
@@ -1016,8 +1017,18 @@
    "units": 106,
    "developer": "Ytech",
    "architect": "Kohn Pedersen Fox",
-   "summary": "A luxury residential tower on Broadway (SW 15th Road) with no more than three homes per floor. Ytech filed it as 54-storey Seven Broadway in July 2025 and unveiled it as 52-storey 75 Broadway with 106 residences in November 2026.",
+   "summary": "A 52-storey condominium on Broadway (SW 15th Road) with 106 homes, no more than three to a typical floor: 99 residences and 7 penthouses. Ytech is the developer and Kohn Pedersen Fox the architect, with interiors by ACPV Architects. It was first filed in July 2025 as the 54-storey Seven Broadway.",
    "sources": [
+    {
+     "label": "Commercial Observer: 75 Broadway sales launch and $42M loan",
+     "url": "https://commercialobserver.com/2026/11/ytech-brickell-miami-condo-75-broadway/",
+     "date": "13 Nov 2026"
+    },
+    {
+     "label": "Resident: Ytech Unveils 75 Broadway",
+     "url": "https://resident.com/real-estate/2026/11/15/ytech-75-broadway-brickell-boutique-residential-tower",
+     "date": "15 Nov 2026"
+    },
     {
      "label": "Florida YIMBY: Ytech Unveils 52-Story 75 Broadway Residential Tower In Brickell",
      "url": "https://floridayimby.com/2026/11/ytech-unveils-52-story-75-broadway-residential-tower-in-brickell.html",
@@ -1063,7 +1074,9 @@
      }
     ]
    },
-   "modelRevised": "Illustrative shape revised by GPT (Astra 6.3), 14 Dec 2026"
+   "modelRevised": "Illustrative shape revised by GPT (Astra 6.3), 14 Dec 2026",
+   "completion": "Late 2029",
+   "priceNote": "From $3 million (November 2026)"
   },
   {
    "slug": "7501-ne-2nd-avenue-little-river",
@@ -2697,19 +2710,29 @@
   {
    "slug": "nexo-residences",
    "name": "Nexo Residences, 13899 Biscayne Boulevard",
-   "use": "residential",
-   "status": "construction",
-   "statusNote": "Stage as reported by Florida YIMBY on 19 May 2026; check the source for anything newer.",
+   "use": "condo",
+   "status": "completed",
+   "statusNote": "Opened on 30 November 2026. In September the developers said more than 90% of the homes were sold.",
    "address": "13899 Biscayne Blvd, North Miami Beach, FL",
    "area": "North Miami Beach",
    "latitude": 25.903896,
    "longitude": -80.158343,
    "floors": 16,
-   "unitsNote": "short-term rental condominium",
+   "unitsNote": "furnished condominiums",
    "developer": "Fortune International Group and Blue Road",
    "architect": "Carlos Ott with Frankel Benayoun Architects",
-   "summary": "A 16-storey condominium built for short-term rentals, expected to open in the third quarter of 2026, with AvantStay as preferred manager.",
+   "summary": "A 16-storey condominium with 254 furnished homes, built for owners who want to rent by the night. It opened on 30 November 2026, and the $73 million construction loan was repaid on 18 November. AvantStay is the preferred rental manager.",
    "sources": [
+    {
+     "label": "Traded: Nexo Residences opens in North Miami Beach",
+     "url": "https://traded.co/blog/nexo-residences-by-avantstay-opens-16-story-254-residence-tower-in-north-miami-beach/",
+     "date": "16 Dec 2026"
+    },
+    {
+     "label": "Traded: $73M Nexo construction loan paid off",
+     "url": "https://traded.co/blog/fortune-international-and-blue-road-pay-off-73m-nexo-residences-construction-loan",
+     "date": "23 Nov 2026"
+    },
     {
      "label": "Florida YIMBY: Nexo Residences Finalizes Short-Term Rental Management Plan In North Miami Beach",
      "url": "https://floridayimby.com/2026/05/nexo-residences-finalizes-short-term-rental-management-plan-in-north-miami-beach.html",
@@ -2736,7 +2759,8 @@
      }
     ]
    },
-   "modelRevised": "Illustrative shape revised by GPT (Astra 6.3), 14 Dec 2026"
+   "modelRevised": "Illustrative shape revised by GPT (Astra 6.3), 14 Dec 2026",
+   "units": 254
   },
   {
    "slug": "120-s-dixie-highway-west-palm-beach",
@@ -2788,7 +2812,7 @@
   {
    "slug": "lev-2520-ne-191st-street",
    "name": "Lev, 2520 NE 191st Street",
-   "use": "residential",
+   "use": "condo",
    "status": "construction",
    "statusNote": "Stage as reported by Florida YIMBY on 24 Jun 2026; check the source for anything newer.",
    "address": "2520 NE 191st St, Miami, FL",
@@ -3644,7 +3668,7 @@
   {
    "slug": "125-n-birch-road-fort-lauderdale",
    "name": "125 N Birch Road (Merrimac Ventures)",
-   "use": "residential",
+   "use": "condo",
    "status": "proposed",
    "statusNote": "Stage as reported by Florida YIMBY on 10 Nov 2026; check the source for anything newer.",
    "address": "125 N Birch Rd, Fort Lauderdale, FL",
@@ -4807,6 +4831,199 @@
     "crownRatio": 0.028
    },
    "modelRevised": "Illustrative shape revised by GPT (Astra 6.3), 14 Dec 2026"
+  },
+  {
+   "slug": "atma-miami-brickell",
+   "name": "ATMA Miami, 1111 Brickell Bay Drive",
+   "use": "condo",
+   "status": "proposed",
+   "statusNote": "Announced on 10 November 2026. City approvals have not been reported.",
+   "address": "1111 Brickell Bay Dr, Miami, FL",
+   "area": "Brickell",
+   "latitude": 25.76329,
+   "longitude": -80.1893,
+   "floors": 0,
+   "floorsNote": "storeys not published",
+   "heightFt": 1049,
+   "developer": "Oak Row Equities and OKO Group",
+   "architect": "SHoP Architects",
+   "completion": "2031",
+   "summary": "A 1,049 ft waterfront tower planned for 1001 and 1111 Brickell Bay Drive, with condominiums of one to six bedrooms, a hotel and a 120,000 sq ft sports and wellness center. ATMA is a new brand from Aman Group, with Novak Djokovic as its global partner. The number of homes and storeys has not been published by the developers.",
+   "sources": [
+    {
+     "label": "Bisnow: Oak Row Equities, OKO Plan Brickell Supertall",
+     "url": "https://www.bisnow.com/news/south-florida/multifamily/oak-row-equities-oko-plan-supertall-for-sport-wellness-brand-first-location",
+     "date": "10 Nov 2026"
+    },
+    {
+     "label": "Dezeen: SHoP Architects designs Miami supertall",
+     "url": "https://dezeen.com/2026/11/19/shop-architects-novak-djokovic-atma-miami-supertall-skyscraper",
+     "date": "19 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "b-residences-miami-brickell",
+   "name": "B Residences Miami (Breitling), 11 SW 7th Street",
+   "use": "condo",
+   "status": "proposed",
+   "statusNote": "Plans went to the city’s Urban Development Review Board in November 2026. No sales launch or construction start has been announced.",
+   "address": "11 SW 7th St, Miami, FL",
+   "area": "Brickell",
+   "latitude": 25.767694,
+   "longitude": -80.194015,
+   "floors": 76,
+   "heightFt": 834,
+   "units": 369,
+   "developer": "Empira Group and Partners Group",
+   "architect": "Arquitectonica",
+   "summary": "A 76-storey tower branded by the watchmaker Breitling, on the block north of Brickell City Centre. The application lists 369 residences, commercial space and 707 parking spaces.",
+   "sources": [
+    {
+     "label": "Echo Fine Properties: Breitling-Branded Tower Proposed for Brickell",
+     "url": "https://www.echofineproperties.com/b-residences-miami-breitling-branded-tower-proposed-for-brickell/",
+     "date": "2 Dec 2026"
+    }
+   ]
+  },
+  {
+   "slug": "the-darwyn-wynwood",
+   "name": "The Darwyn, 18 NW 23rd Street",
+   "use": "condo",
+   "status": "proposed",
+   "statusNote": "The developers are getting ready to start sales; no opening date has been given (December 2026).",
+   "address": "18 NW 23rd St, Miami, FL",
+   "area": "Wynwood",
+   "latitude": 25.79894,
+   "longitude": -80.195425,
+   "floors": 12,
+   "units": 186,
+   "unitsNote": "condominiums",
+   "developer": "Alchemy Properties, Breakers Capital Partners and Galapagos Capital",
+   "architect": "Arquitectonica",
+   "priceNote": "From $515,000, as reported (December 2026)",
+   "summary": "A 12-storey condominium with 186 homes on the former Salvation Army site in Wynwood, with about 14,000 sq ft of shops and a rooftop pool. It was first planned as rental apartments and changed to condos in 2025.",
+   "sources": [
+    {
+     "label": "Echo Fine Properties: The Darwyn, New Wynwood Condos",
+     "url": "https://www.echofineproperties.com/the-darwyn-new-wynwood-condos-reported-from-515000/",
+     "date": "8 Dec 2026"
+    },
+    {
+     "label": "Traded: 186-unit condo on former Salvation Army site",
+     "url": "https://traded.co/blog/ny-developer-partners-plan-luxury-186-unit-condo-on-former-salvation-army-site-in-wynwood/",
+     "date": "20 Aug 2025"
+    }
+   ]
+  },
+  {
+   "slug": "419-ne-19th-street-edgewater",
+   "name": "419 NE 19th Street",
+   "use": "residential",
+   "status": "approved",
+   "statusNote": "The City of Miami approved the project in November 2026.",
+   "address": "419 NE 19th St, Miami, FL",
+   "area": "Edgewater",
+   "latitude": 25.795123,
+   "longitude": -80.187608,
+   "floors": 55,
+   "units": 285,
+   "developer": "SB Development and Hazelton Capital Group",
+   "architect": "Fogarty Finger",
+   "summary": "A 55-storey residential tower with 285 homes beside Margaret Pace Park. The reports do not say whether the homes will be sold or rented.",
+   "sources": [
+    {
+     "label": "Connect CRE: SB, Hazelton Win Approval for 55-Story Edgewater Tower",
+     "url": "https://www.connectcre.com/stories/sb-hazelton-win-approval-for-55-story-edgewater-tower/",
+     "date": "24 Nov 2026"
+    },
+    {
+     "label": "Resident: Developers Win Approval for 55-Story Tower",
+     "url": "https://resident.com/real-estate-news/2026/11/28/419-ne-19th-street-edgewater-tower-approval",
+     "date": "28 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "beach-house-by-turnberry-north-miami",
+   "name": "Beach House by Turnberry, SoLé Mia",
+   "use": "condo",
+   "status": "proposed",
+   "statusNote": "The official sales launch is planned for early 2027. The exact position inside SoLé Mia is not published, so the map marker is approximate.",
+   "address": "2391 Sole Mia Way, North Miami, FL",
+   "area": "North Miami",
+   "latitude": 25.909434,
+   "longitude": -80.150524,
+   "floors": 36,
+   "units": 310,
+   "unitsNote": "condominiums (about)",
+   "developer": "Turnberry with LeFrak",
+   "architect": "Arquitectonica",
+   "summary": "A 36-storey condominium with about 310 homes, planned beside the lagoon at SoLé Mia, a 184-acre community in North Miami. Homes run from one to four bedrooms.",
+   "sources": [
+    {
+     "label": "Traded: Turnberry unveils 36-story Beach House",
+     "url": "https://traded.co/blog/turnberry-unveils-36-story-beach-house-condo-tower-on-sole-mia-s-swimmable-lagoon/",
+     "date": "8 Dec 2026"
+    }
+   ]
+  },
+  {
+   "slug": "the-stanton-residences-161-ocean-drive",
+   "name": "The Stanton Residences, 161 Ocean Drive",
+   "use": "condo",
+   "status": "proposed",
+   "statusNote": "The city’s Historic Preservation Board was due to consider it on 15 December 2026; we have not found the result.",
+   "address": "161 Ocean Dr, Miami Beach, FL",
+   "area": "Miami Beach",
+   "latitude": 25.770417,
+   "longitude": -80.132134,
+   "floors": 12,
+   "units": 27,
+   "unitsNote": "condominiums",
+   "developer": "Key International",
+   "architect": "Olson Kundig with Revuelta Architecture",
+   "summary": "A 12-storey oceanfront condominium with 27 homes of up to 5,300 sq ft that would replace the Marriott Stanton hotel in South Beach.",
+   "sources": [
+    {
+     "label": "Commercial Observer: Key International Wants to Redevelop Ocean Drive Hotel",
+     "url": "https://commercialobserver.com/2026/11/key-international-ocean-drive-miami-beach-marriott-stanton-south-beach/",
+     "date": "17 Nov 2026"
+    },
+    {
+     "label": "Connect CRE: Miami Hotel Owner Looking to Convert to Condos",
+     "url": "https://www.connectcre.com/stories/miami-hotel-owner-looking-to-convert-to-condos/",
+     "date": "23 Nov 2026"
+    }
+   ]
+  },
+  {
+   "slug": "veneto-aventura-2850-ne-187th-street",
+   "name": "Veneto Aventura, 2850 NE 187th Street",
+   "use": "rental",
+   "status": "construction",
+   "statusNote": "Construction started in December 2026 with a $96 million loan from Corebridge Financial.",
+   "address": "2850 NE 187th St, Aventura, FL",
+   "area": "Aventura",
+   "latitude": 25.948027,
+   "longitude": -80.144236,
+   "floors": 17,
+   "heightFt": 174,
+   "units": 208,
+   "unitsNote": "rental apartments",
+   "summary": "A 17-storey rental building with 208 apartments above 25,000 sq ft of shops, about a mile south of Aventura Mall.",
+   "sources": [
+    {
+     "label": "Commercial Observer: Veneto Aventura construction loan",
+     "url": "https://commercialobserver.com/2026/12/veneto-aventura-corebridge-financial/",
+     "date": "22 Dec 2026"
+    },
+    {
+     "label": "Florida YIMBY: Construction Starts on 17-Story Veneto Aventura",
+     "url": "https://floridayimby.com/2026/12/construction-starts-on-17-story-veneto-aventura-at-2850-n-e-187th-st-miami-fl.html",
+     "date": "26 Dec 2026"
+    }
+   ]
   }
  ]
 }

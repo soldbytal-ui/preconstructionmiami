@@ -38,3 +38,14 @@ Found in Florida YIMBY coverage (June 2025 to December 2026), 11 Dec 2026. Not a
 - 444 Brickell, One Brickell tower 3 (Related): 897 ft.
 
 Most of these are also on the All construction map as "Residential (tenure not stated)" with their YIMBY sources.
+
+## Checked again on 27 Dec 2026 against four competitor lists (Haute Residence, Condo Black Book, Josh Stein, Luxury Dade)
+All condos those lists name as selling now have a listing here, except the ones below. Each still needs Tal's OK before it becomes a listing.
+- **75 Broadway, Brickell** (Ytech, 52 storeys, 106 homes): sales opened in early November, from $3M, due late 2029. Now on All construction.
+- **OLIN Palm Beach** (OKO Group and Cain, three five-storey buildings, 32 homes, OMA): sales opened 1 December, from about $15M. Official site olinpalmbeach.com. Not on All construction (low-rise).
+- **The Darwyn, Wynwood** (Alchemy, Breakers, Galapagos, 12 storeys, 186 condos): sales about to start, from $515,000 as reported. Now on All construction.
+- **ATMA Miami, Brickell** (Oak Row and OKO, 1,049 ft): announced 10 November, due 2031. Now on All construction.
+- **Beach House by Turnberry, North Miami** (36 storeys, about 310 homes): sales in early 2027. Now on All construction.
+- **Alma and Mila, Bay Harbor Islands** (Islands Development Group, 9 homes each): on sale, due late 2029 (Condo Black Book, November 2026). Official source still to find.
+- Bayshore Point, Upper East Side (Stratus, 5 storeys, 20 condos, from $675,000) and The Ritz-Carlton Residences, Palm Beach Gardens (106 homes): seen on one list each; not checked.
+- The Downtown Development Authority's 3D map dates from 2016, so it is no use for this.

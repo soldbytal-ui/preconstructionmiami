@@ -12,6 +12,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 
 **Update, December 27, 2026, third round.** Deposit, financing and foreign buyers guides corrected from named sources. Every guide open to readers has now been checked by eye since December 11. Content quality 88 → 89 by my judgement. Open: starting prices on listings and the 2027 lists often have no recorded source.
 
+**Update, December 27, 2026, fourth round (coverage gaps).** Our listings were compared with four competitor lists. Five missing condos plus two other towers were added to All construction with sources, and that page now opens with a table of condos just announced or new to the market. 882 pages checked on a local build: 0 errors. No score change.
+
 ## Scores
 
 | Area | Before | After fixes | Notes |

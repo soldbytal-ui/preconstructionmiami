@@ -2353,3 +2353,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Published 2: Veneto Aventura's $96M construction loan (Commercial Observer, 22 Dec); Nexo Residences open and its $73M loan repaid (opened 30 Nov, grand opening 9 Dec). Archive: 22 stories. Firecrawl: 3 credits.
 - Sources disagree on Veneto's street number (2270 or 2770 to 2850) and land size (nearly two or three acres), so we print 2850 NE 187th Street and no land size. Neither project is one of our listings; Nexo is over 90% sold.
 - Held: Terra and BH Group's two 30-story towers, 218 condos, 2085 N. Flagler Drive, West Palm Beach (filed November, land not closed; Bisnow 2 Dec): next quiet day. Photos: Wikimedia needs about 10 minutes after a refusal, then 3 minutes between files.
+
+## 27 Dec 2026, round at 15:15 UTC: SEO and content (projects we were missing)
+- Compared our 175 listings with four competitor lists. Missing and on sale or about to be: 75 Broadway, OLIN Palm Beach, The Darwyn, Beach House by Turnberry, Alma, Mila; announced: ATMA Miami, B Residences, The Stanton. Details in docs/missing-condos.md.
+- /construction now opens with "Condos just announced or new to the market" (9 projects: size, last reported price, due date). New kind "Condominium" and new stage "Open". Added with sources and a map model: ATMA, B Residences, The Darwyn, 419 NE 19th Street, Beach House, The Stanton, Veneto Aventura (rental). 75 Broadway and Nexo brought up to date. 116 towers in the list.
+- No new listings were made: docs/missing-condos.md says each needs Tal's OK. Asked him.
+- `CONSTRUCTION=1 node scripts/skyline-renders/render.js <slugs>` now draws the All construction pictures too.
+- Research: every competitor list names a "last checked" date per project; we have it only per page. A date per listing is possible from updatedAt, idea only. The downtown authority's 3D map is from 2016: not useful.
+- **Next:** tower batch 20 (42 Pine, OPUS Coconut Grove, WOMA Wynwood, Onix Delray, Surf Row). If Tal says yes: listings for the missing condos.
