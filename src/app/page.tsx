@@ -13,6 +13,7 @@ import BuySteps from '@/components/next/BuySteps';
 import CoastSlider, { type CoastArea } from '@/components/next/CoastSlider';
 import OwnCard from '@/components/next/OwnCard';
 import { AREA_PICTURE } from '@/lib/area-pictures';
+import { CHECKED } from '@/lib/sourced';
 import { yardTowers } from '@/lib/yard';
 
 import InquiryForm from '@/components/projects/InquiryForm';
@@ -110,7 +111,7 @@ export default async function HomePage() {
             <div className="props">
               {sortedFeatured.map((project: any, i: number) => <Fragment key={project.id}>{i === 1 && <OwnCard />}<ProjectCard project={project} /></Fragment>)}
             </div>
-            <p><small>Pictures are the developers’ renderings. A price shows only when we have a published source for it. Checked December 26, 2026.</small></p>
+            <p><small>Pictures are the developers’ renderings. A price shows only when we have a published source for it. Checked {CHECKED}.</small></p>
           </section>
 
           <div className="values">

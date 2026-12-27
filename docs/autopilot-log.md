@@ -2370,3 +2370,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Still advised: a Florida lawyer reads the price and deposit wording. Real 3D city on the new homepage to be looked at on 28 Dec UTC (openings used up today).
 - From now on all work goes to main; do not use the redesign branch.
 - Live phone check: Vercel's bot protection refuses files halfway when Playwright pretends to be an iPhone (devices['iPhone 13']), which looks like a broken page. A plain 390-wide window loads fine; use that, one page at a time.
+
+## 27 Dec 2026, round at 18:16 UTC: sourced prices (content)
+- The new site shows a price only with a source, so 54 more were found and added to src/lib/sourced.ts: 115 listings now show a price. Each names its publisher and date on the listing page. Prices from Miami Luxury are labelled "as given at launch" (that page says they come from sales teams at launch).
+- Left out because sources disagree: 888 Brickell, South Flagler House, Edgeworth, Shore Club, Lofty, E11EVEN Beyond, Sixth & Rio, 42 Pine, Ritz-Carlton Pompano Beach. Nothing found for: Aman, Surf House, Silver Sands, Villa17, Cassia, Botanic, Bungalow East, La Baia North, La Maré, Bay Villas, Millux, Riva, Natiivo, Vista Harbor, Viceroy Aventura and others.
+- Recheck: Baccarat ($1.1M from March; others now say $1.6M and up), Olara ($1.7M; two sources now say $2M).
+- "Under $1 million" guide: 17 to 48 projects; "under $500,000": 2 to 11. New test: every price names a source (38 tests). 882 pages, 0 errors.
+- Research: Condo Black Book publishes two updates a month (Miami-Dade; Broward and Palm Beach). Reading both each month keeps prices and dates current: do it in the first round after the 15th.
+- **Next:** tower batch 20 (42 Pine, OPUS Coconut Grove, WOMA Wynwood, Onix Delray, Surf Row); after 00:00 UTC look once at the real 3D city on the new homepage.
