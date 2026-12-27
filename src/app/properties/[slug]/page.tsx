@@ -20,6 +20,7 @@ import { formatPrice, STATUS_LABELS, CATEGORY_LABELS, completionInfo, currentCom
 import { generateRealEstateListingSchema, generateBreadcrumbSchema, fitDesc, pickTitle, DEFAULT_OG } from '@/lib/seo';
 import Markdown from 'react-markdown';
 import InquiryForm from '@/components/projects/InquiryForm';
+import { heroPhone } from '@/lib/hero-phone';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices } from '@/lib/sourced';
 import FloorStory from '@/components/next/FloorStory';
 import TulaPicker from '@/components/next/TulaPicker';
@@ -223,7 +224,7 @@ export default async function PropertyDetailPage({ params }: Props) {
       <div className="n pt-14 min-[1140px]:pt-[70px]">
         <header className={`open${hero ? '' : ' drawn'}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {hero ? <img src={hero} alt={hero.startsWith('/next/') ? `Our 3D illustration of ${project.name}` : `${project.name}, developer’s rendering`} {...(thumbUrl(hero) !== hero ? { srcSet: `${thumbUrl(hero)} 720w, ${hero} 1600w`, sizes: '100vw' } : {})} fetchPriority="high" />
+          {hero ? <picture>{heroPhone(hero) && <source media="(max-width: 760px)" srcSet={heroPhone(hero)!} />}<img src={hero} alt={hero.startsWith('/next/') ? `Our 3D illustration of ${project.name}` : `${project.name}, developer’s rendering`} {...(thumbUrl(hero) !== hero ? { srcSet: `${thumbUrl(hero)} 720w, ${hero} 1600w`, sizes: '100vw' } : {})} fetchPriority="high" /></picture>
             // eslint-disable-next-line @next/next/no-img-element
             : <img src={`/next/tower/${project.slug}.webp`} alt={`Our 3D illustration of ${project.name}`} fetchPriority="high" />}
           <nav aria-label="Breadcrumb" className="path"><Link href="/">Home</Link> / <Link href="/new-condos">All new condos</Link>{project.neighborhood && <> / <Link href={`/new-condos-${project.neighborhood.slug}`}>{project.neighborhood.name}</Link></>}</nav>

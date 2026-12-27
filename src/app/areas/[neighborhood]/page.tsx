@@ -15,6 +15,7 @@ import { CARD_COLUMNS } from '@/lib/queries';
 import { formatPrice } from '@/lib/utils';
 import { generateBreadcrumbSchema, generateFAQSchema, fitTitle, fitDesc, DEFAULT_OG, generateProjectListSchema } from '@/lib/seo';
 import { Fragment } from 'react';
+import { heroPhone } from '@/lib/hero-phone';
 import { placeOnly } from '@/lib/sourced';
 import { getSkyline } from '@/lib/skyline';
 import { AREA_PICTURE } from '@/lib/area-pictures';
@@ -208,7 +209,7 @@ export default async function NeighborhoodPage({ params }: Props) {
       <div className="n pt-14 min-[1140px]:pt-[70px]">
         <header className={`open place${lead ? '' : ' drawn'}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {lead && <img src={lead.mainImageUrl} alt={`${lead.name}, developer’s rendering`} fetchPriority="high" />}
+          {lead && <picture>{heroPhone(lead.mainImageUrl) && <source media="(max-width: 760px)" srcSet={heroPhone(lead.mainImageUrl)!} />}<img src={lead.mainImageUrl} alt={`${lead.name}, developer’s rendering`} fetchPriority="high" /></picture>}
           <nav aria-label="Breadcrumb" className="path"><Link href="/">Home</Link> / <Link href="/areas">Neighborhoods</Link> / {neighborhood.name}</nav>
           <div><h1><span>New Pre-Construction Condos in </span>{neighborhood.name}</h1><p>{summary[0] || 'No new condo projects listed here yet.'} Updated {updated}.</p>
             <div className="row"><a className="btn mint" href="#city">Fly over {neighborhood.name}</a>{projectCount > 0 && <a className="btn clear" href="#projects">See the projects</a>}</div></div>
