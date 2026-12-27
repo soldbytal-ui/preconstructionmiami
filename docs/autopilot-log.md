@@ -2348,3 +2348,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - 873 pages, 0 errors; 36 tests. Not seen on the real city (3/3 test openings used on 27 Dec UTC).
 - Research: the Downtown Development Authority has its own interactive 3D map of downtown projects; compare its project list with ours for gaps.
 - **Next:** SEO/content (compare with the authority's 3D project list), then batch 20: 42 Pine, OPUS Coconut Grove, WOMA Wynwood, Onix Delray, Surf Row.
+
+## 27 Dec 2026, daily news check
+- Published 2: Veneto Aventura's $96M construction loan (Commercial Observer, 22 Dec); Nexo Residences open and its $73M loan repaid (opened 30 Nov, grand opening 9 Dec). Archive: 22 stories. Firecrawl: 3 credits.
+- Sources disagree on Veneto's street number (2270 or 2770 to 2850) and land size (nearly two or three acres), so we print 2850 NE 187th Street and no land size. Neither project is one of our listings; Nexo is over 90% sold.
+- Held: Terra and BH Group's two 30-story towers, 218 condos, 2085 N. Flagler Drive, West Palm Beach (filed November, land not closed; Bisnow 2 Dec): next quiet day. Photos: Wikimedia needs about 10 minutes after a refusal, then 3 minutes between files.
