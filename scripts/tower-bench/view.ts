@@ -1,6 +1,6 @@
 // standalone renderer matching the map's daylight
 import * as THREE from 'three';
-import { buildTower } from '@/components/world/arch/towerGeometry';
+import { buildTower } from '@/components/world/arch/builder';
 import { HERO_MODELS } from '@/components/world/arch/heroModels';
 import { NEW_MODELS } from './models';
 import { towerFinish } from '@/components/world/arch/towerFinish';

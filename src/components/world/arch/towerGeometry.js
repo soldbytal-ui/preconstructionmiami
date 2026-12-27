@@ -3208,7 +3208,7 @@
           { ...u, rotation: f, detail: s },
         );
       for (let R = 0; R < b.length; R += Math.max(1, Math.floor(b.length / 8)))
-        i.beam("stone", b[R], [b[R][0], b[R][1], S], t.canopy ? 0.45 : 0.9, M);
+        { let q = t.canopy ? 0.9 : 0.94, X = u.x + (b[R][0] - u.x) * q, Y = u.y + (b[R][1] - u.y) * q; i.beam("stone", [X, Y, b[R][2]], [X, Y, S], t.canopy ? 0.45 : 0.9, M); }
       let P = b.map((R) => [R[0], R[1], S]);
       for (let R = 0; R < P.length; R++)
         i.beam(
@@ -3228,7 +3228,7 @@
           ),
         t.pergola && s > 1)
       )
-        for (let R = -C * 0.45; R < C * 0.48; R += 3)
+        for (let R = -C * 0.36; R < C * 0.37; R += 3)
           y(R, -D / 2, S, R, D / 2, S, 0.22, v, "accent");
     }
     if ((t.grid || t.masonry) && (!t.economy || t.masonry) && s === 2) {
@@ -3284,28 +3284,31 @@
           }
         }
     }
-    if (t.fullRibs)
+    if (t.fullRibs) {
+      // ribs stand on the tower itself, whose size can differ from the overall one
+      let z0 = t.form === 'setbacks' ? t.topScale || 1 : 1, r0 = (t.towers?.length === 1 ? t.towers[0].widthM : r) * z0, o0 = (t.towers?.length === 1 ? t.towers[0].depthM : o) * z0;
       for (let w = 0; w <= t.fullRibs; w++) {
-        let S = -r * 0.48 + (r * 0.96 * w) / t.fullRibs;
+        let k = Math.min(0.48, 0.5 - (t.cornerRadius || 0) * 0.9), S = -r0 * k + (r0 * 2 * k * w) / t.fullRibs;
         for (let C of [-1, 1])
           y(
             S,
-            C * o * 0.49,
+            C * o0 * 0.49,
             c,
             S,
-            C * o * 0.49,
+            C * o0 * 0.49,
             a,
             0.75,
             t.ribColor ? Ot(t.ribColor) : m,
           );
-      }
+      } }
     if (t.facadePortals) {
       let w = t.facadePortals,
-        S = t.cornerArch ? r * 0.22 : r / w,
+        k = t.portalFlat || t.cornerArch ? 1 : 1 - (t.cornerRadius || 0) * 1.5,
+        S = t.cornerArch ? r * 0.22 : (r * k) / w,
         C = t.portalBase ?? c,
         D = t.portalTop ?? h;
       for (let M = 0; M < w; M++) {
-        let b = -r / 2 + S * (M + 0.5),
+        let b = (-r * k) / 2 + S * (M + 0.5),
           P = S * 0.85,
           R = P * 0.2;
         for (let O of t.cornerArch ? [-1] : [-1, 1]) {

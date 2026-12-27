@@ -14,7 +14,7 @@ PALETTE = {   # glass, slab, frame, accent: one family per use, so the layer rea
   'rental':      ('#8a8f86', '#d9d3c7', '#bdb6a6', '#6f6a5e'),
   'condo':       ('#8a8f86', '#d9d3c7', '#bdb6a6', '#6f6a5e'),
   'residential': ('#8a8f86', '#d9d3c7', '#bdb6a6', '#6f6a5e'),
-  'hotel':       ('#7d6f8a', '#d6cfd9', '#b4a9bb', '#5b4f66'),
+  'hotel':       ('#6b7f8a', '#e2ddd2', '#c2b8a6', '#8a745a'),
 }
 FLOOR_M = {'office': 4.3, 'mixed': 3.9}
 

@@ -85,21 +85,7 @@ export function beam(b: Buf, a: V, c: V, w: number, d: number, side: V = [1, 0, 
 }
 export function box(b: Buf, x: number, y0: number, z: number, w: number, h: number, d: number) { beam(b, [x, y0, z], [x, y0 + h, z], w, d); }
 
-/** Leafy clumps and palms, cheap enough for terraces: crossed blades rather than modelled leaves. */
-export function shrub(b: Buf, x: number, y: number, z: number, r: number, seed = 1) {
-  const n = 6; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + seed, c = ((i + 1) / n) * Math.PI * 2 + seed, k = 0.75 + 0.35 * Math.sin(seed * 7 + i * 2.3);
-    const p: V = [x + Math.cos(a) * r, y, z + Math.sin(a) * r], q: V = [x + Math.cos(c) * r, y, z + Math.sin(c) * r], t: V = [x + Math.cos(a) * r * 0.25, y + r * 1.5 * k, z + Math.sin(a) * r * 0.25];
-    const m: V = [Math.cos((a + c) / 2) * 0.7, 0.7, Math.sin((a + c) / 2) * 0.7]; tri(b, [p, q, t], [m, m, m]); }
-}
-export function palm(leaf: Buf, trunk: Buf, x: number, y: number, z: number, h: number, seed = 1) {
-  beam(trunk, [x, y, z], [x + Math.sin(seed) * h * 0.06, y + h, z + Math.cos(seed) * h * 0.06], 0.42, 0.42);
-  const X = x + Math.sin(seed) * h * 0.06, Z = z + Math.cos(seed) * h * 0.06, n = 9, L = Math.min(4.6, h * 0.42);
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + seed, dx = Math.cos(a), dz = Math.sin(a), up = 0.5 + 0.3 * Math.sin(seed * 3 + i * 1.7), w = 0.62;
-    const A: V = [X, y + h, Z], m0: V = [X + dx * L * 0.55 - dz * w, y + h + up, Z + dz * L * 0.55 + dx * w], m1: V = [X + dx * L * 0.55 + dz * w, y + h + up, Z + dz * L * 0.55 - dx * w], T: V = [X + dx * L, y + h - L * 0.42, Z + dz * L];
-    const nn: V = [dx * 0.3, 0.95, dz * 0.3]; tri(leaf, [A, m0, m1], [nn, nn, nn]); tri(leaf, [m0, T, m1], [nn, nn, nn]);
-  }
-}
+export { shrub, palm } from './plants';
 
 export function geo(b: Buf, shade?: (y: number) => number): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
@@ -128,21 +114,28 @@ export function sheetGlass(o: { top: string; bottom: string; line?: string; join
   return { map: t(c), emissiveMap: t(e) };
 }
 
-/** A sky with something in it to reflect: bright horizon, cloud banks, a low skyline and dark water. Metal and glass look
- * like metal and glass only when what they mirror has contrast. */
+/** A sky with something in it to reflect: a bright horizon, cloud banks, two rows of sunlit and shaded towers with windows,
+ * palms and dark water. Metal and glass look like metal and glass only when what they mirror has contrast. */
 export function cityEnvironment(): THREE.DataTexture {
-  const W = 512, H = 256, px = new Uint8Array(W * H * 4), mix = (a, b, t) => a + (b - a) * t;
-  const sky = Array.from({ length: W }, (_, x) => { const k = Math.floor(x / 7); return 4 + 9 * Math.abs(Math.sin(k * 12.9898) * Math.sin(k * 4.1)) * (0.4 + 0.6 * Math.abs(Math.sin(x * 0.0123))); });
+  const W = 1024, H = 512, px = new Uint8Array(W * H * 4), mix = (a, b, t) => a + (b - a) * t;
+  const h = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); }, h2 = (x, y) => h(x * 1.7 + y * 57.3);
+  const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g), n = (a, b) => h2(((a % 32) + 32) % 32, b); return mix(mix(n(i, j), n(i + 1, j), u), mix(n(i, j + 1), n(i + 1, j + 1), u), v); };
+  // two rows of buildings, the far one lower and paler; each has its own height, tone and lit side
+  const row = (seed, lo, hi, w0, w1) => { const out = new Array(W); let x = 0, k = 0; while (x < W) { const w = Math.round(w0 + h(seed + k) * (w1 - w0)), top = lo + Math.pow(h(seed + k + 0.5), 2.2) * (hi - lo), tone = h(seed + k + 0.25), gap = h(seed + k + 0.75) < 0.22; for (let i = 0; i < w && x < W; i++, x++) out[x] = { top: gap ? 1 : top, tone, side: i > w * 0.62, i }; k++; } return out; };
+  const near = row(3, 5, 34, 16, 46), far = row(71, 4, 17, 9, 24);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const el = (y / (H - 1) - 0.5) * 180, a = (x / W) * Math.PI * 2; let c;      // row 0 is straight down
-    if (el < 0) { const t = Math.min(1, -el / 50); c = [mix(150, 96, t), mix(168, 116, t), mix(178, 124, t)]; }
-    else if (el < sky[x]) c = [138, 154, 170];
+    const n = near[x], f = far[x];
+    if (el < 0) { const t = Math.min(1, -el / 40); const g = (noise((x / W) * 32 * 2, el * 0.5) - 0.5) * 34; c = [mix(202, 104, t) + g, mix(217, 124, t) + g, mix(226, 134, t) + g]; if (el > -1.2) { const q = h(Math.floor(x / 5)); c = [104 + 30 * q, 122 + 30 * q, 108 + 26 * q]; } }
+    else if (el < n.top) { const win = (Math.floor(y * 0.9) % 3 === 0 ? 0.72 : 1) * (n.i % 5 === 0 ? 0.86 : 1), l = (n.side ? 0.66 : 1) * win, b = [mix(150, 226, n.tone), mix(168, 224, n.tone), mix(188, 218, n.tone)]; c = b.map((v) => v * l); }
+    else if (el < f.top) { const l = f.side ? 0.8 : 1; c = [168 * l, 184 * l, 200 * l]; }
     else {
-      const t = Math.pow(Math.min(1, el / 75), 0.62); c = [mix(238, 58, t), mix(240, 112, t), mix(240, 172, t)];
-      const cl = Math.sin(a * 5 + el * 0.13) + Math.sin(a * 11 - el * 0.21 + 1.3) * 0.7 + Math.sin(a * 2 + el * 0.05) * 0.8; const k = Math.max(0, Math.min(1, (cl - 0.75) * 0.8)) * Math.max(0, 1 - Math.abs(el - 28) / 30); c = c.map((v) => mix(v, 252, k));
-      const sun = Math.exp(-(((a - 4.1) * 57) ** 2 + (el - 34) ** 2) / 500); c = [c[0] + 90 * sun, c[1] + 70 * sun, c[2] + 30 * sun];
+      const t = Math.pow(Math.min(1, el / 72), 0.6); c = [mix(236, 48, t), mix(240, 104, t), mix(243, 172, t)];
+      const u = (x / W) * 32, cl = noise(u * 0.5, el * 0.09) * 0.55 + noise(u, el * 0.2 + 9) * 0.3 + noise(u * 2, el * 0.42 + 21) * 0.15, k = Math.max(0, Math.min(1, (cl - 0.5) * 4.2)) * Math.max(0, 1 - Math.abs(el - 30) / 36), lit = noise(u, el * 0.2 + 10.2) ;
+      c = [mix(c[0], mix(196, 255, lit), k), mix(c[1], mix(206, 253, lit), k), mix(c[2], mix(220, 250, lit), k)];
+      const sun = Math.exp(-(((a - 4.1) * 57) ** 2 + (el - 34) ** 2) / 420); c = [c[0] + 110 * sun, c[1] + 88 * sun, c[2] + 40 * sun];
     }
-    const i = (y * W + x) * 4; for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, c[k]); px[i + 3] = 255;
+    const i = (y * W + x) * 4; for (let k = 0; k < 3; k++) px[i + k] = Math.max(0, Math.min(255, c[k])); px[i + 3] = 255;
   }
   const t = new THREE.DataTexture(px, W, H, THREE.RGBAFormat); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 }
