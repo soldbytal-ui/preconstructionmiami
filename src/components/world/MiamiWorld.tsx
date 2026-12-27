@@ -11,6 +11,7 @@ import { type BuildingsData, type MapProject, loadBuildings, loadOnce, shortPric
 import { thumbUrl, STATUS_LABELS, completionInfo } from '@/lib/utils';
 import { RESIDENTIAL_FLOOR_M } from '@/lib/massing';
 import { constructionProjects, constructionBySlug, USE_LABEL as C_USE, USE_COLOR as C_COLOR, STATUS_LABEL as C_STATUS, sizeLine as cSize, type ConstructionProject } from '@/lib/construction';
+import { whenWatched } from '@/components/map/watched';
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
@@ -761,11 +762,19 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
       const made = mod.createMotionLayer('w-motion', { night, mobile: isTouch || narrow, traffic: isTouch || narrow ? 'light' : 'normal' });
       map.addLayer(made.layer, map.getLayer('w-ex-pad') ? 'w-ex-pad' : undefined);
       motionRef.current = made;
+      made.setPaused(!watched.current);
       (window as any).__pcmMotion = made;
       if (isTouch || narrow) setTraffic('light');
     }).catch((e) => { console.warn('city motion', e); });
     return () => { cancelled = true; if (map.getLayer('w-motion')) map.removeLayer('w-motion'); motionRef.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded]);
+  // Cars and boats make the whole map draw every frame, so they stand still when nobody is there to see them
+  const watched = useRef(true);
+  useEffect(() => {
+    const map = mapRef.current?.getMap();
+    if (!map || !loaded) return;
+    return whenWatched(map.getContainer(), (on) => { watched.current = on; motionRef.current?.setPaused(!on); });
   }, [loaded]);
   useEffect(() => { motionRef.current?.setNight(night); }, [night]);
   useEffect(() => { motionRef.current?.setTraffic(traffic); }, [traffic]);

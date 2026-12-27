@@ -2332,3 +2332,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - The 2026 market report needs nothing: its address already leads to the 2027 report.
 - Research: Fannie Mae's 50% rule makes "how many homes are sold to investors" a real resale question. A line on listings that allow nightly rentals ("may not qualify for ordinary mortgages") is possible; idea only.
 - **Next:** tower batch 19. Old guides are done; the 2027 lists still show listing prices whose source is not recorded.
+
+## 27 Dec 2026, daily map work: the other maps rest when nobody is there
+- Map, Satellite (cars, boats, trains) and Night (slow turn) drew every frame for ever: also when scrolled off screen (Map and Satellite) and with nobody at the screen. They now stop after a minute without any movement, scroll or key, or at once when off screen or in a background tab, and start again on the first sign of the visitor.
+- Same test before and after (software drawing, screen clears per second): left alone 1440 wide: Map 8.6 → 0, Satellite 7.5 → 0, Night 26.3 → 0; Map on a phone width 24.8 → 0. Off screen: Map 8.4 → 0, Satellite 7.2 → 0, phone width 25.8 → 0. In use: unchanged.
+- Test needs `NEXT_PUBLIC_MAPBOX_TOKEN=pk.test` at build time and Mapbox answered with an empty style; no Mapbox or Google cost.
+- Google openings by us: 0 for this item. 27 Dec UTC 3/3 used (home hero), 10/60 this month.
+- Next (functions): sun by floor slider, or search by registered name.

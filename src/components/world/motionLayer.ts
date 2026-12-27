@@ -289,7 +289,7 @@ export function createMotionLayer(layerId: string, opts: { night: boolean; mobil
     layer,
     setNight(v: boolean) { night = v; applyNight(); map?.triggerRepaint(); },
     setTraffic(t: Traffic) { if (t === traffic) return; traffic = t; spawnCars(); applyNight(); map?.triggerRepaint(); },
-    setPaused(p: boolean) { paused = p; last = 0; map?.triggerRepaint(); },
+    setPaused(p: boolean) { if (p === paused) return; paused = p; last = 0; map?.triggerRepaint(); },
     stats: () => ({ edges: edges.length, cars: cars.length, boats: boats.length, trains: trains.length, clock, first: carBody ? (() => { const m = new THREE.Matrix4(); carBody!.getMatrixAt(0, m); return new THREE.Vector3().setFromMatrixPosition(m).toArray().map(Math.round); })() : null }),
   };
 }
