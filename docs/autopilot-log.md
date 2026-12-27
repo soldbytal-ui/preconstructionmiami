@@ -2319,3 +2319,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - New: `[[projects:<area>]]` or `[[projects:branded]]` in a post becomes a table from the live listings (`fillTables`, tested). No prices in it.
 - Research: CondoBlackBook publishes a South Florida update every month; ours still waits for Tal's OK. Savills has an October 2026 branded report behind a download form; update the figures when they can be read.
 - **Next:** the same check by eye on the four other old guides without project tables: HOA fees, top 10 developers, how to buy, Brickell vs. Edgewater vs. Downtown. Then tower batch 19.
+
+## 27 Dec 2026, round at 06:12 UTC: SEO and content (the last four old guides without project tables)
+- Rewritten from sources: HOA fees (FIU study of 73,369 sales, Realtor.com, Florida Statutes 718.112/116/504), top 10 developers, how to buy (718.202/503, three published deposit schedules), Brickell vs. Edgewater vs. Downtown (Zumper rents, Walk Score, county stations). Gone: invented fees per named building, yields, growth forecasts, "buy one in each" advice, and opinions about named developers and their owners.
+- New live tables: `[[developers]]` (count of unfinished projects, partners counted) and `[[areas:a,b]]`. Text before: data/corrections/2026-12-27-four-guides-before.json. The developers guide has a new title, "Top 10 Miami Condo Developers: Who Is Building the Most"; same address.
+- Research: FIU publishes condo fee data by building height, age and position. A "typical fee for a building like this" estimate on the monthly cost calculator is possible from its published model; idea only.
+- **Next:** still unsourced: the deposit guide says 50% is standard (published plans run 30 to 50%), the financing guide, and the 2026 market report. Then tower batch 19.

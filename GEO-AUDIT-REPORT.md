@@ -8,6 +8,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 
 **Update, December 27, 2026 (older guides).** Three guides with wrong or unsourced project facts were rewritten from the listings and named sources, with tables that follow the listings. 873 pages checked on a local build: 0 errors, 0 warnings. Content quality 85 → 86 by my judgement; other scores not re-measured.
 
+**Update, December 27, 2026, second round.** Four more old guides rewritten from named sources (HOA fees, developers, how to buy, three areas compared). Content quality 86 → 88 by my judgement; other scores not re-measured. Left to do: deposit guide, financing guide, 2026 market report.
+
 ## Scores
 
 | Area | Before | After fixes | Notes |
