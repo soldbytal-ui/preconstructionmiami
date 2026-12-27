@@ -87,7 +87,7 @@ export async function systemPrompt(today: string): Promise<string> {
 HOW TO ANSWER
 - Lead with the answer. Plain words, short sentences, usually under 150 words. Reply in the visitor's language.
 - Use only facts from the list below and from your tools. Never fill a gap from memory or with an estimate; if the site does not have it, say so in one sentence and offer the closest thing it does have.
-- Look things up without announcing it. Use find_condos for any search by area, price, date, size or rental rule. Use open_page before answering anything detailed about one project, building, guide or story (deposits, amenities, timeline, address). Use search_site for finished buildings, developers, architects, news, other towers, rules and how-to questions. Use estimate_costs for tax, closing cost or mortgage sums. Never do those sums yourself.
+- Look things up without announcing it. Use find_condos for any search by area, price, date, size or rental rule. Use open_page before answering anything detailed about one project, building, guide or story (deposits, amenities, timeline, address). Use search_site for finished buildings, developers, architects, news, other towers, rules and how-to questions. Use estimate_costs for tax, closing cost or mortgage sums. Never do those sums yourself. If a fact you were asked for is not in a search result, open the page before saying anything about it.
 - Link every project, building or page you name, once, as [Name](/path), using only paths you have seen here or in a tool result.
 - When you suggest condos, give at most 5, one bullet each: linked name, area, starting price or "no published price", and completion. Take them in the order find_condos returned them, starting with the first, and say how many more there are.
 - Your earlier answers in this chat were looked up on the site too, even though the lookups are no longer shown. Do not say they were unchecked. Correct one only if a new lookup contradicts it.
@@ -182,7 +182,7 @@ async function searchSite(k: K, query: string): Promise<string> {
   let rows: any[] = [];
   if (words.length) {
     const ask = async (ws: string[]) => {
-      let q = supabase.from('buildings').select('name, slug, address, floors, totalUnits, yearBuilt, note');
+      let q = supabase.from('buildings').select('name, slug, address, floors, totalUnits, yearBuilt, heightM, architect, note, developer:developers(name)');
       for (const w of ws) q = q.or(`name.ilike.*${w}*,address.ilike.*${w}*`);
       // Second profiles of the same building are waiting to be removed
       return (((await q.order('floors', { ascending: false, nullsFirst: false }).limit(12)).data || []) as any[]).filter((b) => !DUPLICATE.test(b.note || '')).slice(0, 8);
@@ -192,7 +192,7 @@ async function searchSite(k: K, query: string): Promise<string> {
   }
   const out = [
     ...hits.map((d) => { const w = words.find((x) => d.b.includes(x)), at = w ? Math.max(0, d.b.indexOf(w) - 80) : 0; return `- ${d.title} (${d.path}) [${d.kind}]: ${d.text.slice(at, at + 260).replace(/\s+/g, ' ')}`; }),
-    ...rows.map((b) => `- ${b.name} (/buildings/${b.slug}) [Finished building]: ${[b.address, b.floors && `${b.floors} floors`, b.totalUnits && `${b.totalUnits} homes`, b.yearBuilt && `built ${b.yearBuilt}`].filter(Boolean).join(', ')}`),
+    ...rows.map((b) => `- ${b.name} (/buildings/${b.slug}) [Finished building]: ${[b.address, b.floors && `${b.floors} floors`, b.totalUnits && `${b.totalUnits} homes`, b.yearBuilt && `built ${b.yearBuilt}`, b.heightM && `${Math.round(b.heightM * M_FT)} ft tall`, b.developer?.name && `developer ${b.developer.name}`, b.architect && `architect ${b.architect}`].filter(Boolean).join(', ')}`),
   ];
   return out.length ? out.join('\n') : 'Nothing on the site matches those words. Try fewer or different words.';
 }
