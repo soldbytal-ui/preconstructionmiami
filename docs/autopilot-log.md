@@ -2409,3 +2409,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Live: server answers and Google text match on all 27. Vercel's bot protection stopped the test browser part-way (403), so phone size was not seen live.
 - **Still to do:** one look at the real Google 3D city in this design after 00:00 UTC (scripts/live-map.js; 3 of 3 used today).
 - **Way back:** Vercel Instant Rollback to dpl_nMbq2WvEoDTDnfAaArFeBDXQnrHH (commit 6b4a8c9), then revert merge commit 5a5a344 on main (`git revert -m 1 5a5a344`).
+
+## 27 Dec 2026, chat assistant taught the whole site (Tal: "teach this chat bot everything from A-Z")
+- Fixed: listing questions came back empty. The model thinks before it answers and the 1,024-token limit ran out first. Now 8,000 with low effort, and an empty turn always gives a useful line instead.
+- New `src/lib/chat-knowledge.ts`: all listings in every question, plus four lookups (find_condos, search_site, open_page, estimate_costs) over listings, 8,666 finished buildings, other construction, news, guides, developers, architects, rental rules, taxes and closing costs. Prices only from sourced.ts; fair-housing and no-advice rules in the prompt.
+- It knows which page the visitor is on. "[a local licensed agent](#agent)" in an answer opens the lead form in the chat. Answers now show bold and bullets properly.
+- Live data refreshes by itself (hourly). After changing About, Contact, buyer rights, safety law, the two calculators, privacy or terms: run `node scripts/chat-pages.mjs http://localhost:3111`.
+- Tests: tests/chat-knowledge.test.ts.

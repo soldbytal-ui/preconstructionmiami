@@ -20,6 +20,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
+  const [status, setStatus] = useState('');
   const [messageCount, setMessageCount] = useState(0);
   const [showLeadForm, setShowLeadForm] = useState(false);
   const [leadSubmitted, setLeadSubmitted] = useState(false);
@@ -33,7 +34,7 @@ export default function ChatWidget() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  useEffect(scrollToBottom, [messages]);
+  useEffect(scrollToBottom, [messages, showLeadForm]);
 
   useEffect(() => {
     if (open && inputRef.current) inputRef.current.focus();
@@ -54,6 +55,7 @@ export default function ChatWidget() {
     setInput('');
     setMessageCount((c) => c + 1);
     setStreaming(true);
+    setStatus('');
 
     // Add empty assistant message for streaming
     const assistantMsg: Message = { role: 'assistant', content: '' };
@@ -63,7 +65,7 @@ export default function ChatWidget() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: newMessages }),
+        body: JSON.stringify({ messages: newMessages, page: window.location.pathname }),
       });
 
       if (!res.ok) {
@@ -94,6 +96,7 @@ export default function ChatWidget() {
             if (data === '[DONE]') continue;
             try {
               const parsed = JSON.parse(data);
+              if (parsed.status && !accumulated) setStatus(parsed.status);
               if (parsed.text) {
                 accumulated += parsed.text;
                 setMessages([...newMessages, { role: 'assistant', content: accumulated }]);
@@ -134,21 +137,24 @@ export default function ChatWidget() {
     setLeadSending(false);
   };
 
-  // Render markdown links: [text](/url) -> <a>
-  const renderContent = (text: string) => {
-    const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
-    return parts.map((part, i) => {
-      const match = part.match(/\[([^\]]+)\]\(([^)]+)\)/);
-      if (match) {
-        return (
-          <Link key={i} href={match[2]} className="text-accent-green hover:underline font-medium">
-            {match[1]}
-          </Link>
-        );
-      }
+  // Links and bold inside a line. "#agent" opens the short form in this chat; anything that is not a page or web address stays plain text.
+  const inline = (text: string) =>
+    text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/g).map((part, i): React.ReactNode => {
+      const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/), cls = 'text-accent-green hover:underline font-medium';
+      if (link?.[2] === '#agent') return <button key={i} type="button" className={`${cls} underline`} onClick={() => setShowLeadForm(true)}>{link[1]}</button>;
+      if (link && /^\/(?!\/)/.test(link[2])) return <Link key={i} href={link[2]} className={cls} onClick={() => { if (window.innerWidth < 640) setOpen(false); }}>{link[1].replace(/\*\*/g, '')}</Link>;
+      if (link && /^https:\/\//.test(link[2])) return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer nofollow" className={cls}>{link[1]}</a>;
+      if (link) return <span key={i}>{link[1]}</span>;
+      if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i} className="font-semibold text-text-primary">{inline(part.slice(2, -2))}</strong>;
       return <span key={i}>{part}</span>;
     });
-  };
+  // Lines starting with "- " become bullets
+  const renderContent = (text: string) =>
+    text.replace(/\n{3,}/g, '\n\n').split('\n').map((l, i) => {
+      const bullet = l.match(/^\s*[-*•]\s+(.*)/);
+      if (bullet) return <div key={i} className="flex gap-2 mt-1"><span aria-hidden="true">•</span><span className="min-w-0">{inline(bullet[1])}</span></div>;
+      return l.trim() ? <div key={i}>{inline(l.replace(/^#+\s*/, ''))}</div> : <div key={i} className="h-2" />;
+    });
 
   return (
     <>
@@ -229,7 +235,8 @@ export default function ChatWidget() {
                       : 'bg-surface2 text-text-muted rounded-bl-sm'
                   }`}
                 >
-                  <div className="whitespace-pre-wrap">{renderContent(msg.content)}</div>
+                  <div className="break-words">{msg.role === 'assistant' ? renderContent(msg.content) : msg.content}</div>
+                  {msg.role === 'assistant' && !msg.content && status && <span>{status}</span>}
                   {msg.role === 'assistant' && streaming && i === messages.length - 1 && (
                     <span className="inline-block w-1.5 h-4 bg-accent-green/60 ml-0.5 animate-pulse" />
                   )}
