@@ -2402,3 +2402,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Research:** three.js r188 (Dec 2026) adds smoother switching between detail levels; worth a look when we next update three.js, for towers changing from light to full.
 - **Data question:** Surf Row is listed with 2 floors; its rendering shows three levels on the Collins side.
 - **Next:** SEO/content round, then batch 21.
+
+## 27 Dec 2026, 21:45 UTC: the MRGNYC look is live (Tal: "Publish the new design")
+- PR 1 merged into main (merge commit 5a5a344). How it works: docs/MRG-LOOK.md. **All new work starts from this main; do not restyle it and do not bring back the previous design.**
+- Checked on the merged code: type check, 38 tests, build; desktop and phone in Chromium and in WebKit 2.52 (Safari's engine, apt webkit2gtk-driver); 3D page in the practice city. 27 page types compared with the old live site: titles, descriptions, canonicals, H1s and structured data identical; only a few new H2s and links.
+- Live: server answers and Google text match on all 27. Vercel's bot protection stopped the test browser part-way (403), so phone size was not seen live.
+- **Still to do:** one look at the real Google 3D city in this design after 00:00 UTC (scripts/live-map.js; 3 of 3 used today).
+- **Way back:** Vercel Instant Rollback to dpl_nMbq2WvEoDTDnfAaArFeBDXQnrHH (commit 6b4a8c9), then revert merge commit 5a5a344 on main (`git revert -m 1 5a5a344`).
