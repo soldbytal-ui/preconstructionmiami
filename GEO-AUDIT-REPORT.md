@@ -10,6 +10,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 
 **Update, December 27, 2026, second round.** Four more old guides rewritten from named sources (HOA fees, developers, how to buy, three areas compared). Content quality 86 → 88 by my judgement; other scores not re-measured. Left to do: deposit guide, financing guide, 2026 market report.
 
+**Update, December 27, 2026, third round.** Deposit, financing and foreign buyers guides corrected from named sources. Every guide open to readers has now been checked by eye since December 11. Content quality 88 → 89 by my judgement. Open: starting prices on listings and the 2027 lists often have no recorded source.
+
 ## Scores
 
 | Area | Before | After fixes | Notes |

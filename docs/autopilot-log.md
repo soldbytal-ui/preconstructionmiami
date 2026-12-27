@@ -2325,3 +2325,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - New live tables: `[[developers]]` (count of unfinished projects, partners counted) and `[[areas:a,b]]`. Text before: data/corrections/2026-12-27-four-guides-before.json. The developers guide has a new title, "Top 10 Miami Condo Developers: Who Is Building the Most"; same address.
 - Research: FIU publishes condo fee data by building height, age and position. A "typical fee for a building like this" estimate on the monthly cost calculator is possible from its published model; idea only.
 - **Next:** still unsourced: the deposit guide says 50% is standard (published plans run 30 to 50%), the financing guide, and the 2026 market report. Then tower batch 19.
+
+## 27 Dec 2026, round at 09:13 UTC: SEO and content (money guides)
+- Deposit guide and financing guide rewritten from sources: three published schedules (30, 40, 50%), 718.202, FHFA 2027 limit, Fannie Mae's current rules for new condo buildings (50% sold to main or second-home buyers, reserves 10% rising to 15% in January 2027, not run like a hotel), Freddie Mac rate of 24 December. Gone: "50% is standard", invented grace periods, credit scores, lender names and rate premiums.
+- Foreign buyers guide: financing and estate sections replaced (unsourced loan terms, a wrong estate tax sum, "this is not optional" advice to use a company). Text before: data/corrections/2026-12-27-deposit-financing-before.json.
+- The 2026 market report needs nothing: its address already leads to the 2027 report.
+- Research: Fannie Mae's 50% rule makes "how many homes are sold to investors" a real resale question. A line on listings that allow nightly rentals ("may not qualify for ordinary mortgages") is possible; idea only.
+- **Next:** tower batch 19. Old guides are done; the 2027 lists still show listing prices whose source is not recorded.
