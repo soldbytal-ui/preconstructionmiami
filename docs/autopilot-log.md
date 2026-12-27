@@ -2369,3 +2369,4 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checked against the old site: 882 addresses the same, titles and headings the same; only descriptions with prices differ. Main picture, simulated: phone 3.1 to 2.4 s, computer 0.6 to 0.8 s.
 - Still advised: a Florida lawyer reads the price and deposit wording. Real 3D city on the new homepage to be looked at on 28 Dec UTC (openings used up today).
 - From now on all work goes to main; do not use the redesign branch.
+- Live phone check: Vercel's bot protection refuses files halfway when Playwright pretends to be an iPhone (devices['iPhone 13']), which looks like a broken page. A plain 390-wide window loads fine; use that, one page at a time.
