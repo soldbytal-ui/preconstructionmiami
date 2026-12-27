@@ -45,7 +45,7 @@ export default async function Preconstruction3DPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://preconstructionmiami.net' }, { '@type': 'ListItem', position: 2, name: 'Precon 3D', item: 'https://preconstructionmiami.net/preconstruction-3d' }] }) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }} />
       <h1 className="sr-only">Pre-construction 3D map of Miami</h1>
-      <div className="relative h-[calc(100dvh-56px)] min-[1140px]:h-[calc(100dvh-70px)] min-h-[520px] w-full">
+      <div className="relative h-[calc(100dvh-var(--head-all))] min-h-[520px] w-full">
         <PreconMaps />
       </div>
       <div className="g">

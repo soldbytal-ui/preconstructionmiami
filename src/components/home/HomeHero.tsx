@@ -4,6 +4,7 @@
 // stays if the city cannot start. Each start is one billed Google load, so it waits for a person, never for a crawler, and
 // not on a slow or data-saving connection (there the button starts it).
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import DynamicMap from '@/components/map/DynamicMap';
 import CityMap from '@/components/world/CityMap';
 
@@ -12,7 +13,9 @@ const CRAWLER = /bot|crawl|spider|slurp|lighthouse|pagespeed|externalhit|gpt|cla
 /** Google did not answer: say so once */
 function Instead({ go }: { go: () => void }) { useEffect(() => { go(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []); return null; }
 
-export default function HomeHero({ total, rising }: { total: number; rising: number }) {
+export type HeroPick = { slug: string; name: string; area: string; price: string; pic: string };
+
+export default function HomeHero({ total, rising, picks }: { total: number; rising: number; picks: HeroPick[] }) {
   const [mode, setMode] = useState<'open' | 'city' | 'map'>('open');       // open: the picture with the headline
   const [mapUsed, setMapUsed] = useState(false), [cityOn, setCityOn] = useState(false), [seen, setSeen] = useState(false), [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(true), [moving, setMoving] = useState(false);
@@ -56,12 +59,20 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
       )}
       <div className="shade" />
       <div className="wrap homecopy">
-        <h1>See Miami&apos;s next skyline before it&apos;s built.</h1>
+        <h1>See Miami&apos;s next skyline <em>before it&apos;s built.</em></h1>
         <p>Explore {total} new pre-construction condo towers across Miami, Fort Lauderdale and Palm Beach. {rising} are already rising.</p>
-        <div className="actions">
-          <button type="button" className="btn" onClick={() => choose('city')}>Explore the city in 3D</button>
-          <a href="#inquire" className="btn glass">Get price lists</a>
-        </div>
+        <form className="herosearch" action="/new-condos" role="search">
+          <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20l-4.5-4.5M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" /></svg><input name="q" type="search" placeholder="Tower, area or developer" aria-label="Tower, area or developer" /></label>
+          <button type="submit" className="btn">Search</button>
+        </form>
+        <div className="heroquick"><button type="button" onClick={() => choose('city')}>Explore the city in 3D</button><Link href="/new-condos?stage=building">Being built now</Link><Link href="/new-condos/move-in-ready">Move-in ready</Link><Link href="/areas">Neighborhoods</Link></div>
+      </div>
+      <div className="wrap heronow">
+        <a href="#inquire" className="help"><span>Get price lists from a licensed local agent</span><b>Get price lists</b></a>
+        {picks.map((p) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <Link key={p.slug} href={`/properties/${p.slug}`}><img src={p.pic} alt="" width={132} height={112} /><span><small>{p.area}</small><b>{p.name}</b><i>{p.price}</i></span></Link>
+        ))}
       </div>
       <div className="wrap filmbar">
         <div className="motion-tools">

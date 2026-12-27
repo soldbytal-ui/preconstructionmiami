@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Logo from './Logo';
 import ZekalFooterSignature from '@/components/zekal/ZekalFooterSignature';
 
 export const MIAMI_DADE = [
@@ -31,83 +32,83 @@ export const BROWARD_PALM = [
   { name: 'West Palm Beach', slug: 'west-palm-beach' },
 ];
 
-const Arrow = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>;
-
-// GPT redesign footer (styles in gpt.css, scoped by the .g wrapper)
+/** The footer: three colored blocks, then every link on cream. */
 export default function Footer() {
   return (
-    <div className="g">
-      <footer>
-        <div className="wrap">
-          <div className="footgrid">
-            <div>
-              <Link href="/" className="logo">
-                <svg className="mark" aria-hidden="true" viewBox="0 0 48 46" fill="none">
-                  <path fill="#ff7955" d="M5 27a19 19 0 0 1 38 0Z" />
-                  <path fill="#ffb77f" d="M7 18h34l1.45 3H5.55zM5 24h38v3H5z" />
-                  <path fill="currentColor" stroke="var(--logo-bg,#fff)" strokeWidth="1.75" d="M4 34V22l9-4v14h2V12l6-3v22h2V4l8-3v30h2V15l7 3v14l4 1v3H4Z" />
-                  <path d="M2 34q9-4 21 0t23 0M5 39q7-3 18 0t20 0" stroke="var(--water,#007f82)" fill="none" strokeWidth="3.2" strokeLinecap="round" />
-                </svg>
-                <span>preconstruction<br />miami<span>.</span></span>
-              </Link>
-              <p>New condos and the buildings around them across South Florida.</p>
-              <p>3250 NE 1st Ave Unit 305<br />Miami, FL 33137, United States</p>
-              <Link href="/contact-us" className="textlink">Contact<Arrow /></Link>
-            </div>
-            <div>
-              <b>Miami-Dade</b>
-              {MIAMI_DADE.map((n) => <Link key={n.slug} href={`/new-condos-${n.slug}`}>{n.name}</Link>)}
-            </div>
-            <div>
-              <b>Broward &amp; Palm Beach</b>
-              {BROWARD_PALM.map((n) => <Link key={n.slug} href={`/new-condos-${n.slug}`}>{n.name}</Link>)}
-              <b>Quick filters</b>
-              <Link href="/new-condos?category=ULTRA_LUXURY">Ultra luxury</Link>
-              <Link href="/new-condos?stage=planned">Planned</Link>
-              <Link href="/new-condos?stage=building">Being built</Link>
-              <Link href="/new-condos?sort=price_asc">Lowest price</Link>
-            </div>
-            <div>
-              <b>Explore</b>
-              <Link href="/new-condos">New condos</Link>
-              <Link href="/compare">Compare condos</Link>
-              <Link href="/miami-3d">Miami 3D</Link>
-              <Link href="/preconstruction-3d">Precon 3D</Link>
-              <Link href="/tallest-buildings">Tallest</Link>
-              <Link href="/areas">Neighborhoods</Link>
-              <Link href="/buildings">Existing buildings</Link>
-              <Link href="/buildings/search">Building search</Link>
-              <Link href="/miami-condos-that-allow-airbnb">Condos that allow Airbnb</Link>
-              <Link href="/miami-condo-pipeline">Condo pipeline</Link>
-              <Link href="/construction">All construction</Link>
-              <Link href="/architects">Architects</Link>
-              <Link href="/developers">Developers</Link>
-              <Link href="/florida-condo-safety-law">Condo safety law</Link>
-              <Link href="/florida-condo-buyer-rights">Buyer rights &amp; deposits</Link>
-              <Link href="/closing-cost-calculator">Closing cost calculator</Link>
-              <Link href="/monthly-cost-calculator">Monthly cost &amp; property tax</Link>
-            </div>
-            <div>
-              <b>Resources</b>
-              <Link href="/news">Development news</Link>
-              <Link href="/blog">Blog</Link>
-              <Link href="/about">About</Link>
-              <Link href="/contact-us">Contact</Link>
-              <Link href="/account">Sign in</Link>
-              <Link href="/terms">Terms</Link>
-              <Link href="/privacy">Privacy</Link>
-              <a href="https://www.youtube.com/@PreconstructionMiami" target="_blank" rel="noopener">YouTube channel</a>
-            </div>
+    <footer className="mf">
+      <div className="mf-blocks">
+        <section className="mf-door">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/home/brickell.webp" srcSet="/home/brickell-800.webp 800w, /home/brickell.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" width={1600} height={900} alt="" loading="lazy" />
+          <div>
+            <p className="mf-title">See it before it’s built</p>
+            <p>New condos and the buildings around them across South Florida.</p>
+            <div><Link className="btn light" href="/miami-3d">Open Miami 3D</Link><Link className="btn ghost" href="/new-condos">New condos</Link></div>
           </div>
-          <div className="mt-[42px] flex flex-col items-center gap-5 border-t border-white/20 pt-5 min-[900px]:flex-row min-[900px]:items-center min-[900px]:justify-between min-[900px]:gap-12">
-            <div className="fine !mt-0 !border-0 !pt-0">
-              © {new Date().getFullYear()} PreConstructionMiami.net · All rights reserved. <br />
-              PreConstructionMiami.net is an informational platform, not a brokerage. Inquiries go to licensed local agents. Prices and project details are approximate and subject to change.
-            </div>
-            <ZekalFooterSignature role="built" clientDomain="preconstructionmiami.net" theme="dark" className="mb-16 min-[900px]:mb-0" />
-          </div>
+        </section>
+        <section className="mf-call">
+          <Link href="/" className="mh-logo"><Logo /></Link>
+          <div><p className="mf-title">Ask for a price list</p><p>Tell us which towers you like. A licensed local agent replies.</p><Link href="/contact-us" className="btn">Contact</Link></div>
+        </section>
+        <section className="mf-visit">
+          <p className="mf-title">3250 NE 1st Ave</p>
+          <p>Unit 305<br />Miami, FL 33137, United States</p>
+        </section>
+      </div>
+      <div className="mf-lists">
+        <div>
+          <b>Miami-Dade</b>
+          {MIAMI_DADE.map((n) => <Link key={n.slug} href={`/new-condos-${n.slug}`}>{n.name}</Link>)}
         </div>
-      </footer>
-    </div>
+        <div>
+          <b>Broward &amp; Palm Beach</b>
+          {BROWARD_PALM.map((n) => <Link key={n.slug} href={`/new-condos-${n.slug}`}>{n.name}</Link>)}
+          <b>Quick filters</b>
+          <Link href="/new-condos?category=ULTRA_LUXURY">Ultra luxury</Link>
+          <Link href="/new-condos?stage=planned">Planned</Link>
+          <Link href="/new-condos?stage=building">Being built</Link>
+          <Link href="/new-condos?sort=price_asc">Lowest price</Link>
+        </div>
+        <div>
+          <b>Explore</b>
+          <Link href="/new-condos">New condos</Link>
+          <Link href="/compare">Compare condos</Link>
+          <Link href="/miami-3d">Miami 3D</Link>
+          <Link href="/preconstruction-3d">Precon 3D</Link>
+          <Link href="/tallest-buildings">Tallest</Link>
+          <Link href="/areas">Neighborhoods</Link>
+          <Link href="/buildings">Existing buildings</Link>
+          <Link href="/buildings/search">Building search</Link>
+          <Link href="/miami-condos-that-allow-airbnb">Condos that allow Airbnb</Link>
+          <Link href="/miami-condo-pipeline">Condo pipeline</Link>
+          <Link href="/construction">All construction</Link>
+          <Link href="/architects">Architects</Link>
+          <Link href="/developers">Developers</Link>
+          <Link href="/florida-condo-safety-law">Condo safety law</Link>
+          <Link href="/florida-condo-buyer-rights">Buyer rights &amp; deposits</Link>
+          <Link href="/closing-cost-calculator">Closing cost calculator</Link>
+          <Link href="/monthly-cost-calculator">Monthly cost &amp; property tax</Link>
+        </div>
+        <div>
+          <b>Resources</b>
+          <Link href="/news">Development news</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/about">About</Link>
+          <Link href="/contact-us">Contact</Link>
+          <Link href="/account">Sign in</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/privacy">Privacy</Link>
+          <a href="https://www.youtube.com/@PreconstructionMiami" target="_blank" rel="noopener">YouTube channel</a>
+        </div>
+      </div>
+      <div className="mf-end">
+        <p>
+          © {new Date().getFullYear()} PreConstructionMiami.net · All rights reserved. <br />
+          PreConstructionMiami.net is an informational platform, not a brokerage. Inquiries go to licensed local agents. Prices and project details are approximate and subject to change.
+        </p>
+        <p>Photo: <a href="https://commons.wikimedia.org/wiki/User:Rhododendrites" rel="noopener nofollow">Rhododendrites</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener nofollow">CC BY-SA 4.0</a>, cropped</p>
+        <ZekalFooterSignature role="built" clientDomain="preconstructionmiami.net" theme="light" />
+      </div>
+    </footer>
   );
 }

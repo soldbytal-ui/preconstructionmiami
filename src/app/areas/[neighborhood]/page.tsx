@@ -19,6 +19,9 @@ import { pairs, pairSlug } from '@/lib/compare';
 import { heroPhone } from '@/lib/hero-phone';
 import { placeOnly } from '@/lib/sourced';
 import { getSkyline } from '@/lib/skyline';
+import PlaceStage from '@/components/place/PlaceStage';
+import OUTLINES from '@/lib/area-outlines.json';
+import { paint } from '@/lib/place-colors';
 import { AREA_PICTURE } from '@/lib/area-pictures';
 import { yardTowers } from '@/lib/yard';
 import TowerRow from '@/components/next/TowerRow';
@@ -198,6 +201,10 @@ export default async function NeighborhoodPage({ params }: Props) {
   const tax = areaTax(neighborhood.slug), taxOn = tax ? yearlyTax(1_000_000, tax.key) : 0;
   const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
 
+  const outline = (OUTLINES as Record<string, { lat: number; lng: number; ring: number[][] }>)[neighborhood.slug];
+  /** An area without a drawn outline gets a square of about a kilometre around its projects */
+  const box = ([la, lo]: [number, number]) => [lo - 0.006, la - 0.005, lo + 0.006, la - 0.005, lo + 0.006, la + 0.005, lo - 0.006, la + 0.005];
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
@@ -210,23 +217,29 @@ export default async function NeighborhoodPage({ params }: Props) {
         />
       )}
 
-      <div className="n pt-14 min-[1140px]:pt-[70px]">
-        <header className={`open place${lead ? '' : ' drawn'}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {lead && <picture>{heroPhone(lead.mainImageUrl) && <source media="(max-width: 760px)" srcSet={heroPhone(lead.mainImageUrl)!} />}<img src={lead.mainImageUrl} alt={`${lead.name}, developer’s rendering`} fetchPriority="high" /></picture>}
+      <PlaceStage className="area" label={`3D model of ${neighborhood.name}, seen from the air`} style={paint(neighborhood.slug)}
+        shape={{ lat: outline?.lat ?? mapCenter[0], lon: outline?.lng ?? mapCenter[1], ring: outline?.ring ?? [box(mapCenter)] }}>
+        <header className="bp-cover">
           <nav aria-label="Breadcrumb" className="path"><Link href="/">Home</Link> / <Link href="/areas">Neighborhoods</Link> / {neighborhood.name}</nav>
-          <div><h1><span>New Pre-Construction Condos in </span>{neighborhood.name}</h1><p>{summary[0] || 'No new condo projects listed here yet.'} Updated {updated}.</p>
-            <div className="row"><a className="btn mint" href="#city">Fly over {neighborhood.name}</a>{projectCount > 0 && <a className="btn clear" href="#projects">See the projects</a>}</div></div>
-          {lead && <small>{lead.name}, developer’s rendering</small>}
+          <div className="bp-id">
+            <h1><span>New Pre-Construction Condos in </span>{neighborhood.name}</h1>
+            <p>{summary[0] || 'No new condo projects listed here yet.'} Updated {updated}.</p>
+            {projectCount > 0 && <a className="bp-btn" href="#projects">See the projects</a>}<a className="bp-btn bp-line" href="#city">Fly over {neighborhood.name}</a>
+          </div>
+          {projectCount > 0 && (
+            <dl className="bp-big">
+              <div><dt>Active projects</dt><dd>{activeCount}</dd></div>
+              <div><dt>Completed</dt><dd>{projectCount - activeCount}</dd></div>
+              <div><dt>From</dt><dd className={lowest ? '' : 'words'}>{lowest ? formatPrice(lowest) : 'Ask for current prices'}</dd></div>
+              <div><dt>Tallest</dt><dd className={tallestFloors ? '' : 'words'}>{tallestFloors ? `${tallestFloors} storeys` : 'Not yet published'}</dd></div>
+            </dl>
+          )}
         </header>
-        {projectCount > 0 && (
-          <dl className="facts">
-            <div><dt>Active projects</dt><dd>{activeCount}</dd></div>
-            <div><dt>Completed</dt><dd>{projectCount - activeCount}</dd></div>
-            <div><dt>From</dt><dd>{lowest ? formatPrice(lowest) : 'Ask for current prices'}</dd></div>
-            <div><dt>Tallest</dt><dd>{tallestFloors ? `${tallestFloors} storeys` : 'Not yet published'}</dd></div>
-          </dl>
-        )}
+      </PlaceStage>
+
+      <div className="n">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {lead && <Link href={`/properties/${lead.slug}`} className="leadpic"><img src={lead.mainImageUrl} alt={`${lead.name}, developer’s rendering`} loading="lazy" /><span><b>{lead.name}</b>Developer’s rendering</span></Link>}
         {row.length > 1 && <section className="stand"><h2>The next skyline of {neighborhood.name}.</h2><TowerRow towers={row} /><p className="fine under">Our own 3D illustrations, drawn to one scale. They are not accurate and should not be relied on.</p></section>}
       </div>
 
@@ -327,7 +340,7 @@ export default async function NeighborhoodPage({ params }: Props) {
             <div className="sectitle"><div><h2>Explore More South Florida Neighborhoods</h2></div><Link href="/areas" className="textlink">All neighborhoods<Out /></Link></div>
             <div className="areas">
               {bottomNeighborhoods.map((n: any) => (
-                <Link key={n.id} href={`/new-condos-${n.slug}`}><strong>{n.name}</strong><span>{n._count.projects} {n._count.projects === 1 ? 'project' : 'projects'}</span><Out /></Link>
+                <Link key={n.id} href={`/new-condos-${n.slug}`} style={paint(n.slug)}><strong>{n.name}</strong><span>{n._count.projects} {n._count.projects === 1 ? 'project' : 'projects'}</span><Out /></Link>
               ))}
             </div>
           </section>
