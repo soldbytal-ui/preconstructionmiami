@@ -56,6 +56,14 @@ export default function AdminDashboard() {
         ))}
       </div>
 
+      {stats.mapOpenings && (
+        <div className="glass-panel p-5 rounded-xl">
+          <h2 className="text-lg font-semibold text-text-primary">3D city openings this month</h2>
+          <p className="text-2xl font-mono font-semibold mt-1 text-text-primary">{stats.mapOpenings.total.toLocaleString('en-US')} <span className="text-sm font-normal text-text-muted">of 1,000 free. Counted since December 27, 2026.</span></p>
+          {stats.mapOpenings.pages.length > 0 && <p className="text-sm text-text-muted mt-1">{stats.mapOpenings.pages.map(([k, v]: [string, number]) => `${k}: ${v}`).join(', ')}</p>}
+        </div>
+      )}
+
       {/* Pipeline Breakdown */}
       <div className="glass-panel p-5 rounded-xl">
         <h2 className="text-lg font-semibold text-text-primary mb-4">Pipeline</h2>

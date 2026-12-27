@@ -76,6 +76,7 @@ export default function Navbar() {
           <Link href="/new-condos" className={navCls("/new-condos")} aria-current={isActive("/new-condos") ? 'page' : undefined}>Properties</Link>
           <Link href="/miami-3d" className={navCls(isActive("/preconstruction-3d") ? "/preconstruction-3d" : "/miami-3d")} aria-current={isActive("/miami-3d") ? 'page' : undefined}>3D Map</Link>
           <Link href="/tallest-buildings" className={navCls("/tallest-buildings")} aria-current={isActive("/tallest-buildings") ? 'page' : undefined}>Tallest</Link>
+          <Link href="/compare" className={navCls("/compare")} aria-current={isActive("/compare") ? 'page' : undefined}>Compare</Link>
           <div
             className="relative flex items-center"
             onMouseEnter={() => { if (hoodTimeoutRef.current) clearTimeout(hoodTimeoutRef.current); setHoodOpen(true); }}
@@ -124,6 +125,7 @@ export default function Navbar() {
             <Link href="/new-condos" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Properties</Link>
             <Link href="/miami-3d" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">3D Map</Link>
             <Link href="/tallest-buildings" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Tallest buildings</Link>
+            <Link href="/compare" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Compare condos</Link>
             <Link href="/miami-condos-that-allow-airbnb" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Condos that allow Airbnb</Link>
             <Link href="/developers" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors">Developers</Link>
             <Link href="/news" className="block py-2.5 text-text-primary hover:text-accent-green transition-colors" aria-current={isActive("/news") ? 'page' : undefined}>News</Link>

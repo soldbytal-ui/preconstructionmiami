@@ -21,6 +21,7 @@ import { generateRealEstateListingSchema, generateBreadcrumbSchema, fitDesc, pic
 import Markdown from 'react-markdown';
 import InquiryForm from '@/components/projects/InquiryForm';
 import { heroPhone } from '@/lib/hero-phone';
+import { pairsWith, pairSlug } from '@/lib/compare';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices } from '@/lib/sourced';
 import FloorStory from '@/components/next/FloorStory';
 import TulaPicker from '@/components/next/TulaPicker';
@@ -136,6 +137,10 @@ export default async function PropertyDetailPage({ params }: Props) {
   const nearby = await buildingsNear(project.latitude, project.longitude);
   // Linked only when this exact address was checked to be the project's own or its developer's site (data/verified-websites.json)
   const officialSite = project.websiteUrl && (verifiedSites.sites as Record<string, string>)[project.slug] === project.websiteUrl ? project.websiteUrl : null;
+
+  // Comparison pages this project is part of
+  const vs = pairsWith(project.slug), { data: vsNames } = vs.length ? await supabase.from('projects').select('slug, name, status').in('slug', vs.map((p) => p.find((q) => q !== project.slug)!)) : { data: [] as any[] };
+  const versus = vs.flatMap((p) => { const o = (vsNames || []).find((q: any) => q.slug !== project.slug && p.includes(q.slug) && q.status !== 'COMPLETED'); return o ? [{ href: `/compare/${pairSlug(p)}`, name: o.name as string }] : []; });
 
   // How this project sits among the others in its area, worked out from the listings themselves
   const { data: areaRows } = project.neighborhoodId
@@ -383,6 +388,15 @@ export default async function PropertyDetailPage({ params }: Props) {
                   </Link>
                 ))}
               </div>
+            </section>
+          )}
+
+          {project.status !== 'COMPLETED' && (
+            <section className="gblock" id="versus">
+              <div className="sectitle"><div><h2>Compare {project.name}</h2></div><Link href={`/compare?p=${project.slug}`} className="textlink">Compare with any condo</Link></div>
+              {versus.length > 0
+                ? <div className="nearby">{versus.map((v) => <Link key={v.href} href={v.href}><span>{project.name} vs {v.name}</span><span>Price, dates, homes and height</span></Link>)}</div>
+                : <p>Put {project.name} next to one or two other new condos: price, dates, homes, height and deposits.</p>}
             </section>
           )}
 

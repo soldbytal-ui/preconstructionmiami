@@ -15,6 +15,7 @@ import { CARD_COLUMNS } from '@/lib/queries';
 import { formatPrice } from '@/lib/utils';
 import { generateBreadcrumbSchema, generateFAQSchema, fitTitle, fitDesc, DEFAULT_OG, generateProjectListSchema } from '@/lib/seo';
 import { Fragment } from 'react';
+import { pairs, pairSlug } from '@/lib/compare';
 import { heroPhone } from '@/lib/hero-phone';
 import { placeOnly } from '@/lib/sourced';
 import { getSkyline } from '@/lib/skyline';
@@ -105,6 +106,9 @@ export default async function NeighborhoodPage({ params }: Props) {
   // Split neighborhoods for sidebar (4) and bottom interlinking (all)
   const sidebarNeighborhoods = allWithCount.slice(0, 4);
   const bottomNeighborhoods = allWithCount;
+
+  const liveNames = new Map(projectList.filter((p: any) => p.status !== 'COMPLETED').map((p: any) => [p.slug, p.name]));
+  const versus = pairs.filter((p) => liveNames.has(p[0]) && liveNames.has(p[1])).map((p) => ({ href: `/compare/${pairSlug(p)}`, name: `${liveNames.get(p[0])} vs ${liveNames.get(p[1])}` }));
 
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', url: 'https://preconstructionmiami.net' },
@@ -274,6 +278,13 @@ export default async function NeighborhoodPage({ params }: Props) {
                   {tax.rank === 1 ? `That is the lowest of the ${tax.of} South Florida cities we track.` : tax.rank === tax.of ? `That is the highest of the ${tax.of} South Florida cities we track.` : `Of the ${tax.of} South Florida cities we track, ${tax.rank - 1} ${tax.rank === 2 ? 'has' : 'have'} a lower rate and ${tax.of - tax.rank} ${tax.of - tax.rank === 1 ? 'has' : 'have'} a higher one.`}</p>
                 <p style={{ marginTop: 12 }}>{tax.key === 'miami' ? 'Inside the Downtown Development Authority the rate is 20.3344 mills. ' : tax.note ? `${tax.note}. ` : ''}The county sets the taxable value, which can differ from the price. This is without a homestead exemption, which lowers the bill for a permanent home. Rates are set each autumn by {tax.county} County and its cities; the calculator lists the official sources.</p>
               </div>
+            </section>
+          )}
+
+          {versus.length > 0 && (
+            <section className="gblock" id="versus">
+              <div className="sectitle"><div><h2>Compare condos in {neighborhood.name}</h2></div><Link href="/compare" className="textlink">Compare any two<Out /></Link></div>
+              <div className="nearby">{versus.map((v) => <Link key={v.href} href={v.href}><span>{v.name}</span><span>Price, dates, homes and height</span></Link>)}</div>
             </section>
           )}
 

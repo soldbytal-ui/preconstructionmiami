@@ -16,6 +16,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { TilesRenderer } from '3d-tiles-renderer/three';
 import { GLTFExtensionsPlugin, ReorientationPlugin, TilesFadePlugin } from '3d-tiles-renderer/three/plugins';
+import { countOpening } from './countOpening';
 import { GoogleCloudAuthPlugin } from '3d-tiles-renderer/core/plugins';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { LotsPlugin } from './lots';
@@ -97,6 +98,7 @@ export function createRealCity(box: HTMLElement, o: {
   const tiles = new TilesRenderer();
   const draco = new DRACOLoader().setDecoderPath('/draco/'); draco.preload();
   tiles.registerPlugin(new GoogleCloudAuthPlugin({ apiToken: o.apiKey }) as any);
+  countOpening();
   tiles.registerPlugin(new GLTFExtensionsPlugin({ dracoLoader: draco }) as any);
   let origin = { lat: o.start.lat, lng: o.start.lng };
   const place = new ReorientationPlugin({ lat: origin.lat * DEG, lon: origin.lng * DEG, height: 0 }) as any;

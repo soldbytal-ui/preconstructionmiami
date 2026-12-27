@@ -1,3 +1,4 @@
+import { pairs, pairSlug } from '@/lib/compare';
 import { currentCompletion } from './utils';
 import { allArchitects, hasProfile } from '@/lib/architects';
 import { constructionProjects } from './construction';
@@ -52,6 +53,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Boutique new condos](${SITE}/new-condos/boutique): unfinished condo buildings with 50 residences or fewer, by number of homes, with area, storeys, completion and published starting price`);
   L.push(`- [Move-in ready new condos](${SITE}/new-condos/move-in-ready): condo buildings finished since 2022, by completion year, with area, developer, storeys and published starting price`);
   for (const y of [2027, 2029, 2030]) L.push(`- [New condos completing in ${y}](${SITE}/new-condos/completing/${y}): every project with a ${y} completion date published by its developer`);
+  L.push(`- [Compare condos](${SITE}/compare): any two or three new condos side by side (starting price with source, completion, homes, floors, height, deposits, rail, developer), plus ${pairs.length} written comparisons such as ${SITE}/compare/${pairSlug(pairs[0])}`);
   L.push(`- [Condo pipeline](${SITE}/miami-condo-pipeline): new condo residences planned and under construction, counted by completion year, stage, neighborhood and developer`);
   L.push(`- [Condos that allow Airbnb](${SITE}/miami-condos-that-allow-airbnb): short-term rental rules by building, each with its published source`);
   L.push(`- [Architects](${SITE}/architects): the firms behind Miami's new towers and their projects`);

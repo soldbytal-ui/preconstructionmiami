@@ -36,7 +36,13 @@ export async function GET() {
       agentCount = count || 0;
     }
 
+    // 3D city openings since the first of the month (Google gives 1,000 a month free)
+    const month = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).slice(0, 7);
+    const { data: opened } = isAdmin ? await supabase.from('map_openings').select('page, count').gte('day', `${month}-01`) : { data: null };
+    const mapOpenings = opened && { total: opened.reduce((n, r) => n + r.count, 0), pages: Object.entries(opened.reduce((m, r) => ({ ...m, [r.page]: (m[r.page] || 0) + r.count }), {} as Record<string, number>)).sort((a, b) => b[1] - a[1]) };
+
     return NextResponse.json({
+      mapOpenings,
       totalLeads: totalLeads || 0,
       leadsThisWeek,
       closedLeads,

@@ -2378,3 +2378,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - "Under $1 million" guide: 17 to 48 projects; "under $500,000": 2 to 11. New test: every price names a source (38 tests). 882 pages, 0 errors.
 - Research: Condo Black Book publishes two updates a month (Miami-Dade; Broward and Palm Beach). Reading both each month keeps prices and dates current: do it in the first round after the 15th.
 - **Next:** tower batch 20 (42 Pine, OPUS Coconut Grove, WOMA Wynwood, Onix Delray, Surf Row); after 00:00 UTC look once at the real 3D city on the new homepage.
+
+## 27 Dec 2026, afternoon (Tal: "just go and do it"): speed, compare pages, three listings, map counter
+- **Speed:** listing and neighborhood pages now give phones a small upright opening picture (scripts/hero-phones.py, public/hero, src/lib/hero-phone.ts). Slow-phone main picture: Anantara 4.2 s to 2.5 s, TULA 4.0 to 2.0, Brickell 3.7 to 2.1. Run the script again when a listing gets a new main picture.
+- **New: /compare** (two or three of all unfinished condos; the choice stays in the address, `?p=a,b,c`) and written comparison pages (/compare/a-vs-b). Pairs are hand-picked in src/lib/compare-pairs.json; sentences are worked out from the listings by src/lib/compare.ts.
+- **Listings:** 75 Broadway and OLIN Palm Beach added; Alchemy Wynwood Residences renamed The Darwyn. See docs/missing-condos.md.
+- **Counter:** table `map_openings`: one per day and kind of page, no visitor data. Shown on the admin dashboard.
+- **Recheck:** Ritz-Carlton Residences South Beach is listed as planned but due 2027.

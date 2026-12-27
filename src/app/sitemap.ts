@@ -4,6 +4,7 @@ import { allArchitects, hasProfile } from '@/lib/architects';
 export const revalidate = 3600;
 
 import { MetadataRoute } from 'next';
+import { pairs, pairSlug } from '@/lib/compare';
 import { constructionProjects, constructionChecked } from '@/lib/construction';
 import { freshGuides } from '@/lib/guide-projects';
 import { supabase } from '@/lib/supabase';
@@ -59,6 +60,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/construction`, lastModified: constructionChecked, changeFrequency: 'weekly', priority: 0.7 },
     ...constructionProjects.map((c) => ({ url: `${baseUrl}/construction/${c.slug}`, lastModified: constructionChecked, changeFrequency: 'monthly' as const, priority: 0.5 })),
     { url: `${baseUrl}/miami-condos-that-allow-airbnb`, lastModified: buildingsDate, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/compare`, lastModified: atLeast(projectsDate, '2026-12-27'), changeFrequency: 'weekly', priority: 0.8 },
+    ...pairs.map((p) => ({ url: `${baseUrl}/compare/${pairSlug(p)}`, lastModified: atLeast(latest((projects || []).filter((q: any) => p.includes(q.slug))), '2026-12-27'), changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: `${baseUrl}/miami-condo-pipeline`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/new-condos/boutique`, lastModified: projectsDate, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${baseUrl}/new-condos/move-in-ready`, lastModified: projectsDate, changeFrequency: 'weekly' as const, priority: 0.8 },
