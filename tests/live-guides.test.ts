@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { liveGuide, isLiveGuide, type GuideProject } from '../src/lib/live-guides';
+import { fillTables, liveGuide, isLiveGuide, type GuideProject } from '../src/lib/live-guides';
 
 // Fictional projects only
 const p = (slug: string, o: Partial<GuideProject> = {}): GuideProject => ({ slug, name: slug, status: 'UNDER_CONSTRUCTION', estCompletion: '2027', floors: 20, totalUnits: 100, priceMin: 700000, updatedAt: '2026-12-01 10:00:00', neighborhood: { name: 'Brickell', slug: 'brickell' }, developer: { name: 'Example Co' }, ...o });
@@ -29,4 +29,9 @@ test('other posts, and a failed read, keep the stored text', () => {
   assert.equal(isLiveGuide('how-deposits-work'), false);
   assert.equal(liveGuide(post('how-deposits-work'), [p('a'), p('b')], now).content, 'Stored text');
   assert.equal(liveGuide(post('best-new-condos-brickell-2027'), null, now).content, 'Stored text');
+});
+test('tables inside older guides list unfinished projects of that area, and never leave the marker behind', () => {
+  const t = fillTables('Before\n\n[[projects:edgewater]]\n\nAfter', [p('sample-a', { neighborhood: { name: 'Edgewater', slug: 'edgewater' } }), p('sample-done', { status: 'COMPLETED', neighborhood: { name: 'Edgewater', slug: 'edgewater' } }), p('sample-b')]);
+  assert.ok(t.includes('/properties/sample-a') && !t.includes('sample-done') && !t.includes('sample-b') && t.endsWith('After'));
+  assert.ok(!fillTables('[[projects:edgewater]]', null).includes('[['));
 });

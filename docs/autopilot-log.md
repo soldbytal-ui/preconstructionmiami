@@ -2312,3 +2312,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - live-map.js can now run a script inside a counted opening (STEPS=file). Limits unchanged. 3/3 used on 27 Dec UTC.
 - Checked on the test city at 1440 and 390: one opening through hold, explore, night map and back; 34 tests, 873 pages without errors.
 - Next: Tal's answer; then SEO/content, then tower batch 19.
+
+## 27 Dec 2026, round at 03:11 UTC: SEO and content (older guides)
+- `scripts/check-post-facts.mjs` compares what guides say about a project (floors, homes, year) with its listing. The three project guides still open to readers were badly off: branded residences, Fort Lauderdale, Coconut Grove & Coral Gables. They had wrong developers and architects, unsourced prices per square foot, and unsourced yearly growth forecasts.
+- All three rewritten from the listings and named sources (Savills, both county appraisers, The Real Deal, Florida YIMBY). Addresses and page titles kept. Text before: data/corrections/2026-12-27-three-guides-before.json.
+- New: `[[projects:<area>]]` or `[[projects:branded]]` in a post becomes a table from the live listings (`fillTables`, tested). No prices in it.
+- Research: CondoBlackBook publishes a South Florida update every month; ours still waits for Tal's OK. Savills has an October 2026 branded report behind a download form; update the figures when they can be read.
+- **Next:** the same check by eye on the four other old guides without project tables: HOA fees, top 10 developers, how to buy, Brickell vs. Edgewater vs. Downtown. Then tower batch 19.

@@ -146,3 +146,13 @@ export function liveGuide<T extends { slug: string; title: string; updatedAt?: a
   const title = g.title(rows.length), desc = g.desc(rows.length);
   return { ...post, title, metaTitle: title, excerpt: desc, metaDescription: desc, content: out.join('\n').trim(), updatedAt: newest, ...(image ? { featuredImage: image } : {}) };
 }
+
+/** Older guides keep their own words and place live tables with [[projects:<area slug>]] or [[projects:branded]]. Finished projects are left out; prices too, as few are sourced. */
+export const hasLiveTables = (text?: string | null) => !!text?.includes('[[projects:');
+export function fillTables(text: string, projects: GuideProject[] | null | undefined): string {
+  return text.replace(/\[\[projects:([a-z-]+)\]\]/g, (_, key: string) => {
+    const rows = (projects || []).filter((p) => open(p) && (key === 'branded' ? BRANDED.has(p.slug) : p.neighborhood?.slug === key)).sort(taller);
+    if (!rows.length) return key === 'branded' ? 'See the [full list of branded residences](/blog/branded-residences-miami-2027).' : `See the [projects in this area](/new-condos-${key}).`;
+    return table(rows, key === 'branded' ? ['area', 'floors', 'homes', 'done', 'stage'] : ['floors', 'homes', 'done', 'stage', 'dev']);
+  });
+}

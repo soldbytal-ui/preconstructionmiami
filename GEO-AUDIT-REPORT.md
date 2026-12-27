@@ -6,6 +6,8 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 
 **Update, December 26, 2026 (area content).** 23 area pages gained a "Property tax in ..." section with the city's 2026 rate, the bill on $1 million of taxable value and its rank among 20 cities. 873 pages checked on a local build: 0 errors, 0 warnings. Content quality 84 → 85 by my judgement; other scores not re-measured.
 
+**Update, December 27, 2026 (older guides).** Three guides with wrong or unsourced project facts were rewritten from the listings and named sources, with tables that follow the listings. 873 pages checked on a local build: 0 errors, 0 warnings. Content quality 85 → 86 by my judgement; other scores not re-measured.
+
 ## Scores
 
 | Area | Before | After fixes | Notes |
