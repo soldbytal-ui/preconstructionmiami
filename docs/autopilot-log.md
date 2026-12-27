@@ -2304,3 +2304,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 ## 26 Dec 2026, Tal: "yes might as well" (remove the lines about who lives in each area)
 - Removed or reworded in 16 area texts and 8 blog posts: families, professionals, retirees, wealth, nationality, religion, school quality, safety and crime. Places are now described by what is there. Every before and after is in data/corrections/2026-12-26-who-lives-there.json.
 - Rule from now on, for new text too: describe a place, never who lives there or who it suits. The `placeOnly` filter on the redesign branch stays as a safety net.
+
+## 27 Dec 2026, 00:09 UTC round: used for Tal's note on the new home page (branch `redesign`, not live)
+- Tal, 26 Dec: "i just dont like this scene of the 3d city, it looks cheap. .. we have the best 3d map in the market". The illustrated flyover is out of the hero. The real 3D city runs live behind the headline instead, on the view Tal sent (Bayside marina towards the Waldorf Astoria), and swings slowly to and fro for three minutes.
+- While it loads there is a photograph of Brickell (Rhododendrites, CC BY-SA 4.0, already on /news); it stays if Google does not answer, on slow or data-saving connections, and for crawlers. No light beams or glow in this view; a deeper sky on the whole city map.
+- `backdrop` and `drift` in realCity.ts, HOME_VIEW in CityMapView.tsx, HomeHero.tsx. One billed opening per home page load by a person who stays at the top for 2.5 s or moves. This raises openings, so it needs Tal's yes together with the go-live. The Google key is only set for the live site, so the private copy shows the photograph.
+- live-map.js can now run a script inside a counted opening (STEPS=file). Limits unchanged. 3/3 used on 27 Dec UTC.
+- Checked on the test city at 1440 and 390: one opening through hold, explore, night map and back; 34 tests, 873 pages without errors.
+- Next: Tal's answer; then SEO/content, then tower batch 19.

@@ -9,6 +9,7 @@ const now = new Date().toISOString(), n = (len) => rows.filter((r) => r.slice(0,
 const today = n(10), month = n(7);
 console.log(`Google map openings by autopilot: ${today}/${DAY} today, ${month}/${MONTH} this month (UTC)`);
 const [why, url, out, phone] = process.argv.slice(2);
+const STEPS = process.env.STEPS;   // optional: a script (page, out) => … run in this same opening, after the city has loaded
 if (why === '--status') process.exit(0);
 if (!why || !url?.startsWith('/') || !out) { console.error('usage: live-map.js "<reason>" "/path" <output folder> [phone]'); process.exit(2); }
 if (today >= DAY || month >= MONTH) { console.error('LIMIT REACHED: use the fictional test city instead.'); process.exit(3); }
@@ -19,7 +20,7 @@ const { chromium, devices } = require('playwright');
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
-  const p = await b.newPage(phone ? devices['iPhone 13'] : { viewport: { width: 1000, height: 720 } });
+  const p = await b.newPage(phone ? devices['iPhone 13'] : { viewport: { width: +process.env.W || 1000, height: +process.env.H || 720 } });
   let refused = 0; p.on('response', (r) => { if (r.headers()['x-vercel-mitigated']) refused++; });
   let roots = 0, tiles = 0, bytes = 0;
   p.on('pageerror', (e) => console.log('ERR', e.message));
@@ -34,6 +35,7 @@ const { chromium, devices } = require('playwright');
     await p.screenshot({ path: path.join(out, `t${at}.png`) });
     console.log(`${at}s: ${roots} billed, ${tiles} tiles, ${(bytes / 1e6).toFixed(1)} MB`);
   }
+  if (STEPS) await require(path.resolve(STEPS))(p, out);
   await b.close();
   if (roots > 1) console.log('WARNING: more than one billed request in one opening. Find out why before anything else.');
 })();
