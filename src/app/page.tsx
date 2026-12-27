@@ -9,11 +9,15 @@ import ProjectCard from '@/components/projects/ProjectCard';
 import HomeHero from '@/components/home/HomeHero';
 import { Fragment } from 'react';
 import HeightsYard from '@/components/next/HeightsYard';
+import YearByYear, { type YearTower } from '@/components/home/YearByYear';
+import RENDERS from '@/lib/skyline-renders.json';
 import BuySteps from '@/components/next/BuySteps';
 import CoastSlider, { type CoastArea } from '@/components/next/CoastSlider';
 import OwnCard from '@/components/next/OwnCard';
 import { AREA_PICTURE } from '@/lib/area-pictures';
-import { CHECKED } from '@/lib/sourced';
+import { CHECKED, fromPrice } from '@/lib/sourced';
+import { paint } from '@/lib/place-colors';
+import { thumbUrl } from '@/lib/utils';
 import { yardTowers } from '@/lib/yard';
 
 import InquiryForm from '@/components/projects/InquiryForm';
@@ -68,7 +72,7 @@ export default async function HomePage() {
 
   const skyline = (await getSkyline()).filter((t) => t.status !== 'COMPLETED');
   const rising = skyline.filter((t) => t.status === 'UNDER_CONSTRUCTION' || t.status === 'NEAR_COMPLETION').length;
-  const { data: areaRows } = await supabase.from('projects').select('name, slug, floors, status, latitude, mainImageUrl, neighborhood:neighborhoods(name, slug)').neq('status', 'COMPLETED');
+  const { data: areaRows } = await supabase.from('projects').select('name, slug, floors, status, latitude, mainImageUrl, estCompletion, neighborhood:neighborhoods(name, slug)').neq('status', 'COMPLETED');
   const byArea = new Map<string, any[]>();
   for (const r of (areaRows || []) as any[]) if (r.neighborhood) byArea.set(r.neighborhood.slug, [...(byArea.get(r.neighborhood.slug) || []), r]);
   // North to south, each area shown by the rendering of its tallest project that has one
@@ -77,6 +81,13 @@ export default async function HomePage() {
     return { slug, name: list[0].neighborhood.name, n: list.length, building: list.filter((x) => x.status === 'UNDER_CONSTRUCTION' || x.status === 'NEAR_COMPLETION').length, pic: pic?.mainImageUrl || '', picName: pic?.name || '', tall: tall[0].name, floors: tall[0].floors || 0, lat: lats[Math.floor(lats.length / 2)] || 0 };
   }).filter((a) => a.pic).sort((a, b) => b.lat - a.lat);
   const hoodRows = neighborhoodsWithCount.filter((n: any) => n._count.projects > 0).sort((a: any, b: any) => b._count.projects - a._count.projects).slice(0, 12);
+
+  const picks = sortedFeatured.slice(0, 3).map((p: any) => ({ slug: p.slug, name: p.name, area: p.neighborhood?.name || 'Miami', price: (!p.soldOut && fromPrice(p.slug)) || (p.soldOut ? 'Sold out' : 'Ask for the current price'), pic: thumbUrl(p.mainImageUrl) || p.mainImageUrl }));
+  // The towers for "year by year": the tallest with a drawing and a completion year, north to south
+  const lats = new Map(((areaRows || []) as any[]).map((r) => [r.slug, Number(r.latitude) || 0]));
+  const dated = skyline.filter((t) => /^20\d\d$/.test(t.estCompletion || '') && (RENDERS as Record<string, number[]>)[t.slug] && lats.get(t.slug)).sort((a, b) => b.heightM - a.heightM).slice(0, 60)
+    .sort((a, b) => lats.get(b.slug)! - lats.get(a.slug)!);
+  const yearly: YearTower[] = dated.map((t, i) => { const r = (RENDERS as Record<string, number[]>)[t.slug]; return { slug: t.slug, name: t.name, year: Number(t.estCompletion), h: t.heightM, w: r[0], imgH: r[2], x: (i + 0.5) / dated.length }; });
 
   const schema = generateLocalBusinessSchema();
   const webSiteSchema = generateWebSiteSchema();
@@ -90,21 +101,8 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
-      {/* GPT redesign (page 1), Biscayne palette: markup and classes from the handoff, styles in gpt.css + biscayne.css. Hero: flyover film with a switch to our live night map. */}
       <div className="g page p1 pt-14 min-[1140px]:pt-[70px]">
-        <HomeHero total={totalProjects} rising={rising} />
-
-      </div>
-
-      <BuySteps />
-
-      <div className="n">
-        <HeightsYard towers={yardTowers(skyline)} start={['waldorf-astoria-residences-miami', 'cipriani-residences-miami', 'bentley-residences-sunny-isles', 'jem-private-residences']} />
-        <p className="under"><Link href="/tallest-buildings" className="more">See the full ranking by height</Link></p>
-        {coast.length > 0 && <CoastSlider areas={coast} first={Math.max(0, coast.findIndex((c) => c.slug === 'brickell'))} />}
-      </div>
-
-      <div className="g page p1 after">
+        <HomeHero total={totalProjects} rising={rising} picks={picks} />
         <div className="wrap">
           <section className="gblock" id="market">
             <div className="sectitle"><div><h2>On the market now</h2></div><Link href="/new-condos" className="textlink">Browse all {totalProjects} projects<Arrow /></Link></div>
@@ -114,6 +112,20 @@ export default async function HomePage() {
             <p><small>Pictures are the developers’ renderings. A price shows only when we have a published source for it. Checked {CHECKED}.</small></p>
           </section>
 
+        </div>
+      </div>
+
+      <BuySteps />
+      {yearly.length > 5 && <YearByYear towers={yearly} />}
+
+      <div className="n">
+        <HeightsYard towers={yardTowers(skyline)} start={['waldorf-astoria-residences-miami', 'cipriani-residences-miami', 'bentley-residences-sunny-isles', 'jem-private-residences']} />
+        <p className="under"><Link href="/tallest-buildings" className="more">See the full ranking by height</Link></p>
+        {coast.length > 0 && <CoastSlider areas={coast} first={Math.max(0, coast.findIndex((c) => c.slug === 'brickell'))} />}
+      </div>
+
+      <div className="g page p1 after">
+        <div className="wrap">
           <div className="values">
             {[
               ['M12 3 3 8l9 5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5', 'Every tower on one map', 'Fly around a 3D model of the city and see where each project stands and what surrounds it.'],
@@ -128,7 +140,7 @@ export default async function HomePage() {
             <div className="sectitle"><div><h2>Where it&apos;s being built</h2></div><Link href="/areas" className="textlink">All {totalNeighborhoods} neighborhoods<Arrow /></Link></div>
             <div className="areas">
               {hoodRows.map((n: any) => (
-                <Link key={n.id} href={`/new-condos-${n.slug}`}><strong>{n.name}</strong><span>{n._count.projects} {n._count.projects === 1 ? 'project' : 'projects'}</span><Out /></Link>
+                <Link key={n.id} href={`/new-condos-${n.slug}`} style={paint(n.slug)}><strong>{n.name}</strong><span>{n._count.projects} {n._count.projects === 1 ? 'project' : 'projects'}</span><Out /></Link>
               ))}
             </div>
           </section>

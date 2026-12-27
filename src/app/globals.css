@@ -7,14 +7,14 @@
 @layer base {
   :root {
     /* Redesign palette: ink, sea, mint, paper, slate, planned */
-    --c-bg: 252 253 250;     /* paper (Biscayne) */
+    --c-bg: 255 255 255;     /* paper */
     --c-surface: 255 255 255;
-    --c-surface2: 234 240 239;
-    --c-border: 205 218 216;
-    --c-text: 7 53 61;       /* ink (Biscayne) */
-    --c-muted: 72 99 106;    /* slate (Biscayne) */
-    --c-accent: 0 110 112;   /* sea (Biscayne): links and accents on light surfaces */
-    --c-accent2: 0 110 112;
+    --c-surface2: 242 246 243;
+    --c-border: 213 223 217;
+    --c-text: 19 36 32;       /* ink */
+    --c-muted: 67 85 79;    /* body text */
+    --c-accent: 12 89 71;   /* green: links and accents on light surfaces */
+    --c-accent2: 12 89 71;
     --c-accent3: 176 92 30;  /* planned, darkened for text */
   }
   /* The night palette, for the 3D map and anything that sits on it */

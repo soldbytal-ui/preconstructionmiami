@@ -17,17 +17,17 @@ module.exports = {
           orange: 'rgb(var(--c-accent3) / <alpha-value>)',
           gray: '#8A9098',
         },
-        // Biscayne palette (Dec 2026)
-        ink: '#07353d',
-        sea: '#006e70',
-        mint: '#7aebd7',
-        paper: '#fcfdfa',
-        flame: '#c53723',   // coral call-to-action
+        // MRGNYC palette (Dec 2026)
+        ink: '#132420',
+        sea: '#0c5947',
+        mint: '#ffd77c',
+        paper: '#ffffff',
+        flame: '#0c5947',   // main call-to-action
         peach: '#ff906d',
         planned: '#FFAA70',
         // Older names kept so existing classes follow the new palette
-        coral: '#006e70',
-        bay: '#006e70',
+        coral: '#0c5947',
+        bay: '#0c5947',
         sun: '#B05C1E',
       },
       fontFamily: {

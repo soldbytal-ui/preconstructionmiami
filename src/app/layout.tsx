@@ -6,20 +6,18 @@ import PublicOnly from '@/components/layout/PublicOnly';
 import AccountProvider from '@/components/account/AccountProvider';
 import Script from 'next/script';
 import { GA_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION } from '@/lib/tracking';
-import { Manrope, DM_Sans, DM_Mono, Playfair_Display } from 'next/font/google';
+import { Manrope } from 'next/font/google';
 import './globals.css';
 import './gpt.css';
 import './biscayne.css';
 import './next.css';
+import './mrg.css';
+import './place.css';
 
 // Self-hosted by Next with size-matched fallbacks, so text no longer jumps when the web fonts arrive
 // (the Google Fonts stylesheet with display=swap caused layout shift, worst on phones).
-// Redesign (Dec 2026): Manrope for headings, DM Sans for text, DM Mono for labels and measurements
-const display = Manrope({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
-const sans = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans', display: 'swap' });
-const mono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
-// Biscayne (Dec 2026): Playfair Display italic for the one accented phrase in the home headline
-const accent = Playfair_Display({ subsets: ['latin'], weight: ['400'], style: ['italic'], variable: '--font-accent', display: 'swap' });
+// One typeface for everything, as on MRGNYC; names and big numbers are set in Georgia (see mrg.css)
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://preconstructionmiami.net'),
@@ -69,16 +67,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} ${accent.variable}`}>
+    <html lang="en" className={manrope.variable}>
       <head>
         <link rel="preconnect" href="https://api.mapbox.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://events.mapbox.com" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#F3F2ED" />
+        <meta name="theme-color" content="#102E28" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
-      <body className="bg-bg text-text-primary">
+      <body className="mrg bg-bg text-text-primary">
         <AccountProvider>
           <PublicOnly><Navbar /></PublicOnly>
           <main className="min-h-screen">{children}</main>

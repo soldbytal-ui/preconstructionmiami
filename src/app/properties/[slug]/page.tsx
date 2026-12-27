@@ -1,3 +1,5 @@
+import PlaceStage from '@/components/place/PlaceStage';
+import { paint } from '@/lib/place-colors';
 import SHARE_CARDS from '@/lib/share-cards.json';
 import { rentalForPath } from '@/lib/rentalPolicies';
 import RentalRuleCard from '@/components/rentals/RentalRuleCard';
@@ -209,6 +211,7 @@ export default async function PropertyDetailPage({ params }: Props) {
   const faqs = project.faqJson && Array.isArray(project.faqJson) ? (project.faqJson as { question: string; answer: string }[]) : [];
   const done = project.status === 'COMPLETED', tula = project.slug === 'tula-residences', tall = Number(project.floors) > 1 && rising.heightM > 0;
   const hero: string | null = tula ? '/next/tula-hero.webp' : project.mainImageUrl;
+  const two = [...new Set(galleryImages.map((x) => x.url).filter((u) => u && u !== hero && u !== project.mainImageUrl))].slice(0, 2);
   const backdrop: string | null = galleryImages.map((x) => x.url).find((u) => u && u !== hero) || project.mainImageUrl;
   const credit = projectImages.credit?.label ? String(projectImages.credit.label) : done ? 'Picture supplied by the developer' : 'Developer’s rendering';
   const sourced = done ? undefined : FACTS[project.slug], source = sourced?.src ? SRC[sourced.src] : null, steps = sourced?.steps || [];
@@ -226,8 +229,8 @@ export default async function PropertyDetailPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }) }} />
       )}
 
-      <div className="n pt-14 min-[1140px]:pt-[70px]">
-        <header className={`open${hero ? '' : ' drawn'}`}>
+      <div className="n project pt-14 min-[1140px]:pt-[70px]" style={paint(project.neighborhood?.slug)}>
+        <header className={`open${hero ? '' : ' drawn'}${two.length === 2 ? ' hastwo' : ''}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {hero ? <picture>{heroPhone(hero) && <source media="(max-width: 760px)" srcSet={heroPhone(hero)!} />}<img src={hero} alt={hero.startsWith('/next/') ? `Our 3D illustration of ${project.name}` : `${project.name}, developer’s rendering`} {...(thumbUrl(hero) !== hero ? { srcSet: `${thumbUrl(hero)} 720w, ${hero} 1600w`, sizes: '100vw' } : {})} fetchPriority="high" /></picture>
             // eslint-disable-next-line @next/next/no-img-element
@@ -235,6 +238,8 @@ export default async function PropertyDetailPage({ params }: Props) {
           <nav aria-label="Breadcrumb" className="path"><Link href="/">Home</Link> / <Link href="/new-condos">All new condos</Link>{project.neighborhood && <> / <Link href={`/new-condos-${project.neighborhood.slug}`}>{project.neighborhood.name}</Link></>}</nav>
           <div><h1>{project.name}</h1><p>{opening}</p>
             <div className="row">{tall ? <a className="btn mint" href={tula ? '#plans' : '#around'}>{tula ? 'Choose a home' : 'Pick a floor'}</a> : null}<a className="btn clear" href="#inquire">Get prices and availability</a></div></div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {two.length === 2 && <div className="two" aria-hidden="true">{two.map((u) => <img key={u} src={thumbUrl(u) || u} alt="" loading="lazy" />)}</div>}
           <small>{hero ? (hero.startsWith('/next/') ? 'Our 3D illustration, from published plans' : credit) : 'Our 3D illustration'}</small>
         </header>
         <dl className="facts">
@@ -247,6 +252,13 @@ export default async function PropertyDetailPage({ params }: Props) {
           <div><dt>Status</dt><dd>{project.soldOut ? 'Sold out' : STATUS_LABELS[project.status] || project.status}</dd></div>
           <div className="keep g"><FollowButton gpt projectId={project.id} projectName={project.name} /></div>
         </dl>
+
+        {project.latitude && project.longitude && project.floors ? (
+          <PlaceStage className="site" label={`Simple 3D model of ${project.name} among its neighbors`} style={paint(project.neighborhood?.slug)}
+            shape={{ lat: Number(project.latitude), lon: Number(project.longitude), n: String(project.address || '').split(' ')[0], build: 1, floors: Number(project.floors), ...(project.heightM && project.heightIsPublished ? { m: Number(project.heightM) } : {}), ...(done ? { done: 1 as const } : {}) }}>
+            <div className="bp-cover"><div className="bp-id"><h2>{done ? 'Where it stands' : 'Where it will stand'}</h2><p>{project.name} among its real neighbors. The block shows {project.heightM && project.heightIsPublished ? 'its height' : 'its number of floors'}, not the architect’s design.</p></div></div>
+          </PlaceStage>
+        ) : null}
 
         {tula && <TulaPicker />}
         {tall && <FloorStory title={tula ? 'What rises around you.' : undefined} slug={project.slug} name={project.name} floors={Number(project.floors)} heightM={rising.heightM} towers={rising.towers} done={done}

@@ -1,3 +1,4 @@
+import { paint } from '@/lib/place-colors';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { supabase, throwIfOutage } from '@/lib/supabase';
@@ -87,7 +88,7 @@ export default async function AreasPage() {
               <div className="sectitle"><div><h2>{region}</h2></div></div>
               <div className="areas">
                 {list.map((h) => (
-                  <Link key={h.id} href={`/new-condos-${h.slug}`}>
+                  <Link key={h.id} href={`/new-condos-${h.slug}`} style={paint(h.slug)}>
                     <strong>{h.name}</strong>
                     <span>{h.count} {h.count === 1 ? 'project' : 'projects'}</span>
                     {h.from ? <small>from {formatPrice(h.from)}</small> : null}

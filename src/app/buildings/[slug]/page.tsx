@@ -1,6 +1,8 @@
 export const revalidate = 21600;
 export async function generateStaticParams() { return []; }
 
+import PlaceStage from '@/components/place/PlaceStage';
+import { paint } from '@/lib/place-colors';
 import BuildingPhotos from '@/components/world/BuildingPhotos';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -116,33 +118,31 @@ export default async function BuildingPage({ params }: Props) {
     ] }),
   };
 
-  const cube = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12l9-5m-9 5L3 7" /></svg>;
-  const out = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>;
   const listed = idx.forSale + idx.forLease + idx.sold + idx.leased;
+  const cover = (
+    <header className="bp-cover">
+      <nav aria-label="Breadcrumb" className="path"><Link href="/">Home</Link> / <Link href="/buildings">Existing buildings</Link> / {b.name}</nav>
+      <div className="bp-id">
+        <p className="bp-where">{b.tenure === 'rental' ? 'Existing rental building' : 'Existing condominium'}</p>
+        <h1 className={b.name.length > 16 ? 'bp-long' : ''}>{b.name}</h1>
+        <p>{[[b.address, (b as any).zip].filter(Boolean).join(' '), b.neighborhood && b.neighborhood.name !== cityOf(b.address) ? b.neighborhood.name : null].filter(Boolean).join(' \u00b7 ')}</p>
+        {b.developer && <p>by <Link href={`/developers/${b.developer.slug}`}>{b.developer.name}</Link></p>}
+        <a className="bp-btn" href="#inquire">Ask about this building</a>
+        {b.latitude && b.longitude && <Link href={`/miami-3d?building=${b.slug}`} className="bp-btn bp-line">Open in 3D</Link>}
+      </div>
+      {facts.length > 0 && <dl className="bp-big">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    </header>
+  );
   // Biscayne redesign (handoff page 13): GPT's crumb / intro / stats / split / gblock / facts / nearby / props markup, styles in gpt.css + biscayne.css
   return (
     <div className="g page p13 pt-14 min-[1140px]:pt-[70px]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbSchema([{ name: 'Home', url: 'https://preconstructionmiami.net' }, { name: 'Existing buildings', url: 'https://preconstructionmiami.net/buildings' }, { name: b.name, url }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }} />
+      {b.latitude && b.longitude
+        ? <PlaceStage label={`3D model of ${b.name} and the blocks around it`} style={paint(b.neighborhood?.slug || b.slug)} shape={{ lat: b.latitude, lon: b.longitude, n: b.address?.split(' ')[0] || '', ...(b.floors ? { floors: b.floors } : {}) }}>{cover}</PlaceStage>
+        : <section className="bp-stage bp-plain" style={paint(b.neighborhood?.slug || b.slug)}>{cover}</section>}
       <div className="wrap">
-        <nav aria-label="Breadcrumb" className="crumb"><Link href="/">Home</Link> / <Link href="/buildings">Existing buildings</Link> / {b.name}</nav>
-        <header className="intro">
-          <div>
-            <div className="eyebrow">{b.tenure === 'rental' ? 'Existing rental building' : 'Existing condominium'}</div>
-            <h1>{b.name}</h1>
-            <p>{[[b.address, (b as any).zip].filter(Boolean).join(' '), b.neighborhood && b.neighborhood.name !== cityOf(b.address) ? b.neighborhood.name : null].filter(Boolean).join(' \u00b7 ')}</p>
-            {b.developer && <p>by <Link href={`/developers/${b.developer.slug}`}>{b.developer.name}</Link></p>}
-          </div>
-          {b.latitude && b.longitude && <Link href={`/miami-3d?building=${b.slug}`} className="btn">{cube}Open in 3D{out}</Link>}
-        </header>
-
-        {facts.length > 0 && (
-          <dl className="stats">
-            {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-          </dl>
-        )}
-
         <div className="split">
           <div>
             {b.mainImageUrl && (

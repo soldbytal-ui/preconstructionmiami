@@ -49,7 +49,7 @@ export default function Miami3DPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://preconstructionmiami.net' }, { '@type': 'ListItem', position: 2, name: 'Miami 3D', item: 'https://preconstructionmiami.net/miami-3d' }] }) }} />
       <h1 className="sr-only">Miami 3D: pre-construction towers on a 3D map of Miami</h1>
-      <div className="relative h-[calc(100dvh-56px)] min-[1140px]:h-[calc(100dvh-70px)] min-h-[520px] w-full">
+      <div className="relative h-[calc(100dvh-var(--head-all))] min-h-[520px] w-full">
         <MapSwitch />
       </div>
 
