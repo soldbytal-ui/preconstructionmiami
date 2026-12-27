@@ -2395,3 +2395,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Pictures:** scripts/skyline-renders averages 28 exposures (sun and sky lamps with shadows). All of public/skyline, public/construction, public/next/tower and public/share redrawn. The construction pictures had been out of date since the 14 December models.
 - **Shape fixes:** loose ribs and arches at rounded corners, roof posts hanging in the air, purple hotels.
 - Still generated rather than hand-built: 78 condos (batch 20 onward).
+
+## 27 Dec 2026, 21:17 UTC round: tower batch 20
+- **Built by hand:** 42 Pine, OPUS Coconut Grove, WOMA Wynwood, Onix Delray Beach, Surf Row (heroBatch20.ts), from their official renderings, lots and an aerial. 104 of 177 are now hand-built.
+- **Facing:** 42 Pine W 42nd St (north, 8.6 degrees), OPUS SW 27th Ave (west), WOMA NW 5th Ave (west; the side shown in its one rendering is our reading), Onix SE 5th Ave (east), Surf Row 88th St (south).
+- **Research:** three.js r188 (Dec 2026) adds smoother switching between detail levels; worth a look when we next update three.js, for towers changing from light to full.
+- **Data question:** Surf Row is listed with 2 floors; its rendering shows three levels on the Collins side.
+- **Next:** SEO/content round, then batch 21.
