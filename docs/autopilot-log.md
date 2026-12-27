@@ -2361,3 +2361,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - `CONSTRUCTION=1 node scripts/skyline-renders/render.js <slugs>` now draws the All construction pictures too.
 - Research: every competitor list names a "last checked" date per project; we have it only per page. A date per listing is possible from updatedAt, idea only. The downtown authority's 3D map is from 2016: not useful.
 - **Next:** tower batch 20 (42 Pine, OPUS Coconut Grove, WOMA Wynwood, Onix Delray, Surf Row). If Tal says yes: listings for the missing condos.
+
+## 27 Dec 2026, 13:00 Toronto: THE NEW SITE IS LIVE (Tal: "yes go ahead")
+- Branch redesign merged into main. The old site is kept on branch `before-redesign` (1be13643d554f38bcc5824c77cd1e941d70612fa). Way back: `git revert -m 1 <merge commit>` on main and push.
+- Changed on the day: phones and tablets show the photograph and open the 3D city only on a tap (saves data and Google openings); computers start it by themselves 2.5 s after the page has loaded, never for crawlers. "Every tower starts as an empty lot" (drawn film) replaced by the four buying steps beside a real photo of a Miami tower going up (Benoît Prieur, 2022, CC0). Our own result card uses the same photo.
+- Prices: a price shows only when src/lib/sourced.ts names its source. The stored prices in the database are unchanged. New prices go into that file, never into the database alone.
+- Checked against the old site: 882 addresses the same, titles and headings the same; only descriptions with prices differ. Main picture, simulated: phone 3.1 to 2.4 s, computer 0.6 to 0.8 s.
+- Still advised: a Florida lawyer reads the price and deposit wording. Real 3D city on the new homepage to be looked at on 28 Dec UTC (openings used up today).
+- From now on all work goes to main; do not use the redesign branch.
