@@ -147,10 +147,32 @@ export function liveGuide<T extends { slug: string; title: string; updatedAt?: a
   return { ...post, title, metaTitle: title, excerpt: desc, metaDescription: desc, content: out.join('\n').trim(), updatedAt: newest, ...(image ? { featuredImage: image } : {}) };
 }
 
-/** Older guides keep their own words and place live tables with [[projects:<area slug>]] or [[projects:branded]]. Finished projects are left out; prices too, as few are sourced. */
-export const hasLiveTables = (text?: string | null) => !!text?.includes('[[projects:');
+/** Older guides keep their own words and place live tables with [[projects:<area slug>]], [[projects:branded]], [[areas:a,b]] or [[developers]]. Finished projects are left out; prices too, as few are sourced. */
+export const hasLiveTables = (text?: string | null) => /\[\[(projects|areas|developers)\b/.test(text || '');
+
+/** One name for a developer that the listings write in more than one way */
+const SAME: Record<string, string> = { 'Property Markets Group (PMG)': 'PMG', 'Fortune International': 'Fortune International Group', 'Terra Group': 'Terra', Witkoff: 'Witkoff Group', 'Boschetti Group': 'The Boschetti Group' };
+const partners = (name?: string | null) => (name || '').split(/, | & /).map((n) => n.trim()).filter(Boolean).map((n) => SAME[n] || n);
+
+/** The developers with the most unfinished projects, counting shared projects for each partner */
+function developerTable(projects: GuideProject[], top = 10): string {
+  const by = new Map<string, GuideProject[]>();
+  for (const p of projects.filter(open)) for (const d of new Set(partners(p.developer?.name))) by.set(d, [...(by.get(d) || []), p]);
+  const homes = (ps: GuideProject[]) => ps.reduce((n, p) => n + (p.totalUnits || 0), 0);
+  const rows = [...by].filter(([, ps]) => ps.length > 1).sort((a, b) => b[1].length - a[1].length || homes(b[1]) - homes(a[1]) || a[0].localeCompare(b[0])).slice(0, top);
+  if (!rows.length) return 'See [every developer we track](/developers).';
+  return ['| Developer | Unfinished projects | Homes | Under construction | Largest of them |', '|---|---|---|---|---|', ...rows.map(([d, ps]) => `| **${d}** | ${ps.length} | ${homes(ps).toLocaleString('en-US')} | ${ps.filter(rising).length} | ${[...ps].sort((a, b) => (b.totalUnits || 0) - (a.totalUnits || 0)).slice(0, 3).map(link).join(', ')} |`)].join('\n');
+}
+
+/** Areas side by side: how much is being built in each */
+function areaTable(projects: GuideProject[], slugs: string[]): string {
+  const rows = slugs.map((s) => projects.filter((p) => open(p) && p.neighborhood?.slug === s)).filter((ps) => ps.length);
+  if (!rows.length) return 'See [new condos by area](/areas).';
+  return ['| Area | Unfinished projects | Homes | Under construction | Tallest |', '|---|---|---|---|---|', ...rows.map((ps) => { const t = [...ps].sort(taller)[0]; return `| [${ps[0].neighborhood!.name}](/new-condos-${ps[0].neighborhood!.slug}) | ${ps.length} | ${ps.reduce((n, p) => n + (p.totalUnits || 0), 0).toLocaleString('en-US')} | ${ps.filter(rising).length} | ${link(t)}, ${t.floors} stories |`; })].join('\n');
+}
+
 export function fillTables(text: string, projects: GuideProject[] | null | undefined): string {
-  return text.replace(/\[\[projects:([a-z-]+)\]\]/g, (_, key: string) => {
+  return text.replace(/\[\[developers\]\]/g, () => developerTable(projects || [])).replace(/\[\[areas:([a-z,-]+)\]\]/g, (_, keys: string) => areaTable(projects || [], keys.split(','))).replace(/\[\[projects:([a-z-]+)\]\]/g, (_, key: string) => {
     const rows = (projects || []).filter((p) => open(p) && (key === 'branded' ? BRANDED.has(p.slug) : p.neighborhood?.slug === key)).sort(taller);
     if (!rows.length) return key === 'branded' ? 'See the [full list of branded residences](/blog/branded-residences-miami-2027).' : `See the [projects in this area](/new-condos-${key}).`;
     return table(rows, key === 'branded' ? ['area', 'floors', 'homes', 'done', 'stage'] : ['floors', 'homes', 'done', 'stage', 'dev']);

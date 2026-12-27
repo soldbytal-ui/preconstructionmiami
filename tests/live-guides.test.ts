@@ -35,3 +35,9 @@ test('tables inside older guides list unfinished projects of that area, and neve
   assert.ok(t.includes('/properties/sample-a') && !t.includes('sample-done') && !t.includes('sample-b') && t.endsWith('After'));
   assert.ok(!fillTables('[[projects:edgewater]]', null).includes('[['));
 });
+test('developer and area tables count shared projects for each partner and skip finished ones', () => {
+  const rows = [p('sample-a', { developer: { name: 'Sample Co, Partner Co' } }), p('sample-b', { developer: { name: 'Sample Co' } }), p('sample-done', { status: 'COMPLETED', developer: { name: 'Sample Co' } })];
+  const t = fillTables('[[developers]]\n\n[[areas:brickell,edgewater]]', rows);
+  assert.match(t, /\*\*Sample Co\*\* \| 2 \| 200/);
+  assert.ok(!t.includes('Partner Co') && !t.includes('sample-done') && !t.includes('[['));
+});
