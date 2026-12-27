@@ -12,6 +12,7 @@ import { CARD_COLUMNS } from '@/lib/queries';
 import { DEFAULT_OG, generateBreadcrumbSchema, generateFAQSchema, fitDesc, pickTitle } from '@/lib/seo';
 import { rentalForPath } from '@/lib/rentalPolicies';
 import RentalRuleCard from '@/components/rentals/RentalRuleCard';
+import { withYear } from '@/lib/building-years';
 import { BUILDING_COLUMNS, feet, cityOf, isRegisterOnly, type Building } from '@/lib/buildings';
 import InquiryForm from '@/components/projects/InquiryForm';
 import ProjectCard from '@/components/projects/ProjectCard';
@@ -40,7 +41,7 @@ function sentences(b: Building) {
   const area = areaOf(b);
   const kind = b.tenure === 'rental' ? (isTower(b) ? 'rental tower' : 'rental building') : (isTower(b) ? 'condo tower' : 'condominium');
   const out = [
-    `${b.name} is a ${b.floors ? `${b.floors}-storey ` : ''}${kind}${b.address ? ` at ${b.address.split(',')[0]}` : ''} in ${area}${b.yearBuilt ? `, completed in ${b.yearBuilt}` : ''}.`,
+    `${b.name} is a ${b.floors ? `${b.floors}-storey ` : ''}${kind}${b.address ? ` at ${b.address.split(',')[0]}` : ''} in ${area}${b.yearBuilt ? `, ${b.countyYear ? 'built' : 'completed'} in ${b.yearBuilt}` : ''}.`,
   ];
   if (b.heightM) out.push(`It stands about ${feet(b.heightM)?.toLocaleString()} feet tall.`);
   if (b.developer || b.architect) out.push(`${b.developer ? `It was developed by ${b.developer.name}` : 'It was'}${b.architect ? `${b.developer ? ' and' : ''} designed by ${b.architect}` : ''}.`);
@@ -67,9 +68,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BuildingPage({ params }: Props) {
   const { slug } = await params;
-  const { b, error } = await load(slug);
+  const { b: stored, error } = await load(slug);
   throwIfOutage(error);
-  if (!b) notFound();
+  if (!stored) notFound();
+  // Shown with the county's year; what Google reads (title, description, structured data) keeps to the stored profile
+  const b = withYear(stored);
   const listings = await listingsForBuilding(b.id);
   const idx = summarize(listings.byBucket);
   const area = areaOf(b);
@@ -98,7 +101,7 @@ export default async function BuildingPage({ params }: Props) {
   ].filter(([, v]) => v) as [string, string][];
 
   const faqs = [
-    b.yearBuilt && { question: `When was ${b.name} built?`, answer: `${b.name} was completed in ${b.yearBuilt}.` },
+    b.yearBuilt && { question: `When was ${b.name} built?`, answer: b.countyYear ? `County property records give ${b.yearBuilt} as the year ${b.name} was built.` : `${b.name} was completed in ${b.yearBuilt}.` },
     b.floors && { question: `How tall is ${b.name}?`, answer: `${b.name} has ${b.floors} storeys${b.heightM ? ` and stands about ${feet(b.heightM)?.toLocaleString()} feet tall` : ''}.` },
     (b.developer || b.architect) && { question: `Who built ${b.name}?`, answer: `${b.developer ? `${b.name} was developed by ${b.developer.name}.` : ''}${b.architect ? ` The architect was ${b.architect}.` : ''}`.trim() },
     { question: `Can I buy a unit in ${b.name}?`, answer: b.tenure === 'rental' ? `${b.name} is a rental building, so its apartments are leased rather than sold.` : `Yes. ${b.name} is a finished condo building, so units are sold by their owners on the resale market. Use the form on this page and a licensed local agent will send you what is currently available.` },
@@ -106,15 +109,15 @@ export default async function BuildingPage({ params }: Props) {
 
   const schema = {
     // ApartmentComplex (a Residence subtype) carries the unit count; floors, height and year built go in additionalProperty, since yearBuilt is not a Residence property
-    '@context': 'https://schema.org', '@type': 'ApartmentComplex', name: b.name, url, description: text.join(' '),
+    '@context': 'https://schema.org', '@type': 'ApartmentComplex', name: b.name, url, description: sentences(stored).join(' '),
     ...(b.address && { address: { '@type': 'PostalAddress', streetAddress: b.address.split(',')[0], addressLocality: cityOf(b.address) || 'Miami', addressRegion: 'FL', ...((b as any).zip && { postalCode: (b as any).zip }), addressCountry: 'US' } }),
     ...(b.latitude && b.longitude && { geo: { '@type': 'GeoCoordinates', latitude: b.latitude, longitude: b.longitude } }),
     ...(b.totalUnits && { numberOfAccommodationUnits: { '@type': 'QuantitativeValue', value: b.totalUnits } }),
     ...(b.mainImageUrl && { image: b.mainImageUrl }),
-    ...((b.floors || b.heightM || b.yearBuilt) && { additionalProperty: [
+    ...((b.floors || b.heightM || stored.yearBuilt) && { additionalProperty: [
       ...(b.floors ? [{ '@type': 'PropertyValue', name: 'Storeys', value: b.floors }] : []),
       ...(b.heightM ? [{ '@type': 'PropertyValue', name: 'Height', value: b.heightM, unitCode: 'MTR' }] : []),
-      ...(b.yearBuilt ? [{ '@type': 'PropertyValue', name: 'Year built', value: b.yearBuilt }] : []),
+      ...(stored.yearBuilt ? [{ '@type': 'PropertyValue', name: 'Year built', value: b.yearBuilt }] : []),
     ] }),
   };
 
@@ -138,7 +141,7 @@ export default async function BuildingPage({ params }: Props) {
     <div className="g page p13 pt-14 min-[1140px]:pt-[70px]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbSchema([{ name: 'Home', url: 'https://preconstructionmiami.net' }, { name: 'Existing buildings', url: 'https://preconstructionmiami.net/buildings' }, { name: b.name, url }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(b.countyYear ? faqs.slice(1) : faqs)) }} />
       {b.latitude && b.longitude
         ? <PlaceStage label={`3D model of ${b.name} and the blocks around it`} style={paint(b.neighborhood?.slug || b.slug)} shape={{ lat: b.latitude, lon: b.longitude, n: b.address?.split(' ')[0] || '', ...(b.floors ? { floors: b.floors } : {}) }}>{cover}</PlaceStage>
         : <section className="bp-stage bp-plain" style={paint(b.neighborhood?.slug || b.slug)}>{cover}</section>}
@@ -160,7 +163,7 @@ export default async function BuildingPage({ params }: Props) {
               <div className="sectitle"><div><h2>About {b.name}</h2></div></div>
               <p>{text.join(' ')}</p>
               {b.sources?.length > 0 && (
-                <p>Sources: {b.sources.map((s, i) => (<span key={s}>{i > 0 && ', '}<a href={s} target="_blank" rel="noopener noreferrer nofollow">{new globalThis.URL(s).hostname.replace('www.', '')}</a></span>))}. Tell us if something here is out of date.</p>
+                <p>Sources: {[...b.sources, ...(b.countyYear ? [b.countyYear] : [])].map((s, i) => (<span key={s}>{i > 0 && ', '}<a href={s} target="_blank" rel="noopener noreferrer nofollow">{new globalThis.URL(s).hostname.replace('www.', '')}</a></span>))}. Tell us if something here is out of date.</p>
               )}
               <div className="chips">
                 {b.latitude && b.longitude && <Link href={`/miami-3d?building=${b.slug}`}>See it on the 3D map</Link>}

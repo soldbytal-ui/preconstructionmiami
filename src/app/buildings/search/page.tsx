@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { supabase } from '@/lib/supabase';
+import { withYear } from '@/lib/building-years';
 import { BUILDING_COLUMNS, feet, cityOf, type Building } from '@/lib/buildings';
 
 // Search across every condominium profile: name, street address or ZIP code. Results pages are not for search engines.
@@ -21,7 +22,7 @@ export default async function BuildingSearch({ searchParams }: Props) {
     const { data } = zip
       ? await base.eq('zip', zip).order('totalUnits', { ascending: false, nullsFirst: false }).limit(limit)
       : await base.or(`name.ilike.%${term}%,address.ilike.%${term}%`).order('totalUnits', { ascending: false, nullsFirst: false }).limit(limit);
-    rows = (data || []) as unknown as Building[];
+    rows = ((data || []) as unknown as Building[]).map(withYear);
   }
   const searchIcon = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0" /></svg>;
   const arrow = <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>;

@@ -7,6 +7,7 @@ import { stationsNear, distanceText } from '@/lib/transit';
 import { constructionProjects, STATUS_LABEL, USE_LABEL, milesBetween } from '@/lib/construction';
 import { newsArticles } from '@/lib/development-news';
 import { freshGuides } from '@/lib/guide-projects';
+import { withYear } from '@/lib/building-years';
 import { BUILDING_COLUMNS } from '@/lib/buildings';
 import { CITY_TAX, RATE_YEAR, yearlyTax, loanPayment, taxCity, type CityKey } from '@/lib/property-tax';
 import { closingCosts } from '@/lib/closing-costs';
@@ -185,7 +186,7 @@ async function searchSite(k: K, query: string): Promise<string> {
       let q = supabase.from('buildings').select('name, slug, address, floors, totalUnits, yearBuilt, heightM, architect, note, developer:developers(name)');
       for (const w of ws) q = q.or(`name.ilike.*${w}*,address.ilike.*${w}*`);
       // Second profiles of the same building are waiting to be removed
-      return (((await q.order('floors', { ascending: false, nullsFirst: false }).limit(12)).data || []) as any[]).filter((b) => !DUPLICATE.test(b.note || '')).slice(0, 8);
+      return (((await q.order('floors', { ascending: false, nullsFirst: false }).limit(12)).data || []) as any[]).map(withYear).filter((b) => !DUPLICATE.test(b.note || '')).slice(0, 8);
     };
     rows = await ask(words);
     if (!rows.length && words.length > 2) rows = await ask(words.slice(0, 2));
@@ -223,12 +224,12 @@ async function openPage(k: K, raw: string): Promise<string> {
       'On the page: photos, the 3D model, the view from each floor, when the sun comes in, and floor plans on request.']);
   }
   if (path.startsWith('/buildings/')) {
-    const { data } = await supabase.from('buildings').select(BUILDING_COLUMNS).eq('slug', slug).maybeSingle(), b = data as any;
+    const { data } = await supabase.from('buildings').select(BUILDING_COLUMNS).eq('slug', slug).maybeSingle(), b = data ? withYear(data as any) as any : null;
     if (!b) return 'No building at that path. Use search_site.';
     const twin = (b.note || '').match(DUPLICATE)?.[1];
     if (twin && twin !== path) return openPage(k, twin);
     const rental = rentalForPath(path), rail = stationsNear(b.latitude, b.longitude);
-    return list([`${b.name} (${path}), finished building`, `Address: ${b.address || 'not on file'}`, b.floors && `Floors: ${b.floors}`, b.totalUnits && `Homes: ${b.totalUnits}`, b.yearBuilt && `Built: ${b.yearBuilt}`, b.heightM && `Height: ${Math.round(b.heightM * M_FT)} ft`, b.architect && `Architect: ${b.architect}`, b.developer?.name && `Developer: ${b.developer.name}`, b.neighborhood && `Area page: /new-condos-${b.neighborhood.slug}`, b.note && `Note: ${withoutPrices(b.note)}`, rental && `Rental rule: ${ruleSummary(rental)}. Confirm with the association.`, rail.length && `Rail: ${rail.map((r) => `${r.name} (${r.system}), ${distanceText(r.miles)}`).join('; ')}`, 'The site has no resale listings or prices for finished buildings.']);
+    return list([`${b.name} (${path}), finished building`, `Address: ${b.address || 'not on file'}`, b.floors && `Floors: ${b.floors}`, b.totalUnits && `Homes: ${b.totalUnits}`, b.yearBuilt && `Built: ${b.yearBuilt}${b.countyYear ? ' (county property records)' : ''}`, b.heightM && `Height: ${Math.round(b.heightM * M_FT)} ft`, b.architect && `Architect: ${b.architect}`, b.developer?.name && `Developer: ${b.developer.name}`, b.neighborhood && `Area page: /new-condos-${b.neighborhood.slug}`, b.note && `Note: ${withoutPrices(b.note)}`, rental && `Rental rule: ${ruleSummary(rental)}. Confirm with the association.`, rail.length && `Rail: ${rail.map((r) => `${r.name} (${r.system}), ${distanceText(r.miles)}`).join('; ')}`, 'The site has no resale listings or prices for finished buildings.']);
   }
   if (path.startsWith('/new-condos-') || path.startsWith('/areas/')) {
     const a = k.areas.find((x) => x.slug === slug.replace(/^new-condos-/, ''));

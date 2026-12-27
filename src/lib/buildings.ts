@@ -1,11 +1,13 @@
 import { supabase } from '@/lib/supabase';
 import { isOutage } from '@/lib/dataFetch';
+import { withYear } from '@/lib/building-years';
 
 /** Finished towers that are not new projects: profiles for the buildings already standing. */
 export type Building = {
   id: string; name: string; slug: string; address: string | null; architect: string | null;
   floors: number | null; totalUnits: number | null; yearBuilt: number | null; heightM: number | null;
   latitude: number | null; longitude: number | null; tenure: string; note: string | null; sources: string[];
+  /** Set when yearBuilt came from the county's records (lib/building-years.ts): the page to look it up on */ countyYear?: string;
   mainImageUrl?: string | null; images?: { credit?: { author?: string; license?: string; source?: string } } | null;
   developer?: { name: string; slug: string } | null; neighborhood?: { name: string; slug: string } | null;
 };
@@ -18,9 +20,9 @@ export const REGISTER_SOURCE = 'https://geocoding.geo.census.gov/geocoder/';
 
 /** A profile with nothing beyond the register's facts. Such pages stay out of search results and the sitemap until
  *  they carry live listings or a confirmed fact (storeys, height, year built, photo or developer). */
-export function isRegisterOnly(b: { sources?: unknown; floors?: number | null; heightM?: number | null; yearBuilt?: number | null; mainImageUrl?: string | null; developerId?: string | null }): boolean {
+export function isRegisterOnly(b: { sources?: unknown; floors?: number | null; heightM?: number | null; yearBuilt?: number | null; mainImageUrl?: string | null; developerId?: string | null; countyYear?: string }): boolean {
   const src = Array.isArray(b.sources) ? (b.sources as string[]) : [];
-  return src.includes(REGISTER_SOURCE) && !b.floors && !b.heightM && !b.yearBuilt && !b.mainImageUrl && !b.developerId;
+  return src.includes(REGISTER_SOURCE) && !b.floors && !b.heightM && (!b.yearBuilt || !!b.countyYear) && !b.mainImageUrl && !b.developerId;
 }
 
 /** The town in a profile address ("123 Main St, Hollywood, FL" gives "Hollywood"). */
@@ -54,7 +56,7 @@ export async function buildingsNear(lat: number | null | undefined, lng: number 
   const dLat = within / 110540, dLng = within / (111320 * Math.cos((lat * Math.PI) / 180));
   const { data } = await supabase.from('buildings').select(BUILDING_COLUMNS)
     .gte('latitude', lat - dLat).lte('latitude', lat + dLat).gte('longitude', lng - dLng).lte('longitude', lng + dLng).limit(80);
-  return ((data || []) as unknown as Building[])
+  return ((data || []) as unknown as Building[]).map(withYear)
     .map((b) => ({ ...b, distanceM: Math.hypot(((b.longitude as number) - lng) * 111320 * Math.cos((lat * Math.PI) / 180), ((b.latitude as number) - lat) * 110540) }))
     .filter((b) => b.distanceM <= within && b.distanceM > 25)
     .sort((a, b) => a.distanceM - b.distanceM)

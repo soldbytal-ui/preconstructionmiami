@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { withYear } from '@/lib/building-years';
 import { allRows } from '@/lib/buildings';
 
 // Finished condo buildings with a profile, as points for the 3D maps. Several thousand rows, so read in pages and
@@ -12,7 +13,7 @@ export async function GET() {
       .not('latitude', 'is', null).order('id').range(from, to));
   return NextResponse.json({
     type: 'FeatureCollection',
-    features: rows.map((b: any) => {
+    features: rows.map(withYear).map((b: any) => {
       const p: Record<string, unknown> = { name: b.name, slug: b.slug };
       if (b.address) p.address = b.address;
       if (b.floors) p.floors = b.floors;

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
 import { BUILDING_COLUMNS, REGISTER_SOURCE, allRows, type Building } from '@/lib/buildings';
+import { withYear } from '@/lib/building-years';
 import BuildingsBrowser from '@/components/projects/BuildingsBrowser';
 
 export const revalidate = 21600;
@@ -23,7 +24,7 @@ export default async function BuildingsPage() {
   // reached by the search below and on the 3D map.
   const { error } = await supabase.from('buildings').select('id').limit(1);
   throwIfOutage(error);
-  const rows = await allRows<Building>((from, to) => supabase.from('buildings').select(BUILDING_COLUMNS).not('sources', 'cs', JSON.stringify([REGISTER_SOURCE])).order('heightM', { ascending: false, nullsFirst: false }).order('id').range(from, to));
+  const rows = await allRows<Building>((from, to) => supabase.from('buildings').select(BUILDING_COLUMNS).not('sources', 'cs', JSON.stringify([REGISTER_SOURCE])).order('heightM', { ascending: false, nullsFirst: false }).order('id').range(from, to)).then((r) => r.map(withYear));
   const { count: total } = await supabase.from('buildings').select('id', { count: 'exact', head: true });
   const areas = [...new Set(rows.map((b) => b.neighborhood?.name).filter(Boolean))];
   return (

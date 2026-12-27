@@ -2419,3 +2419,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Quizzed live with 19 questions (prices, deposits, taxes, buildings, news, Spanish, trick requests). It mentioned one internal "duplicate, awaiting removal" profile; those are now skipped and lead to the main profile.
 - **Recheck next round:** Faena Residences Miami is listed as planned, due 2029, but sourced.ts says building began November 2026 and completion is early 2030. Aston Martin Residences' profile has no architect or developer.
 - **Existing buildings (Tal asked):** all profiles use the new design. 8,637 without duplicates; only 75 have more than name, address and residence count, 68 have storeys, 23 have a photo. Best next step: year built and storeys from county records, tallest buildings first.
+
+## 27 Dec 2026, year built for existing buildings (Tal: "yes")
+- 5,768 profiles gained the year built, from the condo-unit records of the Miami-Dade, Broward and Palm Beach property appraisers. Only the three missing pieces were asked for (address, building name, year), never owners. 48 buildings whose year we already knew: 40 the same, 8 one year apart, none further.
+- A year counts only when the address or exact name matches, and the name or unit count agrees. Left out: mixed years, years more than three after the state registration, and The Mercury South Beach (county says 1921, doubtful).
+- Kept in `data/building-years.json` with `lib/building-years.ts`, not in the database. To undo: revert the commit. Refresh: `scripts/county/years`.
+- Shown on building pages with the county as source, building search, 3D map cards, new-condo pages ("finished condos nearby") and the chat. Titles, descriptions, structured data, noindex and sitemap (402 buildings) unchanged.
+- **Storeys not filled:** the counties publish none for condos, and Miami-Dade's building heights are wrong too often (0 ft for Brickell Flatiron, 264 ft for the 538 ft Vizcayne). Next source to try: the State's reserve-study (SIRS) dashboards, linked from the DBPR SIRS reporting page, which may also give each building's filing date.
