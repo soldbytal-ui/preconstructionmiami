@@ -2416,3 +2416,6 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - It knows which page the visitor is on. "[a local licensed agent](#agent)" in an answer opens the lead form in the chat. Answers now show bold and bullets properly.
 - Live data refreshes by itself (hourly). After changing About, Contact, buyer rights, safety law, the two calculators, privacy or terms: run `node scripts/chat-pages.mjs http://localhost:3111`.
 - Tests: tests/chat-knowledge.test.ts.
+- Quizzed live with 19 questions (prices, deposits, taxes, buildings, news, Spanish, trick requests). It mentioned one internal "duplicate, awaiting removal" profile; those are now skipped and lead to the main profile.
+- **Recheck next round:** Faena Residences Miami is listed as planned, due 2029, but sourced.ts says building began November 2026 and completion is early 2030. Aston Martin Residences' profile has no architect or developer.
+- **Existing buildings (Tal asked):** all profiles use the new design. 8,637 without duplicates; only 75 have more than name, address and residence count, 68 have storeys, 23 have a photo. Best next step: year built and storeys from county records, tallest buildings first.

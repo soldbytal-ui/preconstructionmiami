@@ -19,6 +19,7 @@ import PAGES from '@/lib/chat-pages.json';
  * its source, nothing about who lives in a place. Fixed pages are in chat-pages.json (scripts/chat-pages.mjs refreshes it).
  */
 type Doc = { path: string; title: string; kind: string; text: string };
+const DUPLICATE = /^Duplicate of (\/buildings\/[\w-]+)/;
 const M_FT = 3.28084, HOUR = 3600_000;
 const stageOf = (p: any) => (p.soldOut ? 'Sold out' : p.status === 'COMPLETED' ? 'Finished' : STAGE_OF[p.status] || 'Planned');
 const priceOf = (p: any) => (p.soldOut ? 'sold out' : p.status === 'COMPLETED' ? 'finished, resale only' : fromPrice(p.slug) || 'no published price');
@@ -180,9 +181,10 @@ async function searchSite(k: K, query: string): Promise<string> {
   let rows: any[] = [];
   if (words.length) {
     const ask = async (ws: string[]) => {
-      let q = supabase.from('buildings').select('name, slug, address, floors, totalUnits, yearBuilt');
+      let q = supabase.from('buildings').select('name, slug, address, floors, totalUnits, yearBuilt, note');
       for (const w of ws) q = q.or(`name.ilike.*${w}*,address.ilike.*${w}*`);
-      return ((await q.order('floors', { ascending: false, nullsFirst: false }).limit(8)).data || []) as any[];
+      // Second profiles of the same building are waiting to be removed
+      return (((await q.order('floors', { ascending: false, nullsFirst: false }).limit(12)).data || []) as any[]).filter((b) => !DUPLICATE.test(b.note || '')).slice(0, 8);
     };
     rows = await ask(words);
     if (!rows.length && words.length > 2) rows = await ask(words.slice(0, 2));
@@ -222,8 +224,10 @@ async function openPage(k: K, raw: string): Promise<string> {
   if (path.startsWith('/buildings/')) {
     const { data } = await supabase.from('buildings').select(BUILDING_COLUMNS).eq('slug', slug).maybeSingle(), b = data as any;
     if (!b) return 'No building at that path. Use search_site.';
+    const twin = (b.note || '').match(DUPLICATE)?.[1];
+    if (twin && twin !== path) return openPage(k, twin);
     const rental = rentalForPath(path), rail = stationsNear(b.latitude, b.longitude);
-    return list([`${b.name}, finished building`, `Address: ${b.address || 'not on file'}`, b.floors && `Floors: ${b.floors}`, b.totalUnits && `Homes: ${b.totalUnits}`, b.yearBuilt && `Built: ${b.yearBuilt}`, b.heightM && `Height: ${Math.round(b.heightM * M_FT)} ft`, b.architect && `Architect: ${b.architect}`, b.developer?.name && `Developer: ${b.developer.name}`, b.neighborhood && `Area page: /new-condos-${b.neighborhood.slug}`, b.note && `Note: ${withoutPrices(b.note)}`, rental && `Rental rule: ${ruleSummary(rental)}. Confirm with the association.`, rail.length && `Rail: ${rail.map((r) => `${r.name} (${r.system}), ${distanceText(r.miles)}`).join('; ')}`, 'The site has no resale listings or prices for finished buildings.']);
+    return list([`${b.name} (${path}), finished building`, `Address: ${b.address || 'not on file'}`, b.floors && `Floors: ${b.floors}`, b.totalUnits && `Homes: ${b.totalUnits}`, b.yearBuilt && `Built: ${b.yearBuilt}`, b.heightM && `Height: ${Math.round(b.heightM * M_FT)} ft`, b.architect && `Architect: ${b.architect}`, b.developer?.name && `Developer: ${b.developer.name}`, b.neighborhood && `Area page: /new-condos-${b.neighborhood.slug}`, b.note && `Note: ${withoutPrices(b.note)}`, rental && `Rental rule: ${ruleSummary(rental)}. Confirm with the association.`, rail.length && `Rail: ${rail.map((r) => `${r.name} (${r.system}), ${distanceText(r.miles)}`).join('; ')}`, 'The site has no resale listings or prices for finished buildings.']);
   }
   if (path.startsWith('/new-condos-') || path.startsWith('/areas/')) {
     const a = k.areas.find((x) => x.slug === slug.replace(/^new-condos-/, ''));
