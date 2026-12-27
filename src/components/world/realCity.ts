@@ -20,7 +20,8 @@ import { countOpening } from './countOpening';
 import { GoogleCloudAuthPlugin } from '3d-tiles-renderer/core/plugins';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { LotsPlugin } from './lots';
-import { buildTower } from './arch/towerGeometry';
+import { buildTower } from './arch/builder';
+import { addRealism } from './arch/realism';
 import { towerFinish } from './arch/towerFinish';
 import { HERO_MODELS, HERO_FACING, HERO_REFLECT, HERO_LITE } from './arch/heroModels';
 
@@ -86,13 +87,30 @@ export function createRealCity(box: HTMLElement, o: {
       float d = vUp - uScan, band = exp(-d * d / 60.0) + 0.35 * smoothstep(-70.0, 0.0, d) * step(d, 0.0);
       // the edge light follows the brightness of what it falls on, or bronze and dark glass turn green
       float own = smoothstep(0.0, 0.35, dot(outgoingLight, vec3(0.3, 0.6, 0.1)));
-      outgoingLight += vec3(0.16, 1.0, 0.78) * (rim * mix(0.12, 0.5, own) + band * 0.9 + 0.004) * uGlowUp;
+      outgoingLight += vec3(0.16, 1.0, 0.78) * (rim * mix(0.04, 0.2, own) + band * 0.9 + 0.004) * uGlowUp;
     }
     #include <opaque_fragment>`);
   };
   const finish = towerFinish({ patch: glow }); scene.environment = finish.env; scene.environmentIntensity = 0.55;
   scene.add(new THREE.HemisphereLight(0xd8ecff, 0x9c9078, 1.2));
-  const sun = new THREE.DirectionalLight(0xfff0da, 2.7); sun.position.set(-500, 1100, -700); scene.add(sun);   // from the south-east, as in most of the photographs
+  const SUN = new THREE.Vector3(-500, 1100, -700).normalize(), sun = new THREE.DirectionalLight(0xfff0da, 2.9); sun.position.copy(SUN); scene.add(sun, sun.target);   // from the south-east, as in most of the photographs
+
+  // One tower at a time throws a real shadow, on itself and on the streets beside it: the one being looked at. It is drawn
+  // once when that tower changes, not in every frame.
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(o.mobile ? 1024 : 2048);
+  const shade = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ color: 0x0b1a26, opacity: 0.42, depthWrite: false, toneMapped: false })); shade.receiveShadow = true; shade.renderOrder = 1; shade.visible = false; scene.add(shade);
+  let shaded = '';
+  function shadeOn(rec: Rec | null) {
+    const sign = rec ? rec.site.profile.slug + rec.full + rec.ground.toFixed(1) + Math.round(rec.pos.x) : ''; if (sign === shaded) return; shaded = sign; shade.visible = !!rec;
+    for (const q of recs.values()) q.model.traverse((m: any) => { if (m.isMesh) m.castShadow = q === rec && !m.material.transparent; });
+    if (rec) {
+      const mid = new THREE.Vector3(rec.pos.x, rec.ground + rec.top / 2, rec.pos.z), R = Math.hypot(rec.top / 2, rec.r * 1.6) + 12, away = rec.top * Math.hypot(SUN.x, SUN.z) / SUN.y, side = away + rec.r * 4 + 40;
+      sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(SUN, R * 3); Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: R * 5 + away }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias = Math.max(0.08, R / 700); sun.shadow.bias = -0.0006;
+      shade.position.set(rec.pos.x - (SUN.x / SUN.y) * rec.top * 0.5, rec.ground + 0.9, rec.pos.z - (SUN.z / SUN.y) * rec.top * 0.5); shade.scale.set(side, 1, side); sun.target.updateMatrixWorld(); sun.updateMatrixWorld();
+    }
+    renderer.shadowMap.needsUpdate = true;
+  }
 
   // ---- the photographed city
   const tiles = new TilesRenderer();
@@ -168,7 +186,7 @@ export function createRealCity(box: HTMLElement, o: {
   function modelOf(p: any, lite: boolean) {
     const hero = HERO_MODELS[p.slug]?.({ site: true, lite }), group = new THREE.Group();
     if (hero) {
-      hero.traverse((m: any) => { if (!m.isMesh) return; m.material.onBeforeCompile = glow; if (HERO_REFLECT.has(p.slug)) m.material.envMap = finish.env; });
+      hero.traverse((m: any) => { if (!m.isMesh) return; if (!m.material.userData.real) { m.material.onBeforeCompile = glow; addRealism(m.material, m.name || ''); } if (HERO_REFLECT.has(p.slug)) m.material.envMap = finish.env; });
       group.add(joined(hero)); group.rotation.y = Math.PI - ((HERO_FACING[p.slug] ?? 180) - 180) * DEG;
     } else {
       const detail = lite ? 1 : 2, b = buildTower(p, { detail }), inner = new THREE.Group(); inner.rotation.x = -Math.PI / 2; group.add(inner);
@@ -181,6 +199,7 @@ export function createRealCity(box: HTMLElement, o: {
       }
       group.rotation.y = Math.PI + (p.rotation || 0) * DEG;
     }
+    group.traverse((m: any) => { if (m.isMesh) { m.receiveShadow = true; m.material.shadowSide = THREE.DoubleSide; } });
     return group;
   }
   const free = (g: THREE.Object3D, p: any) => g.traverse((m: any) => { m.geometry?.dispose(); if (HERO_MODELS[p.slug]) m.material?.dispose(); });
@@ -584,6 +603,7 @@ export function createRealCity(box: HTMLElement, o: {
         overlay.dataset.info = `${Math.round(store.cachedBytes / 1e6)}MB of ${Math.round(ROOF / 1e6)}, detail ${tiles.errorTarget.toFixed(0)}, shown ${tiles.visibleTiles.size}`;
         const c = tiles.getAttributions().filter((a: any) => a.type === 'string').map((a: any) => a.value).join('; '); if (c !== credits) { credits = c; o.onCredits(c); }
         if (idle) { const n = [...recs.values()].filter((r) => !r.fixed && r.up === 1 && camera.position.distanceTo(r.pos) < 2600)[0]; if (n) { settle(n); n.fixed = camera.position.distanceTo(n.pos) < 1400; } }
+        if (idle && !fly) { let n: Rec | null = chosen?.up === 1 ? chosen : null, d = 1200; if (!n) for (const r of recs.values()) { const q = camera.position.distanceTo(r.pos); if (r.ok && r.up === 1 && q < d) { d = q; n = r; } } shadeOn(n); }
         if (idle && !o.mobile && !fly && !nextSite()) {              // the nearest few get their full detail, one at a time
           const by = [...recs.values()].filter((r) => r.up === 1).map((r) => ({ r, d: camera.position.distanceTo(r.pos) })).sort((a, b) => a.d - b.d);
           const add = by.slice(0, 7).find((x) => !x.r.full && x.d < 1300), drop = by.slice(12).find((x) => x.r.full && x.r !== chosen);

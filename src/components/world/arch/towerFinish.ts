@@ -5,6 +5,7 @@
  */
 import * as THREE from 'three';
 import { cityEnvironment } from './heroSurface';
+import { addRealism } from './realism';
 
 export type Storey = { base: number; height: number; band: number[] };
 type Patch = (sh: any) => void;
@@ -31,7 +32,7 @@ export function towerFinish({ patch, zUpWorld = false, night = false }: { patch?
     return m;
   };
 
-  const glass = std({ metalness: 0.55, roughness: 0.1 }, 1.15);
+  const glass = std({ metalness: 0.62, roughness: 0.07 }, 1.3);
   glass.onBeforeCompile = (sh) => {
     patch?.(sh);
     sh.uniforms.uLit = uLit; sh.uniforms.uGlow = uGlow;
@@ -86,12 +87,13 @@ export function towerFinish({ patch, zUpWorld = false, night = false }: { patch?
     pool: std({ metalness: 0.1, roughness: 0.1, emissive: 0x1d8fb5 }),
     landscape: std({ metalness: 0, roughness: 1 }),
   };
+  for (const [k, m] of Object.entries(materials)) addRealism(m, k === 'lit' ? 'lobby' : k, { zUp: true });
   const setNight = (n: boolean) => {
-    materials.lobby.emissiveIntensity = n ? 1.05 : 0.29;
-    materials.lit.emissiveIntensity = n ? 1.1 : 0.22;
+    materials.lobby.emissiveIntensity = n ? 1.05 : 0;
+    materials.lit.emissiveIntensity = n ? 1.1 : 0.05;
     materials.pool.emissiveIntensity = n ? 0.7 : 0.22;
     uLit.value = n ? 0.27 : 0.012; uGlow.value = n ? 0.75 : 0.3;
-    for (const [k, base] of [['glass', 1.15], ['frame', 0.7], ['metal', 0.9], ['accent', 0.8], ['railing', 0.8]] as const) materials[k].envMapIntensity = n ? base * 0.16 : base;
+    for (const [k, base] of [['glass', 1.3], ['frame', 0.7], ['metal', 0.9], ['accent', 0.8], ['railing', 0.8]] as const) materials[k].envMapIntensity = n ? base * 0.16 : base;
   };
   setNight(night);
   return {

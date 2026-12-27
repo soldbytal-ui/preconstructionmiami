@@ -4,7 +4,7 @@
  * In: { id, profile, detail }. Out: { id, slug, detail, groups } with the arrays transferred (not copied),
  * colours already converted from sRGB to linear. On failure: { id, slug, error }.
  */
-import { buildTower } from './towerGeometry';
+import { buildTower } from './builder';
 
 self.onmessage = (e: MessageEvent) => {
   const { id, profile, detail } = e.data || {};

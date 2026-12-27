@@ -2385,3 +2385,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Listings:** 75 Broadway and OLIN Palm Beach added; Alchemy Wynwood Residences renamed The Darwyn. See docs/missing-condos.md.
 - **Counter:** table `map_openings`: one per day and kind of page, no visitor data. Shown on the admin dashboard.
 - **Recheck:** Ritz-Carlton Residences South Beach is listed as planned but due 2027.
+
+## 27 Dec 2026, evening: every 3D building redone (Tal: "1 more run on allll the buildings")
+- **All towers** (177 condos, 114 construction) now share arch/realism.ts: darker undersides and wall feet, uneven plaster, varied plants, shop-front ground floors, panes that each reflect a little differently, and a new reflected sky with a skyline in it (cityEnvironment).
+- **Plants** (arch/plants.ts): arched palms and rounded hedges replace the old spikes, in the hand-built towers too.
+- **Generated towers** (arch/builder.ts wraps towerGeometry.js): pavement, street palms and hedges, and a pool deck on the base where there is room. Import buildTower from arch/builder, not towerGeometry.
+- **Live 3D city:** the tower being looked at throws one real shadow, on itself and the ground, drawn once per tower (shadeOn in realCity.ts). The mint edge light is weaker, so façades keep their own colour.
+- **Listing page model:** real shadows, drawn once.
+- **Pictures:** scripts/skyline-renders averages 28 exposures (sun and sky lamps with shadows). All of public/skyline, public/construction, public/next/tower and public/share redrawn. The construction pictures had been out of date since the 14 December models.
+- **Shape fixes:** loose ribs and arches at rounded corners, roof posts hanging in the air, purple hotels.
+- Still generated rather than hand-built: 78 condos (batch 20 onward).

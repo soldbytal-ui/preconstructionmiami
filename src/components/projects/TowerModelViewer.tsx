@@ -27,12 +27,13 @@ export default function TowerModelViewer({ slug, name, bare = false, mark }: { s
           const json = await fetch('/tower-models.json').then((r) => (r.ok ? r.json() : null));
           const profile = json?.projects?.find((p: any) => p.slug === slug);
           if (!profile) { if (!cancelled) setState('none'); return; }
-          const [THREE, { OrbitControls }, { buildTower }, { HERO_MODELS, HERO_REFLECT }, { towerFinish }] = await Promise.all([
+          const [THREE, { OrbitControls }, { buildTower }, { HERO_MODELS, HERO_REFLECT }, { towerFinish }, { realize }] = await Promise.all([
             import('three'),
             import('three/examples/jsm/controls/OrbitControls.js'),
-            import('@/components/world/arch/towerGeometry'),
+            import('@/components/world/arch/builder'),
             import('@/components/world/arch/heroModels'),
             import('@/components/world/arch/towerFinish'),
+            import('@/components/world/arch/realism'),
           ]);
           if (cancelled) return;
           const hero = HERO_MODELS[slug] ? HERO_MODELS[slug]() : null;      // a hand-built model, where one exists
@@ -40,12 +41,13 @@ export default function TowerModelViewer({ slug, name, bare = false, mark }: { s
           const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;   // nothing moves but the camera, so shadows are drawn once
           const scene = new THREE.Scene();
           const model = new THREE.Group();
           model.rotation.x = -Math.PI / 2;            // the builder's z is up; this scene's y is up
           const finish = towerFinish(), mats = finish.materials;   // same finish as on the 3D map
           if (hero) {
-            model.rotation.x = 0; model.add(hero);
+            model.rotation.x = 0; realize(hero); model.add(hero);
             if (HERO_REFLECT.has(slug)) hero.traverse((o: any) => { if (o.isMesh) o.material.envMap = finish.env; });
           }
           for (const [kind, g] of Object.entries(built ? built.groups : {}) as [string, any][]) {
@@ -64,9 +66,11 @@ export default function TowerModelViewer({ slug, name, bare = false, mark }: { s
           const w = hb ? Math.max(hb.max.x - hb.min.x, hb.max.z - hb.min.z) : Math.max(built!.bounds.max[0] - built!.bounds.min[0], built!.bounds.max[1] - built!.bounds.min[1]);
           const ground = new THREE.Mesh(new THREE.CircleGeometry(Math.max(w, h * 0.35) * 0.9, 64), new THREE.MeshStandardMaterial({ color: 0xe3ddd0, roughness: 1 }));
           ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
-          scene.add(new THREE.HemisphereLight(0xd8ecff, 0x9c9078, 1.2));
-          const sun = new THREE.DirectionalLight(0xffedd3, 2.8); sun.position.set(h * 0.6, h * 1.1, h * 0.5); scene.add(sun);
-          const fill = new THREE.DirectionalLight(0xa9d4ef, 0.5); fill.position.set(-h, h * 0.4, -h * 0.6); scene.add(fill);
+          scene.add(new THREE.HemisphereLight(0xd8ecff, 0xa89c86, 1.55));
+          const sun = new THREE.DirectionalLight(0xffedd3, 3.1), reach = Math.hypot(h, w) * 0.62 + 6; sun.position.set(-0.52, 0.76, 0.6).normalize().multiplyScalar(reach * 2).add(new THREE.Vector3(0, h * 0.45, 0)); sun.target.position.set(0, h * 0.45, 0); scene.add(sun, sun.target);
+          sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: reach * 4 }); sun.shadow.normalBias = Math.max(0.06, reach / 900); sun.shadow.bias = -0.0005; sun.shadow.radius = 2;
+          ground.receiveShadow = true; model.traverse((o: any) => { if (o.isMesh) { o.castShadow = !o.material.transparent; o.receiveShadow = true; o.material.shadowSide = THREE.DoubleSide; } });
+          const fill = new THREE.DirectionalLight(0xa9d4ef, 0.5); fill.position.set(h, h * 0.4, -h * 0.6); scene.add(fill);
 
           const camera = new THREE.PerspectiveCamera(32, 1, 1, 20000);
           const size = Math.max(h, w * 1.2);
