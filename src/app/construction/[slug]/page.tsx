@@ -23,11 +23,12 @@ const fmtDate = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const p = constructionBySlug(params.slug);
   if (!p) return {};
-  const kind = ({ rental: 'Rental Tower', office: 'Office Tower', residential: 'Tower', hotel: 'Hotel', mixed: 'Mixed-Use Tower' } as Record<string, string>)[p.use] || 'Tower';
+  const kind = ({ rental: 'Rental Tower', office: 'Office Tower', residential: 'Tower', condo: 'Condo Tower', hotel: 'Hotel', mixed: 'Mixed-Use Tower' } as Record<string, string>)[p.use] || 'Tower';
+  const tall = p.floors ? `${p.floors}-Storey ` : '';
   const where = p.name.includes(p.area) ? '' : `, ${p.area}`;
   const short = p.name.split(/,| \(/)[0];
-  const titleOpt = pickPageTitle([`${p.name}${where}: ${p.floors}-Storey ${kind}`, `${p.name}: ${p.floors}-Storey ${kind}`, `${p.name}${where}: ${kind}`, `${p.name}: ${kind}`,
-    `${short}${where}: ${p.floors}-Storey ${kind}`, `${short}: ${p.floors}-Storey ${kind}`, `${short}${where}: ${kind}`, `${short}: ${kind}`, short]);
+  const titleOpt = pickPageTitle([`${p.name}${where}: ${tall}${kind}`, `${p.name}: ${tall}${kind}`, `${p.name}${where}: ${kind}`, `${p.name}: ${kind}`,
+    `${short}${where}: ${tall}${kind}`, `${short}: ${tall}${kind}`, `${short}${where}: ${kind}`, `${short}: ${kind}`, short]);
   const title = titleOpt;
   const ogTitle = typeof titleOpt === 'string' ? titleOpt : titleOpt.absolute;
   // Short summaries keep their last word and gain the address; only long ones are cut
@@ -55,29 +56,30 @@ export default async function Page({ params }: { params: { slug: string } }) {
   const facts: [string, string][] = [
     ['Use', USE_LABEL[p.use]],
     ['Status', STATUS_LABEL[p.status]],
-    ['Storeys', p.floorsNote ? p.floorsNote : String(p.floors)],
+    ...(p.floors ? [['Storeys', p.floorsNote ? p.floorsNote : String(p.floors)] as [string, string]] : []),
     ...(p.heightFt ? [['Height', `${p.heightFt.toLocaleString('en-US')} ft${p.heightNote ? ` (${p.heightNote})` : ''}`] as [string, string]] : []),
     ...(p.units ? [['Homes', `${p.units.toLocaleString('en-US')} ${p.unitsNote || ''}`.trim()] as [string, string]] : []),
     ...(p.developer ? [['Developer', p.developer] as [string, string]] : []),
     ...(p.architect ? [['Architect', p.architect] as [string, string]] : []),
+    ...(p.priceNote ? [['Starting price', p.priceNote] as [string, string]] : []),
     ...(p.completion ? [['Expected completion', p.completion] as [string, string]] : []),
     ['Address', p.address],
   ];
 
   const schema = {
     '@context': 'https://schema.org',
-    '@type': p.use === 'rental' || p.use === 'residential' ? 'ApartmentComplex' : 'Place',
+    '@type': ['rental', 'residential', 'condo'].includes(p.use) ? 'ApartmentComplex' : 'Place',
     name: p.name, url, description: p.summary,
     address: { '@type': 'PostalAddress', streetAddress: p.address.split(',')[0], addressLocality: (p.address.split(',')[1] || 'Miami').trim(), addressRegion: 'FL', addressCountry: 'US' },
     geo: { '@type': 'GeoCoordinates', latitude: p.latitude, longitude: p.longitude },
     additionalProperty: [
-      { '@type': 'PropertyValue', name: 'Storeys', value: p.floors },
+      ...(p.floors ? [{ '@type': 'PropertyValue', name: 'Storeys', value: p.floors }] : []),
       ...(p.heightFt ? [{ '@type': 'PropertyValue', name: 'Height', value: Math.round(p.heightFt * 0.3048), unitCode: 'MTR' }] : []),
       { '@type': 'PropertyValue', name: 'Status', value: STATUS_LABEL[p.status] },
     ],
     subjectOf: p.sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })),
     containedInPlace: { '@type': 'Place', name: `${p.area}, ${regionOf(p)} County, Florida` },
-    ...(p.units && (p.use === 'rental' || p.use === 'residential') ? { numberOfAccommodationUnits: p.units } : {}),
+    ...(p.units && ['rental', 'residential', 'condo'].includes(p.use) ? { numberOfAccommodationUnits: p.units } : {}),
     ...(render ? { image: { '@type': 'ImageObject', url: `${SITE}/construction/${p.slug}.webp`, caption: `Illustrative 3D model of ${p.name} (not a photo or an official rendering)` } } : {}),
   };
   const crumbs = generateBreadcrumbSchema([
@@ -106,7 +108,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
               <dl className="facts">
                 {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
               </dl>
-              <div className="chips"><Link href={`/miami-3d?construction=${p.slug}`}>See it on Miami 3D</Link><Link href="/construction">All construction</Link></div>
+              <div className="chips"><Link href={`/miami-3d?construction=${p.slug}`}>See it on Miami 3D</Link><Link href="/construction">All construction</Link>{p.use === 'condo' && p.status !== 'completed' && <Link href="/contact-us">Ask about this condo</Link>}</div>
             </div>
             {render && (
               <figure className="render">
@@ -129,6 +131,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
                 approved: 'The project has passed a key approval, such as a review board, site plan or zoning vote. It still needs building permits and, usually, construction financing before work starts on site.',
                 construction: 'Work is under way on site. Completion dates in early reports tend to move, so check the newest source below.',
                 'topped-out': 'The structure has reached its full height. The facade, building systems and interiors come next, before the building opens.',
+                completed: 'The building is open. Homes in it now change hands as resales or from the developer’s last units.',
               };
               const all = constructionProjects;
               const taller = all.filter((o) => o.floors > p.floors).length;
@@ -143,8 +146,8 @@ export default async function Page({ params }: { params: { slug: string } }) {
                   <h2>How it compares</h2>
                   {n && <p>Buying in {n.name}? See the <Link href={`/new-condos-${n.slug}`}>new condos in {n.name}</Link>.</p>}
                   <p>
-                    At {p.floors} storeys, {taller === 0 ? 'it is the tallest' : `it ranks ${ordinal(taller + 1)} by storeys`} of the {all.length} towers on our South Florida construction list,
-                    and one of {inRegion.length} in {region} County. <Link href="/construction">See the full list</Link>.
+                    {p.floors > 0 && <>At {p.floors} storeys, {taller === 0 ? 'it is the tallest' : `it ranks ${ordinal(taller + 1)} by storeys`} of the {all.length} towers on our South Florida construction list, </>}
+                    {p.floors > 0 ? 'and one' : 'It is one'} of {inRegion.length} in {region} County. <Link href="/construction">See the full list</Link>.
                   </p>
                   {stations.length > 0 && (
                     <>
@@ -166,7 +169,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
             <section>
               <h2>Sources</h2>
               <ul>{p.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.label}</a>{s.date ? ` (${s.date})` : ''}</li>)}</ul>
-              <p>Facts checked against these sources on {fmtDate(constructionChecked)}. Plans change; this tower is not for sale through us.</p>
+              <p>Facts checked against these sources on {fmtDate(constructionChecked)}. Plans change{p.use === 'condo' ? '.' : '; this tower is not for sale through us.'}</p>
             </section>
             {others.length > 0 && (
               <section>

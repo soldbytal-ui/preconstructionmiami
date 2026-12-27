@@ -10,7 +10,7 @@ const URL = 'https://preconstructionmiami.net/construction';
 
 export const metadata: Metadata = {
   title: 'All Construction in South Florida',
-  description: 'Every big tower going up or planned in Miami-Dade, Broward and Palm Beach beyond the condos we list: offices, rentals, hotels and mixed-use, with sources.',
+  description: 'Towers going up or planned in Miami-Dade, Broward and Palm Beach beyond our listings: condos just announced, rentals, offices and hotels, with sources.',
   alternates: { canonical: URL },
   openGraph: { title: 'All construction in South Florida', description: 'Offices, rental towers, hotels and mixed-use towers under way or planned, with sources.', url: URL, images: DEFAULT_OG },
 };
@@ -38,6 +38,7 @@ export default function Page() {
       </div>
     );
   };
+  const condos = list.filter((p) => p.use === 'condo' && p.status !== 'completed').sort((a, b) => Number(!!b.priceNote) - Number(!!a.priceNote) || (b.heightFt || b.floors * 11) - (a.heightFt || a.floors * 11));
   const counts = STATUS_ORDER.map((s) => [s, list.filter((p) => p.status === s).length] as const).filter(([, n]) => n);
 
   return (
@@ -53,7 +54,7 @@ export default function Page() {
               <div className="eyebrow">Construction tracker</div>
               <h1>All construction in South Florida</h1>
               <p>
-                The rest of the skyline from Homestead to Riviera Beach: office towers, rental apartments, hotels and residential towers
+                The rest of the skyline from Homestead to Riviera Beach: new condos, office towers, rental apartments and hotels
                 going up or planned beside the condos we list. They shape the views, the streets and the neighbourhoods around them.
                 {' '}{list.length} towers: {counts.map(([s, n]) => `${n} ${STATUS_LABEL[s].toLowerCase()}`).join(', ')}.
               </p>
@@ -76,8 +77,30 @@ export default function Page() {
           </header>
 
           <div className="chips">
+            <a href="#new-condos">New condos ({condos.length})</a>
             {groups.map(([r, items]) => <a key={r} href={`#${r.toLowerCase().replace(/\s+/g, '-')}`}>{r} ({items.length})</a>)}
           </div>
+          <section className="gblock" id="new-condos">
+            <div className="sectitle"><div><h2>Condos just announced or new to the market</h2></div></div>
+            <p>{condos.length} condo projects that do not have a full listing here yet. Prices and dates are as last reported and can change.</p>
+            <div className="overflow" tabIndex={0} role="region" aria-label="New condo projects">
+              <table className="datatable">
+                <caption>Condo projects announced, approved or starting sales, with last reported price and completion</caption>
+                <thead><tr><th scope="col">Project</th><th scope="col">Area</th><th scope="col">Size</th><th scope="col">Starting price</th><th scope="col">Due</th></tr></thead>
+                <tbody>
+                  {condos.map((p) => (
+                    <tr key={p.slug}>
+                      <th scope="row"><Link href={`/construction/${p.slug}`}>{p.name}</Link></th>
+                      <td>{p.area}</td>
+                      <td>{sizeLine(p)}</td>
+                      <td>{p.priceNote || 'Not published'}</td>
+                      <td>{p.completion || 'Not yet known'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
           {groups.map(([r, items]) => (
             <section key={r} className="gblock" id={r.toLowerCase().replace(/\s+/g, '-')}>
               <div className="sectitle"><div><h2>{r} ({items.length})</h2></div></div>

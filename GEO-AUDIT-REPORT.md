@@ -6,6 +6,14 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 
 **Update, December 26, 2026 (area content).** 23 area pages gained a "Property tax in ..." section with the city's 2026 rate, the bill on $1 million of taxable value and its rank among 20 cities. 873 pages checked on a local build: 0 errors, 0 warnings. Content quality 84 → 85 by my judgement; other scores not re-measured.
 
+**Update, December 27, 2026 (older guides).** Three guides with wrong or unsourced project facts were rewritten from the listings and named sources, with tables that follow the listings. 873 pages checked on a local build: 0 errors, 0 warnings. Content quality 85 → 86 by my judgement; other scores not re-measured.
+
+**Update, December 27, 2026, second round.** Four more old guides rewritten from named sources (HOA fees, developers, how to buy, three areas compared). Content quality 86 → 88 by my judgement; other scores not re-measured. Left to do: deposit guide, financing guide, 2026 market report.
+
+**Update, December 27, 2026, third round.** Deposit, financing and foreign buyers guides corrected from named sources. Every guide open to readers has now been checked by eye since December 11. Content quality 88 → 89 by my judgement. Open: starting prices on listings and the 2027 lists often have no recorded source.
+
+**Update, December 27, 2026, fourth round (coverage gaps).** Our listings were compared with four competitor lists. Five missing condos plus two other towers were added to All construction with sources, and that page now opens with a table of condos just announced or new to the market. 882 pages checked on a local build: 0 errors. No score change.
+
 ## Scores
 
 | Area | Before | After fixes | Notes |

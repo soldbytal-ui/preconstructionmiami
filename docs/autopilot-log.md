@@ -2304,3 +2304,60 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 ## 26 Dec 2026, Tal: "yes might as well" (remove the lines about who lives in each area)
 - Removed or reworded in 16 area texts and 8 blog posts: families, professionals, retirees, wealth, nationality, religion, school quality, safety and crime. Places are now described by what is there. Every before and after is in data/corrections/2026-12-26-who-lives-there.json.
 - Rule from now on, for new text too: describe a place, never who lives there or who it suits. The `placeOnly` filter on the redesign branch stays as a safety net.
+
+## 27 Dec 2026, 00:09 UTC round: used for Tal's note on the new home page (branch `redesign`, not live)
+- Tal, 26 Dec: "i just dont like this scene of the 3d city, it looks cheap. .. we have the best 3d map in the market". The illustrated flyover is out of the hero. The real 3D city runs live behind the headline instead, on the view Tal sent (Bayside marina towards the Waldorf Astoria), and swings slowly to and fro for three minutes.
+- While it loads there is a photograph of Brickell (Rhododendrites, CC BY-SA 4.0, already on /news); it stays if Google does not answer, on slow or data-saving connections, and for crawlers. No light beams or glow in this view; a deeper sky on the whole city map.
+- `backdrop` and `drift` in realCity.ts, HOME_VIEW in CityMapView.tsx, HomeHero.tsx. One billed opening per home page load by a person who stays at the top for 2.5 s or moves. This raises openings, so it needs Tal's yes together with the go-live. The Google key is only set for the live site, so the private copy shows the photograph.
+- live-map.js can now run a script inside a counted opening (STEPS=file). Limits unchanged. 3/3 used on 27 Dec UTC.
+- Checked on the test city at 1440 and 390: one opening through hold, explore, night map and back; 34 tests, 873 pages without errors.
+- Next: Tal's answer; then SEO/content, then tower batch 19.
+
+## 27 Dec 2026, round at 03:11 UTC: SEO and content (older guides)
+- `scripts/check-post-facts.mjs` compares what guides say about a project (floors, homes, year) with its listing. The three project guides still open to readers were badly off: branded residences, Fort Lauderdale, Coconut Grove & Coral Gables. They had wrong developers and architects, unsourced prices per square foot, and unsourced yearly growth forecasts.
+- All three rewritten from the listings and named sources (Savills, both county appraisers, The Real Deal, Florida YIMBY). Addresses and page titles kept. Text before: data/corrections/2026-12-27-three-guides-before.json.
+- New: `[[projects:<area>]]` or `[[projects:branded]]` in a post becomes a table from the live listings (`fillTables`, tested). No prices in it.
+- Research: CondoBlackBook publishes a South Florida update every month; ours still waits for Tal's OK. Savills has an October 2026 branded report behind a download form; update the figures when they can be read.
+- **Next:** the same check by eye on the four other old guides without project tables: HOA fees, top 10 developers, how to buy, Brickell vs. Edgewater vs. Downtown. Then tower batch 19.
+
+## 27 Dec 2026, round at 06:12 UTC: SEO and content (the last four old guides without project tables)
+- Rewritten from sources: HOA fees (FIU study of 73,369 sales, Realtor.com, Florida Statutes 718.112/116/504), top 10 developers, how to buy (718.202/503, three published deposit schedules), Brickell vs. Edgewater vs. Downtown (Zumper rents, Walk Score, county stations). Gone: invented fees per named building, yields, growth forecasts, "buy one in each" advice, and opinions about named developers and their owners.
+- New live tables: `[[developers]]` (count of unfinished projects, partners counted) and `[[areas:a,b]]`. Text before: data/corrections/2026-12-27-four-guides-before.json. The developers guide has a new title, "Top 10 Miami Condo Developers: Who Is Building the Most"; same address.
+- Research: FIU publishes condo fee data by building height, age and position. A "typical fee for a building like this" estimate on the monthly cost calculator is possible from its published model; idea only.
+- **Next:** still unsourced: the deposit guide says 50% is standard (published plans run 30 to 50%), the financing guide, and the 2026 market report. Then tower batch 19.
+
+## 27 Dec 2026, round at 09:13 UTC: SEO and content (money guides)
+- Deposit guide and financing guide rewritten from sources: three published schedules (30, 40, 50%), 718.202, FHFA 2027 limit, Fannie Mae's current rules for new condo buildings (50% sold to main or second-home buyers, reserves 10% rising to 15% in January 2027, not run like a hotel), Freddie Mac rate of 24 December. Gone: "50% is standard", invented grace periods, credit scores, lender names and rate premiums.
+- Foreign buyers guide: financing and estate sections replaced (unsourced loan terms, a wrong estate tax sum, "this is not optional" advice to use a company). Text before: data/corrections/2026-12-27-deposit-financing-before.json.
+- The 2026 market report needs nothing: its address already leads to the 2027 report.
+- Research: Fannie Mae's 50% rule makes "how many homes are sold to investors" a real resale question. A line on listings that allow nightly rentals ("may not qualify for ordinary mortgages") is possible; idea only.
+- **Next:** tower batch 19. Old guides are done; the 2027 lists still show listing prices whose source is not recorded.
+
+## 27 Dec 2026, daily map work: the other maps rest when nobody is there
+- Map, Satellite (cars, boats, trains) and Night (slow turn) drew every frame for ever: also when scrolled off screen (Map and Satellite) and with nobody at the screen. They now stop after a minute without any movement, scroll or key, or at once when off screen or in a background tab, and start again on the first sign of the visitor.
+- Same test before and after (software drawing, screen clears per second): left alone 1440 wide: Map 8.6 → 0, Satellite 7.5 → 0, Night 26.3 → 0; Map on a phone width 24.8 → 0. Off screen: Map 8.4 → 0, Satellite 7.2 → 0, phone width 25.8 → 0. In use: unchanged.
+- Test needs `NEXT_PUBLIC_MAPBOX_TOKEN=pk.test` at build time and Mapbox answered with an empty style; no Mapbox or Google cost.
+- Google openings by us: 0 for this item. 27 Dec UTC 3/3 used (home hero), 10/60 this month.
+- Next (functions): sun by floor slider, or search by registered name.
+
+## 27 Dec 2026, round at 12:14 UTC: tower batch 19 (99 of 149)
+- Hand-built: Ponce Park, Seventeen Gables, Parkside Brickell, Bay Harbor Towers, 9900 West (heroBatch19.ts), plus their skyline pictures.
+- New way to place buildings: Miami-Dade publishes every lot line (ArcGIS, PaParcelView_gdb layer 0, free). All five stand on their lots from it. Use it for every later Miami-Dade tower instead of guessing from aerial photos.
+- Parkside's own map point and the lot outline we draw are on the finished building next door. The model stands on the four empty lots south-west of it (owner: Brickell Park Group LLC; the site at SW 2nd Avenue). The listing's point is not changed: the ownership link to BI Group is not confirmed.
+- Our reading, no picture: the backs of all five, the narrow rear wing of Parkside, the courtyard of Seventeen Gables, which end of Parkside carries the taller corner.
+- 873 pages, 0 errors; 36 tests. Not seen on the real city (3/3 test openings used on 27 Dec UTC).
+- Research: the Downtown Development Authority has its own interactive 3D map of downtown projects; compare its project list with ours for gaps.
+- **Next:** SEO/content (compare with the authority's 3D project list), then batch 20: 42 Pine, OPUS Coconut Grove, WOMA Wynwood, Onix Delray, Surf Row.
+
+## 27 Dec 2026, daily news check
+- Published 2: Veneto Aventura's $96M construction loan (Commercial Observer, 22 Dec); Nexo Residences open and its $73M loan repaid (opened 30 Nov, grand opening 9 Dec). Archive: 22 stories. Firecrawl: 3 credits.
+- Sources disagree on Veneto's street number (2270 or 2770 to 2850) and land size (nearly two or three acres), so we print 2850 NE 187th Street and no land size. Neither project is one of our listings; Nexo is over 90% sold.
+- Held: Terra and BH Group's two 30-story towers, 218 condos, 2085 N. Flagler Drive, West Palm Beach (filed November, land not closed; Bisnow 2 Dec): next quiet day. Photos: Wikimedia needs about 10 minutes after a refusal, then 3 minutes between files.
+
+## 27 Dec 2026, round at 15:15 UTC: SEO and content (projects we were missing)
+- Compared our 175 listings with four competitor lists. Missing and on sale or about to be: 75 Broadway, OLIN Palm Beach, The Darwyn, Beach House by Turnberry, Alma, Mila; announced: ATMA Miami, B Residences, The Stanton. Details in docs/missing-condos.md.
+- /construction now opens with "Condos just announced or new to the market" (9 projects: size, last reported price, due date). New kind "Condominium" and new stage "Open". Added with sources and a map model: ATMA, B Residences, The Darwyn, 419 NE 19th Street, Beach House, The Stanton, Veneto Aventura (rental). 75 Broadway and Nexo brought up to date. 116 towers in the list.
+- No new listings were made: docs/missing-condos.md says each needs Tal's OK. Asked him.
+- `CONSTRUCTION=1 node scripts/skyline-renders/render.js <slugs>` now draws the All construction pictures too.
+- Research: every competitor list names a "last checked" date per project; we have it only per page. A date per listing is possible from updatedAt, idea only. The downtown authority's 3D map is from 2016: not useful.
+- **Next:** tower batch 20 (42 Pine, OPUS Coconut Grove, WOMA Wynwood, Onix Delray, Surf Row). If Tal says yes: listings for the missing condos.

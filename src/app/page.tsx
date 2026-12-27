@@ -9,7 +9,7 @@ import ProjectCard from '@/components/projects/ProjectCard';
 import HomeHero from '@/components/home/HomeHero';
 import { Fragment } from 'react';
 import HeightsYard from '@/components/next/HeightsYard';
-import RiseStory from '@/components/next/RiseStory';
+import BuySteps from '@/components/next/BuySteps';
 import CoastSlider, { type CoastArea } from '@/components/next/CoastSlider';
 import OwnCard from '@/components/next/OwnCard';
 import { AREA_PICTURE } from '@/lib/area-pictures';
@@ -95,7 +95,7 @@ export default async function HomePage() {
 
       </div>
 
-      <RiseStory />
+      <BuySteps />
 
       <div className="n">
         <HeightsYard towers={yardTowers(skyline)} start={['waldorf-astoria-residences-miami', 'cipriani-residences-miami', 'bentley-residences-sunny-isles', 'jem-private-residences']} />

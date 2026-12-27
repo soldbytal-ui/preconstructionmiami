@@ -26,7 +26,7 @@ const CSS = `
 .pcm-tag b{font-size:12.5px;font-weight:600;max-width:166px;overflow:hidden;text-overflow:ellipsis}.pcm-tag span{font-size:11px;font-weight:500;color:#64F4D0}
 .pcm-tag.on{opacity:1;visibility:visible;pointer-events:auto}.pcm-tag:hover,.pcm-tag.sel{background:#64F4D0;color:#081B30}.pcm-tag:hover span,.pcm-tag.sel span{color:#00453e}
 .pcm-tag.pin{height:34px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.94);color:#081B30;border-color:rgba(8,27,48,.18);box-shadow:0 2px 8px rgba(8,27,48,.2)}.pcm-tag.pin b{font-size:11.5px}.pcm-tag.pin span{font-size:10.5px;color:#506176}
-.pcm-tag.dot{height:16px;width:16px;padding:0;border-radius:50%;background:#fff;border:4px solid #081B30;box-shadow:0 1px 5px rgba(8,27,48,.5)}.pcm-tag.dot b,.pcm-tag.dot span{display:none}.pcm-tag.dot:hover{background:#64F4D0;height:28px;width:auto;padding:0 10px;border-width:1px;border-radius:9px;z-index:5}.pcm-tag.dot:hover b{display:block}
+.pcm-tag.dot{height:16px;width:16px;min-width:0!important;min-height:0!important;padding:0;border-radius:50%;background:#fff;border:4px solid #081B30;box-shadow:0 1px 5px rgba(8,27,48,.5)}.pcm-tag.dot b,.pcm-tag.dot span{display:none}.pcm-tag.dot:hover{background:#64F4D0;height:28px;width:auto;padding:0 10px;border-width:1px;border-radius:9px;z-index:5}.pcm-tag.dot:hover b{display:block}
 .solo .pcm-tag:not(.pin){border:2px solid var(--stage,#64F4D0);box-shadow:0 0 14px var(--stage,#64F4D0)}.solo .pcm-tag:not(.pin):not(:hover):not(.sel) span{color:var(--stage,#64F4D0)}
 .quiet .pcm-tag{height:32px;background:#fff;color:#081B30;border:0;box-shadow:0 3px 14px rgba(4,30,42,.28)}.quiet .pcm-tag{max-width:260px}.quiet .pcm-tag b{max-width:236px}.quiet .pcm-tag span{display:none}.quiet .pcm-tag:hover{background:#081B30;color:#fff}
 .pcm-tag.rail{height:26px}.pcm-tag.rail span{display:none}.pcm-tag.rail.on{pointer-events:none}`;
@@ -39,7 +39,7 @@ const HOW = (touch: boolean) => (touch ? 'Double-tap a spot to go there. Slide t
 type Card = { kind: 'project'; p: MapProject } | { kind: 'building'; name: string; href: string; facts: string; img?: string; credit?: string; lat?: number; lng?: number; floors?: number; address?: string } | { kind: 'cons'; name: string; href: string; facts: string; text: string };
 type Hit = { key: string; name: string; note: string; score: number; go: () => void };
 
-export default function CityMapView({ tower, focus, embed, onFail, onGround, grounds = [['map', 'Map'], ['satellite', 'Satellite']], solo: startSolo = false, shown = true, backdrop = false, playing = true, onShown, onDrift, onUse }: CityMapProps & { onFail: () => void }) {
+export default function CityMapView({ tower, focus, embed, onFail, onGround, grounds = [['map', 'Map'], ['satellite', 'Satellite']], solo: startSolo = false, shown = true, backdrop = false, taken, playing = true, onShown, onDrift, onUse }: CityMapProps & { onFail: () => void }) {
   const box = useRef<HTMLDivElement>(null), engine = useRef<RealCity | null>(null), wrap = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false), [busy, setBusy] = useState(true), [credits, setCredits] = useState('');
   const [projects, setProjects] = useState<MapProject[]>([]), [card, setCard] = useState<Card | null>(null);
@@ -48,7 +48,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   const [solo, setSolo] = useState(startSolo);
   const [q, setQ] = useState(''), [at, setAt] = useState(0), [options, setOptions] = useState(false);
   const [spinning, setSpinning] = useState(false), [floor, setFloor] = useState(20), [inside, setInside] = useState(false), [bearing, setBearing] = useState(90);
-  const [touched, setTouched] = useState(false);
+  const [touched, setTouched] = useState(!!taken);
   // The home page: a quiet picture first (`backdrop`), the ordinary map once the visitor takes it over
   const quiet = useRef(backdrop), revealed = useRef(false), says = useRef({ onShown, onDrift, onUse }); says.current = { onShown, onDrift, onUse };
   const all = useRef({ heights: {} as Record<string, number>, pins: [] as RealPin[], existing: {} as Record<string, any>, cons: {} as Record<string, any> });

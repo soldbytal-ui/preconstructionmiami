@@ -22,6 +22,8 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
   useEffect(() => {
     const net = (navigator as any).connection;
     if (!process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || CRAWLER.test(navigator.userAgent) || navigator.webdriver && !/[?&]live=1/.test(location.search) || net?.saveData || /2g|3g/.test(net?.effectiveType || '') || new URLSearchParams(location.search).has('area')) return;
+    // Phones and tablets keep the photograph: the city is heavy on data there, so it starts from the button
+    if (matchMedia('(max-width: 860px), (pointer: coarse)').matches) return;
     let timer = 0; const signs = ['pointermove', 'touchstart', 'keydown'];
     const off = () => { clearTimeout(timer); signs.forEach((n) => window.removeEventListener(n, start)); window.removeEventListener('load', wait); };
     // Only while the top of the page is on screen: someone who scrolled straight past it does not need it
@@ -49,7 +51,7 @@ export default function HomeHero({ total, rising }: { total: number; rising: num
       {mapUsed && <div className="absolute inset-0 z-0" hidden={mode !== 'map'}><DynamicMap /></div>}
       {cityOn && !failed && (
         <div className={`herocity${seen || mode === 'city' ? ' on' : ''}`} hidden={mode === 'map'}>
-          <CityMap now embed backdrop={mode === 'open'} playing={playing} onShown={() => setSeen(true)} onDrift={setMoving} onUse={() => choose('city')} focus={{ lat: 25.7722, lng: -80.189, name: 'Downtown Miami' }} fallback={<Instead go={gone} />} />
+          <CityMap now embed backdrop={mode === 'open'} taken={mode === 'city'} playing={playing} onShown={() => setSeen(true)} onDrift={setMoving} onUse={() => choose('city')} focus={{ lat: 25.7722, lng: -80.189, name: 'Downtown Miami' }} fallback={<Instead go={gone} />} />
         </div>
       )}
       <div className="shade" />

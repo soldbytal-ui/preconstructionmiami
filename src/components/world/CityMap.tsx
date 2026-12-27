@@ -22,6 +22,7 @@ export type CityMapProps = {
   /** Offer that previous map as a second choice, under this name */ otherLabel?: string;
   /** The 3D map page: switch to one of the other maps */ onGround?: (g: any) => void; /** Those other maps, as key and name */ grounds?: [string, string][]; shown?: boolean;
   /** The home page's opening picture: quiet and slowly drifting until `backdrop` turns false */ backdrop?: boolean; playing?: boolean; onShown?: () => void; onDrift?: (on: boolean) => void; /** A tower or the picture was chosen */ onUse?: () => void;
+  /** Opened by a tap on this very spot: do not ask for a second one */ taken?: boolean;
   /** Start with the new towers only: pale city, stage colours, no names on finished buildings */ solo?: boolean;
 };
 

@@ -37,23 +37,6 @@
 .n .hero-t{position:absolute;z-index:1;left:var(--gl);bottom:clamp(48px,8vh,92px);max-width:min(760px,88vw)}
 .n .hero p{font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.5;margin-top:22px;max-width:30em}
 .n .hero small{position:absolute;z-index:1;right:var(--gr);bottom:20px;font-size:13px;color:#ffffffc9}
-.n .rise{height:720svh;position:relative;background:#cfdce4}
-.n .stage{position:sticky;top:var(--top);height:calc(100svh - var(--top));overflow:hidden}
-.n .stage canvas,.n .still{position:absolute;inset:0;width:100%;height:100%}
-.n .still{object-fit:cover}
-.n .veil{position:absolute;inset:0;background:linear-gradient(90deg,#f4f8f7d9,#f4f8f799 30%,#f4f8f700 58%);opacity:var(--v,1)}
-.n .rise article{position:absolute;left:var(--gl);top:50%;width:min(480px,42vw);transform:translateY(-50%);visibility:hidden;opacity:0}
-.n .rise article h3{font-size:clamp(2.1rem,4.4vw,4.1rem)}
-.n .rise article p{font-size:clamp(1.05rem,1.3vw,1.22rem);line-height:1.55;margin-top:22px}
-.n .rise .end{color:#fff;top:auto;bottom:9vh;transform:none;width:min(760px,90vw);text-shadow:0 1px 30px #04222a99}
-.n .rise .end .btn{text-shadow:none}
-.n .end h3{font-size:clamp(2.6rem,6.5vw,6rem)!important}
-.n .paid{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);text-align:right;width:118px}
-.n .paid b{display:block;font:700 2.7rem/1 var(--font-display),Arial,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.n .paid span{font-size:14px;line-height:1.3;display:block;margin:6px 0 14px}
-.n .paid i{display:block;margin-left:auto;width:6px;height:26vh;border-radius:9px;background:#07353d2b;position:relative;overflow:hidden}
-.n .paid u{position:absolute;inset:auto 0 0;height:0;background:var(--coral);border-radius:9px}
-.n .ill{position:absolute;right:var(--gr);bottom:16px;font-size:13px;color:var(--ink);background:#ffffffb8;padding:3px 10px;border-radius:9px}
 .n .under{padding:16px var(--gr) 0 var(--gl);max-width:82em}
 .n .heights{margin-top:clamp(60px,8vw,110px)}
 .n .yh{position:absolute;left:var(--gl);top:clamp(28px,5vh,64px);z-index:0;width:min(400px,29vw)}
@@ -118,15 +101,6 @@
 .n .hero .btn{padding:0 18px;font-size:15.5px;white-space:nowrap}
 .n .hero .row{gap:8px}
 
-.n .veil{background:linear-gradient(#f4f8f700 46%,#f4f8f7f2 63%)}
-.n .rise article{top:auto;bottom:62px;transform:none;width:auto;right:var(--gr)}
-.n .rise article h3{font-size:2.05rem}
-.n .rise article p{font-size:1.03rem;margin-top:12px}
-.n .rise .end{bottom:60px}
-.n .paid{top:20px;transform:none;display:grid;grid-template-columns:auto 6px;gap:0 12px;width:auto}
-.n .paid i{grid-row:1/3;grid-column:2;height:62px}
-.n .paid b{font-size:2rem}
-.n .paid span{margin:0}
 .n .yard{height:calc(100svh - 130px)}
 .n .yh{width:auto;right:var(--gr)}
 .n .yh .lead{font-size:1rem;margin-top:10px}
@@ -217,8 +191,6 @@
 }
 
 /* --- site version of the design --- */
-.n .rise:not(.live) article{position:static;visibility:visible;opacity:1;transform:none}
-.n .rise article p b{font-weight:700}.n .rise article a:not(.btn){color:var(--sea);font-weight:600}
 .n .mark{position:absolute;right:var(--gr);font-size:13px;color:var(--muted)}
 .n .yard .yh{z-index:1;pointer-events:none}.n .yard .yh .btn{pointer-events:auto;margin-top:22px;min-height:44px;font-size:15px}
 .n .tw img{height:auto}
@@ -291,3 +263,12 @@
 .g .home.openview .filmbar{top:14px;bottom:auto}
 .g .home.openview .view-switch{display:none}.g .home.openview .homecopy .btn{padding-inline:13px}
 }
+
+.n .buysteps{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:clamp(36px,6vw,96px);align-items:center;padding:clamp(56px,8vw,112px) var(--gr) 0 var(--gl)}
+.n .buysteps figure{margin:0}.n .buysteps img{display:block;width:100%;height:auto;border-radius:16px}
+.n .buysteps figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}.n .buysteps figcaption a{color:inherit;text-decoration:underline}
+.n .buysteps h2{font-size:clamp(2.1rem,3.9vw,3.6rem)}
+.n .buysteps ol{list-style:none;margin:28px 0 0;padding:0}.n .buysteps li{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid #d3dcde}
+.n .buysteps li h3{font-size:1.3rem;letter-spacing:-.02em}.n .buysteps li p{font-size:1.04rem;line-height:1.55;max-width:36em}.n .buysteps li a{color:var(--sea);font-weight:600}
+.n .buysteps .row{margin:22px 0}
+@media(max-width:860px){.n .buysteps{grid-template-columns:minmax(0,1fr)}.n .buysteps img{aspect-ratio:1/1;object-fit:cover;object-position:50% 30%}.n .buysteps li{grid-template-columns:minmax(0,1fr);gap:6px}}

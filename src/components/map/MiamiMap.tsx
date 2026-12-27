@@ -8,6 +8,7 @@ import type { MapMouseEvent, MapRef } from 'react-map-gl/mapbox';
 import MapTooltip from './MapTooltip';
 import MapPropertyCard from './MapPropertyCard';
 import { useAccount } from '@/components/account/AccountProvider';
+import { whenWatched } from '@/components/map/watched';
 import {
   type MapProject, type BuildingsData,
   LEGEND, STATUS_COLOR_EXPR, TOWER_COLOR_EXPR, shortPrice, loadBuildings, addCityBuildings, hideBaseBuildings,
@@ -177,24 +178,21 @@ export default function MiamiMap({ focus }: { focus?: { lng: number; lat: number
     const stop = () => { stopOrbit.current = true; };
     const events = ['mousedown', 'wheel', 'touchstart', 'dragstart', 'keydown'] as const;
     events.forEach((ev) => map.getCanvas().addEventListener(ev, stop, { passive: true }));
-    // Turning the map redraws every frame, so it only turns while the map is on screen
-    let onScreen = true;
-    const io = typeof IntersectionObserver !== 'undefined'
-      ? new IntersectionObserver((entries) => { onScreen = entries.some((e) => e.isIntersecting); })
-      : null;
-    io?.observe(map.getContainer());
+    // Turning the map redraws every frame, so it only turns while somebody is there to see it
+    let watched = true;
+    const unwatch = whenWatched(map.getContainer(), (on) => { watched = on; });
     const tick = (now: number) => {
       if (stopOrbit.current) return;
       const dt = Math.min(64, now - last);
       last = now;
-      if (onScreen && !document.hidden && !map.isMoving()) map.setBearing(map.getBearing() + dt * 0.0012);
+      if (watched && !map.isMoving()) map.setBearing(map.getBearing() + dt * 0.0012);
       raf = requestAnimationFrame(tick);
     };
     const start = window.setTimeout(() => { last = performance.now(); raf = requestAnimationFrame(tick); }, 2500);
     return () => {
       window.clearTimeout(start);
       cancelAnimationFrame(raf);
-      io?.disconnect();
+      unwatch();
       events.forEach((ev) => map.getCanvas().removeEventListener(ev, stop));
     };
   }, [data, ready, isTouch]);

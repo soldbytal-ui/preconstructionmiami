@@ -157,7 +157,7 @@ export default async function PipelinePage() {
         {sec('faq', 'Questions this data answers', <dl>{faqs.map((q) => <div key={q.question}><dt>{q.question}</dt><dd>{q.answer}</dd></div>)}</dl>)}
         {sec('method', 'How this is counted, and how to cite it', <>
           <ul>
-            <li>It covers condo projects listed on PreConstructionMiami in Miami-Dade, Broward and Palm Beach counties. It is not a census: projects we have not listed are not counted, and rental buildings are left out.</li>
+            <li>It covers condo projects listed on PreConstructionMiami in Miami-Dade, Broward and Palm Beach counties. It is not a census: projects we have not listed are not counted, and rental buildings are left out. Condos just announced are in <Link href="/construction#new-condos">All construction</Link>.</li>
             <li>Residence counts, storeys and completion dates come from developer announcements, city approvals and press reports, checked project by project.</li>
             <li>Finished buildings are excluded. Completion years are developer estimates.</li>
           </ul>

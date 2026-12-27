@@ -5,14 +5,15 @@
  */
 import raw from '../../data/construction.json';
 
-export type ConstructionUse = 'office' | 'rental' | 'residential' | 'mixed' | 'hotel';
-export type ConstructionStatus = 'construction' | 'topped-out' | 'approved' | 'proposed';
+export type ConstructionUse = 'office' | 'condo' | 'rental' | 'residential' | 'mixed' | 'hotel';
+export type ConstructionStatus = 'construction' | 'topped-out' | 'approved' | 'proposed' | 'completed';
 export type ConstructionSource = { label: string; url: string; date?: string };
 export type ConstructionProject = {
   slug: string; name: string; use: ConstructionUse; status: ConstructionStatus; statusNote?: string;
   address: string; area: string; latitude: number; longitude: number;
+  /** 0 when the developers have not published a count */
   floors: number; floorsNote?: string; heightFt?: number; heightNote?: string;
-  units?: number; unitsNote?: string; developer?: string; architect?: string; completion?: string;
+  units?: number; unitsNote?: string; developer?: string; architect?: string; completion?: string; priceNote?: string;
   summary: string;
   /** Set when the 3D shape follows a published rendering rather than the generic block */
   modelNote?: string;
@@ -24,21 +25,23 @@ export const constructionProjects = raw.projects as ConstructionProject[];
 
 export const USE_LABEL: Record<ConstructionUse, string> = {
   office: 'Office tower',
+  condo: 'Condominium',
   rental: 'Rental apartments',
   residential: 'Residential (tenure not stated)',
   mixed: 'Mixed-use',
   hotel: 'Hotel',
 };
 export const USE_COLOR: Record<ConstructionUse, string> = {
-  office: '#5d7d93', mixed: '#6a7f8c', rental: '#a39a86', residential: '#a39a86', hotel: '#7d6f8a',
+  office: '#5d7d93', condo: '#a39a86', mixed: '#6a7f8c', rental: '#a39a86', residential: '#a39a86', hotel: '#7d6f8a',
 };
 export const STATUS_LABEL: Record<ConstructionStatus, string> = {
   construction: 'Under construction',
   'topped-out': 'Topped out',
   approved: 'Approved',
   proposed: 'Proposed',
+  completed: 'Open',
 };
-export const STATUS_ORDER: ConstructionStatus[] = ['construction', 'topped-out', 'approved', 'proposed'];
+export const STATUS_ORDER: ConstructionStatus[] = ['construction', 'topped-out', 'approved', 'proposed', 'completed'];
 
 export function constructionBySlug(slug: string) {
   return constructionProjects.find((p) => p.slug === slug) || null;
@@ -46,9 +49,9 @@ export function constructionBySlug(slug: string) {
 
 /** One plain line: storeys, published height if any, and homes. */
 export function sizeLine(p: ConstructionProject): string {
-  const parts = [p.floorsNote ? p.floorsNote : `${p.floors} storeys`];
+  const parts = !p.floors && p.heightFt ? [] : [p.floorsNote ? p.floorsNote : `${p.floors} storeys`];
   if (p.heightFt) parts.push(`${p.heightFt.toLocaleString('en-US')} ft`);
-  if (p.units) parts.push(`${p.units.toLocaleString('en-US')} ${p.use === 'rental' ? 'rental apartments' : 'homes'}`);
+  if (p.units) parts.push(`${p.units.toLocaleString('en-US')} ${p.use === 'rental' ? 'rental apartments' : p.use === 'condo' ? 'condos' : 'homes'}`);
   return parts.join(' · ');
 }
 

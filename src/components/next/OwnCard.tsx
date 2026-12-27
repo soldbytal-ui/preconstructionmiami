@@ -1,24 +1,12 @@
-'use client';
-/** Our own card, always second in a page of results. The film plays only while it is on screen. */
+/** Our own card, always second in a page of results. */
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
 export default function OwnCard() {
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const o = box.current!; if (matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator as any).connection?.saveData) return;
-    const io = new IntersectionObserver((l) => {
-      const e = l[l.length - 1]; let v = o.querySelector('video');
-      if (e.isIntersecting && !v) { v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.src = '/next/card.mp4'; o.querySelector('img')!.after(v); }
-      if (v) { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }
-    }, { threshold: 0.4 });
-    io.observe(o); return () => io.disconnect();
-  }, []);
   return (
-    <div className="n own"><div className="ours" ref={box}>
+    <div className="n own"><div className="ours">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/next/card.webp" alt="" loading="lazy" />
+      <img src="/home/tower-cranes-640.webp" width={640} height={800} alt="" loading="lazy" />
       <h3>Buying before it’s built?</h3><p>See what you pay, when, and what Florida law protects.</p>
-      <Link className="btn mint" href="/#buying">Watch it rise</Link><small>PreConstructionMiami. Illustration, not a real project.</small>
+      <Link className="btn mint" href="/#buying">See how it works</Link><small>Photo: a tower going up in Downtown Miami, 2022</small>
     </div></div>
   );
 }

@@ -91,10 +91,10 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push('');
 
   if (full) {
-    // Towers beyond our condo listings (rentals, offices, hotels), each with its public sources
+    // Towers beyond our condo listings (rentals, offices, hotels, and condos not listed yet), each with its public sources
     L.push('## Other towers under way or planned (All construction)', '');
     for (const c of constructionProjects) {
-      const facts = [c.area, `${c.floors} storeys`, c.units ? `${c.units} units` : null, c.use, c.status, c.developer ? `by ${c.developer}` : null].filter(Boolean).join(', ');
+      const facts = [c.area, c.floors ? `${c.floors} storeys` : c.heightFt ? `${c.heightFt} ft` : null, c.units ? `${c.units} units` : null, c.use, c.status, c.developer ? `by ${c.developer}` : null].filter(Boolean).join(', ');
       L.push(`- [${c.name}](${SITE}/construction/${c.slug}): ${facts}`);
       L.push(`  - Sources: ${c.sources.slice(0, 2).map((s) => s.url).join(' ; ')}`);
     }
