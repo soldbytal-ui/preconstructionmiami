@@ -21,6 +21,7 @@ export type CityMapProps = {
   /** The previous map, for when Google's is not available */ fallback?: ReactNode;
   /** Offer that previous map as a second choice, under this name */ otherLabel?: string;
   /** The 3D map page: switch to one of the other maps */ onGround?: (g: any) => void; /** Those other maps, as key and name */ grounds?: [string, string][]; shown?: boolean;
+  /** The home page's opening picture: quiet and slowly drifting until `backdrop` turns false */ backdrop?: boolean; playing?: boolean; onShown?: () => void; onDrift?: (on: boolean) => void; /** A tower or the picture was chosen */ onUse?: () => void;
   /** Start with the new towers only: pale city, stage colours, no names on finished buildings */ solo?: boolean;
 };
 

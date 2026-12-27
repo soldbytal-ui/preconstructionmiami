@@ -2278,3 +2278,29 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - The workshop's `shot.js` was overwritten earlier today and restored from scripts/tower-bench.
 - Research: rival sites publish a monthly "new development update" post; ours is still waiting for Tal's OK.
 - **Next:** SEO/content round (due), then batch 18: PALMA, Glass House Boca Raton, Six Fisher Island, Cassia, Bungalow East.
+
+## 26 Dec 2026, redesign built on a branch (Tal: "build out the entire site and show me here")
+- Branch `redesign`, worktree `/home/claude/pcm-next`. **Not for main until Tal says yes.** Autopilot rounds keep working on main; merge main into the branch when it falls behind.
+- New: homepage story, project pages, heights yard, area and developer pages, own card second in results. Styles in `src/app/next.css`, parts in `src/components/next/`.
+- `src/lib/sourced.ts` holds every price, deposit plan and date with its source; `src/lib/supabase.ts` on the branch hides any price that is not in it. Area text that describes who lives there is left out at render (`placeOnly`); the same sentences are still on the live site and in the database.
+- Preview check: Vercel blocks our headless browser at random (403) when it loads fast. Film and test the local build; check the preview with single slow requests.
+
+## 26 Dec 2026, round at 18:07 UTC: SEO and content
+- Area pages: "Property tax in ..." section on 23 of 24 areas (none for Palm Beach: no projects and no rate on file). Rates come from `src/lib/property-tax.ts`; new helper `areaTax`, tested. Update with the October rates.
+- Research: ManhattanMiami has one blog post on Miami-Dade rates by city; the county appraiser publishes the source charts. We now put the figure on each area page, across three counties.
+- Merge note: the `redesign` branch also changes the area page; keep this section when merging.
+- Held: area text that describes who lives there. Tal was asked on 26 Dec whether to remove it from the live site.
+- **Next:** batch 18: PALMA, Glass House Boca Raton, Six Fisher Island, Cassia, Bungalow East.
+
+## 26 Dec 2026, round at 21:08 UTC: tower batch 18
+- New hand-built models (`heroBatch18.ts`), **94 of 149** unfinished projects: PALMA, Glass House Boca Raton, Six Fisher Island, Cassia, Bungalow East. Cassia and Bungalow East were drawn from the developers' renderings published by Florida YIMBY (looked at only, not stored).
+- All five moved onto their real lots (SPOT). Six Fisher Island now bends along the seawall instead of being a small box.
+- Our reading, no picture: the backs of PALMA and Bungalow East, Glass House's rear half, the land side of Six Fisher Island. Which street corner PALMA's picture shows (we took 71st Street and Byron Avenue).
+- PALMA's listing now opens with the tower instead of its gym (before-value in data/corrections).
+- 873 pages, 0 errors; 34 tests; 1 billed map request per visit as before. Not seen on the real city (daily test openings used).
+- Research: three.js r188 (23 Dec) is reported to add smooth changes between levels of detail. We are on r169; worth a trial for the towers when distant models swap to near ones.
+- **Next:** outreach is on hold (12 unsent drafts), so SEO/content, then batch 19. Check first which of the remaining 55 have a full published view.
+
+## 26 Dec 2026, Tal: "yes might as well" (remove the lines about who lives in each area)
+- Removed or reworded in 16 area texts and 8 blog posts: families, professionals, retirees, wealth, nationality, religion, school quality, safety and crime. Places are now described by what is there. Every before and after is in data/corrections/2026-12-26-who-lives-there.json.
+- Rule from now on, for new text too: describe a place, never who lives there or who it suits. The `placeOnly` filter on the redesign branch stays as a safety net.

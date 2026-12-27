@@ -41,6 +41,10 @@ export type RealCity = {
   /** One slow turn round the building last chosen; with reduced motion, a quarter turn at once. False when there is nothing to turn round. */
   spin: (on: boolean) => boolean;
   rail: (lines: { kind: string; line: number[][] }[] | null) => void;
+  /** The home page's opening picture: a quiet view behind the headline. False hands the map to the visitor. */
+  backdrop: (on: boolean) => void;
+  /** Let the quiet view drift, or hold it still. */
+  drift: (on: boolean) => void;
   dispose: () => void;
 };
 type Rec = { site: RealSite; group: THREE.Group; model: THREE.Group; full: boolean; ok: boolean; later?: boolean; ground: number; fixed: boolean; pos: THREE.Vector3; r: number; top: number; up: number; want: number; wait: number };
@@ -52,6 +56,7 @@ const metres = (a: { lat: number; lng: number }, b: { lat: number; lng: number }
 export function createRealCity(box: HTMLElement, o: {
   apiKey: string; mobile: boolean; start: Spot; embed?: boolean;
   onPick: (slug: string | null) => void; onPin: (p: RealPin) => void; onCredits: (text: string) => void; onReady: () => void; onBusy: (busy: boolean) => void; onFail: (why: string) => void; onLook: (bearing: number) => void; onSpin?: (on: boolean) => void;
+  /** Home page: open as a quiet picture that drifts slowly, without the light on the towers */ backdrop?: boolean; onDrift?: (on: boolean) => void;
 }): RealCity {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // speed: no logarithmic depth buffer (it switches off the graphics card's early rejection of hidden surfaces)
@@ -63,6 +68,10 @@ export function createRealCity(box: HTMLElement, o: {
   box.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbfd8ea); scene.fog = new THREE.Fog(0xbfd8ea, 3000, 13000);   // same colour, so the land fades into the sky without an edge
+  // the sky deepens upwards and meets the haze at the horizon in the same colour
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position * 100.0, 1.0); }', fragmentShader: 'varying vec3 vDir; void main(){ float h = clamp(normalize(vDir).y * 2.6, 0.0, 1.0); gl_FragColor = vec4(mix(vec3(0.749, 0.847, 0.918), vec3(0.33, 0.58, 0.80), pow(h, 0.75)), 1.0); }' }));
+  sky.renderOrder = -1000; sky.frustumCulled = false; scene.add(sky);
+  let quiet = !!o.backdrop;
   const FOV = o.mobile ? 50 : 40;
   const camera = new THREE.PerspectiveCamera(FOV, 1, 8, 13500);   // speed: nothing past the haze is asked for
   // What marks a tower as coming soon: a mint edge light, and a band of light that climbs every one of them together
@@ -273,15 +282,15 @@ export function createRealCity(box: HTMLElement, o: {
   }
   /** Travel to a place: a flight when it is close by, a cut when it is across the county. */
   function travel(lat: number, lng: number) { const far = metres(origin, { lat, lng }) > 6000; if (far) { rebase(lat, lng); again(); } return far; }
-  const go = (to: Spot, now = false) => {                            // x is west, z is north
+  const go = (to: Spot, now = false) => { holdStill();                            // x is west, z is north
     leaveFloor(); const jump = travel(to.lat, to.lng) || now, c = at(to.lat, to.lng, GROUND), b = to.from * DEG, d = to.dist * (o.mobile ? 1.25 : 1);
     goTo(new THREE.Vector3(c.x, GROUND + Math.min(90, to.up * 0.3), c.z), new THREE.Vector3(c.x - Math.sin(b) * d, GROUND + to.up, c.z + Math.cos(b) * d), jump); survey();
   };
-  controls.addEventListener('start', () => { fly = null; endRound(); if (o.embed) controls.enableZoom = true; }); let moved = 0; controls.addEventListener('change', () => { moved = performance.now(); });
+  controls.addEventListener('start', () => { fly = null; endRound(); if (sway) holdStill(); if (o.embed && !quiet) controls.enableZoom = true; }); let moved = 0; controls.addEventListener('change', () => { moved = performance.now(); });
 
   let chosen: Rec | null = null, rethink = 0;
   function select(slug: string | null) {
-    leaveFloor(); endRound(); chosen = about = null; if (!slug) return;
+    leaveFloor(); holdStill(); endRound(); chosen = about = null; if (!slug) return;
     const site = sites.get(slug); if (!site) return;
     const p = site.profile, jumped = travel(p.latitude, p.longitude), rec = recs.get(slug) || build(site); rec.want = 1; rec.wait = 0;
     if (!o.mobile || HERO_LITE.has(slug)) setDetail(rec, true); chosen = rec; rethink = jumped || !ready ? 4 : 0; tried = [];
@@ -289,6 +298,18 @@ export function createRealCity(box: HTMLElement, o: {
     // arriving fresh, open a little to the side of the front, on the sunnier (southern) side; otherwise turn from the present view
     const b = front === undefined ? 0 : (front + (Math.sin(front * DEG) >= 0 ? 32 : -32)) * DEG, from = jumped || !ready ? (front === undefined ? -Math.PI * 0.4 : Math.atan2(Math.cos(b), -Math.sin(b))) : Math.atan2(camera.position.z - rec.pos.z, camera.position.x - rec.pos.x);
     face(rec, d, from, jumped);
+  }
+  // ---- the home page's opening picture: the eye swings slowly to and fro along an arc, and comes to rest after three minutes
+  let sway: { a: number; d: number; y: number; t: number; speed: number; at: THREE.Vector3 } | null = null, shift = quiet && !o.mobile ? 1 : 0;
+  function holdStill() { if (!sway) return; sway = null; o.onDrift?.(false); }
+  function drift(on: boolean) {
+    holdStill(); if (!on || still || !quiet || floor) return; const c = controls.target, e = camera.position;
+    fly = null; sway = { a: Math.atan2(e.z - c.z, e.x - c.x), d: Math.hypot(e.x - c.x, e.z - c.z), y: e.y, t: 0, speed: 0, at: c.clone() }; o.onDrift?.(true);
+  }
+  function swayOn(dt: number) {
+    const q = sway!, end = 180 - q.t; q.speed += (1 - q.speed) * Math.min(1, dt * 0.5); q.t += dt * q.speed * Math.min(1, 0.02 + Math.max(0, end) / 6);
+    const s = Math.sin(q.t * 0.05), a = q.a + s * 0.3; controls.target.copy(q.at); camera.position.set(q.at.x + Math.cos(a) * q.d, q.y, q.at.z + Math.sin(a) * q.d);
+    if (end < 0.05) holdStill();
   }
   // ---- one slow turn round the building on the card. No new map start, so nothing extra is billed; it ends by itself, so the
   // map can rest again, and any drag, scroll or new choice ends it early.
@@ -426,12 +447,12 @@ export function createRealCity(box: HTMLElement, o: {
     return k > 0.02 && k < 0.98 && Math.hypot(c.x + dx * k - q.pos.x, c.z + dz * k - q.pos.z) < (q.site.profile.widthM || 30) * 0.45 && c.y + (to.y - c.y) * k < q.ground + q.top;
   };
   function placeTags() {
-    const w = box.clientWidth, h = box.clientHeight, top0 = o.embed ? 8 : w < 700 ? 168 : 12, max = o.mobile || o.embed ? 8 : 16, room = Math.round(Math.min(1, (w * h) / 1.3e6) * 46);
-    const taken: number[][] = o.embed ? [[0, 0, 230, 56], [w - 270, 0, w, w < 560 ? 100 : 160]] : w < 700 ? [[0, 0, w, 168]] : chosen ? [[0, 0, 350, 210], [w - 350, h - 470, w, h]] : [[0, 0, 350, 210]];
+    const w = box.clientWidth, h = box.clientHeight, top0 = o.embed ? 8 : w < 700 ? 168 : 12, max = quiet ? (w < 760 ? 1 : 3) : o.mobile || o.embed ? 8 : 16, room = Math.round(Math.min(1, (w * h) / 1.3e6) * 46);
+    const taken: number[][] = quiet ? (w < 760 ? [[0, h * 0.5, w, h], [w - 70, 0, w, 70]] : [[0, 0, w * 0.5, h], [0, h - 150, w, h]]) : o.embed ? [[0, 0, 230, 56], [w - 270, 0, w, w < 560 ? 100 : 160]] : w < 700 ? [[0, 0, w, 168]] : chosen ? [[0, 0, 350, 210], [w - 350, h - 470, w, h]] : [[0, 0, 350, 210]];
     const seen = tagList.map((t) => {
       if (t.rec) t.pos.set(t.rec.pos.x, t.rec.ground + t.rec.top + 6, t.rec.pos.z);
       const d = t.pos.distanceTo(camera.position); v.copy(t.pos).project(camera);
-      return { t, d, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, on: !floor && (t.rec ? t.rec.up > 0.9 && d < 4200 : d < (t.pin!.kind !== 'done' ? 2600 : t.pin!.big ? 4200 : 1500)) && v.z < 1 && Math.abs(v.x) < 0.98 && v.y < 1 && v.y > -0.7 };
+      return { t, d, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, on: !floor && !(quiet && t.pin) && (t.rec ? t.rec.up > 0.9 && d < 4200 : d < (t.pin!.kind !== 'done' ? 2600 : t.pin!.big ? 4200 : 1500)) && v.z < 1 && Math.abs(v.x) < 0.98 && v.y < 1 && v.y > -0.7 };
     }).sort((a, b) => (a.t.rec && a.t.rec === chosen ? -1 : b.t.rec && b.t.rec === chosen ? 1 : (a.t.pin ? 1 : 0) - (b.t.pin ? 1 : 0) || a.d * (a.t.pin && !a.t.pin.big ? 2 : 1) - b.d * (b.t.pin && !b.t.pin.big ? 2 : 1)));
     // our own towers are checked every time; the photographed city, which costs more, one tag at a time
     const inView = seen.filter((s) => s.on), began = performance.now();
@@ -474,7 +495,7 @@ export function createRealCity(box: HTMLElement, o: {
     failed = true; console.warn('city map', error); o.onFail(String(error?.message || error));
   });
   const fit = () => {
-    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); camera.aspect = scout.aspect = w / h; camera.updateProjectionMatrix(); scout.updateProjectionMatrix();
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); camera.aspect = scout.aspect = w / h; camera.updateProjectionMatrix(); scout.updateProjectionMatrix(); if (quiet && ready) aside();
     tiles.setResolution(camera, w, h); if (scouting && !fly) { scout.fov = FOV * 1.9; scout.updateProjectionMatrix(); tiles.setResolution(scout, w / 4, h / 4); }      // speed: judged by the size on the page, not by the screen's extra pixels
   };
   const ro = new ResizeObserver(() => { fit(); wake(); }); ro.observe(box);
@@ -483,6 +504,8 @@ export function createRealCity(box: HTMLElement, o: {
   // on a phone the card covers the lower part of the screen, so the picture moves up to keep the chosen tower in view
   controls.addEventListener('start', () => { rethink = 0; });      // once someone moves the map themselves, leave it to them
   let raised = 0; const raise = () => { const to = o.mobile && !o.embed && chosen && !floor ? 0.1 : 0; if (Math.abs(to - raised) < 0.002) return; raised += (to - raised) * (still ? 1 : 0.12); const w = box.clientWidth, h = box.clientHeight; if (raised < 0.004 && !to) { raised = 0; camera.clearViewOffset(); } else camera.setViewOffset(w, h, 0, h * raised, w, h); };
+  // the headline stands on the left, so the picture's middle moves to the right of it
+  let slid = true; const aside = () => { const w = box.clientWidth, h = box.clientHeight; if (shift > 0) camera.setViewOffset(w, h, -w * 0.13 * shift, 0, w, h); else if (o.embed) camera.clearViewOffset(); };
   const dir = new THREE.Vector3(); let skip = 0, calm = 0;
   /** Loading goes in two rounds: the whole view roughly, then sharp. */
   // speed: on landing, only what is in view loads at first; the wider look comes back once that is sharp
@@ -511,32 +534,33 @@ export function createRealCity(box: HTMLElement, o: {
   // towers finishes its round first. Any touch, or any order from the page, wakes it on the next frame.
   let awake = performance.now(), resting = false, drawn = 0; const wake = () => { awake = performance.now(); resting = false; };
   const STIRS = ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown'] as const; for (const k of STIRS) box.addEventListener(k, wake, { passive: true });
-  const REST = still ? 4000 : 20000, settled = () => ready && !busy && !fly && !round && !(tiles as any).isLoading && (still || uScan.value > 420) && ![...recs.values()].some((r) => !r.ok || r.up !== r.want) && !nextSite();
+  const REST = still ? 4000 : 20000, settled = () => ready && !busy && !fly && !round && !sway && !(tiles as any).isLoading && (still || uScan.value > 420) && ![...recs.values()].some((r) => !r.ok || r.up !== r.want) && !nextSite();
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
     if (document.hidden || !onScreen) { last = now; wake(); return; }
     const alone = now - Math.max(awake, moved) > REST; if (!alone) resting = false; else if (!resting) resting = settled();
     if (resting && now - drawn < 2000) { last = now; return; }        // one picture every two seconds, for names and details still being looked up
-    drawn = now; tick++; const active = !!fly || !!round || !!floor || now - moved < 900 || busy;
+    drawn = now; tick++; const active = !!fly || !!round || !!sway || !!floor || now - moved < 900 || busy;
     if (!active && !resting && tick % 2) return;                                 // at rest, half the frames are enough
     // speed: finding the next tiles takes one pass per level of detail, so on a slow machine most passes while loading
     // only look for tiles and leave out the drawing
-    const filling = busy || (ready && !fly && !round && !floor && now - moved > 900 && (tiles as any).isLoading); if (filling && skip > 0) { skip--; tiles.update(); progress(); last = now; return; }
+    const filling = busy || (ready && !fly && !round && !sway && !floor && now - moved > 900 && (tiles as any).isLoading); if (filling && skip > 0) { skip--; tiles.update(); progress(); last = now; return; }
     const gap = (now - last) / 1000, dt = Math.min(0.1, gap); last = now; if (filling && (!ready || gap > 0.05)) skip = ready ? 3 : 1;
     // a slow phone or laptop gets fewer pixels rather than a stutter
     if (ready && !busy && active) { if (dt > 0.045) slow++; else quick++; if (slow + quick > 45) { if (slow > 25 && ratio > 0.8) { ratio = Math.max(0.8, ratio * 0.8); fit(); } slow = quick = 0; } }
     if (ready && tick % 2 === 0) { const s = nextSite(); if (s) build(s); }         // one tower at a time, so it never freezes
-    if (!resting) uTime.value += dt; uScan.value = still ? -500 : ((uTime.value * 62) % 560) - 60;
+    if (!resting) uTime.value += dt; uScan.value = still || quiet ? -500 : ((uTime.value * 62) % 560) - 60;
     for (const r of recs.values()) {                                 // towers climb out of the ground; the photographed street hides the part still below it
       if (!r.ok) continue; if (r.wait > 0) r.wait -= dt; else if (r.up !== r.want) r.up = still ? r.want : r.want > r.up ? Math.min(1, r.up + dt / 1.6) : Math.max(0, r.up - dt / 1.2);
       const k = 1 - Math.pow(1 - r.up, 3), inside = floor?.rec === r; r.group.visible = !inside && r.up > 0 && camera.position.distanceToSquared(r.pos) < 2.6e7; r.group.position.y = r.ground - (1 - k) * (r.top + 30);
     }
-    const soft = newOnly && !floor ? 0.8 : 0; if (uSoft.value !== soft) uSoft.value = still || Math.abs(soft - uSoft.value) < 0.02 ? soft : uSoft.value + (soft - uSoft.value) * 0.12; uGlow.value = newOnly ? 0.35 : 1;
+    const soft = newOnly && !floor ? 0.8 : 0; if (uSoft.value !== soft) uSoft.value = still || Math.abs(soft - uSoft.value) < 0.02 ? soft : uSoft.value + (soft - uSoft.value) * 0.12; uGlow.value = quiet ? 0.12 : newOnly ? 0.35 : 1; shafts.visible = rings.visible = !quiet;
+    { const to = quiet && box.clientWidth > 900 ? 1 : 0; if (shift !== to || slid) { shift = still || Math.abs(to - shift) < 0.004 ? to : shift + (to - shift) * Math.min(1, dt * 2.2); slid = shift !== to; aside(); } }
     raise(); light(); if (tick % 4 === 0) placeTags();
     if (fly) {
       fly.t = Math.min(1, fly.t + dt / 1.5); const k = fly.t * fly.t * (3 - 2 * fly.t);
       controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) { fly = null; survey(); }
-    } else if (round) turnRound(dt);
+    } else if (round) turnRound(dt); else if (sway) swayOn(dt);
     if (floor) {
       const f = floor, c = Math.cos(f.pitch); camera.position.set(f.rec.pos.x, f.rec.ground + f.h, f.rec.pos.z); dir.set(-Math.sin(f.yaw) * c, Math.sin(f.pitch), Math.cos(f.yaw) * c); camera.lookAt(dir.add(camera.position));
     } else {
@@ -568,16 +592,17 @@ export function createRealCity(box: HTMLElement, o: {
   };
   raf = requestAnimationFrame(loop);
   // for scripts/city-speed only: lets the speed test watch the loading
-  overlay.classList.add('pcm-city'); (overlay as any).city = { tiles, renderer, controls, get toTiles() { return toTiles; }, get sharp() { return SHARP; }, get busy() { return busy; }, hop: (x: number, z: number) => { const d = new THREE.Vector3(x, 0, z); goTo(controls.target.clone().add(d), camera.position.clone().add(d)); } };
+  overlay.classList.add('pcm-city'); if (quiet) overlay.classList.add('quiet'); (overlay as any).city = { tiles, renderer, controls, get toTiles() { return toTiles; }, get sharp() { return SHARP; }, get busy() { return busy; }, hop: (x: number, z: number) => { const d = new THREE.Vector3(x, 0, z); goTo(controls.target.clone().add(d), camera.position.clone().add(d)); } };
 
   const api: RealCity = {
     addSites: (list) => { for (const s of list) sites.set(s.profile.slug, s); survey(); },
     addPins: (list) => { pins.push(...list); stockPins(); }, showPins: (k) => { kinds = k; stockPins(); },
-    solo: (on) => { newOnly = on; overlay.classList.toggle('solo', on); }, filter, select, go: (to) => { chosen = about = null; go(to); }, frame, floorView, spin,
+    solo: (on) => { newOnly = on; overlay.classList.toggle('solo', on); }, filter, select, go: (to) => { chosen = about = null; go(to); }, frame, floorView, spin, drift,
+    backdrop: (on) => { quiet = on; if (!on) holdStill(); overlay.classList.toggle('quiet', on); },
     rail: (lines) => { railLines = lines; drawRail(); },
     dispose() {
       cancelAnimationFrame(raf); for (const k of STIRS) box.removeEventListener(k, wake); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();
-      overlay.remove(); for (const r of recs.values()) free(r.model, r.site.profile); railLines = null; drawRail(); sea.geometry.dispose(); shafts.dispose(); rings.dispose(); shaft.dispose(); disc.dispose(); shaftMat.dispose(); ringMat.dispose();
+      overlay.remove(); for (const r of recs.values()) free(r.model, r.site.profile); railLines = null; drawRail(); sea.geometry.dispose(); sky.geometry.dispose(); (sky.material as THREE.Material).dispose(); shafts.dispose(); rings.dispose(); shaft.dispose(); disc.dispose(); shaftMat.dispose(); ringMat.dispose();
       finish.dispose(); renderer.dispose(); renderer.domElement.remove();
     },
   };

@@ -28,6 +28,7 @@ import CityMap from '@/components/world/CityMap';
 import ProjectFactsTable from '@/components/projects/ProjectFactsTable';
 import { projectFacts, summarySentences, factFaqs } from '@/lib/facts';
 import { lastProjectUpdate, isoDay, longDay } from '@/lib/freshness';
+import { areaTax, yearlyTax, RATE_YEAR } from '@/lib/property-tax';
 import RENDERS from '@/lib/construction-renders.json';
 import { constructionProjects, milesBetween, sizeLine, STATUS_LABEL, USE_LABEL } from '@/lib/construction';
 
@@ -189,6 +190,7 @@ export default async function NeighborhoodPage({ params }: Props) {
   const lead: any = projectList.find((p: any) => p.slug === AREA_PICTURE[neighborhood.slug] && p.mainImageUrl) || [...(live.length ? live : projectList)].sort((x: any, y: any) => (y.floors || 0) - (x.floors || 0)).find((p: any) => p.mainImageUrl) || null;
   const row = yardTowers((await getSkyline()).filter((t) => t.status !== 'COMPLETED' && t.neighborhoodSlug === neighborhood.slug));
   const about = placeOnly(neighborhood.description), life = placeOnly(neighborhood.lifestyleDescription);
+  const tax = areaTax(neighborhood.slug), taxOn = tax ? yearlyTax(1_000_000, tax.key) : 0;
   const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
 
   return (
@@ -260,6 +262,17 @@ export default async function NeighborhoodPage({ params }: Props) {
             <section className="gblock" id="life">
               <div className="sectitle"><div><h2>What is in {neighborhood.name}</h2></div></div>
               <div className="whitespace-pre-line" style={{ color: 'var(--muted)', lineHeight: 1.65, maxWidth: '78ch' }}>{life}</div>
+            </section>
+          )}
+
+          {tax && (
+            <section className="gblock" id="property-tax">
+              <div className="sectitle"><div><h2>Property tax in {neighborhood.name}</h2></div><Link href="/monthly-cost-calculator" className="textlink">Work out your monthly cost<Out /></Link></div>
+              <div style={{ color: 'var(--muted)', lineHeight: 1.65, maxWidth: '78ch' }}>
+                <p>A condo in {neighborhood.name} with a taxable value of $1 million pays about ${Math.round(taxOn).toLocaleString('en-US')} a year in property tax, or ${Math.round(taxOn / 12).toLocaleString('en-US')} a month. The {RATE_YEAR} rate {tax.name === neighborhood.name ? '' : `for ${tax.name === 'Miami' ? 'the City of Miami' : tax.name}, which covers ${neighborhood.name}, `}is {tax.mills.toFixed(4)} mills, or {(tax.mills / 10).toFixed(2)}%.{' '}
+                  {tax.rank === 1 ? `That is the lowest of the ${tax.of} South Florida cities we track.` : tax.rank === tax.of ? `That is the highest of the ${tax.of} South Florida cities we track.` : `Of the ${tax.of} South Florida cities we track, ${tax.rank - 1} ${tax.rank === 2 ? 'has' : 'have'} a lower rate and ${tax.of - tax.rank} ${tax.of - tax.rank === 1 ? 'has' : 'have'} a higher one.`}</p>
+                <p style={{ marginTop: 12 }}>{tax.key === 'miami' ? 'Inside the Downtown Development Authority the rate is 20.3344 mills. ' : tax.note ? `${tax.note}. ` : ''}The county sets the taxable value, which can differ from the price. This is without a homestead exemption, which lowers the bill for a permanent home. Rates are set each autumn by {tax.county} County and its cities; the calculator lists the official sources.</p>
+              </div>
             </section>
           )}
 

@@ -35,6 +35,16 @@ export function taxCity(address?: string | null, areaSlug?: string | null): City
   return areaSlug && areaSlug in CITY_TAX ? (areaSlug as CityKey) : null;
 }
 
+/** Areas that are part of a larger city */
+const AREA_CITY: Record<string, CityKey> = { brickell: 'miami', 'downtown-miami': 'miami', edgewater: 'miami', 'coconut-grove': 'miami', 'design-district': 'miami', 'midtown-wynwood': 'miami', 'south-beach': 'miami-beach' };
+/** An area's city rate and where it stands among the cities we track, 1 being the lowest. Null when we have no rate. */
+export function areaTax(slug: string) {
+  const key = AREA_CITY[slug] || (slug in CITY_TAX ? (slug as CityKey) : null);
+  if (!key) return null;
+  const all = Object.values(CITY_TAX).map((c) => c.mills).sort((a, b) => a - b), city = CITY_TAX[key];
+  return { key, ...city, note: 'note' in city && key !== 'miami' && key !== 'fisher-island' ? city.note : null, rank: all.indexOf(city.mills) + 1, of: all.length };
+}
+
 /** How the buyer will use it. Homestead amounts follow Amendment 3 (passed 3 Nov 2026), for the 2027 tax roll. */
 export type Use = 'other' | 'home' | 'new-resident';
 export const EXEMPT: Record<Use, { school: number; rest: number }> = { other: { school: 0, rest: 0 }, home: { school: 25_000, rest: 150_000 }, 'new-resident': { school: 25_000, rest: 50_000 } };

@@ -273,3 +273,21 @@
 .g .homecopy button{pointer-events:auto}
 .n .lineup span b{white-space:nowrap}.n .lineup a{min-width:128px}.n .lineup a:has(img){width:max(128px,calc(var(--w)*var(--h)))}
 @media(max-width:860px){.n .open.drawn>img{height:44%;bottom:50%;right:50%;transform:translateX(50%);max-width:88vw}.n .open.drawn:after{background:linear-gradient(#04222a59,#04222a00 20%,#04222a00 40%,#052a31 56%)}}
+
+/* the home page opens on the real city; a photograph holds its place until it is sharp */
+.g .home.openview,.g .home.incity{height:clamp(620px,calc(100svh - var(--nav)),1000px)}
+.g .herophoto,.g .herocity{position:absolute;inset:0}.g .herophoto img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;display:block}.g .herophoto small{position:absolute;left:12px;bottom:10px;z-index:3;font-size:11px;color:#fff;text-shadow:0 1px 4px #00141f}.g .herophoto small a{color:#fff}.g .herophoto.away small{display:none}
+.g .herocity{opacity:0;z-index:0;transition:opacity 1.6s ease}.g .herocity.on{opacity:1}.g .home.incity .herocity{z-index:3}
+.g .home.openview .shade{z-index:1;pointer-events:none;background:linear-gradient(90deg,#04222ae0 0%,#04222aa8 26%,#04222a4d 46%,#04222a00 62%);-webkit-mask-image:linear-gradient(0deg,#0000 62px,#000 170px);mask-image:linear-gradient(0deg,#0000 62px,#000 170px)}
+.g .home.openview .homecopy{top:auto;bottom:112px;transform:none;pointer-events:none}.g .home.openview .homecopy .actions{pointer-events:auto;width:fit-content}
+.g .home.openview .homecopy h1{font-size:clamp(48px,5.4vw,92px);line-height:1;letter-spacing:-.055em;max-width:8.4em}
+.g .home.openview .filmbar{bottom:64px;top:auto;justify-content:flex-end}.g .home.incity .filmbar{top:14px;bottom:auto;justify-content:flex-start}
+.g .heroback{background:#fff;color:var(--ink);border-radius:50px;height:46px;padding:0 20px;font-size:14px;font-weight:600}
+@media(max-width:760px){
+.g .home.openview,.g .home.incity{height:clamp(600px,calc(100svh - var(--nav)),840px)}.g .home.openview{background:#04222a}.g .home.incity .openfull{display:none}
+.g .home.openview .herophoto,.g .home.openview .herocity{bottom:auto;height:calc(100% - 326px)}.g .herophoto small{bottom:6px;font-size:10px}
+.g .home.openview .shade{background:none}
+.g .home.openview .homecopy{bottom:26px}.g .home.openview .homecopy h1{font-size:clamp(36px,10.2vw,48px);max-width:none}.g .home.openview .homecopy p{margin:12px 0 18px;max-width:none}
+.g .home.openview .filmbar{top:14px;bottom:auto}
+.g .home.openview .view-switch{display:none}.g .home.openview .homecopy .btn{padding-inline:13px}
+}
