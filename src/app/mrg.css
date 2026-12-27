@@ -117,7 +117,7 @@ body.menu-open{overflow:hidden}
 .yy-water{position:absolute;inset:auto 0 0;height:94px;background:linear-gradient(#4d9fa0,#1f6b6d);z-index:60}
 .yy-years{position:absolute;z-index:70;left:var(--gutter);bottom:36px;display:flex;gap:6px;flex-wrap:wrap}.yy-years button{min-height:44px;padding:0 16px;border-radius:99px;font-weight:680;color:#fff}.yy-years button:hover{background:#ffffff2e}.yy-years [aria-pressed=true]{background:#fff;color:var(--night)}
 .yy small{position:absolute;z-index:70;left:calc(var(--gutter) + 16px);right:var(--gutter);bottom:12px;color:#fff;font-size:13px}
-@media(max-width:760px){.yy-row{left:-20vw;right:-20vw;height:46svh;bottom:112px}.yy-water{height:114px}.yy-years{left:10px;right:76px;bottom:54px;gap:0;flex-wrap:nowrap;justify-content:space-between}.yy-years button{padding:0 9px;font-size:.94rem}.yy small{left:20px;right:84px;font-size:12px;line-height:1.35}}
+@media(max-width:760px){.yy-row{left:-20vw;right:-20vw;height:45svh;bottom:138px}.yy-water{height:140px}.yy-years{left:10px;right:10px;bottom:86px;gap:0;flex-wrap:nowrap;justify-content:space-between}.yy-years button{padding:0 9px;font-size:.94rem}.yy small{left:20px;right:92px;bottom:18px;font-size:12px;line-height:1.35}}
 @media(prefers-reduced-motion:reduce){.yy-row img{transition:none}}
 
 /* The other scenes in the new colors */
