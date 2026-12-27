@@ -2339,3 +2339,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Test needs `NEXT_PUBLIC_MAPBOX_TOKEN=pk.test` at build time and Mapbox answered with an empty style; no Mapbox or Google cost.
 - Google openings by us: 0 for this item. 27 Dec UTC 3/3 used (home hero), 10/60 this month.
 - Next (functions): sun by floor slider, or search by registered name.
+
+## 27 Dec 2026, round at 12:14 UTC: tower batch 19 (99 of 149)
+- Hand-built: Ponce Park, Seventeen Gables, Parkside Brickell, Bay Harbor Towers, 9900 West (heroBatch19.ts), plus their skyline pictures.
+- New way to place buildings: Miami-Dade publishes every lot line (ArcGIS, PaParcelView_gdb layer 0, free). All five stand on their lots from it. Use it for every later Miami-Dade tower instead of guessing from aerial photos.
+- Parkside's own map point and the lot outline we draw are on the finished building next door. The model stands on the four empty lots south-west of it (owner: Brickell Park Group LLC; the site at SW 2nd Avenue). The listing's point is not changed: the ownership link to BI Group is not confirmed.
+- Our reading, no picture: the backs of all five, the narrow rear wing of Parkside, the courtyard of Seventeen Gables, which end of Parkside carries the taller corner.
+- 873 pages, 0 errors; 36 tests. Not seen on the real city (3/3 test openings used on 27 Dec UTC).
+- Research: the Downtown Development Authority has its own interactive 3D map of downtown projects; compare its project list with ours for gaps.
+- **Next:** SEO/content (compare with the authority's 3D project list), then batch 20: 42 Pine, OPUS Coconut Grove, WOMA Wynwood, Onix Delray, Surf Row.
