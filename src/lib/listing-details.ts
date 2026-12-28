@@ -191,4 +191,90 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'Florida YIMBY', date: 'February 24, 2026', url: 'https://floridayimby.com/2026/02/related-group-and-bh-group-break-ground-on-the-ritz-carlton-residences-west-palm-beach.html' }],
   },
+  'legacy-at-miami-worldcenter': {
+    text: [
+      'Work on Legacy stopped in March 2024 at about the 16th of 50 floors. The developer, Royal Palm Companies, said plumbing and electrical openings had been put in the wrong places and drawings had to be redone. Contractors filed liens and lawsuits over unpaid work.',
+      'In June 2025 Monarch Alternative Capital took over the construction loan, and in July 2025 it filed to foreclose. The developer countersued. In October 2025 Monarch told the court that a $32 million bond had not been posted on time. We found no report of a restart, a sale or a new completion date as of late October 2026.',
+      'The plan was 310 condos, a hotel of about 219 rooms and a medical and wellness center. The condos were reported sold out before the stop. If you hold a contract here, or are offered one, have a Florida attorney read it and the court file first.',
+    ],
+    src: [{ name: 'The Real Deal', date: 'October 1, 2025', url: 'https://therealdeal.com/miami/2025/10/01/kodsi-misses-deadline-in-legacy-miami-worldcenter-foreclosure/' }, { name: 'Bisnow', date: 'July 7, 2025', url: 'https://www.bisnow.com/south-florida/news/multifamily/developer-lender-trade-lawsuits-for-control-over-planned-50-story-miami-tower-130051' }, { name: 'RehubMiami', date: 'October 27, 2026', url: 'https://www.rehubmiami.com/blog/legacy-residences-miami-worldcenter-guide' }],
+  },
+  'one-twenty-brickell-residences': {
+    sizes: '451 to 1,395 sq ft, as announced in 2024',
+    text: [
+      'Every home here comes with its own office suite in the same building, on floors 2 to 12, with separate elevators, a staffed reception and a meeting room that can be booked. The office is deeded with the home. Homes run from studios to three bedrooms and are delivered furnished, with Italkraft cabinets and Waterworks bathroom fittings.',
+      'Ground was broken on April 30, 2025, after PMG closed a $413 million construction loan for two towers on one shared base. This first tower was reported sold out in September 2025, with completion expected in 2028. It was announced in 2024 with 34 floors and 240 homes; later reports give 37 floors and 266 homes.',
+      'More than 60,000 square feet of shared space was announced: an infinity-edge pool, a pickleball court, a sky lounge, a children’s club, a dog run, and a wellness floor with steam, sauna, treatment rooms and a yoga lawn.',
+    ],
+    src: [{ name: 'South Florida Agent Magazine', date: 'September 3, 2025', url: 'https://southfloridaagentmagazine.com/2025/09/03/one-twenty-brickell-residences/' }, { name: 'Juneau Construction, on PRWeb', date: 'May 2, 2025', url: 'https://www.prweb.com/releases/juneau-construction-company-and-pmg-celebrate-breaking-ground-on-one-twenty-brickell-residences-in-miami-302444760.html' }, { name: 'SFBW', date: 'April 11, 2024', url: 'https://sfbwmag.com/pmg-unveils-one-twenty-brickell-residences/' }],
+  },
+  'one-twenty-brickell-signature-residences': {
+    text: [
+      'This is the second One Twenty condo tower. PMG opened sales in April 2026, after the first tower sold out. All 467 homes are sold furnished, from studios to three bedrooms.',
+      'As in the first tower, each home comes with a deeded office suite, set on separate floors. About 50,000 square feet of shared space was announced, with a residents’ lounge, fitness center, spa, pool, and a cafe and juice bar.',
+      'Sieger Suarez Architects designed it. The 2025 plan for this block had rental apartments in the second tower, so older articles describe a different building. No completion date or home sizes were given at launch; ask for both in writing.',
+    ],
+    src: [{ name: 'The Real Deal', date: 'April 24, 2026', url: 'https://therealdeal.com/miami/2026/04/24/pmg-launches-sales-for-40-story-brickell-condo-tower/' }],
+  },
+  'oasis-hallandale-east-tower': {
+    sizes: '900 to 4,750 sq ft',
+    text: [
+      'The East Tower reached its full 25 floors in spring 2026 and is expected to open in 2027. Homes have one to three or more bedrooms and 900 to 4,750 square feet, and some are on two floors. Prices were announced from $750,000 to $5.02 million when sales opened in February 2025.',
+      'Homes have floor-to-ceiling glass, balconies, Italian cabinets and tile, and stainless-steel appliances.',
+      'The two towers share a six-level amenity deck of 70,000 square feet with pools, a cold plunge, a yoga lawn, a spa and fitness center, co-working rooms, pool tables, and indoor and outdoor theaters. The 10-acre site also has 60,000 square feet of shops and restaurants, some already open, and 35,000 square feet of offices.',
+    ],
+    src: [{ name: 'South Florida Agent Magazine', date: 'April 10, 2026', url: 'https://southfloridaagentmagazine.com/2026/04/10/oasis-hallandale-tops-off/' }, { name: 'citybiz', date: 'February 4, 2025', url: 'https://www.citybiz.co/article/657157/oasis-hallandale-launches-sales-for-east-tower-residences/' }],
+  },
+  'anantara-miami-resort-residences': {
+    text: [
+      'Anantara, the Thai hotel brand, chose this 650-foot tower for its first address in the United States. It is planned with 100 private homes, 120 resort homes and 50 hotel suites. Owners of the resort homes can offer them to hotel guests; ask which kind you are looking at, because the rules differ. Check the condo documents and the city’s rules before you count on rental income.',
+      'Kohn Pedersen Fox designed the tower with ODP Architecture & Design. The interiors are the first homes in the country by the designer Patricia Urquiola.',
+      'The plan includes a center for movement, nutrition and recovery, programs drawn from Thai healing traditions, and a private rooftop helipad. One Thousand Group is the developer and Minor Hotels will run it. Opening is expected in 2030.',
+    ],
+    src: [{ name: 'Minor Hotels', date: 'April 23, 2026', url: 'https://media.minorhotels.com/en-GLO/264707-minor-hotels-to-debut-anantara-in-the-united-states-with-flagship-miami-development/' }],
+  },
+  'ritz-carlton-residences-south-beach': {
+    sizes: 'Up to 8,104 sq ft, indoor and outdoor space together',
+    text: [
+      'Thirty homes are planned beside the Ritz-Carlton hotel at the end of Lincoln Road, with one to five bedrooms. Some have a private elevator and terraces on more than one side. Two duplex penthouses have their own rooftop pools and outdoor kitchens. The largest home counts up to 8,104 square feet, but that figure adds terraces to the inside space, so ask for the two separately.',
+      'Residents can use the hotel’s services as well as their own rooftop pool with cabanas, a Technogym fitness center with treatment rooms, a sculpture garden, a lounge and beach service. The chef José Andrés is named for the food program. Alessandro Munge of Studio Munge designed the interiors.',
+      'Sales opened in February 2025 from $4.25 million, with move-in then planned for 2027. A July 2026 report gives 2028.',
+    ],
+    src: [{ name: 'PRWeb', date: 'February 24, 2025', url: 'https://www.prweb.com/releases/the-ritz-carlton-residences-south-beach-launches-sales-on-miamis-last-strip-of-billionaires-beach-ahead-of-2027-opening-302383573.html' }, { name: 'Haute Living', date: 'July 17, 2026', url: 'https://hauteliving.com/2026/07/miami-luxury-new-developments-july-2026-market-update/792612/' }],
+  },
+  'the-standard-residences-midtown': {
+    text: [
+      'The building received its temporary certificate of occupancy and closings began in April 2026, when it was described as nearly sold out. It is the first building by The Standard, the hotel brand, that has homes and no hotel.',
+      'More than 34,000 square feet is shared space. The roof has a 60-foot pool and Solana, a restaurant and bar run by Juvia Group. Inside are a fitness center, yoga and stretch studios, an infrared sauna, co-working lounges, a screening room, karaoke, and a pickleball court that turns into a disco.',
+      'Downstairs are Mannarino, Sushi Garage, Rosetta Bakery and a speakeasy bar. Urban Robot designed the interiors with The Standard’s own team. With restaurants on the roof and at the street, ask how late they run and which homes are closest.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'April 22, 2026', url: 'https://floridayimby.com/2026/04/the-standard-residences-midtown-miami-now-complete-closings-commence.html' }, { name: 'Hospitality Net', date: 'June 19, 2026', url: 'https://www.hospitalitynet.org/announcement/41014632/the-standard-residences-debuts-in-midtown-miami-as-brands-first-ever-standalone-residential-project-worldwide' }],
+  },
+  'arbor-coconut-grove': {
+    text: [
+      'Arbor received its temporary certificate of occupancy in March 2026, with move-ins planned for that spring. More than 70% of the 45 homes were sold by then, and the remaining ones started at $1.7 million.',
+      'The project has a history worth knowing. Isaac Kodsi of Ark Capital Group bought it out of foreclosure in 2023 and restarted the work. After he died in August 2025, his daughter Camilla Kodsi saw it through to the end.',
+      'The available homes at that point were two bedrooms with a den, or three bedrooms, with high ceilings, floor-to-ceiling windows, wood finishes and Bosch appliances. The building has a rooftop terrace, a pool deck, a fitness center, a 24-hour concierge and valet parking, close to CocoWalk.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'March 24, 2026', url: 'https://floridayimby.com/2026/03/arbor-residences-achieves-tco-in-coconut-grove-move-ins-set-for-early-spring-2026.html' }],
+  },
+  'villa-valencia': {
+    text: [
+      'Construction took four years. By July 2022, when it finished, 95% of the 39 homes were sold, at an average of about $1,100 per square foot. The last homes then included a penthouse at $14.9 million. Those are 2022 figures; today’s prices come from owners reselling.',
+      'Each home has a private elevator foyer, 10-foot ceilings and sliding doors, European wood doors, porcelain floors and two assigned parking spaces. Most have a terrace with a summer kitchen.',
+      'Shared spaces include a 78-foot pool with a lap lane, a spa with a steam room, saunas and plunge pools, a fitness center, billiards and a golf simulator, a library, a tea room, and a kitchen and bar that open to the pool deck. The site has its own 10,000-square-foot garden and a dog run.',
+    ],
+    src: [{ name: 'Miami Condo Investments', date: 'July 5, 2022', url: 'https://miamicondoinvestments.com/coral-gables/villa-valencia-condos-in-coral-gables-has-officially-completed-construction-and-sells-out-at-95' }],
+  },
+  'arte-surfside': {
+    text: [
+      'Arte was the first building in the United States by the Italian architect Antonio Citterio, with his partner Patricia Viel. Glass and concrete floors step in toward the top, a shape one critic compared to a pagoda. Kobi Karp worked on it in Miami and Enzo Enea designed the gardens.',
+      'There are only 16 homes on about an acre of oceanfront. The builder, Americaribe, delivered them fully equipped in 2019.',
+      'Residents have an indoor and an outdoor pool and a spa. A second building next door, for residents only, holds the parking, a tennis court and a golf simulator.',
+    ],
+    src: [{ name: 'Bouygues Construction', date: 'read December 28, 2026', url: 'https://www.bouygues-construction.com/en/activities/luxury/luxury-residential/arte-surfside' }, { name: 'Wallpaper', date: 'December 1, 2016', url: 'https://wallpaper.com/architecture/antonio-citterio-takes-miami-with-arte-luxury-residences' }],
+  },
 };
+
+/** Work has stopped, by published reports. Remove the entry when a restart is reported. */
+export const ON_HOLD: Record<string, string> = { 'legacy-at-miami-worldcenter': 'Work stopped in March 2024' };

@@ -25,7 +25,7 @@ import Markdown from 'react-markdown';
 import InquiryForm from '@/components/projects/InquiryForm';
 import { heroPhone } from '@/lib/hero-phone';
 import { pairsWith, pairSlug } from '@/lib/compare';
-import { DETAILS } from '@/lib/listing-details';
+import { DETAILS, ON_HOLD } from '@/lib/listing-details';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices } from '@/lib/sourced';
 import FloorStory from '@/components/next/FloorStory';
 import TulaPicker from '@/components/next/TulaPicker';
@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]);
   // Built from the listing's own fields so search results never show a stale storey count or price
   const stage: Record<string, string> = { PRE_LAUNCH: 'planned', PRE_CONSTRUCTION: 'planned', UNDER_CONSTRUCTION: 'under-construction', NEAR_COMPLETION: 'nearly finished', COMPLETED: 'completed' };
-  const what = `${project.floors ? `${project.floors}-storey ` : ''}${stage[project.status] || 'new'} condo ${project.floors && project.floors >= 12 ? 'tower' : 'project'}`;
+  const what = `${project.floors ? `${project.floors}-storey ` : ''}${ON_HOLD[slug] ? 'unfinished' : stage[project.status] || 'new'} condo ${project.floors && project.floors >= 12 ? 'tower' : 'project'}`;
   const description = fitDesc([
     `${project.name} is a ${what} in ${area}${project.developer?.name ? ` by ${project.developer.name.replace(/\.$/, '')}` : ''}.`,
     project.totalUnits ? `${project.totalUnits.toLocaleString()} residences${project.soldOut ? ', sold out' : project.priceMin ? ` from ${formatPrice(project.priceMin)}` : ''}.` : project.priceMin && !project.soldOut ? `From ${formatPrice(project.priceMin)}.` : '',
@@ -219,7 +219,7 @@ export default async function PropertyDetailPage({ params }: Props) {
   const detail = DETAILS[project.slug];
   const sourced = done ? undefined : FACTS[project.slug], source = sourced?.src ? SRC[sourced.src] : null, steps = sourced?.steps || [];
   const stageLine: Record<string, string> = { PRE_LAUNCH: 'Construction has not started', PRE_CONSTRUCTION: 'Construction has not started', UNDER_CONSTRUCTION: 'It is under construction', NEAR_COMPLETION: 'It is nearly finished', COMPLETED: 'It is finished' };
-  const opening = `${[project.totalUnits && `${Number(project.totalUnits).toLocaleString('en-US')} homes`, project.floors && `${project.floors} ${project.floors === 1 ? 'floor' : 'floors'}`].filter(Boolean).join(' on ') || 'New homes'}${project.neighborhood ? ` in ${project.neighborhood.name}` : ''}${project.developer ? `, by ${project.developer.name.replace(/\.$/, '')}` : ''}. ${stageLine[project.status] || ''}${!done && !ci.overdue && /20\d\d/.test(ci.value) ? `, with completion expected in ${ci.value}` : ''}.`;
+  const opening = `${[project.totalUnits && `${Number(project.totalUnits).toLocaleString('en-US')} homes`, project.floors && `${project.floors} ${project.floors === 1 ? 'floor' : 'floors'}`].filter(Boolean).join(' on ') || 'New homes'}${project.neighborhood ? ` in ${project.neighborhood.name}` : ''}${project.developer ? `, by ${project.developer.name.replace(/\.$/, '')}` : ''}. ${ON_HOLD[project.slug] || stageLine[project.status] || ''}${!done && !ci.overdue && /20\d\d/.test(ci.value) ? `, with completion expected in ${ci.value}` : ''}.`;
   const Expand = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6" /></svg>;
   const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
 
@@ -252,7 +252,7 @@ export default async function PropertyDetailPage({ params }: Props) {
           <div><dt>{ci.label === 'Est. Completion' ? 'Estimated completion' : ci.label}</dt><dd>{ci.value}</dd></div>
           {project.developer && <div><dt>Developer</dt><dd><Link href={`/developers/${project.developer.slug}`}>{project.developer.name}</Link></dd></div>}
           {project.architect && <div><dt>Architect</dt><dd><ArchitectLinks field={project.architect} profiles={architectProfiles} /></dd></div>}
-          <div><dt>Status</dt><dd>{project.soldOut ? 'Sold out' : STATUS_LABELS[project.status] || project.status}</dd></div>
+          <div><dt>Status</dt><dd>{[project.soldOut ? 'Sold out' : ON_HOLD[project.slug] ? '' : STATUS_LABELS[project.status] || project.status, ON_HOLD[project.slug]].filter(Boolean).join('. ')}</dd></div>
           <div className="keep g"><FollowButton gpt projectId={project.id} projectName={project.name} /></div>
         </dl>
 

@@ -420,3 +420,7 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 ## 2026-12-28 12:23 UTC: thin listings, second batch
 - Twelve more listings carry 120 to 190 words of their own with a named, dated source; 22 done. Audit 950 pages, 0 errors.
 - Google's December 2026 core update finished on 18 December: judge ranking changes against that date.
+
+## 2026-12-28 18:25 UTC: thin listings, third batch
+- Ten more listings carry their own text with named, dated sources; 32 done. Audit 952 pages, 0 errors.
+- Accuracy: a stalled, sold-out tower (Legacy) was shown as under construction for 2027; corrected everywhere it is listed in guides. Scores unchanged.

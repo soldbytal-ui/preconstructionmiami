@@ -2496,3 +2496,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: 55 tests, 952 pages with 0 errors, ELLE in the test city without page errors.
 - **Research idea:** Realtor.com's "FlyAround" circles a home on a satellite map. A "circle this tower" button in our 3D city would need no extra Google opening, since the city is already loaded. Added to the daily map list.
 - **No exterior picture yet:** District 225, ONE W12, Smart Brickell II. Look for one before building them. **Next round:** SEO/content (third batch of thin listings) or building profiles.
+
+## 28 Dec 2026, 18:25 UTC round: thin listings, third batch, and a stalled tower
+- **Ten more listings got a sourced "The homes and the building" section** (32 in all): Legacy, both One Twenty Brickell towers, Oasis Hallandale East, Anantara, Ritz-Carlton South Beach, The Standard, Arbor, Villa Valencia, Arte.
+- **Legacy at Miami Worldcenter was wrong here** ("under construction, 2027, from $500,000"). Work stopped in March 2024, the condos were sold out, and the lender filed to foreclose in July 2025. Listing, chat, guides and lists now say so. `ON_HOLD` in `src/lib/listing-details.ts`: remove the entry when a restart is reported.
+- **One Twenty Brickell (first tower):** under construction since 30 April 2025, sold out, 266 homes and 37 floors (was planned, 240, 34). Before and after for both in `data/corrections/2026-12-28-legacy-one-twenty.json`.
+- Checks: 55 tests, 952 pages with 0 errors, four page and size checks without page errors.
+- **Still to do:** the maps and the "what is being built around" lists have no "on hold" stage, so Legacy still shows as being built there. Check other projects for stalled work or foreclosure: nobody rechecks that now.
+- **Research idea:** Planpoint (Commercial Observer, October 2026) counts 15.3 million floor-plan downloads against 24.7 million home views: plans are what buyers take away. A "save this home" button on our plan pages would fit; needs developer plans first.
+- **Next round:** towers or building profiles; add the "on hold" stage.
