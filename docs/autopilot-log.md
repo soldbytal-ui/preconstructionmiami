@@ -2489,3 +2489,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - WebFetch now opens a site's front page only after a search has shown it: search "Bisnow South Florida" and "Florida YIMBY" first, then open their index pages.
 - Held: Terra and BH Group's two West Palm towers (The Real Deal page did not open), $30M Miami Beach condo-hotel sale, Uni Dos $130M loan, Related Galt $220M, Shore Club topped out.
 - Palm Tree Residences now carries the same "check the condo documents" line on short-term rentals as the others.
+
+## 28 Dec 2026, 15:24 UTC round: tower batch 23
+- **Five towers rebuilt by hand** (`heroBatch23.ts`): Flow House, Hyde Resort, The Crosby, ELLE, Season One. Light versions 4,600 to 11,700 triangles. **120 of 177 hand-built.** Season One's middle floors are our reading: only the base and an open terrace are published.
+- **The Crosby's pin moved 54 m** to its real building (it stood on the Okan Tower site); before and after in `data/corrections/2026-12-28-crosby-position.json`. Saved copy refreshed.
+- Checks: 55 tests, 952 pages with 0 errors, ELLE in the test city without page errors.
+- **Research idea:** Realtor.com's "FlyAround" circles a home on a satellite map. A "circle this tower" button in our 3D city would need no extra Google opening, since the city is already loaded. Added to the daily map list.
+- **No exterior picture yet:** District 225, ONE W12, Smart Brickell II. Look for one before building them. **Next round:** SEO/content (third batch of thin listings) or building profiles.
