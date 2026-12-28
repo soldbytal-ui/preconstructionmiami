@@ -2445,3 +2445,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Crawled, not indexed 198:** 114 are live listings last crawled 21 October, before the November rewrite. Today none is noindex, canonicals are right, about 450 words each are their own. Sitemap date for listings is now at least 27 December (sun, view and new-design sections were added then). Tal asked to press "Validate fix". 26 more are the fake shop, 19 are style files (harmless).
 - **Check again:** new export around 10 January; if listings are still out, add more of their own facts to the thinnest (una-residences, vita-at-grove-isle, 42-pine, bay-villas, ziggurat).
 - Old CRM Gmail key erased from the database with Tal's yes; he changed that Google password.
+
+## 28 Dec 2026, 03:20 UTC round: database freeze, saved copy, tower batch 21
+- **Database froze about 02:55 UTC** (free plan, same as 30 Nov, 1 Dec and 25 Dec). Likely cause: about eight publishes and data updates in one evening, each reading the whole database about 2,400 times. Fewer publishes per evening from now on.
+- **Saved copy of the public data** (`data/saved-copy.json.gz`, `lib/saved-copy.ts`, `lib/dataFetch.ts`). Builds read it instead of the database, building profiles always use it, and every other page falls back to it after 7 seconds without an answer. Checked against 2,483 real answers; with the database down the whole site passed the audit (950 pages, 0 errors).
+- **Runbook:** after any data change run `node scripts/bump-data-version.mjs` (it refreshes the copy too) and commit both. It refuses to save fewer rows unless told `--allow-fewer`.
+- **Tower batch 21** (`heroBatch21.ts`): 75 Broadway, 38 West Eleventh, One Twenty Brickell, Continuum Club, Midtown Park by Proper. Light versions 3,900 to 14,900 triangles. Facing worked out from renderings and an aerial photo. **109 of 177 hand-built.**
