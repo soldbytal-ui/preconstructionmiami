@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { LEGEND, loadBuildings, loadOnce, shortPrice, type MapProject } from '@/components/map/mapShared';
 import { STATUS_LABELS, completionInfo, thumbUrl } from '@/lib/utils';
+import { search } from '@/lib/place-search';
 import type { RealCity, RealPin, Stage } from './realCity';
 import { CITY_AREAS, nearestArea, viewNear } from './cityAreas';
 import type { CityMapProps } from './CityMap';
@@ -19,7 +20,6 @@ const HUE: Record<string, string> = { PRE_CONSTRUCTION: LEGEND[0].color, UNDER_C
 /** The date on a tower's tag. An estimate that has already passed is never shown as if it still stood. */
 const tagFor = (p: MapProject) => { const y = Number((p.estCompletion || '').match(/20\d\d/)?.[0]) || NO_DATE, late = y < new Date().getFullYear(); return { year: late ? NO_DATE : y, tag: y === NO_DATE || late ? (stageOf(p) === 'building' ? 'Being built now' : 'Coming soon') : `Coming ${y}` }; };
 const compass = (b: number) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((((b % 360) + 360) % 360) / 45) % 8];
-const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '');
 
 const CSS = `
 .pcm-tag{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;height:40px;max-width:190px;padding:0 12px;border-radius:12px;background:rgba(8,27,48,.9);color:#fff;border:1px solid rgba(100,244,208,.7);box-shadow:0 0 16px rgba(100,244,208,.45);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,background .2s;white-space:nowrap;line-height:1.2}
@@ -144,15 +144,13 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   flyTo.current = (pin) => { openPin.current(pin); };
 
   const years = useMemo(() => [...new Set(projects.filter((p) => p.status !== 'COMPLETED').map((p) => tagFor(p).year))].filter((y) => y !== NO_DATE).sort(), [projects]);
-  const hits = useMemo<Hit[]>(() => {
-    const t = fold(q.trim()); if (t.length < 2) return [];
-    const rank = (n: string) => { const f = fold(n); return f === t ? 4 : f.startsWith(t) ? 3 : (' ' + f).includes(' ' + t) ? 2 : f.includes(t) ? 1 : 0; }, out: Hit[] = [];
-    CITY_AREAS.forEach((a, i) => { const s = rank(a.name); if (s) out.push({ key: 'a' + i, name: a.name, note: 'Area', score: s + 0.3, go: () => visit(i) }); });
-    for (const p of projects) { const s = rank(p.name); if (s) out.push({ key: p.id, name: p.name, note: [p.status === 'COMPLETED' ? 'Completed project' : 'New project', p.neighborhood?.name].filter(Boolean).join(', '), score: s + 0.2, go: () => open.current(p.slug, true) }); }
-    for (const pin of all.current.pins) if (pin.id[0] === 'b') { const s = rank(pin.name); if (s) out.push({ key: pin.id, name: pin.name, note: 'Finished building', score: s, go: () => flyTo.current(pin) }); }
-    return out.sort((x, y) => y.score - x.score || x.name.length - y.name.length).slice(0, 7);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, projects]);
+  const hits = useMemo<Hit[]>(() => search(q, (rank) => {
+    const out: Hit[] = [], street = (a?: string | null) => (a || '').split(',').slice(0, 2).join(',');
+    CITY_AREAS.forEach((a, i) => { const s = rank(a.name); if (s) out.push({ key: 'a' + i, name: a.name, note: 'Area', score: s.score + 0.3, go: () => visit(i) }); });
+    for (const p of projects) { const s = rank(p.name, p.address); if (s) out.push({ key: p.id, name: p.name, note: [s.byAddress && street(p.address), p.status === 'COMPLETED' ? 'Completed project' : 'New project', !s.byAddress && p.neighborhood?.name].filter(Boolean).join(', '), score: s.score + 0.2, go: () => open.current(p.slug, true) }); }
+    for (const pin of all.current.pins) if (pin.id[0] === 'b') { const a = all.current.existing[pin.id.slice(2)]?.address, s = rank(pin.name, a); if (s) out.push({ key: pin.id, name: pin.name, note: a ? street(a) : 'Finished building', score: s.score, go: () => flyTo.current(pin) }); }
+    return out;
+  }).sort((x, y) => y.score - x.score || x.name.length - y.name.length).slice(0, 7), [q, projects]);   // eslint-disable-line react-hooks/exhaustive-deps
   const choose = (h?: Hit) => { if (!h) return; setQ(''); setOptions(false); h.go(); };
 
   const p = card?.kind === 'project' ? card.p : null, floors = p?.floors || 0, height = p ? all.current.heights[p.slug] || 0 : 0;
@@ -202,13 +200,13 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
       {!embed && !inside && (
         <div className="absolute left-3 right-3 top-3 z-10 rounded-2xl bg-white p-2.5 shadow-lg sm:right-auto sm:w-[320px] sm:p-3">
           <div className="relative flex gap-2">
-            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setAt(0); }} placeholder="Search a tower or area" aria-label="Search a tower or area" role="combobox" aria-expanded={hits.length > 0} aria-controls="city-hits" aria-autocomplete="list"
+            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setAt(0); }} placeholder="Tower, address or area" aria-label="Search a tower, address or area" role="combobox" aria-expanded={hits.length > 0} aria-controls="city-hits" aria-autocomplete="list"
               onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setAt((i) => Math.min(hits.length - 1, i + 1)); } if (e.key === 'ArrowUp') { e.preventDefault(); setAt((i) => Math.max(0, i - 1)); } if (e.key === 'Enter') choose(hits[at]); if (e.key === 'Escape') setQ(''); }}
               className="min-w-0 flex-1 rounded-lg border border-black/15 bg-white px-3 py-2 text-base placeholder:text-[#5c6b7d] focus:border-[#00665C] focus:outline-none sm:text-sm" />
             <button type="button" onClick={() => { if (!options && window.innerWidth < 640) close(); setOptions(!options); }} aria-expanded={options} className="shrink-0 rounded-lg border border-black/15 px-3 text-sm font-medium">{options ? 'Close' : 'Filters'}</button>
             {q.trim().length > 1 && (
               <ul id="city-hits" role="listbox" className="absolute left-0 right-0 top-full z-20 mt-1.5 max-h-[50vh] overflow-y-auto rounded-xl bg-white py-1 shadow-xl ring-1 ring-black/10">
-                {!hits.length && <li className="px-3 py-2 text-sm text-[#506176]">No tower or area matches “{q.trim()}”.</li>}
+                {!hits.length && <li className="px-3 py-2 text-sm text-[#506176]">No building, address or area matches “{q.trim()}”.</li>}
                 {hits.map((h, i) => <li key={h.key} role="option" aria-selected={i === at} onPointerEnter={() => setAt(i)} onMouseDown={(e) => { e.preventDefault(); choose(h); }} className={`cursor-pointer px-3 py-2 ${i === at ? 'bg-[#e6ecee]' : ''}`}><span className="block text-sm font-medium">{h.name}</span><span className="block text-xs text-[#506176]">{h.note}</span></li>)}
               </ul>
             )}

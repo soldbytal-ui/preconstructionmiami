@@ -12,6 +12,7 @@ import { thumbUrl, STATUS_LABELS, completionInfo } from '@/lib/utils';
 import { RESIDENTIAL_FLOOR_M } from '@/lib/massing';
 import { constructionProjects, constructionBySlug, USE_LABEL as C_USE, USE_COLOR as C_COLOR, STATUS_LABEL as C_STATUS, sizeLine as cSize, type ConstructionProject } from '@/lib/construction';
 import { whenWatched } from '@/components/map/watched';
+import { search } from '@/lib/place-search';
 
 /** Metres east and north from a listing's point to where its finished tower really stands, for towers built away from that point. */
 const TOWER_OFFSET: Record<string, [number, number]> = { 'five-park-miami-beach': [5, 20], 'viceroy-brickell-residences': [19, -7.7], '501-first-residences': [16.5, 3.8] };
@@ -599,23 +600,19 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
   type Hit = { kind: 'area' | 'project' | 'building'; key: string; name: string; note: string; score: number; i?: number; p?: MapProject; f?: GeoJSON.Feature };
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchAt, setSearchAt] = useState(0);
-  const fold = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
-  const hits = useMemo<Hit[]>(() => {
-    const t = fold(q);
-    if (t.length < 2) return [];
-    const rank = (name: string) => { const n = fold(name); if (n === t) return 4; if (n.startsWith(t)) return 3; if ((' ' + n).includes(' ' + t)) return 2; return n.includes(t) ? 1 : 0; };
-    const out: Hit[] = [];
-    AREAS.forEach((a, i) => { const r = rank(a.name); if (r) out.push({ kind: 'area', key: 'a' + i, name: a.name, note: 'Area', score: r + 0.3, i }); });
+  const hits = useMemo<Hit[]>(() => search(q, (rank) => {
+    const out: Hit[] = [], street = (a?: string | null) => (a || '').split(',').slice(0, 2).join(',');
+    AREAS.forEach((a, i) => { const r = rank(a.name); if (r) out.push({ kind: 'area', key: 'a' + i, name: a.name, note: 'Area', score: r.score + 0.3, i }); });
     if (data) for (const p of Object.values(data.projects)) {
-      const r = rank(p.name); if (!r || !p.latitude || !p.longitude) continue;
-      out.push({ kind: 'project', key: 'p' + p.id, name: p.name, note: [p.status === 'COMPLETED' ? 'Completed project' : 'New project', p.neighborhood?.name].filter(Boolean).join(', '), score: r + 0.2, p });
+      const r = rank(p.name, p.address); if (!r || !p.latitude || !p.longitude) continue;
+      out.push({ kind: 'project', key: 'p' + p.id, name: p.name, note: [r.byAddress && street(p.address), p.status === 'COMPLETED' ? 'Completed project' : 'New project', !r.byAddress && p.neighborhood?.name].filter(Boolean).join(', '), score: r.score + 0.2, p });
     }
     if (existing) for (const f of existing.features) {
-      const pr = f.properties as any; const r = rank(pr?.name || ''); if (!r) continue;
-      out.push({ kind: 'building', key: 'b' + pr.slug, name: pr.name, note: 'Finished building', score: r, f });
+      const pr = f.properties as any; const r = rank(pr?.name || '', pr?.address); if (!r) continue;
+      out.push({ kind: 'building', key: 'b' + pr.slug, name: pr.name, note: street(pr.address) || 'Finished building', score: r.score, f });
     }
-    return out.sort((x, y) => y.score - x.score || x.name.length - y.name.length).slice(0, 8);
-  }, [q, data, existing]);
+    return out;
+  }).sort((x, y) => y.score - x.score || x.name.length - y.name.length).slice(0, 8), [q, data, existing]);
   useEffect(() => { setSearchAt(0); }, [q]);
   const choose = (h: Hit | undefined) => {
     if (!h) return;
@@ -1059,14 +1056,14 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
             <input
               type="search" value={q} onChange={(e) => { setQ(e.target.value); setSearchOpen(true); }} onKeyDown={onSearchKey}
               onFocus={() => setSearchOpen(true)} onBlur={() => setTimeout(() => setSearchOpen(false), 150)}
-              placeholder="Search a building or area" aria-label="Search a building or area"
+              placeholder="Building, address or area" aria-label="Search a building, address or area"
               role="combobox" aria-autocomplete="list" aria-expanded={searchOpen && hits.length > 0} aria-controls="w-search-list"
               aria-activedescendant={searchOpen && hits[searchAt] ? `w-hit-${searchAt}` : undefined}
               className="min-w-0 flex-1 rounded-lg border border-black/10 bg-white px-2.5 py-2 text-sm text-[#081B30] placeholder:text-[#8a96a0]"
             />
             {searchOpen && q.trim().length >= 2 && (
               <ul id="w-search-list" role="listbox" aria-label="Search results" className="absolute left-0 top-full z-20 mt-1 w-full sm:w-[300px] max-h-[60vh] overflow-y-auto rounded-xl border border-black/10 bg-white py-1 shadow-xl">
-                {hits.length === 0 && <li className="px-3 py-2 text-sm text-[#506176]">No building or area matches &ldquo;{q.trim()}&rdquo;.</li>}
+                {hits.length === 0 && <li className="px-3 py-2 text-sm text-[#506176]">No building, address or area matches &ldquo;{q.trim()}&rdquo;.</li>}
                 {hits.map((h, i) => (
                   <li key={h.key} id={`w-hit-${i}`} role="option" aria-selected={i === searchAt}
                     onMouseDown={(e) => { e.preventDefault(); choose(h); }} onMouseEnter={() => setSearchAt(i)}

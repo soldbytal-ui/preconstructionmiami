@@ -2464,9 +2464,15 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Tests 49, audit 950 pages with 0 errors, desktop and phone fine.
 
 ## 28 Dec 2026, 09:22 UTC round: tower batch 22
-- **Six towers rebuilt by hand** (`heroBatch22.ts`): E11EVEN, Five Park, Una, Viceroy Brickell, 501 First, 1250 West Avenue. Four of them are finished or nearly so and were read from press photographs. Light versions 2,900 to 12,500 triangles. **115 of 177 hand-built.**
+- **Six towers rebuilt by hand** (`heroBatch22.ts`): E11EVEN, Five Park, Una, Viceroy Brickell, 501 First, 1250 West Avenue. All but 1250 West are finished in our data; Five Park and Viceroy were read from press photographs. Light versions 2,900 to 12,500 triangles. **115 of 177 hand-built.**
 - **Position:** the listing point of Five Park, Viceroy and 501 First is 17 to 21 m away from the real tower (aerial photo). The models now stand where the towers do, and `TOWER_OFFSET` in MiamiWorld.tsx hides the plain base-map block there.
 - **Not checkable here:** the Map and Satellite views need Mapbox, which this workspace cannot reach. Look at these four towers on the live map when a browser is linked. Finished towers use Google's own photographs in the 3D city.
 - **Recheck:** Una is 156.6 m in our data; press reports put it near 176 m (579 ft). Find a filed or CTBUH figure.
 - **Research:** three.js is at r186; the newer WebGPU renderer has open reports of being slower than WebGL with worse shadows. No reason to move from 0.169 yet.
 - **Next towers:** flow-house, hyde-resort, district-225, the-crosby, elle, smart-brickell-ii, one-w12, season-one. **Next round:** SEO/content, more thin listings.
+
+## 28 Dec 2026, 11:10 UTC: daily 3D map work, search by address
+- **Search on all three maps now finds a building by street address**, "Ave" or "Avenue", "NE" or "Northeast", a number inside a building's range, a street without a number, words in any order, and one wrong letter when nothing else fits. Addresses were already on the page, so nothing more is downloaded.
+- **300 random buildings, before and after:** by address 0% to 99%, words swapped 5% to 100%, one letter dropped 1% to 81%, by name 100% both times. A keystroke takes 9.5 ms instead of 3.3 ms here.
+- Desktop and phone fine, one map request per opening in the fictional city, 950 pages 0 errors, 55 tests. Google openings by us: none this round, 1 on 28 Dec, 11 this month.
+- **Next:** speed (time to first towers, light versions of the first seven towers).

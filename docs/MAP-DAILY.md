@@ -32,6 +32,6 @@ Speed
 Functions
 - Done 26 Dec: "Fly around" button (`spin` in realCity.ts).
 - Sun by floor slider (own geometry, no data cost).
-- Search by a building's registered name.
+- Done 28 Dec: search by street address, any word order, and one typing slip (`lib/place-search.ts`, both map screens, nothing extra downloaded). Still open: a building's registered name, which needs a file of those names first.
 - Easier moving around on touch screens; keyboard control.
 - Labels: fewer overlaps in Brickell and Downtown.
