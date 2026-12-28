@@ -82,7 +82,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/privacy`, lastModified: '2026-12-12', changeFrequency: 'yearly', priority: 0.3 },
     ...(projects || []).map((p: any) => ({
       url: `${baseUrl}/properties/${p.slug}`,
-      lastModified: toW3CDate(p.updatedAt),
+      lastModified: atLeast(toW3CDate(p.updatedAt), '2026-12-27'),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),

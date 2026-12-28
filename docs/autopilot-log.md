@@ -2439,3 +2439,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Listings that contradicted their own sourced timeline (10):** completion year changed on LILLI 2030, Seventeen Gables 2028, 619 Brickell 2030, Pagani 2028, Ritz-Carlton South Beach 2028, Jean-Georges 2028, Faena 2030; now under construction: Mandarin Oriental North Tower, NoBe PARC, Twenty-Nine Indian Creek, Faena. Before values: `data/corrections/2026-12-28-status-and-years.json`.
 - **Research idea:** the State list plus the county's recertification search could give each resale building a small "paperwork" panel (study on file, next milestone year = year built + 30, then every 10). The milestone year can now be worked out for 5,841 buildings, but only applies to three storeys or more, so storeys come first.
 - **Next:** tower batch 21; storeys for existing buildings (no source yet; try city recertification lists, which often give storeys); the ~2,800 profiles without a year.
+
+## 28 Dec 2026, 01:00 UTC: first look at Tal's Search Console exports (report date 24 Dec)
+- 757 indexed, 1,281 not. "Not found" 989: 979 are fake shop addresses (/products/, /ctg/) that this site never had; they now answer 410 Gone. The real old addresses all redirect.
+- **Crawled, not indexed 198:** 114 are live listings last crawled 21 October, before the November rewrite. Today none is noindex, canonicals are right, about 450 words each are their own. Sitemap date for listings is now at least 27 December (sun, view and new-design sections were added then). Tal asked to press "Validate fix". 26 more are the fake shop, 19 are style files (harmless).
+- **Check again:** new export around 10 January; if listings are still out, add more of their own facts to the thinnest (una-residences, vita-at-grove-isle, 42-pine, bay-villas, ziggurat).
+- Old CRM Gmail key erased from the database with Tal's yes; he changed that Google password.
