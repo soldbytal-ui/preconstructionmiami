@@ -2,14 +2,15 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CompareTable from '@/components/next/CompareTable';
-import { differences, findPair, low, getCompareRows, milesApart, pairSlug, pairsWith } from '@/lib/compare';
+import { differences, findPair, low, getCompareRows, milesApart, pairs, pairSlug, pairsWith } from '@/lib/compare';
 import { throwIfOutage } from '@/lib/supabase';
 import { DEFAULT_OG, fitDesc, generateBreadcrumbSchema, generateFAQSchema, pickTitle } from '@/lib/seo';
 import { CHECKED } from '@/lib/sourced';
 
 export const revalidate = 21600;
 // Pages are generated on first visit, then cached.
-export async function generateStaticParams() { return []; }
+// Made at publish time from the saved copy of the data, so no visitor waits for a page's first load
+export async function generateStaticParams() { return pairs.map((p) => ({ pair: pairSlug(p) })); }
 type Props = { params: Promise<{ pair: string }> };
 const BASE = 'https://preconstructionmiami.net';
 const short = (s: string) => s.replace(/,? (West Palm Beach|Fort Lauderdale Beach|Pompano Beach|Fort Lauderdale|Miami Beach|Hillsboro Beach)$/, '').replace(/^The (Residences at )?/, '').replace(/ (Resort|Hotel) & Residences/, '').replace(/ (Private )?Residences\b/, '').replace(/ (by|at) .+$/, '').replace(/ Miami$/, '');

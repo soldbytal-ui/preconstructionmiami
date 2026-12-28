@@ -15,8 +15,8 @@ const SUPABASE_ANON_KEY =
 // deployment instead of over 6 hours. Change it only with `node scripts/bump-data-version.mjs`, which also records the version
 // now live: that one's saved answers are the safety net while the database is down. Use it sparingly: each change makes the
 // build re-read everything once.
-const DATA_VERSION = '2026-12-28T00:21';
-const PREVIOUS_VERSION = '2026-12-28T00:11';
+const DATA_VERSION = '2026-12-28T04:25';
+const PREVIOUS_VERSION = '2026-12-28T00:21';
 
 // The redesign shows a price only when lib/sourced.ts has its source, so stored ones are swapped here, once, for every page.
 const walk = (v: any): any => (Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? (() => { const o: any = {}; for (const k in v) o[k] = walk(v[k]); return 'priceMin' in o ? honest(o) : o; })() : v);
@@ -27,6 +27,20 @@ async function sourcedOnly(res: Response): Promise<Response> {
   return new Response(text.includes('"priceMin"') ? JSON.stringify(walk(JSON.parse(text))) : text, { status: res.status, statusText: res.statusText, headers });
 }
 
+/**
+ * The copy of the public tables that ships with the site. It answers first while the site is being built (a build asks about
+ * 2,400 questions, which has frozen this small database four times) and for finished buildings, whose data changes only
+ * together with a new build. Everything else asks the database first and uses the copy when it does not answer.
+ */
+const savedFirst = (url: string) => process.env.NEXT_PHASE === 'phase-production-build' || url.includes('/rest/v1/buildings?');
+async function savedAnswer(url: string, init?: RequestInit): Promise<Response | null> {
+  if (process.env.NEXT_RUNTIME === 'nodejs') {
+    const [{ answer }, { savedTables }] = await Promise.all([import('./saved-copy'), import('./saved-copy-load')]);
+    return answer(url, init, savedTables());
+  }
+  return null;
+}
+
 /** Public, read-only client for listings, neighborhoods, developers and blog. */
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   global: {
@@ -35,10 +49,11 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     // 6 hours. The database is a free-tier instance that has frozen at the same hour on 30 Nov and 1 Dec 2026, after
     // busy mornings of ~700 pages re-reading it. Edits made through the admin tower editor or the listing pipeline
     // refresh their pages at once (POST /api/revalidate); only edits made directly in the Supabase dashboard wait.
-    fetch: async (input: RequestInfo | URL, init?: RequestInit) =>
-      init?.method === 'HEAD' || (init?.method && init.method !== 'GET')
-        ? (typeof window === 'undefined' ? dataFetch(input, init, { version: DATA_VERSION, previous: PREVIOUS_VERSION }) : fetch(input, init))
-        : sourcedOnly(await (typeof window === 'undefined' ? dataFetch(input, init, { version: DATA_VERSION, previous: PREVIOUS_VERSION }) : fetch(input, init))),
+    fetch: async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (typeof window !== 'undefined') return init?.method && init.method !== 'GET' ? fetch(input, init) : sourcedOnly(await fetch(input, init));
+      const res = await dataFetch(input, init, { version: DATA_VERSION, previous: PREVIOUS_VERSION, saved: () => savedAnswer(String(input instanceof Request ? input.url : input), init), savedFirst: savedFirst(String(input instanceof Request ? input.url : input)) });
+      return init?.method && init.method !== 'GET' ? res : sourcedOnly(res);
+    },
   },
 });
 
