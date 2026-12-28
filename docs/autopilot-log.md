@@ -2482,3 +2482,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Differences seen, not changed:** Silver Sands 13 floors in the press, 14 here; Boca Raton 75 homes against 76; Millux nine floors against eight. Need a filing or the developer.
 - **Research:** Google ran a core update 2 to 18 December 2026 and a spam update 8 to 9 December (seroundtable.com). Compare Search Console clicks before and after with Tal's next export.
 - **Next thin ones:** arte-surfside, villa-valencia, arbor-coconut-grove, the-standard-residences-midtown (finished), oasis-hallandale-east-tower, legacy-at-miami-worldcenter, anantara, ritz-carlton-residences-south-beach, both One Twenty Brickell phases. **Next round:** towers (flow-house, hyde-resort, district-225, the-crosby, elle).
+
+## 28 Dec 2026, 13:00 UTC: daily news check
+- **Two stories:** The Mark Coral Gables (1,115 student beds, start January 2027) and Baccarat Residences topped out at 848 ft. 24 stories in the archive. Firecrawl: 3 credits.
+- Baccarat: our listing height is 835 ft (254.5 m); two reports give 848 ft (258.5 m). Total homes 360 here and in Florida YIMBY, 324 in Traded.
+- WebFetch now opens a site's front page only after a search has shown it: search "Bisnow South Florida" and "Florida YIMBY" first, then open their index pages.
+- Held: Terra and BH Group's two West Palm towers (The Real Deal page did not open), $30M Miami Beach condo-hotel sale, Uni Dos $130M loan, Related Galt $220M, Shore Club topped out.
+- Palm Tree Residences now carries the same "check the condo documents" line on short-term rentals as the others.

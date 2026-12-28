@@ -154,7 +154,7 @@ export const DETAILS: Record<string, Detail> = {
     text: [
       'This is the first building to carry the name of Palm Tree Crew, the events company founded by the music producer Kygo and Myles Shear. Kobi Karp designed it. Homes run from junior suites to three bedrooms and are delivered furnished, with Italkraft cabinets and Miele appliances.',
       'Three levels of shared space include a rooftop pool over downtown, a padel court, a climbing wall, a fitness center, a yoga studio, and a wellness center with cold plunge pools and saunas. The ground floor is planned as a Palm Tree Crew restaurant and nightlife venue; ask how sound from it will be handled.',
-      'Short-term rentals are allowed, according to the developers: Property Markets Group, Lion Development Group, EDEN Residential and Sterling Equities. Sales were due to open in June 2026.',
+      'Short-term rentals are allowed, according to the developers: Property Markets Group, Lion Development Group, EDEN Residential and Sterling Equities. Check the condo documents and the city’s rules before you count on that. Sales were due to open in June 2026.',
     ],
     src: [{ name: 'Florida YIMBY', date: 'May 20, 2026', url: 'https://floridayimby.com/?p=40067' }],
   },

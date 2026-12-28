@@ -1,5 +1,197 @@
 [
   {
+    "slug": "the-mark-coral-gables-student-housing-january-2027",
+    "title": "1,115-bed student building set to start in Coral Gables",
+    "summary": "Landmark Properties plans to break ground in January on The Mark, an eight-story building with 393 student apartments across from the University of Miami.",
+    "category": "Development",
+    "area": "Coral Gables",
+    "address": "1250 S. Dixie Highway, Coral Gables",
+    "eventDate": "2026-12-22",
+    "eventDateLabel": "Reported",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "status": "Site plan approved; construction planned for January 2027",
+    "facts": [
+      {
+        "label": "Homes",
+        "value": "393 student apartments, about 1,115 beds"
+      },
+      {
+        "label": "Height",
+        "value": "8 stories"
+      },
+      {
+        "label": "Site",
+        "value": "About 3 acres"
+      },
+      {
+        "label": "Shops",
+        "value": "12,885 sq ft on the ground floor"
+      },
+      {
+        "label": "Parking",
+        "value": "680 covered spaces"
+      },
+      {
+        "label": "Architect",
+        "value": "Behar Font & Partners"
+      },
+      {
+        "label": "First residents",
+        "value": "Expected summer 2029"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "What happened",
+        "paragraphs": [
+          "Landmark Properties plans to start construction in January 2027 on The Mark Coral Gables, a student housing building at 1250 South Dixie Highway. The site, about three acres, is a former shopping center across the highway from the University of Miami.",
+          "The eight-story building will have 393 furnished apartments, from studios to five bedrooms, with a private bathroom for every bedroom. That makes room for about 1,115 students. The plan includes 12,885 square feet of shops on the ground floor, 680 covered parking spaces, two pools and a rooftop deck. Landmark's own construction company is the contractor."
+        ]
+      },
+      {
+        "heading": "How it got here",
+        "paragraphs": [
+          "The project was first proposed in 2023 as two buildings and stalled over its size and density. It then moved to Miami-Dade County's rapid transit zone, which allows more density near stations.",
+          "It has since come back under city rules. The Coral Gables City Commission approved the site plan in April, and on November 17 county commissioners took the property out of the transit zone, Florida YIMBY reported."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "These are apartments rented to students, not condos for sale. The University Metrorail station is a short walk away, over a footbridge that crosses South Dixie Highway. No construction loan has been reported yet."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Connect CRE, Dec. 22, 2026",
+        "url": "https://www.connectcre.com/stories/landmark-to-deliver-393-unit-um-student-housing-project/"
+      },
+      {
+        "name": "Florida YIMBY, Dec. 27, 2026",
+        "url": "https://floridayimby.com/2026/12/construction-set-to-begin-in-january-on-1115-bed-student-housing-development-in-coral-gables.html"
+      },
+      {
+        "name": "Multi-Housing News, Dec. 28, 2026",
+        "url": "https://www.multihousingnews.com/landmark-moves-forward-on-miami-luxury-student-project/"
+      }
+    ],
+    "related": [
+      {
+        "name": "Miami condo pipeline",
+        "href": "/miami-condo-pipeline"
+      }
+    ],
+    "image": {
+      "src": "/news/university-metrorail-coral-gables-2026.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "University Metrorail station in Coral Gables, across South Dixie Highway from the site, in March 2026",
+      "credit": "42-BRT, 2026",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:University_station_on_Miami-Dade_Metrorail,_exterior_(1).jpg",
+      "modified": "cropped"
+    }
+  },
+  {
+    "slug": "baccarat-residences-miami-tops-out-848-feet",
+    "title": "Baccarat Residences tops out at 848 feet in Brickell",
+    "summary": "The 75-story condo tower on the Miami River reached its full height in December. The developers say 98% of the homes are under contract.",
+    "category": "Construction",
+    "area": "Brickell",
+    "address": "99 SE 5th Street, Miami",
+    "eventDate": "2026-12-10",
+    "eventDateLabel": "Announced",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "status": "Topped out; completion expected in 2028",
+    "facts": [
+      {
+        "label": "Height",
+        "value": "75 stories, 848 ft"
+      },
+      {
+        "label": "Under contract",
+        "value": "98%, according to the developers"
+      },
+      {
+        "label": "Expected total sales",
+        "value": "More than $1 billion"
+      },
+      {
+        "label": "Developers",
+        "value": "Related Group and Brightshore Capital"
+      },
+      {
+        "label": "Architect",
+        "value": "Arquitectonica"
+      },
+      {
+        "label": "Contractor",
+        "value": "John Moriarty & Associates"
+      },
+      {
+        "label": "Completion",
+        "value": "Expected in 2028"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "What happened",
+        "paragraphs": [
+          "Baccarat Residences Miami has reached its full height of 848 feet and 75 stories, its developers announced on December 10. The tower stands at 99 Southeast 5th Street, where the Miami River meets Brickell.",
+          "Related Group and Brightshore Capital, formerly called GTIS Partners, say 98% of the homes are under contract and that total sales should pass $1 billion. Completion is expected in 2028."
+        ]
+      },
+      {
+        "heading": "What is in the building",
+        "paragraphs": [
+          "The homes have one to four bedrooms, along with 28 flats and duplexes on the river and eight penthouses. Two duplex penthouses came to market recently; the larger has 11,861 square feet including its terraces. Reports differ on the total: Florida YIMBY gives 360 homes and Traded gives 324.",
+          "More than 75,000 square feet of shared space is spread over five levels, with a pool above the river, a spa and a fitness center. A private marina has more than 300 feet of dock space."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "Baccarat is the second tower of One Brickell, a site of about 3.9 acres. The first, the 45-story Viceroy Brickell, opened in May. A third and final tower is planned in place of the office building at 444 Brickell Avenue.",
+          "Buyers with a contract here should ask for the current closing schedule. With so few homes left, most later choices will be resales or contract assignments, where the developer's rules on assignment matter."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Florida YIMBY, Dec. 20, 2026",
+        "url": "https://floridayimby.com/2026/12/baccarat-residences-miami-tops-out-at-848-feet-in-brickell.html"
+      },
+      {
+        "name": "Traded, Dec. 16, 2026",
+        "url": "https://traded.co/blog/baccarat-residences-miami-tops-out-at-848-feet-as-1-billion-brickell-development-nears-2028-completion/"
+      }
+    ],
+    "related": [
+      {
+        "name": "Baccarat Residences Miami: listing",
+        "href": "/properties/baccarat-residences-miami"
+      },
+      {
+        "name": "New condos in Brickell",
+        "href": "/new-condos-brickell"
+      }
+    ],
+    "image": {
+      "src": "/news/baccarat-residences-miami.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Developer rendering of Baccarat Residences Miami lit up at the mouth of the Miami River at dusk",
+      "credit": "Related Group",
+      "license": "Developer rendering",
+      "sourceUrl": "https://baccaratresidencesmiami.com",
+      "modified": "cropped"
+    }
+  },
+  {
     "slug": "veneto-aventura-96m-construction-loan",
     "title": "Aventura rental tower lands $96M construction loan",
     "summary": "Corebridge Financial is lending $96 million for Veneto Aventura, a 17-story building with 208 apartments. Work on the site has started.",
