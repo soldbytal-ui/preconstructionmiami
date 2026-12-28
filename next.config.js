@@ -7,6 +7,8 @@ const FRAME_SITES = ['https://zekal.ai', 'https://www.zekal.ai', 'http://localho
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: { ignoreDuringBuilds: true },
+  // The saved copy of the data goes with every server function (src/lib/saved-copy-load.ts)
+  experimental: { outputFileTracingIncludes: { '/**': ['./data/saved-copy.json.gz'] } },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: '**.supabase.co' },

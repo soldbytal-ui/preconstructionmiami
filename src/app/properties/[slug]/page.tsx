@@ -5,9 +5,10 @@ import { rentalForPath } from '@/lib/rentalPolicies';
 import RentalRuleCard from '@/components/rentals/RentalRuleCard';
 // Cached and refreshed in the background every 5 minutes.
 export const revalidate = 21600;
-// Pages are generated on first visit, then cached (ISR).
+// Made at publish time from the saved copy of the data, so no visitor waits for a page's first load
 export async function generateStaticParams() {
-  return [];
+  const { data } = await supabase.from('projects').select('slug');
+  return (data || []).map((r: any) => ({ slug: r.slug }));
 }
 
 import { notFound } from 'next/navigation';
