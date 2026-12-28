@@ -2462,3 +2462,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Recheck Bay Villas:** agents now sell "Bay Harbor Villas" at the same address (four levels, from about $2.65M, completion 2028); ours says 20 homes, three floors. Needs a developer or town source before changing anything.
 - **Research idea:** Planpoint (Commercial Observer, October 2026) sells clickable floor plans to developers. Ours could be a floor-by-floor chooser on the tower model showing which plans sit on the chosen floor, for listings where plans are published.
 - Tests 49, audit 950 pages with 0 errors, desktop and phone fine.
+
+## 28 Dec 2026, 09:22 UTC round: tower batch 22
+- **Six towers rebuilt by hand** (`heroBatch22.ts`): E11EVEN, Five Park, Una, Viceroy Brickell, 501 First, 1250 West Avenue. Four of them are finished or nearly so and were read from press photographs. Light versions 2,900 to 12,500 triangles. **115 of 177 hand-built.**
+- **Position:** the listing point of Five Park, Viceroy and 501 First is 17 to 21 m away from the real tower (aerial photo). The models now stand where the towers do, and `TOWER_OFFSET` in MiamiWorld.tsx hides the plain base-map block there.
+- **Not checkable here:** the Map and Satellite views need Mapbox, which this workspace cannot reach. Look at these four towers on the live map when a browser is linked. Finished towers use Google's own photographs in the 3D city.
+- **Recheck:** Una is 156.6 m in our data; press reports put it near 176 m (579 ft). Find a filed or CTBUH figure.
+- **Research:** three.js is at r186; the newer WebGPU renderer has open reports of being slower than WebGL with worse shadows. No reason to move from 0.169 yet.
+- **Next towers:** flow-house, hyde-resort, district-225, the-crosby, elle, smart-brickell-ii, one-w12, season-one. **Next round:** SEO/content, more thin listings.

@@ -7,19 +7,19 @@ import { std, common, glazing, sheet, skyward } from './heroFive';
 import { flatEdge, floors, bell } from './heroBatch3';
 import { buffers, slats } from './heroBatch5';
 
-const rect = (x0: number, x1: number, z0: number, z1: number): Pt[] => ccw([[x0, z0], [x1, z0], [x1, z1], [x0, z1]]);
+export const rect = (x0: number, x1: number, z0: number, z1: number): Pt[] => ccw([[x0, z0], [x1, z0], [x1, z1], [x0, z1]]);
 /** A rectangle whose four corners have their own radius: front right, front left, back left, back right. */
-const corners = (x0, x1, z0, z1, r: number[], seg = 6): Pt[] => {
+export const corners = (x0, x1, z0, z1, r: number[], seg = 6): Pt[] => {
   const o: Pt[] = []; [[x1, z1, -1, -1, 0], [x0, z1, 1, -1, 90], [x0, z0, 1, 1, 180], [x1, z0, -1, 1, 270]].forEach(([x, z, sx, sz, a0], k) => { const R = r[k], n = R > 5 ? seg * 2 : R > 0.5 ? seg : 1; for (let i = 0; i <= n; i++) { const a = ((a0 + (90 * i) / n) * Math.PI) / 180; o.push([x + sx * R + R * Math.cos(a), z + sz * R + R * Math.sin(a)]); } });
   return ccw(o);
 };
 /** The same outline with points no further apart than `step`, so its sides can be bent. */
-const dense = (P: Pt[], step: number): Pt[] => P.flatMap((p, i) => { const q = P[(i + 1) % P.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.round(L / step)); return L < 0.01 ? [] : Array.from({ length: n }, (_, k) => [p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n] as Pt); });
+export const dense = (P: Pt[], step: number): Pt[] => P.flatMap((p, i) => { const q = P[(i + 1) % P.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.round(L / step)); return L < 0.01 ? [] : Array.from({ length: n }, (_, k) => [p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n] as Pt); });
 /** Uprights every `gap` metres round an outline. */
-const posts = (b: Buf, P: Pt[], y0: number, y1: number, gap: number, w: number, d: number, pick = (x: number, z: number) => true) => { let left = gap / 2; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 0.01) continue; for (; left < L; left += gap) { const x = p[0] + ((q[0] - p[0]) * left) / L, z = p[1] + ((q[1] - p[1]) * left) / L; if (pick(x, z)) beam(b, [x, y0, z], [x, y1, z], w, d, [(q[0] - p[0]) / L, 0, (q[1] - p[1]) / L]); } left -= L; } };
-const tree = (B, x: number, z: number, h: number, s: number, y = 0, leaf = 'leaf') => { beam(B.trunk, [x, y, z], [x, y + h * 0.6, z], 0.25, 0.25); for (let i = 0; i < 4; i++) { const a = i * 1.7 + s; shrub(B[leaf], x + Math.cos(a) * h * 0.16, y + h * (0.42 + 0.1 * (i % 3)), z + Math.sin(a) * h * 0.16, h * 0.24, s + i); } };
-const pave = (B, x0, x1, z0, z1) => box(B.pave, (x0 + x1) / 2, -0.1, (z0 + z1) / 2, x1 - x0, 0.16, z1 - z0);
-const PAVE = () => std({ color: 0xc9c4ba, roughness: 0.92 });
+export const posts = (b: Buf, P: Pt[], y0: number, y1: number, gap: number, w: number, d: number, pick = (x: number, z: number) => true) => { let left = gap / 2; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 0.01) continue; for (; left < L; left += gap) { const x = p[0] + ((q[0] - p[0]) * left) / L, z = p[1] + ((q[1] - p[1]) * left) / L; if (pick(x, z)) beam(b, [x, y0, z], [x, y1, z], w, d, [(q[0] - p[0]) / L, 0, (q[1] - p[1]) / L]); } left -= L; } };
+export const tree = (B, x: number, z: number, h: number, s: number, y = 0, leaf = 'leaf') => { beam(B.trunk, [x, y, z], [x, y + h * 0.6, z], 0.25, 0.25); for (let i = 0; i < 4; i++) { const a = i * 1.7 + s; shrub(B[leaf], x + Math.cos(a) * h * 0.16, y + h * (0.42 + 0.1 * (i % 3)), z + Math.sin(a) * h * 0.16, h * 0.24, s + i); } };
+export const pave = (B, x0, x1, z0, z1) => box(B.pave, (x0 + x1) / 2, -0.1, (z0 + z1) / 2, x1 - x0, 0.16, z1 - z0);
+export const PAVE = () => std({ color: 0xc9c4ba, roughness: 0.92 });
 
 /* 75 Broadway, Brickell (KPF). A slender bronze and glass tower in two halves, the back one several floors taller. The broad faces pinch inward down the
  * middle, where curved balconies start about eight floors up; a lower louvred block with a planted roof stands beside it and the lobby is a row of

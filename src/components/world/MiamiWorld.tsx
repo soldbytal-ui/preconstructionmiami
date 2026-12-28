@@ -13,6 +13,8 @@ import { RESIDENTIAL_FLOOR_M } from '@/lib/massing';
 import { constructionProjects, constructionBySlug, USE_LABEL as C_USE, USE_COLOR as C_COLOR, STATUS_LABEL as C_STATUS, sizeLine as cSize, type ConstructionProject } from '@/lib/construction';
 import { whenWatched } from '@/components/map/watched';
 
+/** Metres east and north from a listing's point to where its finished tower really stands, for towers built away from that point. */
+const TOWER_OFFSET: Record<string, [number, number]> = { 'five-park-miami-beach': [5, 20], 'viceroy-brickell-residences': [19, -7.7], '501-first-residences': [16.5, 3.8] };
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
 // One colour family marks everything that is not built yet
@@ -315,7 +317,7 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
   useEffect(() => {
     const map = mapRef.current?.getMap();
     if (!map || !data || !loaded) return;
-    const projects = Object.values(data.projects).filter((p) => p.latitude && p.longitude).map((p) => ({ lng: p.longitude as number, lat: p.latitude as number, h: heightOf(data, p.id) }));
+    const projects = Object.values(data.projects).filter((p) => p.latitude && p.longitude).flatMap((p) => { const at = { lng: p.longitude as number, lat: p.latitude as number, h: heightOf(data, p.id) }, o = TOWER_OFFSET[p.slug]; return o ? [at, { ...at, lng: at.lng + o[0] / 100200, lat: at.lat + o[1] / 110800 }] : [at]; });
     const found = new Set<number>();
     const scan = () => {
       let grew = false;
