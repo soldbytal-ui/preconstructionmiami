@@ -7,6 +7,7 @@ import { stationsNear, distanceText } from '@/lib/transit';
 import { constructionProjects, STATUS_LABEL, USE_LABEL, milesBetween } from '@/lib/construction';
 import { newsArticles } from '@/lib/development-news';
 import { freshGuides } from '@/lib/guide-projects';
+import { sirsFiled, SIRS_CHECKED } from '@/lib/sirs';
 import { withYear } from '@/lib/building-years';
 import { BUILDING_COLUMNS } from '@/lib/buildings';
 import { CITY_TAX, RATE_YEAR, yearlyTax, loanPayment, taxCity, type CityKey } from '@/lib/property-tax';
@@ -229,7 +230,7 @@ async function openPage(k: K, raw: string): Promise<string> {
     const twin = (b.note || '').match(DUPLICATE)?.[1];
     if (twin && twin !== path) return openPage(k, twin);
     const rental = rentalForPath(path), rail = stationsNear(b.latitude, b.longitude);
-    return list([`${b.name} (${path}), finished building`, `Address: ${b.address || 'not on file'}`, b.floors && `Floors: ${b.floors}`, b.totalUnits && `Homes: ${b.totalUnits}`, b.yearBuilt && `Built: ${b.yearBuilt}${b.countyYear ? ' (county property records)' : ''}`, b.heightM && `Height: ${Math.round(b.heightM * M_FT)} ft`, b.architect && `Architect: ${b.architect}`, b.developer?.name && `Developer: ${b.developer.name}`, b.neighborhood && `Area page: /new-condos-${b.neighborhood.slug}`, b.note && `Note: ${withoutPrices(b.note)}`, rental && `Rental rule: ${ruleSummary(rental)}. Confirm with the association.`, rail.length && `Rail: ${rail.map((r) => `${r.name} (${r.system}), ${distanceText(r.miles)}`).join('; ')}`, 'The site has no resale listings or prices for finished buildings.']);
+    return list([`${b.name} (${path}), finished building`, `Address: ${b.address || 'not on file'}`, b.floors && `Floors: ${b.floors}`, b.totalUnits && `Homes: ${b.totalUnits}`, b.yearBuilt && `Built: ${b.yearBuilt}${b.countyYear ? ' (county property records)' : ''}`, b.heightM && `Height: ${Math.round(b.heightM * M_FT)} ft`, b.architect && `Architect: ${b.architect}`, b.developer?.name && `Developer: ${b.developer.name}`, b.neighborhood && `Area page: /new-condos-${b.neighborhood.slug}`, b.note && `Note: ${withoutPrices(b.note)}`, sirsFiled(slug) ? `Reserve study (SIRS): listed in the State's database, ${sirsFiled(slug)}, checked ${SIRS_CHECKED}. This shows it was reported, not what it found.` : 'Reserve study (SIRS): not matched in our check of the State database. This does not mean it was not filed; ask the association.', rental && `Rental rule: ${ruleSummary(rental)}. Confirm with the association.`, rail.length && `Rail: ${rail.map((r) => `${r.name} (${r.system}), ${distanceText(r.miles)}`).join('; ')}`, 'The site has no resale listings or prices for finished buildings.']);
   }
   if (path.startsWith('/new-condos-') || path.startsWith('/areas/')) {
     const a = k.areas.find((x) => x.slug === slug.replace(/^new-condos-/, ''));

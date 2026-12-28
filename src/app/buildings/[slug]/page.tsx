@@ -12,6 +12,7 @@ import { CARD_COLUMNS } from '@/lib/queries';
 import { DEFAULT_OG, generateBreadcrumbSchema, generateFAQSchema, fitDesc, pickTitle } from '@/lib/seo';
 import { rentalForPath } from '@/lib/rentalPolicies';
 import RentalRuleCard from '@/components/rentals/RentalRuleCard';
+import { sirsFiled, SIRS_CHECKED, SIRS_URL } from '@/lib/sirs';
 import { withYear } from '@/lib/building-years';
 import { BUILDING_COLUMNS, feet, cityOf, isRegisterOnly, type Building } from '@/lib/buildings';
 import InquiryForm from '@/components/projects/InquiryForm';
@@ -121,6 +122,7 @@ export default async function BuildingPage({ params }: Props) {
     ] }),
   };
 
+  const sirs = sirsFiled(b.slug);
   const listed = idx.forSale + idx.forLease + idx.sold + idx.leased;
   const cover = (
     <header className="bp-cover">
@@ -188,13 +190,14 @@ export default async function BuildingPage({ params }: Props) {
               <section className="gblock" id="safety">
                 <div className="sectitle"><div><h2>Safety inspections and reserves</h2></div></div>
                 <p>Florida law requires condominium buildings of three storeys or more to pass milestone structural inspections and to keep a structural integrity reserve study (SIRS). Before you buy in {b.name}, ask the association for both, and check the public filings:</p>
+                {sirs && <p><strong>Reserve study on file.</strong> The State of Florida’s database lists a reserve study for {b.name}, {sirs}. We checked on {SIRS_CHECKED}. The listing shows that a study was reported, not what it found, so ask the association for a copy.</p>}
                 <ul>
-                  <li><a href="https://www2.myfloridalicense.com/condominiums/condominiums-and-cooperatives-sirs-reporting/" target="_blank" rel="noopener noreferrer nofollow">Reserve studies (SIRS) filed with the State of Florida</a></li>
+                  <li><a href={SIRS_URL} target="_blank" rel="noopener noreferrer nofollow">Reserve studies (SIRS) filed with the State of Florida</a></li>
                   {isMiamiDadeZip((b as any).zip) && (
                     <li><a href="https://www.miamidade.gov/Apps/RER/carbr/Home/Recert" target="_blank" rel="noopener noreferrer nofollow">Miami-Dade County building recertification search</a></li>
                   )}
                 </ul>
-                <p>We do not check these filings ourselves. Some cities run their own recertification records. <Link href="/florida-condo-safety-law">What the law requires, explained</Link>.</p>
+                <p>{sirs ? 'We have not checked the inspection records.' : 'We do not check these filings ourselves.'} Some cities run their own recertification records. <Link href="/florida-condo-safety-law">What the law requires, explained</Link>.</p>
               </section>
             )}
 
