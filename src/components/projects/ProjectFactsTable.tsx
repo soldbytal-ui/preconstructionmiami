@@ -21,7 +21,7 @@ export default function ProjectFactsTable({ projects, caption, showArea = false,
               <td>{p.floors || '—'}</td>
               <td>{p.totalUnits ? p.totalUnits.toLocaleString('en-US') : '—'}</td>
               <td>{p.soldOut ? 'Sold out' : p.priceMin ? formatPrice(p.priceMin) : '—'}</td>
-              <td>{p.estCompletion || '—'}</td>
+              <td>{(p.estCompletion || '').replace(/^TBD$/i, '') || '—'}</td>
               <td>{STAGE[p.status] || p.status}</td>
             </tr>
           ))}
@@ -56,7 +56,7 @@ export default function ProjectFactsTable({ projects, caption, showArea = false,
               <td className="px-4 py-3 text-right tabular-nums text-text-primary">{p.floors || ''}</td>
               <td className="px-4 py-3 text-right tabular-nums text-text-primary">{p.totalUnits ? p.totalUnits.toLocaleString() : ''}</td>
               <td className="px-4 py-3 text-right tabular-nums text-text-primary">{p.soldOut ? 'Sold out' : p.priceMin ? formatPrice(p.priceMin) : ''}</td>
-              <td className="px-4 py-3 text-right tabular-nums text-text-primary">{p.estCompletion || ''}</td>
+              <td className="px-4 py-3 text-right tabular-nums text-text-primary">{(p.estCompletion || '').replace(/^TBD$/i, '')}</td>
               <td className="px-4 py-3 text-text-muted">{STAGE[p.status] || p.status}</td>
             </tr>
           ))}

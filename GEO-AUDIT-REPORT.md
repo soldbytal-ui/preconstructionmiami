@@ -411,3 +411,8 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - New /monthly-cost-calculator with 2026 tax rates for 20 cities, official sources, Amendment 3 explained, WebApplication, FAQ and breadcrumb data. Linked from listings, guides, footer, sitemap and llms.txt.
 - Two guides with wrong tax figures corrected from county sources.
 - Score (my judgement): keyword coverage 96 → 97.
+
+## 2026-12-28 06:21 UTC: thin listings
+- Ten of the thinnest listings gained 130 to 190 words of their own, each with a named and dated source on the page. Search Console had 114 listings "crawled, not indexed"; the thinnest go first.
+- "TBD" no longer appears in sentences, structured data or tables; unknown dates are left out or said plainly.
+- About 35 listings still have under 140 words of description. Thin content stays at 98.

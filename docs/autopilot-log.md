@@ -2454,3 +2454,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Database back 04:25 UTC** (about an hour and a half down). Copy refreshed from the real database (177 listings, 8,666 buildings), checked again and published.
 - **When MLS listings (IDX) arrive:** they must not go into the saved copy; take `idx_listings` out of `scripts/saved-copy.mjs` first.
 - **Next:** SEO/content round (thinnest listings: una-residences, vita-at-grove-isle, 42-pine, bay-villas, ziggurat), storeys from city recertification lists, tower batch 22.
+
+## 28 Dec 2026, 06:21 UTC round: thin listings
+- **Ten listings got their own sourced section, "The homes and the building"** (`lib/listing-details.ts`: text, sizes for the facts table, source and date; the chat reads it too): Una, Vita at Grove Isle, 42 Pine, Ziggurat, Gaia, Nora House, Mandarin Oriental West Palm, Raffles Coconut Grove, Edgeworth, Botanic. Kept in code, so no database change.
+- **Fixed:** "Completion is expected in TBD" on four listings, "also due in TBD", TBD in structured data and tables, and "Allen Morris Co..".
+- **Next thin ones:** arte-surfside, duos-wynwood, millux-place-miami, one-twenty-brickell-signature-residences, residences-at-the-boca-raton, silver-sands-residences, nobe-parc-miami-beach, the-william-residences, woma-wynwood, villa-valencia, palm-tree-residences-miami.
+- **Recheck Bay Villas:** agents now sell "Bay Harbor Villas" at the same address (four levels, from about $2.65M, completion 2028); ours says 20 homes, three floors. Needs a developer or town source before changing anything.
+- **Research idea:** Planpoint (Commercial Observer, October 2026) sells clickable floor plans to developers. Ours could be a floor-by-floor chooser on the tower model showing which plans sit on the chosen floor, for listings where plans are published.
+- Tests 49, audit 950 pages with 0 errors, desktop and phone fine.

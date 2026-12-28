@@ -25,6 +25,7 @@ import Markdown from 'react-markdown';
 import InquiryForm from '@/components/projects/InquiryForm';
 import { heroPhone } from '@/lib/hero-phone';
 import { pairsWith, pairSlug } from '@/lib/compare';
+import { DETAILS } from '@/lib/listing-details';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices } from '@/lib/sourced';
 import FloorStory from '@/components/next/FloorStory';
 import TulaPicker from '@/components/next/TulaPicker';
@@ -76,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stage: Record<string, string> = { PRE_LAUNCH: 'planned', PRE_CONSTRUCTION: 'planned', UNDER_CONSTRUCTION: 'under-construction', NEAR_COMPLETION: 'nearly finished', COMPLETED: 'completed' };
   const what = `${project.floors ? `${project.floors}-storey ` : ''}${stage[project.status] || 'new'} condo ${project.floors && project.floors >= 12 ? 'tower' : 'project'}`;
   const description = fitDesc([
-    `${project.name} is a ${what} in ${area}${project.developer?.name ? ` by ${project.developer.name}` : ''}.`,
+    `${project.name} is a ${what} in ${area}${project.developer?.name ? ` by ${project.developer.name.replace(/\.$/, '')}` : ''}.`,
     project.totalUnits ? `${project.totalUnits.toLocaleString()} residences${project.soldOut ? ', sold out' : project.priceMin ? ` from ${formatPrice(project.priceMin)}` : ''}.` : project.priceMin && !project.soldOut ? `From ${formatPrice(project.priceMin)}.` : '',
     completionInfo(project.estCompletion, project.status).sentence,
     'Photos, facts and its place on the 3D map.',
@@ -117,7 +118,7 @@ export default async function PropertyDetailPage({ params }: Props) {
   throwIfOutage(loadError);
   if (!project) notFound();
   // Stored text names the completion year it was written with; keep it true to the project's present date and stage
-  const upToDate = (t: any) => (typeof t === 'string' ? currentCompletion(t, project.estCompletion, project.status) : t);
+  const upToDate = (t: any) => (typeof t === 'string' ? currentCompletion(t, project.estCompletion, project.status).replace(/\b(Co|Inc|Corp)\.\./g, '$1.') : t);
   project.description = upToDate(project.description); project.longDescription = upToDate(project.longDescription);
   if (Array.isArray(project.faqJson)) project.faqJson = (project.faqJson as any[]).map((f) => ({ ...f, question: project.status === 'COMPLETED' && typeof f.question === 'string' ? f.question.replace(/^When will (.+) be completed\?$/, 'When was $1 completed?') : f.question, answer: upToDate(f.answer) }));
   // The written text quotes prices that have no source on record: those sentences are left out
@@ -167,7 +168,7 @@ export default async function PropertyDetailPage({ params }: Props) {
       const cheaper = priced.filter((v) => v < project.priceMin).length;
       compare.push(`Its starting price of ${formatPrice(project.priceMin)} is ${cheaper === 0 ? 'the lowest' : cheaper === priced.length - 1 ? 'the highest' : `higher than ${cheaper} and lower than ${priced.length - 1 - cheaper}`} of the ${priced.length} projects in ${areaName} with a published price, which run from ${formatPrice(priced[0])} to ${formatPrice(priced[priced.length - 1])}.`);
     }
-    const sameYear = project.estCompletion && project.status !== 'COMPLETED' && !completionInfo(project.estCompletion, project.status).overdue ? peers.filter((q) => q.id !== project.id && q.estCompletion === project.estCompletion && q.status !== 'COMPLETED') : [];
+    const sameYear = /\d/.test(project.estCompletion || '') && project.status !== 'COMPLETED' && !completionInfo(project.estCompletion, project.status).overdue ? peers.filter((q) => q.id !== project.id && q.estCompletion === project.estCompletion && q.status !== 'COMPLETED') : [];
     if (sameYear.length) compare.push(`${sameYear.length === 1 ? 'One other project' : `${sameYear.length} other projects`} in ${areaName} ${sameYear.length === 1 ? 'is' : 'are'} also due in ${project.estCompletion}: ${sameYear.slice(0, 4).map((q) => q.name).join(', ')}${sameYear.length > 4 ? ' and others' : ''}.`);
   }
 
@@ -215,9 +216,10 @@ export default async function PropertyDetailPage({ params }: Props) {
   const two = [...new Set(galleryImages.map((x) => x.url).filter((u) => u && u !== hero && u !== project.mainImageUrl))].slice(0, 2);
   const backdrop: string | null = galleryImages.map((x) => x.url).find((u) => u && u !== hero) || project.mainImageUrl;
   const credit = projectImages.credit?.label ? String(projectImages.credit.label) : done ? 'Picture supplied by the developer' : 'Developer’s rendering';
+  const detail = DETAILS[project.slug];
   const sourced = done ? undefined : FACTS[project.slug], source = sourced?.src ? SRC[sourced.src] : null, steps = sourced?.steps || [];
   const stageLine: Record<string, string> = { PRE_LAUNCH: 'Construction has not started', PRE_CONSTRUCTION: 'Construction has not started', UNDER_CONSTRUCTION: 'It is under construction', NEAR_COMPLETION: 'It is nearly finished', COMPLETED: 'It is finished' };
-  const opening = `${[project.totalUnits && `${Number(project.totalUnits).toLocaleString('en-US')} homes`, project.floors && `${project.floors} ${project.floors === 1 ? 'floor' : 'floors'}`].filter(Boolean).join(' on ') || 'New homes'}${project.neighborhood ? ` in ${project.neighborhood.name}` : ''}${project.developer ? `, by ${project.developer.name}` : ''}. ${stageLine[project.status] || ''}${!done && !ci.overdue && /20\d\d/.test(ci.value) ? `, with completion expected in ${ci.value}` : ''}.`;
+  const opening = `${[project.totalUnits && `${Number(project.totalUnits).toLocaleString('en-US')} homes`, project.floors && `${project.floors} ${project.floors === 1 ? 'floor' : 'floors'}`].filter(Boolean).join(' on ') || 'New homes'}${project.neighborhood ? ` in ${project.neighborhood.name}` : ''}${project.developer ? `, by ${project.developer.name.replace(/\.$/, '')}` : ''}. ${stageLine[project.status] || ''}${!done && !ci.overdue && /20\d\d/.test(ci.value) ? `, with completion expected in ${ci.value}` : ''}.`;
   const Expand = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6" /></svg>;
   const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
 
@@ -310,6 +312,14 @@ export default async function PropertyDetailPage({ params }: Props) {
                 </div>
               )}
 
+              {detail && (
+                <section className="gblock" id="details">
+                  <div className="sectitle"><div><h2>The homes and the building</h2></div></div>
+                  <div className="story">{detail.text.map((t) => <p key={t.slice(0, 30)}>{t}</p>)}</div>
+                  <p className="muted">Source: {detail.src.map((s, i) => <span key={s.url}>{i > 0 && ' and '}<a href={s.url} target="_blank" rel="noopener nofollow">{s.name}</a>, {s.date}</span>)}.{!done && ' Plans change before a building is finished, so check the current documents.'}</p>
+                </section>
+              )}
+
               <section className="gblock" id="facts">
                 <div className="sectitle"><div><h2>Project facts</h2></div></div>
                 <dl className="facts">
@@ -320,7 +330,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                   <div><dt>Price per sq ft</dt><dd>{project.pricePerSqft ? `$${Number(project.pricePerSqft).toLocaleString('en-US')}` : 'Price not yet published'}</dd></div>
                   {project.priceMin && !project.soldOut && project.latitude ? <div><dt>Closing costs</dt><dd><a href={`/closing-cost-calculator#price=${Math.round(Number(project.priceMin))}&county=${countyAt(Number(project.latitude))}&name=${encodeURIComponent(project.name)}`}>Estimate them from the starting price</a></dd></div> : null}
                   {taxKey && yearTax > 0 ? <div><dt>Property tax</dt><dd>About ${yearTax.toLocaleString('en-US')} a year on the starting price if it is not your main home. <a href={`/monthly-cost-calculator#price=${Math.round(Number(project.priceMin))}&city=${taxKey}&name=${encodeURIComponent(project.name)}`}>Work out your monthly cost</a></dd></div> : null}
-                  <div><dt>Residence sizes</dt><dd>{sizes || 'Not yet published'}</dd></div>
+                  <div><dt>Residence sizes</dt><dd>{sizes || detail?.sizes || 'Not yet published'}</dd></div>
                   {project.unitTypes && <div><dt>Unit types</dt><dd>{project.unitTypes}</dd></div>}
                   <div><dt>Deposit structure</dt><dd>{project.depositStructure || 'Not yet published'}{project.depositStructure && <> <Link href="/florida-condo-buyer-rights">How Florida protects deposits</Link></>}</dd></div>
                   <div><dt>{ci.label === 'Est. Completion' ? 'Estimated completion' : ci.label}</dt><dd>{ci.value}</dd></div>

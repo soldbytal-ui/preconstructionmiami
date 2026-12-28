@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { DETAILS } from '@/lib/listing-details';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices, placeOnly } from '@/lib/sourced';
 import { STAGE_OF } from '@/lib/pipeline';
 import { currentCompletion } from '@/lib/utils';
@@ -221,7 +222,7 @@ async function openPage(k: K, raw: string): Promise<string> {
       tax && `Taxed by: ${CITY_TAX[tax].name} (estimate_costs city: ${tax})`,
       near.length && `Nearest other new projects: ${near.map(({ q, d }) => `${q.name} (/properties/${q.slug}) ${d.toFixed(1)} mi`).join('; ')}`,
       p.developer?.slug && `Developer page: /developers/${p.developer.slug}`,
-      `About: ${clean(p.longDescription || p.description, p)}`, ...faqs.map((q: any) => `Q: ${q.question} A: ${currentCompletion(String(q.answer), p.estCompletion, p.status)}`),
+      `About: ${clean(p.longDescription || p.description, p)}`, DETAILS[slug] && `${DETAILS[slug].text.join(' ')} (Published by ${DETAILS[slug].src.map((s) => `${s.name}, ${s.date}`).join('; ')})`, ...faqs.map((q: any) => `Q: ${q.question} A: ${currentCompletion(String(q.answer), p.estCompletion, p.status)}`),
       'On the page: photos, the 3D model, the view from each floor, when the sun comes in, and floor plans on request.']);
   }
   if (path.startsWith('/buildings/')) {
