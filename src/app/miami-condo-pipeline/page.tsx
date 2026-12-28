@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { onHold } from '@/lib/on-hold';
 import type { Metadata } from 'next';
 import { throwIfOutage } from '@/lib/supabase';
 import { DEFAULT_OG, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo';
@@ -66,13 +67,13 @@ export default async function PipelinePage() {
     .sort((a, b) => (a.key === 'No date announced' ? 1 : b.key === 'No date announced' ? -1 : Number(a.key) - Number(b.key)))
     .map((g) => (Number(g.key) < thisYear ? { ...g, note: 'scheduled, not yet finished' } : g));
   const stageKey: Record<string, string> = { PRE_LAUNCH: 'Planned', PRE_CONSTRUCTION: 'Planned', UNDER_CONSTRUCTION: 'Under construction', NEAR_COMPLETION: 'Nearly finished' };
-  const order = ['Planned', 'Under construction', 'Nearly finished'];
-  const byStage = tally(rows, (p) => ({ key: stageKey[p.status] || p.status })).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+  const order = ['Planned', 'Under construction', 'Nearly finished', 'On hold'];
+  const byStage = tally(rows, (p) => ({ key: onHold(p) ? 'On hold' : stageKey[p.status] || p.status })).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
   const byArea = tally(rows, (p) => (p.neighborhood ? { key: p.neighborhood.name, href: `/new-condos-${p.neighborhood.slug}` } : null)).sort((a, b) => b.units - a.units);
   const byDev = tally(rows, (p) => (p.developer ? { key: p.developer.name, href: `/developers/${p.developer.slug}` } : null)).sort((a, b) => b.units - a.units).slice(0, 15);
 
   const peak = [...byYear].filter((g) => /^\d+$/.test(g.key)).sort((a, b) => b.units - a.units)[0];
-  const building = byStage.filter((g) => g.key !== 'Planned').reduce((s, g) => s + g.units, 0);
+  const building = byStage.filter((g) => g.key !== 'Planned' && g.key !== 'On hold').reduce((s, g) => s + g.units, 0);
   const tall = rows.filter((p) => p.heightIsPublished && (p.heightM || 0) >= 182.88).sort((a, b) => (b.heightM || 0) - (a.heightM || 0));
   const biggest = [...rows].sort((a, b) => (b.totalUnits || 0) - (a.totalUnits || 0)).slice(0, 10);
   const changed = await lastProjectUpdate();
@@ -131,7 +132,7 @@ export default async function PipelinePage() {
         <div className="chips"><a href="#year">By year</a><a href="#stage">By stage</a><a href="#area">By area</a><a href="#developer">By developer</a><a href="#largest">Largest projects</a></div>
 
         {sec('year', 'Residences by expected completion year', <BarTable caption="New condo projects and residences by expected completion year" head="Year" groups={byYear} />, 'Each project is counted in the year its developer expects to finish. Projects scheduled for a year that has passed are still open and are marked.')}
-        {sec('stage', 'By construction stage', <BarTable caption="New condo projects and residences by construction stage" head="Stage" groups={byStage} />, 'Planned projects have been announced or approved but have not broken ground.')}
+        {sec('stage', 'By construction stage', <BarTable caption="New condo projects and residences by construction stage" head="Stage" groups={byStage} />, 'Planned projects have been announced or approved but have not broken ground. On hold means work had started and has stopped.')}
         {sec('area', 'By neighborhood', <BarTable caption="New condo projects and residences by neighborhood" head="Neighborhood" groups={byArea} />, 'Every area with at least one project, largest first. Each name opens that area’s full project table.')}
         {sec('developer', 'The 15 developers with the most residences on the way', <BarTable caption="Developers ranked by residences planned or under construction" head="Developer" groups={byDev} />, 'Joint ventures are counted as their own entry, so a firm that builds with partners appears more than once.')}
         {sec('largest', 'The ten largest projects by residences', <>

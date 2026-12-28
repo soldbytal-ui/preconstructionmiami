@@ -1,4 +1,5 @@
 import { pairs, pairSlug } from '@/lib/compare';
+import { ON_HOLD, onHold } from '@/lib/on-hold';
 import { currentCompletion } from './utils';
 import { allArchitects, hasProfile } from '@/lib/architects';
 import { constructionProjects } from './construction';
@@ -19,7 +20,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   const [{ data: projects }, { data: hoods }, { data: posts }, { data: devs }] = await Promise.all([
     supabase
       .from('projects')
-      .select('name, slug, status, updatedAt, address, floors, totalUnits, priceMin, priceMax, estCompletion, description, architect, neighborhood:neighborhoods(name, slug), developer:developers(name)')
+      .select('name, slug, status, soldOut, updatedAt, address, floors, totalUnits, priceMin, priceMax, estCompletion, description, architect, neighborhood:neighborhoods(name, slug), developer:developers(name)')
       .order('name'),
     supabase.from('neighborhoods').select('name, slug, projects(status)').order('name'),
     supabase.from('blog_posts').select('title, slug, excerpt').not('publishedAt', 'is', null).order('publishedAt', { ascending: false }),
@@ -76,11 +77,12 @@ export async function buildLlms(full: boolean): Promise<string> {
   for (const p of P) {
     const facts = [
       p.neighborhood?.name,
-      STATUS_LABELS[p.status] || p.status,
+      onHold(p) ? `On hold: ${ON_HOLD[p.slug].replace('W', 'w')}` : STATUS_LABELS[p.status] || p.status,
+      p.soldOut ? 'sold out' : null,
       p.developer?.name ? `by ${p.developer.name}` : null,
       p.floors ? `${p.floors} storeys` : null,
       p.totalUnits ? `${p.totalUnits} residences` : null,
-      money(p.priceMin) ? `from ${money(p.priceMin)}` : null,
+      !p.soldOut && money(p.priceMin) ? `from ${money(p.priceMin)}` : null,
       p.estCompletion && p.estCompletion !== 'TBD' ? `${p.status === 'COMPLETED' ? 'completed' : 'est. completion'} ${p.estCompletion}` : null,
     ].filter(Boolean).join(', ');
     L.push(`- [${p.name}](${SITE}/properties/${p.slug}): ${facts}`);

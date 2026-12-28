@@ -64,8 +64,9 @@ export const DETAILS: Record<string, Detail> = {
       'This is Mandarin Oriental’s first South Florida building with homes only and no hotel. Moshe Safdie’s firm, Safdie Architects, designed the tower on the Intracoastal Waterway, Studio Munge the interiors and ENEA the landscape.',
       'Homes have two to four bedrooms, each with private elevator access and a balcony that wraps round the corner toward the water. Two multi-level villas and a full-floor penthouse complete the 87.',
       'The roof has a pool, cabanas, a lounge, a spa and a fitness center. At ground level are a second pool with a bar, a sandy area by the water, a garden lounge and a pickleball court.',
+      'In November 2026 the developer, Great Gulf, was reported to have paused its pre-sales and dropped the sales gallery planned on the site. Private presentations were said to continue, and no restart date was given. The 2031 completion date was announced before the pause. If you want a home here, ask in writing whether contracts are being signed and how any deposit is held.',
     ],
-    src: [{ name: 'Great Gulf, in Resident', date: 'March 7, 2026', url: R + 'press-releases/2026/03/07/mandarin-oriental-unveils-first-standalone-residences-in-south-florida-with-great-gulf' }],
+    src: [{ name: 'Discover South Florida', date: 'November 24, 2026', url: 'https://www.discoversouthflorida.com/blog/why-mandarin-oriental-west-palm-beach-paused-pre-sales' }, { name: 'Great Gulf, in Resident', date: 'March 7, 2026', url: R + 'press-releases/2026/03/07/mandarin-oriental-unveils-first-standalone-residences-in-south-florida-with-great-gulf' }],
   },
   'raffles-residences-coconut-grove': {
     text: [
@@ -274,7 +275,13 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'Bouygues Construction', date: 'read December 28, 2026', url: 'https://www.bouygues-construction.com/en/activities/luxury/luxury-residential/arte-surfside' }, { name: 'Wallpaper', date: 'December 1, 2016', url: 'https://wallpaper.com/architecture/antonio-citterio-takes-miami-with-arte-luxury-residences' }],
   },
+  'mercedes-benz-places-miami': {
+    text: [
+      'The plan is 791 condos, a 174-room hotel, about 200,000 square feet of offices, a garage and more than 130,000 square feet of shared space, with a rebuilt Southside Park beside it. SHoP Architects designed it. Sales opened in 2024.',
+      'The project has a money dispute that buyers should know about. In spring 2026 an affiliate of Cottonwood Group sued to foreclose on a land loan, claiming about $100 million. Contractors have filed liens over work they say was not paid for. The developer, JDS, called it a routine loan maturity and said it was working to replace the loan.',
+      'Fontainebleau Development has since joined as a partner. In September 2026 term sheets were signed for $1.11 billion of new financing, including an $860 million construction loan led by J.P. Morgan. It had not closed then, and was expected to by the end of the year. We have not found a report that it did.',
+      'The first completion date, 2027, has slipped; an April 2026 report gives 2028. Before you sign or pay a deposit, ask whether the construction loan has closed, and have a Florida attorney look at the foreclosure case.',
+    ],
+    src: [{ name: 'Commercial Observer', date: 'September 30, 2026', url: 'https://commercialobserver.com/2026/09/mercedes-benz-miami-construction-jpmorgan/' }, { name: 'The Real Deal', date: 'April 6, 2026', url: 'https://therealdeal.com/miami/2026/04/06/jds-mercedes-benz-miami-condo-project-facing-foreclosure/' }, { name: 'Bisnow', date: 'April 6, 2026', url: 'https://www.bisnow.com/news/south-florida/multifamily/lender-moves-to-foreclose-on-mercedes-benz-branded-condo-site-133977' }],
+  },
 };
-
-/** Work has stopped, by published reports. Remove the entry when a restart is reported. */
-export const ON_HOLD: Record<string, string> = { 'legacy-at-miami-worldcenter': 'Work stopped in March 2024' };

@@ -1,6 +1,7 @@
 'use client';
 
 import type * as GeoJSON from 'geojson';
+import { onHold } from '@/lib/on-hold';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { EXISTING_DETAIL } from '@/lib/existing-detail';
@@ -1216,7 +1217,7 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
           </div>
           <div className="p-4 space-y-3 min-h-0 overflow-y-auto sm:overflow-visible">
             <div>
-              <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#E3F7F2] text-[#00755E]">{STATUS_LABELS[selected.status] || selected.status}</span>
+              <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#E3F7F2] text-[#00755E]">{onHold(selected) ? 'On hold' : STATUS_LABELS[selected.status] || selected.status}</span>
               <h2 className="text-lg font-semibold mt-1.5 leading-tight">{selected.name}</h2>
               <p className="text-xs text-[#506176] mt-0.5">
                 {selected.developer ? `by ${selected.developer.name} · ` : ''}{selected.neighborhood?.name || 'South Florida'}

@@ -25,7 +25,8 @@ import Markdown from 'react-markdown';
 import InquiryForm from '@/components/projects/InquiryForm';
 import { heroPhone } from '@/lib/hero-phone';
 import { pairsWith, pairSlug } from '@/lib/compare';
-import { DETAILS, ON_HOLD } from '@/lib/listing-details';
+import { DETAILS } from '@/lib/listing-details';
+import { ON_HOLD, SALES_PAUSED } from '@/lib/on-hold';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices } from '@/lib/sourced';
 import FloorStory from '@/components/next/FloorStory';
 import TulaPicker from '@/components/next/TulaPicker';
@@ -219,7 +220,7 @@ export default async function PropertyDetailPage({ params }: Props) {
   const detail = DETAILS[project.slug];
   const sourced = done ? undefined : FACTS[project.slug], source = sourced?.src ? SRC[sourced.src] : null, steps = sourced?.steps || [];
   const stageLine: Record<string, string> = { PRE_LAUNCH: 'Construction has not started', PRE_CONSTRUCTION: 'Construction has not started', UNDER_CONSTRUCTION: 'It is under construction', NEAR_COMPLETION: 'It is nearly finished', COMPLETED: 'It is finished' };
-  const opening = `${[project.totalUnits && `${Number(project.totalUnits).toLocaleString('en-US')} homes`, project.floors && `${project.floors} ${project.floors === 1 ? 'floor' : 'floors'}`].filter(Boolean).join(' on ') || 'New homes'}${project.neighborhood ? ` in ${project.neighborhood.name}` : ''}${project.developer ? `, by ${project.developer.name.replace(/\.$/, '')}` : ''}. ${ON_HOLD[project.slug] || stageLine[project.status] || ''}${!done && !ci.overdue && /20\d\d/.test(ci.value) ? `, with completion expected in ${ci.value}` : ''}.`;
+  const opening = `${[project.totalUnits && `${Number(project.totalUnits).toLocaleString('en-US')} homes`, project.floors && `${project.floors} ${project.floors === 1 ? 'floor' : 'floors'}`].filter(Boolean).join(' on ') || 'New homes'}${project.neighborhood ? ` in ${project.neighborhood.name}` : ''}${project.developer ? `, by ${project.developer.name.replace(/\.$/, '')}` : ''}. ${ON_HOLD[project.slug] || (SALES_PAUSED[project.slug] ? `${stageLine[project.status]}. ${SALES_PAUSED[project.slug]}` : stageLine[project.status]) || ''}${!done && !SALES_PAUSED[project.slug] && !ci.overdue && /20\d\d/.test(ci.value) ? `, with completion expected in ${ci.value}` : ''}.`;
   const Expand = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6" /></svg>;
   const Out = () => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
 

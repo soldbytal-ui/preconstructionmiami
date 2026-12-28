@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { onHold } from '@/lib/on-hold';
 import { useEffect } from 'react';
 import type { MapProject } from './mapShared';
 import SafeImage from '@/components/ui/SafeImage';
@@ -57,7 +58,7 @@ export default function MapPropertyCard({ project: p, onClose }: Props) {
           <SafeImage src={thumbUrl(p.mainImageUrl)} alt={p.name} fallbackLabel={p.name} className="w-full h-full object-cover" />
           <div className="absolute bottom-3 left-3">
             <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${STATUS_COLORS[p.status] || 'bg-accent-gray/20 text-accent-gray'}`}>
-              {STATUS_LABELS[p.status] || p.status}
+              {onHold(p) ? 'On hold' : STATUS_LABELS[p.status] || p.status}
             </span>
           </div>
         </div>

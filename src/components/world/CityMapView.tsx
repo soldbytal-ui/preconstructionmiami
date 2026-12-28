@@ -2,6 +2,7 @@
 
 /** Search, filters and cards around the city map (realCity.ts). Started by CityMap.tsx. */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { onHold } from '@/lib/on-hold';
 import Link from 'next/link';
 import { LEGEND, loadBuildings, loadOnce, shortPrice, type MapProject } from '@/components/map/mapShared';
 import { STATUS_LABELS, completionInfo, thumbUrl } from '@/lib/utils';
@@ -14,11 +15,11 @@ import RealSignup from './RealSignup';
 
 const NO_DATE = 9999;
 const STAGES: [Stage, string][] = [['all', 'All'], ['planned', 'Planned'], ['building', 'Being built'], ['done', 'Completed']];
-const stageOf = (p: MapProject): Stage => (p.status === 'COMPLETED' ? 'done' : p.status === 'UNDER_CONSTRUCTION' || p.status === 'NEAR_COMPLETION' ? 'building' : 'planned');
+const stageOf = (p: MapProject): Stage => (p.status === 'COMPLETED' ? 'done' : onHold(p) ? 'all' : p.status === 'UNDER_CONSTRUCTION' || p.status === 'NEAR_COMPLETION' ? 'building' : 'planned');
 /** Stage colours, the same as on our other maps. */
 const HUE: Record<string, string> = { PRE_CONSTRUCTION: LEGEND[0].color, UNDER_CONSTRUCTION: LEGEND[1].color, NEAR_COMPLETION: LEGEND[2].color };
 /** The date on a tower's tag. An estimate that has already passed is never shown as if it still stood. */
-const tagFor = (p: MapProject) => { const y = Number((p.estCompletion || '').match(/20\d\d/)?.[0]) || NO_DATE, late = y < new Date().getFullYear(); return { year: late ? NO_DATE : y, tag: y === NO_DATE || late ? (stageOf(p) === 'building' ? 'Being built now' : 'Coming soon') : `Coming ${y}` }; };
+const tagFor = (p: MapProject) => { const y = Number((p.estCompletion || '').match(/20\d\d/)?.[0]) || NO_DATE, late = y < new Date().getFullYear(); return { year: late ? NO_DATE : y, tag: onHold(p) ? 'Work on hold' : y === NO_DATE || late ? (stageOf(p) === 'building' ? 'Being built now' : 'Coming soon') : `Coming ${y}` }; };
 const compass = (b: number) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((((b % 360) + 360) % 360) / 45) % 8];
 
 const CSS = `
@@ -181,7 +182,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   const other = tower && p && p.slug !== tower.slug && !inside ? (
             <div className="rounded-xl bg-white p-3 shadow-lg">
               <span className="block text-[15px] font-semibold leading-tight text-[#081B30]">{p.name}</span>
-              <span className="mt-1 block text-xs leading-snug text-[#506176]">{[STATUS_LABELS[p.status], floors && `${floors} floors`, p.status !== 'COMPLETED' && completionInfo(p.estCompletion, p.status).short].filter(Boolean).join(', ')}</span>
+              <span className="mt-1 block text-xs leading-snug text-[#506176]">{[onHold(p) ? 'On hold' : STATUS_LABELS[p.status], floors && `${floors} floors`, p.status !== 'COMPLETED' && completionInfo(p.estCompletion, p.status).short].filter(Boolean).join(', ')}</span>
               {p.priceMin && p.status !== 'COMPLETED' ? <span className="mt-0.5 block text-xs font-semibold text-[#081B30]">From {shortPrice(p.priceMin)}</span> : null}
               <Link href={`/properties/${p.slug}`} className="mt-2.5 block rounded-lg bg-[#00665C] py-2.5 text-center text-[13px] font-semibold" style={{ color: '#fff', textDecoration: 'none' }}>Open this listing</Link>
               <button type="button" onClick={() => open.current(tower.slug, true)} className="mt-1.5 block w-full py-1.5 text-center text-xs font-medium text-[#506176] underline underline-offset-2">Back to {tower.name}</button>
@@ -253,7 +254,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
           <h2 className="pr-9 text-lg font-semibold leading-tight">{p ? p.name : (card as any).name}</h2>
           {p ? (
             <>
-              <p className="mt-1 text-sm text-[#506176]">{[STATUS_LABELS[p.status], floors && `${floors} floors`, p.status !== 'COMPLETED' && completionInfo(p.estCompletion, p.status).short].filter(Boolean).join(', ')}</p>
+              <p className="mt-1 text-sm text-[#506176]">{[onHold(p) ? 'On hold' : STATUS_LABELS[p.status], floors && `${floors} floors`, p.status !== 'COMPLETED' && completionInfo(p.estCompletion, p.status).short].filter(Boolean).join(', ')}</p>
               {p.priceMin && p.status !== 'COMPLETED' && !inside ? <p className="mt-0.5 text-sm font-medium">From {shortPrice(p.priceMin)}</p> : null}
               {/* While it turns, the card on a phone shrinks to the name and Stop, so the tower can be seen */}
               {p.status !== 'COMPLETED' && !inside && <div className={spinning ? 'hidden sm:block' : ''}><RealSignup key={p.id} projectId={p.id} name={p.name} /></div>}

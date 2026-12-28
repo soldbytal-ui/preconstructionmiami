@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { onHold } from '@/lib/on-hold';
 import { getSkyline } from '@/lib/skyline';
 import RENDERS from '@/lib/skyline-renders.json';
 import PAIRS from '@/lib/compare-pairs.json';
@@ -20,7 +21,7 @@ export async function getCompareRows() {
     const st = stationsNear(p.latitude, p.longitude, 1)[0];
     return {
       slug: p.slug, name: p.name, area: p.neighborhood?.name || 'South Florida', areaSlug: p.neighborhood?.slug || null,
-      address: p.address || null, stage: p.soldOut ? 'Sold out' : STAGE_OF[p.status] || null,
+      address: p.address || null, stage: onHold(p) ? 'On hold' : p.soldOut ? 'Sold out' : STAGE_OF[p.status] || null,
       from: f?.from ?? null, price: fromPrice(p.slug), priceNote: f?.note || null, src: src ? { name: src.name, date: src.date, url: src.url } : null,
       due: p.estCompletion || null, homes: p.totalUnits || null, floors: p.floors || null, h, about: !p.heightIsPublished,
       types: p.unitTypes || null, deposits: f?.deposits ? f.deposits.plan.map(([n, w]) => `${n}% ${w.charAt(0).toLowerCase()}${w.slice(1)}`) : null,

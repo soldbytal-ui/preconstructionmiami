@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { ON_HOLD, onHold } from '@/lib/on-hold';
 import { DETAILS } from '@/lib/listing-details';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices, placeOnly } from '@/lib/sourced';
 import { STAGE_OF } from '@/lib/pipeline';
@@ -24,7 +25,7 @@ import PAGES from '@/lib/chat-pages.json';
 type Doc = { path: string; title: string; kind: string; text: string };
 const DUPLICATE = /^Duplicate of (\/buildings\/[\w-]+)/;
 const M_FT = 3.28084, HOUR = 3600_000;
-const stageOf = (p: any) => (p.soldOut ? 'Sold out' : p.status === 'COMPLETED' ? 'Finished' : STAGE_OF[p.status] || 'Planned');
+const stageOf = (p: any) => (onHold(p) ? `On hold (${ON_HOLD[p.slug]})` : p.soldOut ? 'Sold out' : p.status === 'COMPLETED' ? 'Finished' : STAGE_OF[p.status] || 'Planned');
 const priceOf = (p: any) => (p.soldOut ? 'sold out' : p.status === 'COMPLETED' ? 'finished, resale only' : fromPrice(p.slug) || 'no published price');
 const yearDue = (p: any) => Number(String(p.estCompletion || '').match(/20\d\d/)?.[0]) || null;
 export const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

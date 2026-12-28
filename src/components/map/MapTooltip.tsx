@@ -1,7 +1,7 @@
 'use client';
 
 import type { MapProject } from './mapShared';
-
+import { onHold } from '@/lib/on-hold';
 const STATUS_LABELS: Record<string, string> = {
   PRE_LAUNCH: 'Pre-Launch',
   PRE_CONSTRUCTION: 'Pre-Construction',
@@ -38,7 +38,7 @@ export default function MapTooltip({ info }: Props) {
     >
       <div className="flex items-center gap-2 mb-1">
         <div className={`w-2 h-2 rounded-full ${STATUS_DOT_COLORS[p.status] || 'bg-accent-gray'}`} />
-        <span className="text-xs text-text-muted">{STATUS_LABELS[p.status] || p.status}</span>
+        <span className="text-xs text-text-muted">{onHold(p) ? 'On hold' : STATUS_LABELS[p.status] || p.status}</span>
       </div>
       <h3 className="text-sm font-semibold text-text-primary leading-tight">{p.name}</h3>
       {p.neighborhood && (

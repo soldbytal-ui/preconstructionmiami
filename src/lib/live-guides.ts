@@ -4,7 +4,7 @@
  * The text stored with the post is only used when the listings cannot be read.
  */
 import { formatPrice } from '@/lib/utils';
-
+import { onHold } from '@/lib/on-hold';
 export type GuideProject = {
   slug: string; name: string; status: string; estCompletion: string | null; floors: number | null; totalUnits: number | null; priceMin: number | null;
   heightM?: number | string | null; heightIsPublished?: boolean | null; soldOut?: boolean | null; mainImageUrl?: string | null; updatedAt?: string | null;
@@ -19,8 +19,8 @@ const BRANDED = new Set(['ora-by-casa-tua', 'waldorf-astoria-residences-miami', 
 const year = (p: GuideProject) => { const m = (p.estCompletion || '').match(/20\d\d/); return m ? Number(m[0]) : null; };
 const feet = (p: GuideProject) => (p.heightIsPublished && Number(p.heightM) > 0 ? Math.round(Number(p.heightM) * 3.28084) : 0);
 const open = (p: GuideProject) => p.status !== 'COMPLETED';
-const rising = (p: GuideProject) => p.status === 'UNDER_CONSTRUCTION' || p.status === 'NEAR_COMPLETION';
-const stage = (p: GuideProject) => (p.status === 'COMPLETED' ? 'Finished' : p.soldOut ? 'Sold out' : p.status === 'NEAR_COMPLETION' ? 'Nearly finished' : p.status === 'UNDER_CONSTRUCTION' ? 'Under construction' : 'Pre-construction');
+const rising = (p: GuideProject) => !onHold(p) && (p.status === 'UNDER_CONSTRUCTION' || p.status === 'NEAR_COMPLETION');
+const stage = (p: GuideProject) => (p.status === 'COMPLETED' ? 'Finished' : onHold(p) ? 'On hold' : p.soldOut ? 'Sold out' : p.status === 'NEAR_COMPLETION' ? 'Nearly finished' : p.status === 'UNDER_CONSTRUCTION' ? 'Under construction' : 'Pre-construction');
 const link = (p: GuideProject) => `[${p.name}](/properties/${p.slug})`;
 const price = (p: GuideProject) => (p.priceMin && !p.soldOut ? formatPrice(p.priceMin) : null);
 const taller = (a: GuideProject, b: GuideProject) => (b.floors || 0) - (a.floors || 0) || feet(b) - feet(a) || a.name.localeCompare(b.name);

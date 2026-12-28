@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { onHold } from '@/lib/on-hold';
 import { constructionProjects, USE_LABEL } from '@/lib/construction';
 import { SPOT } from '@/components/world/arch/placeProfiles';
 import { completionInfo } from '@/lib/utils';
@@ -17,7 +18,7 @@ export async function aroundListing(project: { slug: string; latitude: any; long
   const { data } = await supabase.from('projects').select('slug, name, latitude, longitude, floors, status, estCompletion').neq('status', 'COMPLETED').not('latitude', 'is', null).not('longitude', 'is', null);
   const condos: AroundInput[] = ((data || []) as any[]).map((p) => ({
     slug: p.slug, name: p.name, href: `/properties/${p.slug}`, ...at(p.slug, p.latitude, p.longitude), topM: heights[p.slug] || (p.floors || 0) * FLOOR_M, floors: p.floors,
-    stage: STAGE[p.status] || 'planned', kind: 'Condo', due: completionInfo(p.estCompletion, p.status).overdue ? null : p.estCompletion,
+    stage: onHold(p) ? 'hold' : STAGE[p.status] || 'planned', kind: 'Condo', due: completionInfo(p.estCompletion, p.status).overdue ? null : p.estCompletion,
   }));
   const others: AroundInput[] = constructionProjects.filter((c) => c.status !== 'completed').map((c) => ({
     slug: 'c:' + c.slug, name: c.name, href: `/construction/${c.slug}`, lat: c.latitude, lng: c.longitude, topM: c.heightFt ? c.heightFt / 3.28084 : c.floors * FLOOR_M, floors: c.floors || null,

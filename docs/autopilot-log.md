@@ -2505,3 +2505,14 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Still to do:** the maps and the "what is being built around" lists have no "on hold" stage, so Legacy still shows as being built there. Check other projects for stalled work or foreclosure: nobody rechecks that now.
 - **Research idea:** Planpoint (Commercial Observer, October 2026) counts 15.3 million floor-plan downloads against 24.7 million home views: plans are what buyers take away. A "save this home" button on our plan pages would fit; needs developer plans first.
 - **Next round:** towers or building profiles; add the "on hold" stage.
+
+## 28 Dec 2026, 21:26 UTC round: stalled and disputed projects
+- **New "On hold" stage** (`src/lib/on-hold.ts`): the 3D city card and tag, map cards, listing cards, tables, neighbor lists, guides, pipeline page and its download, llms.txt and the chat all use it. Legacy is the only entry. The "Being built" filter on the 3D city leaves it out; the same filter on Map and Satellite still shows it (reads the raw status).
+- **Checked the news for other stalled projects.** Mercedes-Benz Places: foreclosure suit, new $1.11B financing signed as term sheets but not closed on 30 September 2026; the 2027 date had slipped, now 2028. One broker page says work stalled in 2025, the developer says it is active: not marked "on hold". Mandarin Oriental West Palm Beach: pre-sales reported paused in November 2026; listing says so (`SALES_PAUSED`).
+- **Error fixed:** three pages credited JDS with the Waldorf Astoria Residences Miami, which PMG develops. Before and after in `data/corrections/2026-12-28-mercedes-jds.json`.
+- llms.txt gave starting prices for sold-out projects; stopped.
+- Not listed by us, so nothing to change: Solina Bay Harbor, Mandarin Oriental Boca Raton (both in foreclosure disputes).
+- Checks: 56 tests, 952 pages with 0 errors, four pages at two widths, test city.
+- **Recheck in early January:** did the Mercedes-Benz loan close? Did Mandarin Oriental restart sales? Did Legacy restart?
+- **Research idea:** a public "stalled and disputed projects" page, dated and sourced. Two broker sites already publish one; ours could link each to its place on the map. Needs a lawyer's read first because it names companies in court.
+- **Next round:** tower batch 24.

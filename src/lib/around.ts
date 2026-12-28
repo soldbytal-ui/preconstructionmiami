@@ -4,7 +4,7 @@
  * Finished buildings are left out on purpose: they are already in today's view.
  */
 export const RADIUS_M = 600;
-export type Stage = 'proposed' | 'planned' | 'building' | 'near';
+export type Stage = 'proposed' | 'planned' | 'building' | 'near' | 'hold';
 export type AroundInput = { slug: string; name: string; href: string; lat: number; lng: number; topM: number; floors: number | null; stage: Stage; kind: string; due?: string | null };
 export type AroundTower = Omit<AroundInput, 'lat' | 'lng'> & { dist: number; bearing: number; x: number; y: number };
 

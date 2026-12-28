@@ -424,3 +424,6 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 ## 2026-12-28 18:25 UTC: thin listings, third batch
 - Ten more listings carry their own text with named, dated sources; 32 done. Audit 952 pages, 0 errors.
 - Accuracy: a stalled, sold-out tower (Legacy) was shown as under construction for 2027; corrected everywhere it is listed in guides. Scores unchanged.
+
+## 2026-12-28 21:26 UTC: accuracy of project stages
+- "On hold" stage added across pages, guides and llms.txt; two disputed projects now carry sourced notes; one wrong developer credit removed; llms.txt no longer prices sold-out projects. Audit 952 pages, 0 errors.

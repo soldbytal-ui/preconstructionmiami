@@ -1,5 +1,5 @@
 import { formatPrice } from '@/lib/utils';
-
+import { onHold } from '@/lib/on-hold';
 /**
  * Plain facts about a set of listings (an area's, or a developer's), worked out
  * from the listings themselves so the page text can never drift from the data.
@@ -28,7 +28,7 @@ const year = (p: FactProject) => { const m = (p.estCompletion || '').match(/20\d
 export function projectFacts(projects: FactProject[]) {
   const live = projects.filter((p) => p.status !== 'COMPLETED');
   const planned = live.filter((p) => p.status === 'PRE_LAUNCH' || p.status === 'PRE_CONSTRUCTION');
-  const building = live.filter((p) => p.status === 'UNDER_CONSTRUCTION');
+  const building = live.filter((p) => p.status === 'UNDER_CONSTRUCTION' && !onHold(p));
   const near = live.filter((p) => p.status === 'NEAR_COMPLETION');
   const done = projects.filter((p) => p.status === 'COMPLETED');
   const byFloors = [...projects].filter((p) => p.floors).sort((a, b) => (b.floors || 0) - (a.floors || 0));
@@ -58,6 +58,7 @@ export function summarySentences(where: string, f: ReturnType<typeof projectFact
     f.planned.length && `${f.planned.length} planned`,
     f.building.length && `${f.building.length} under construction`,
     f.near.length && `${f.near.length} nearly finished`,
+    f.live.some(onHold) && `${f.live.filter(onHold).length} on hold`,
     f.done.length && `${f.done.length} completed`,
   ].filter(Boolean) as string[];
   out.push(`We track ${n(f.total, 'new condo project')} ${where}: ${list(parts)}.`);

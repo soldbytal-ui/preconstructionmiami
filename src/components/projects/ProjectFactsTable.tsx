@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { onHold } from '@/lib/on-hold';
 import { formatPrice } from '@/lib/utils';
 import { STAGE, type FactProject } from '@/lib/facts';
 
@@ -22,7 +23,7 @@ export default function ProjectFactsTable({ projects, caption, showArea = false,
               <td>{p.totalUnits ? p.totalUnits.toLocaleString('en-US') : '—'}</td>
               <td>{p.soldOut ? 'Sold out' : p.priceMin ? formatPrice(p.priceMin) : '—'}</td>
               <td>{(p.estCompletion || '').replace(/^TBD$/i, '') || '—'}</td>
-              <td>{STAGE[p.status] || p.status}</td>
+              <td>{onHold(p) ? 'On hold' : STAGE[p.status] || p.status}</td>
             </tr>
           ))}
         </tbody>
@@ -57,7 +58,7 @@ export default function ProjectFactsTable({ projects, caption, showArea = false,
               <td className="px-4 py-3 text-right tabular-nums text-text-primary">{p.totalUnits ? p.totalUnits.toLocaleString() : ''}</td>
               <td className="px-4 py-3 text-right tabular-nums text-text-primary">{p.soldOut ? 'Sold out' : p.priceMin ? formatPrice(p.priceMin) : ''}</td>
               <td className="px-4 py-3 text-right tabular-nums text-text-primary">{(p.estCompletion || '').replace(/^TBD$/i, '')}</td>
-              <td className="px-4 py-3 text-text-muted">{STAGE[p.status] || p.status}</td>
+              <td className="px-4 py-3 text-text-muted">{onHold(p) ? 'On hold' : STAGE[p.status] || p.status}</td>
             </tr>
           ))}
         </tbody>
