@@ -109,6 +109,7 @@ export default function Page() {
           </ul>
           <p>
             In Miami-Dade, the county’s <a href="https://www.miamidade.gov/Apps/RER/carbr/Home/Recert" rel="noopener" target="_blank">recertification search</a> shows a building’s inspection status.
+            Our <Link href="/condo-reserve-studies">reserve study lookup</Link> lists the buildings we found in the State’s SIRS database.
             Each of our <Link href="/buildings">existing building profiles</Link> links to these records.
           </p>
         </GuideSection>

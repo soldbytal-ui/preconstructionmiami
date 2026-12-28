@@ -190,7 +190,7 @@ export default async function BuildingPage({ params }: Props) {
               <section className="gblock" id="safety">
                 <div className="sectitle"><div><h2>Safety inspections and reserves</h2></div></div>
                 <p>Florida law requires condominium buildings of three storeys or more to pass milestone structural inspections and to keep a structural integrity reserve study (SIRS). Before you buy in {b.name}, ask the association for both, and check the public filings:</p>
-                {sirs && <p><strong>Reserve study on file.</strong> The State of Florida’s database lists a reserve study for {b.name}, {sirs}. We checked on {SIRS_CHECKED}. The listing shows that a study was reported, not what it found, so ask the association for a copy.</p>}
+                {sirs && <p><strong>Reserve study on file.</strong> The State of Florida’s database lists a reserve study for {b.name}, {sirs}. We checked on {SIRS_CHECKED}. The listing shows that a study was reported, not what it found, so ask the association for a copy. <Link href="/condo-reserve-studies">See every building we found</Link>.</p>}
                 <ul>
                   <li><a href={SIRS_URL} target="_blank" rel="noopener noreferrer nofollow">Reserve studies (SIRS) filed with the State of Florida</a></li>
                   {isMiamiDadeZip((b as any).zip) && (

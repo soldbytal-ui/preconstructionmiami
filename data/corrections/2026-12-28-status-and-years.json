@@ -1,0 +1,3 @@
+{"why":"The listing disagreed with the sourced timeline on its own page (src/lib/sourced.ts). Before -> after.",
+"estCompletion":{"lilli-miami-edgewater":["2029","2030"],"seventeen-gables":["2027","2028"],"619-brickell-by-nobu":["2029","2030"],"pagani-residences-miami":["2027","2028"],"ritz-carlton-residences-south-beach":["2027","2028"],"jean-georges-miami-tropic-residences":["2029","2028"],"faena-residences-miami":["2029","2030"]},
+"status PRE_CONSTRUCTION -> UNDER_CONSTRUCTION, and '-storey pre-construction' -> '-storey under-construction' in the texts":["mandarin-oriental-north-tower","nobe-parc-miami-beach","twenty-nine-indian-creek","faena-residences-miami"]}

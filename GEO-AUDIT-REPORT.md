@@ -1,5 +1,7 @@
 # SEO and AI-search audit: preconstructionmiami.net
 
+> **28 Dec 2026:** keyword gap closed: "condo SIRS / reserve study lookup" (`/condo-reserve-studies`, state data, 2,082 buildings). Ten listings with a status or completion year that contradicted their sourced timeline corrected. Crawl: 950 pages, 0 errors.
+
 Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three extra pages was fetched from the live site and checked for status, title, description, canonical, headings, structured data, word count, image alt text and internal links. Scores are my judgement against that crawl, not a third-party tool's.
 
 **Update, December 25, 2026 (year change).** 866 pages checked on a local build of the live data: 0 errors, 0 warnings. The 15 list guides ("All 25 Compared", "Under $500K", "Tallest") had been frozen since November 21; they are now written from the live listings on every build, with titles, counts, dates and sitemap dates to match. Content quality moves from 80 to 84 by my judgement; the other scores below are unchanged and were not re-measured.
