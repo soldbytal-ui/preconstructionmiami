@@ -8,7 +8,7 @@ for (const t of ['projects', 'neighborhoods', 'developers', 'blog_posts', 'build
   const rows = [];
   for (let offset = 0; ; offset += 1000) {
     const filter = t === 'blog_posts' ? '&publishedAt=not.is.null' : '';
-    const res = await fetch(`${URL_}/rest/v1/${t}?select=*&order=id.asc&offset=${offset}&limit=1000${filter}`, { headers: { apikey: key }, signal: AbortSignal.timeout(60000) });
+    const res = await fetch(`${URL_}/rest/v1/${t}?select=*&order=${t === 'idx_listings' ? 'key' : 'id'}.asc&offset=${offset}&limit=1000${filter}`, { headers: { apikey: key }, signal: AbortSignal.timeout(60000) });
     if (!res.ok) throw new Error(`${t}: ${res.status}`);
     const page = await res.json(); rows.push(...page);
     if (page.length < 1000) break;

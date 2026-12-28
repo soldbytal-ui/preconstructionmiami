@@ -2451,3 +2451,6 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Saved copy of the public data** (`data/saved-copy.json.gz`, `lib/saved-copy.ts`, `lib/dataFetch.ts`). Builds read it instead of the database, building profiles always use it, and every other page falls back to it after 7 seconds without an answer. Checked against 2,483 real answers; with the database down the whole site passed the audit (950 pages, 0 errors).
 - **Runbook:** after any data change run `node scripts/bump-data-version.mjs` (it refreshes the copy too) and commit both. It refuses to save fewer rows unless told `--allow-fewer`.
 - **Tower batch 21** (`heroBatch21.ts`): 75 Broadway, 38 West Eleventh, One Twenty Brickell, Continuum Club, Midtown Park by Proper. Light versions 3,900 to 14,900 triangles. Facing worked out from renderings and an aerial photo. **109 of 177 hand-built.**
+- **Database back 04:25 UTC** (about an hour and a half down). Copy refreshed from the real database (177 listings, 8,666 buildings), checked again and published.
+- **When MLS listings (IDX) arrive:** they must not go into the saved copy; take `idx_listings` out of `scripts/saved-copy.mjs` first.
+- **Next:** SEO/content round (thinnest listings: una-residences, vita-at-grove-isle, 42-pine, bay-villas, ziggurat), storeys from city recertification lists, tower batch 22.
