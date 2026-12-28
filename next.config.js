@@ -54,6 +54,11 @@ const nextConfig = {
       { source: '/properties/gale-fort-lauderdale', destination: '/new-condos-fort-lauderdale', permanent: true },
       { source: '/properties/solemar-residences', destination: '/new-condos-hollywood', permanent: true },
       { source: '/properties/alba-palm-beach', destination: '/new-condos-palm-beach', permanent: true },
+      // Addresses Google still had in its "Not found" report (28 Dec 2026)
+      { source: '/properties/edgewater-36', destination: '/new-condos-edgewater', permanent: true },
+      { source: '/developers/property-markets-group', destination: '/developers/property-markets-group-pmg', permanent: true },
+      { source: '/developers/elad-national-properties', destination: '/developers', permanent: true },
+      { source: '/development-site', destination: '/construction', permanent: true },
       // Towers that became full listings
       { source: '/construction/75-broadway-brickell', destination: '/properties/75-broadway', permanent: true },
       { source: '/construction/the-darwyn-wynwood', destination: '/properties/alchemy-wynwood-residences', permanent: true },
