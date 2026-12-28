@@ -416,3 +416,7 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 - Ten of the thinnest listings gained 130 to 190 words of their own, each with a named and dated source on the page. Search Console had 114 listings "crawled, not indexed"; the thinnest go first.
 - "TBD" no longer appears in sentences, structured data or tables; unknown dates are left out or said plainly.
 - About 35 listings still have under 140 words of description. Thin content stays at 98.
+
+## 2026-12-28 12:23 UTC: thin listings, second batch
+- Twelve more listings carry 120 to 190 words of their own with a named, dated source; 22 done. Audit 950 pages, 0 errors.
+- Google's December 2026 core update finished on 18 December: judge ranking changes against that date.

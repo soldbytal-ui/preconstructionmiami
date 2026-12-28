@@ -2476,3 +2476,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **300 random buildings, before and after:** by address 0% to 99%, words swapped 5% to 100%, one letter dropped 1% to 81%, by name 100% both times. A keystroke takes 9.5 ms instead of 3.3 ms here.
 - Desktop and phone fine, one map request per opening in the fictional city, 950 pages 0 errors, 55 tests. Google openings by us: none this round, 1 on 28 Dec, 11 this month.
 - **Next:** speed (time to first towers, light versions of the first seven towers).
+
+## 28 Dec 2026, 12:23 UTC round: thin listings, second batch
+- **Twelve more listings got a sourced "The homes and the building" section** (22 in all): DUOS Wynwood, Millux Place, Residences at The Boca Raton, Silver Sands, NoBe PARC, The William, WOMA, Palm Tree, HQ, LILLI, Banyan Tree West Palm, Ritz-Carlton West Palm.
+- **Differences seen, not changed:** Silver Sands 13 floors in the press, 14 here; Boca Raton 75 homes against 76; Millux nine floors against eight. Need a filing or the developer.
+- **Research:** Google ran a core update 2 to 18 December 2026 and a spam update 8 to 9 December (seroundtable.com). Compare Search Console clicks before and after with Tal's next export.
+- **Next thin ones:** arte-surfside, villa-valencia, arbor-coconut-grove, the-standard-residences-midtown (finished), oasis-hallandale-east-tower, legacy-at-miami-worldcenter, anantara, ritz-carlton-residences-south-beach, both One Twenty Brickell phases. **Next round:** towers (flow-house, hyde-resort, district-225, the-crosby, elle).
