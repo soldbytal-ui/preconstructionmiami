@@ -27,16 +27,16 @@ export default function TowerModelViewer({ slug, name, bare = false, mark }: { s
           const json = await fetch('/tower-models.json').then((r) => (r.ok ? r.json() : null));
           const profile = json?.projects?.find((p: any) => p.slug === slug);
           if (!profile) { if (!cancelled) setState('none'); return; }
-          const [THREE, { OrbitControls }, { buildTower }, { HERO_MODELS, HERO_REFLECT }, { towerFinish }, { realize }] = await Promise.all([
+          const [THREE, { OrbitControls }, { buildTower }, heroes, { towerFinish }, { realize }] = await Promise.all([
             import('three'),
             import('three/examples/jsm/controls/OrbitControls.js'),
             import('@/components/world/arch/builder'),
-            import('@/components/world/arch/heroModels'),
+            import('@/components/world/arch/heroIndex').then(async ({ loadHero, HERO_REFLECT }) => ({ make: await loadHero(slug), HERO_REFLECT })),   // only this tower's code
             import('@/components/world/arch/towerFinish'),
             import('@/components/world/arch/realism'),
           ]);
           if (cancelled) return;
-          const hero = HERO_MODELS[slug] ? HERO_MODELS[slug]() : null;      // a hand-built model, where one exists
+          const hero = heroes.make ? heroes.make() : null;      // a hand-built model, where one exists
           const built = hero ? null : buildTower(profile, { detail: 2 });
           const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -48,7 +48,7 @@ export default function TowerModelViewer({ slug, name, bare = false, mark }: { s
           const finish = towerFinish(), mats = finish.materials;   // same finish as on the 3D map
           if (hero) {
             model.rotation.x = 0; realize(hero); model.add(hero);
-            if (HERO_REFLECT.has(slug)) hero.traverse((o: any) => { if (o.isMesh) o.material.envMap = finish.env; });
+            if (heroes.HERO_REFLECT.has(slug)) hero.traverse((o: any) => { if (o.isMesh) o.material.envMap = finish.env; });
           }
           for (const [kind, g] of Object.entries(built ? built.groups : {}) as [string, any][]) {
             const geo = new THREE.BufferGeometry();

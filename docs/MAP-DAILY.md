@@ -25,7 +25,7 @@ Never remove a map or feature without asking. This workspace draws in software, 
 Speed
 - Count map openings by visitors on our side. Looked at 27 Dec: Vercel keeps no usable logs on this plan and there is no table for it, so it needs Tal's yes to one small new table (`map_openings`: day, page, count).
 - Measure loading with scripts/city-speed (fictional city, no Google cost).
-- Time to first towers and first labels on the city map; what is downloaded before the map can be used.
+- Done 29 Dec: a tower's code is fetched only when that tower is about to be shown (`arch/heroIndex.ts`). Never import `arch/heroModels.ts` (all of them at once) from a page or a map. Measure with `scripts/city-speed/start.js`. Next here: what else sits in the 445 KB before the city starts (three.js is 169 of it).
 - Towers: triangles, draw calls and memory with many hand-built models near; light versions for the first seven (Faena, Waldorf, Mercedes, Villa Miami, Aria, Casa Bella, Delano).
 - Done 25 Dec: the 3D city rests when left alone (`resting` in realCity.ts). Anything new that moves on its own must call `wake()`. Done 27 Dec for Map, Satellite and Night too (`whenWatched` in map/watched.ts): anything new that moves on its own there must use it.
 - Phone profile: memory, tile detail, and a speed budget later rounds must not break.

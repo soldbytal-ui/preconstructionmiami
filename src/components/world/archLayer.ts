@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import mapboxgl from 'mapbox-gl';
 import { buildTower } from './arch/builder';
-import { HERO_MODELS, HERO_FACING, HERO_REFLECT, HERO_LITE } from './arch/heroModels';
+import { hasHero, hero as heroOf, loadHero, HERO_FACING, HERO_REFLECT, HERO_LITE } from './arch/heroIndex';
 import { addRealism } from './arch/realism';
 import { towerFinish, type Storey } from './arch/towerFinish';
 
@@ -96,7 +96,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
 
   /** Turn built geometry into a placed group. `ready` comes from the worker with colours already linear; without it we build here. */
   function make(p: ArchProfile, detail: 1 | 2, ready?: Record<string, { positions: Float32Array; normals: Float32Array; colors: Float32Array }>, storey?: Storey): THREE.Group {
-    const hero = heroOn ? HERO_MODELS[p.slug] : undefined;
+    const hero = heroOn ? heroOf(p.slug) : undefined;
     if (hero) {
       // A hand-built model: y up and front toward +z; turn it to the same z-up, front-to-north frame as the generated ones
       const inner = hero({ night, site: true, lite: detail === 1 });
@@ -170,7 +170,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
         desired.set(p.slug, detail);
         const r = cache.get(p.slug);
         if (r && r.detail === detail) r.group.visible = true;
-        else if (r && heroOn && HERO_MODELS[p.slug] && !HERO_LITE.has(p.slug)) { r.group.visible = true; r.detail = detail; }   // hand-built models have one level
+        else if (r && heroOn && hasHero(p.slug) && !HERO_LITE.has(p.slug)) { r.group.visible = true; r.detail = detail; }   // hand-built models have one level
         else { if (r) r.group.visible = true; wanted.push({ p, detail }); }   // keep showing the old level until the new one is ready
       });
       const limit = opts.mobile ? 60 : 130;
@@ -190,12 +190,19 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     report();
     map?.triggerRepaint();
   }
+  /** A hand-built model whose code is not here yet is fetched first; the queue is worked out again when it arrives. */
+  let recount = 0;
+  function fetching(slug: string) {
+    if (!heroOn || !hasHero(slug) || heroOf(slug)) return false;
+    loadHero(slug).then(() => { if (!recount) recount = window.setTimeout(() => { recount = 0; update(); }, 60); }); return true;
+  }
   /** Hand queued models to the worker (a few at a time, nearest first), or build one here when there is no worker. */
   function pump() {
-    if (!worker) { const next = wanted.shift(); if (next) place(next.p, next.detail); return; }
+    if (!worker) { const next = wanted.shift(); if (next && !fetching(next.p.slug)) place(next.p, next.detail); return; }
     while (inFlight.size < 3 && wanted.length) {
       const job = wanted.shift()!;
-      if (heroOn && HERO_MODELS[job.p.slug]) { place(job.p, job.detail); map?.triggerRepaint(); break; }   // hand-built: built here, one per frame so the map keeps moving
+      if (fetching(job.p.slug)) continue;
+      if (heroOn && hasHero(job.p.slug)) { place(job.p, job.detail); map?.triggerRepaint(); break; }   // hand-built: built here, one per frame so the map keeps moving
       if ([...inFlight.values()].some((j) => j.p.slug === job.p.slug && j.detail === job.detail)) continue;
       const id = ++nextJob; inFlight.set(id, job);
       worker.postMessage({ id, profile: job.p, detail: job.detail });
@@ -261,7 +268,7 @@ export function createArchLayer(layerId: string, profiles: ArchProfile[], opts: 
     setSelected(slug: string | null) { selected = slug; update(); },
     setSun(sun: Sun, isNight: boolean) {
       const turned = isNight !== night; setSun(sun, isNight);
-      if (turned) { for (const slug of [...cache.keys()]) if (heroOn && HERO_MODELS[slug]) drop(slug); update(); }   // hand-built models carry their own lights
+      if (turned) { for (const slug of [...cache.keys()]) if (heroOn && hasHero(slug)) drop(slug); update(); }   // hand-built models carry their own lights
       map?.triggerRepaint();
     },
     /** For checks: which models are drawn, at what level, and how many are still queued. */

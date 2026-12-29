@@ -32,7 +32,9 @@ export default function CityMap({ fallback = null, otherLabel, ...props }: CityM
   const [state, setState] = useState<'wait' | 'on' | 'off'>(process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ? 'wait' : 'off');
   useEffect(() => {
     if (state !== 'wait' || CRAWLER.test(navigator.userAgent)) return;
-    const begin = () => { load(); import('./realCity'); loadBuildings(); setState('on'); };
+    const begin = () => {
+      load(); import('./realCity'); loadBuildings(); const first = props.tower?.slug || new URLSearchParams(window.location.search).get('project'); if (first) import('./arch/heroIndex').then((m) => m.loadHero(first)).catch(() => {});
+      setState('on'); };
     if (!props.embed || props.now) { begin(); return; }
     let near = false, used = window.scrollY > 0;
     const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && used) begin(); }, { rootMargin: '250px 0px' });

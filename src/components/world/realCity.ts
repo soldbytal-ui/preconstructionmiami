@@ -23,7 +23,7 @@ import { LotsPlugin } from './lots';
 import { buildTower } from './arch/builder';
 import { addRealism } from './arch/realism';
 import { towerFinish } from './arch/towerFinish';
-import { HERO_MODELS, HERO_FACING, HERO_REFLECT, HERO_LITE } from './arch/heroModels';
+import { hasHero, hero as heroOf, loadHero, HERO_FACING, HERO_REFLECT, HERO_LITE } from './arch/heroIndex';
 
 export type Stage = 'all' | 'planned' | 'building' | 'done';
 /** One of our planned towers. `year` 9999: no date given. */
@@ -184,7 +184,7 @@ export function createRealCity(box: HTMLElement, o: {
   }
   /** The tower itself, light or full, turned to face the right way. */
   function modelOf(p: any, lite: boolean) {
-    const hero = HERO_MODELS[p.slug]?.({ site: true, lite }), group = new THREE.Group();
+    const hero = heroOf(p.slug)?.({ site: true, lite }), group = new THREE.Group();
     if (hero) {
       hero.traverse((m: any) => { if (!m.isMesh) return; if (!m.material.userData.real) { m.material.onBeforeCompile = glow; addRealism(m.material, m.name || ''); } if (HERO_REFLECT.has(p.slug)) m.material.envMap = finish.env; });
       group.add(joined(hero)); group.rotation.y = Math.PI - ((HERO_FACING[p.slug] ?? 180) - 180) * DEG;
@@ -202,10 +202,10 @@ export function createRealCity(box: HTMLElement, o: {
     group.traverse((m: any) => { if (m.isMesh) { m.receiveShadow = true; m.material.shadowSide = THREE.DoubleSide; } });
     return group;
   }
-  const free = (g: THREE.Object3D, p: any) => g.traverse((m: any) => { m.geometry?.dispose(); if (HERO_MODELS[p.slug]) m.material?.dispose(); });
+  const free = (g: THREE.Object3D, p: any) => g.traverse((m: any) => { m.geometry?.dispose(); if (heroOf(p.slug)) m.material?.dispose(); });
   function setDetail(rec: Rec, full: boolean) {
     if (!rec.ok) { rec.later = full; return; }                          // its materials are still being prepared; swapping them now would leave it unfinished
-    const p = rec.site.profile; if (rec.full === full || (HERO_MODELS[p.slug] && !HERO_LITE.has(p.slug))) { rec.full = full; return; }
+    const p = rec.site.profile; if (rec.full === full || (hasHero(p.slug) && !HERO_LITE.has(p.slug))) { rec.full = full; return; }
     const m = modelOf(p, !full); rec.group.remove(rec.model); free(rec.model, p); rec.group.add(m); rec.model = m; rec.full = full;
   }
   // A shaft of light over each roof and a ring on the ground, so a tower can be found from across the bay
@@ -236,18 +236,27 @@ export function createRealCity(box: HTMLElement, o: {
   let stage: Stage = 'all', shownYear = 9999;
   const wanted = (s: RealSite) => s.year <= shownYear && (stage === 'all' || stage === s.stage);
   function build(site: RealSite) {
-    const p = site.profile, model = modelOf(p, true), group = new THREE.Group(); group.add(model);
+    const p = site.profile, model = new THREE.Group(), group = new THREE.Group(); group.add(model);      // empty until `fill`
     const pos = at(p.latitude, p.longitude, GROUND), r = Math.max(p.podiumWidthM || p.widthM || 40, p.podiumDepthM || p.depthM || 40) / 2;
     group.position.set(pos.x, pos.y - p.height - 30, pos.z);
     const rec: Rec = { site, group, model, full: false, ok: false, ground: pos.y, fixed: false, pos, r, top: p.height, up: 0, want: wanted(site) ? 1 : 0, wait: 0 };
     tagList.push({ el: makeTag(site.name, site.tag, '', () => { select(p.slug); o.onPick(p.slug); }), rec, pos: new THREE.Vector3(), hidden: false });
     if (site.hue) tagList[tagList.length - 1].el.style.setProperty('--stage', site.hue);
     if (!lots.has(p.slug)) clearLot(site); group.visible = false; scene.add(group); recs.set(p.slug, rec);
+    // speed: the code of its hand-built model is fetched now, and only for towers near what is being looked at
+    if (hasHero(p.slug) && !heroOf(p.slug)) loadHero(p.slug).then(() => { arrived.push(rec); }); else arrived.push(rec);
+    return rec;
+  }
+  /** Towers whose code is here, waiting to be modelled: one at a time, so the map never freezes. */
+  const arrived: Rec[] = [];
+  function fill() {
+    let rec: Rec | undefined; do rec = arrived.shift(); while (rec && recs.get(rec.site.profile.slug) !== rec); if (!rec) return;      // taken down again meanwhile
+    const r = rec; r.group.remove(r.model); r.model = modelOf(r.site.profile, true); r.group.add(r.model);
     // speed: its materials are prepared in the background, and it starts rising once they are ready
-    const go = () => { if (rec.ok) return; rec.ok = true; if (rec.later) setDetail(rec, true); }; renderer.compileAsync(group, camera, scene).then(go, go); setTimeout(go, 2500); return rec;
+    const go = () => { if (r.ok) return; r.ok = true; if (r.later) setDetail(r, true); }; renderer.compileAsync(r.group, camera, scene).then(go, go); setTimeout(go, 2500);
   }
   function takeDown(rec: Rec) {
-    scene.remove(rec.group); const { model } = rec; if (rec.ok) free(model, rec.site.profile); else setTimeout(() => free(model, rec.site.profile), 5000);
+    scene.remove(rec.group); const { model } = rec; if (!model.children.length) { /* never filled */ } else if (rec.ok) free(model, rec.site.profile); else setTimeout(() => free(model, rec.site.profile), 5000);
     const i = tagList.findIndex((t) => t.rec === rec); if (i >= 0) { tagList[i].el.remove(); tagList.splice(i, 1); } recs.delete(rec.site.profile.slug);
   }
   const distTo = (s: RealSite, p: THREE.Vector3) => { const q = at(s.profile.latitude, s.profile.longitude, 0); return Math.hypot(q.x - p.x, q.z - p.z); };
@@ -569,7 +578,7 @@ export function createRealCity(box: HTMLElement, o: {
     const gap = (now - last) / 1000, dt = Math.min(0.1, gap); last = now; if (filling && (!ready || gap > 0.05)) skip = ready ? 3 : 1;
     // a slow phone or laptop gets fewer pixels rather than a stutter
     if (ready && !busy && active) { if (dt > 0.045) slow++; else quick++; if (slow + quick > 45) { if (slow > 25 && ratio > 0.8) { ratio = Math.max(0.8, ratio * 0.8); fit(); } slow = quick = 0; } }
-    if (ready && tick % 2 === 0) { const s = nextSite(); if (s) build(s); }         // one tower at a time, so it never freezes
+    if (ready && tick % 2 === 0) { fill(); const s = nextSite(); if (s) build(s); }         // one tower at a time, so it never freezes
     if (!resting) uTime.value += dt; uScan.value = still || quiet ? -500 : ((uTime.value * 62) % 560) - 60;
     for (const r of recs.values()) {                                 // towers climb out of the ground; the photographed street hides the part still below it
       if (!r.ok) continue; if (r.wait > 0) r.wait -= dt; else if (r.up !== r.want) r.up = still ? r.want : r.want > r.up ? Math.min(1, r.up + dt / 1.6) : Math.max(0, r.up - dt / 1.2);
@@ -617,7 +626,9 @@ export function createRealCity(box: HTMLElement, o: {
   overlay.classList.add('pcm-city'); if (quiet) overlay.classList.add('quiet'); (overlay as any).city = { tiles, renderer, controls, get toTiles() { return toTiles; }, get sharp() { return SHARP; }, get busy() { return busy; }, hop: (x: number, z: number) => { const d = new THREE.Vector3(x, 0, z); goTo(controls.target.clone().add(d), camera.position.clone().add(d)); } };
 
   const api: RealCity = {
-    addSites: (list) => { for (const s of list) sites.set(s.profile.slug, s); survey(); },
+    addSites: (list) => { for (const s of list) sites.set(s.profile.slug, s); survey();
+      // speed: the code of the nearest towers comes in while the city itself is still loading
+      list.map((s) => s.profile.slug as string).filter(hasHero).sort((a, b) => near.get(a)! - near.get(b)!).slice(0, 8).forEach((k) => { if (near.get(k)! < 5200) loadHero(k); }); },
     addPins: (list) => { pins.push(...list); stockPins(); }, showPins: (k) => { kinds = k; stockPins(); },
     solo: (on) => { newOnly = on; overlay.classList.toggle('solo', on); }, filter, select, go: (to) => { chosen = about = null; go(to); }, frame, floorView, spin, drift,
     backdrop: (on) => { quiet = on; if (!on) holdStill(); overlay.classList.toggle('quiet', on); },

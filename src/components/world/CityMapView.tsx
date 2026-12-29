@@ -65,7 +65,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
     const boot = (async () => {
       const mod = await import('./realCity');
       let first = start;
-      if (want && !tower) { const [d] = await data, p = d && Object.values(d.projects).find((x) => x.slug === want); if (p?.latitude) first = { lat: p.latitude, lng: p.longitude, from: 105, dist: 600, up: 260 }; }
+      if (want && !tower) { const d = await loadBuildings(), p = d && Object.values(d.projects).find((x) => x.slug === want); if (p?.latitude) first = { lat: p.latitude, lng: p.longitude, from: 105, dist: 600, up: 260 }; }
       if (gone) return;
       engine.current = mod.createRealCity(el, {
         apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY!, mobile, start: first, embed, backdrop, onDrift: (on) => says.current.onDrift?.(on),

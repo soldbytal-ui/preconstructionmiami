@@ -2554,3 +2554,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Unresolved: E11EVEN Beyond 449 (developer), 456 (contractor), 461 (launch, ours) or 550 (Florida YIMBY) homes. Vista Harbor 234, 242 or 253 homes. Seven Park 121 or 124.
 - **Research idea:** six of these twelve had a published start date that passed with no report of a start (HUB, Cloud One, Alhambra Parc, Frida Kahlo, Ocean Terrace, 72 Carlyle). A "start date passed, no start reported" note could be a small standard line on every unbuilt listing.
 - **Next round:** towers, or the dated "last checked" line.
+
+## 29 Dec 2026, daily map work: tower code arrives when it is needed
+- The code of all 125 hand-built towers used to come as one lump, on the maps and on every listing with a turnable model. Each file of about five towers is now fetched when one of them is about to be shown, nearest first. A link to one tower also no longer waits for three data files before the city starts, only for one.
+- Same test before and after (`scripts/city-speed/start.js`, fictional city, 3 Mbit line, middle of 3 runs): script before the city starts 557 → 445 KB; city asked for 3.1 → 2.7 s; first tower 4.3 → 3.9 s, tenth 4.7 → 4.4 s. Link to one tower: first tower 3.9 → 3.7 s. Turnable model on a listing: 348 → 260 KB, 4.0 → 3.5 s. At 10 Mbit the gain is about 0.1 to 0.2 s.
+- **Adding a tower batch from now on:** put its file in `FILES` and its towers in `HOME` in `arch/heroIndex.ts` (also HERO_LITE and HERO_FACING), and its file in `arch/heroModels.ts`, which only the drawing scripts use. Faena and Waldorf moved to `heroFirst.ts`, unchanged.
+- If a tower's file cannot be fetched, it is tried once more, and then the plainer generated tower stands in (tested by blocking HUB's file).
+- Checks: 56 tests, 3D city, Map and Satellite at 1440 and 390, one city start per visit, no page errors. Mapbox test needs a `composite` source in the empty style, or the detailed towers never load.
+- Google openings by us: 0 for this item.
+- Next (functions): sun by floor slider, or registered-name search. "Circle this tower" is already there ("Fly around").
