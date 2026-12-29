@@ -16,6 +16,11 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 
 **Update, December 27, 2026, fourth round (coverage gaps).** Our listings were compared with four competitor lists. Five missing condos plus two other towers were added to All construction with sources, and that page now opens with a table of condos just announced or new to the market. 882 pages checked on a local build: 0 errors. No score change.
 
+
+## Update, 29 December 2026 (evening)
+
+Thin or template content: 149 of 150 unfinished listings now answer "Is it going ahead?" with a named, dated source (119 before). Five listings corrected from sources. No titles, headings, addresses or structured data types changed. Scores unchanged until the next full audit.
+
 ## Scores
 
 | Area | Before | After fixes | Notes |

@@ -1,0 +1,31 @@
+{
+ "why": "Last 30 unfinished projects given an 'Is it going ahead?' line. Sources in src/lib/progress.ts. Before -> after.",
+ "surf-house-at-the-surf-club": {
+  "status": [
+   "NEAR_COMPLETION",
+   "UNDER_CONSTRUCTION"
+  ],
+  "text": "nearly finished -> under construction; completion 2026 -> 2027 (as the field already said)"
+ },
+ "elle-residences-miami": {
+  "estCompletion": [
+   "2027",
+   "2028"
+  ]
+ },
+ "midtown-park-residences-by-proper": {
+  "estCompletion": [
+   "2028",
+   "2029"
+  ]
+ },
+ "sereno-fort-lauderdale": {
+  "totalUnits": [
+   76,
+   88
+  ],
+  "text": "113 hotel rooms added"
+ },
+ "130-biscayne-boulevard": "text only: 75 storeys, about 350 homes -> 77 storeys, about 1,008 ft, 354 homes, 200 hotel rooms; the filed figures (87 storeys, 414 homes) stay in the fields until the county receives a new plan",
+ "smart-brickell-ii": "left without a line: a December 2023 loan with delivery in late 2025, and nothing found since"
+}

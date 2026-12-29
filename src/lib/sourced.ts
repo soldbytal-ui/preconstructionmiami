@@ -99,7 +99,7 @@ export const FACTS: Record<string, Sourced> = {
   'colette-residences': { from: 3300000, src: 'may', steps: [due('2028')] },
   'casa-cipriani-miami-beach': { from: 25000000, src: 'may' },
   'continuum-club-and-residences': { from: 1000000, words: 'Just under $1 million', src: 'may', steps: [broke('April 2025'), ['July 2028', 'The first tower is expected to finish.']] },
-  'midtown-park-residences-by-proper': { from: 600000, words: 'Low $600,000s', src: 'dec', steps: [due('2028')] },
+  'midtown-park-residences-by-proper': { from: 600000, words: 'Low $600,000s', src: 'dec', steps: [due('2029')] },
   'the-perigon': { from: 12550000, src: 'mar', steps: [broke('April 2024'), top('March 2026'), due('2027')] },
   'ella-miami-beach': { from: 600000, src: 'mar', steps: [broke('February 2025'), due('Early 2027')] },
   'baccarat-residences-miami': { from: 1100000, src: 'mar', steps: [broke('October 2023'), ['March 2026', 'The tower reaches its 40th floor.'], due('Early 2028')] },

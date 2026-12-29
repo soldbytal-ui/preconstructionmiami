@@ -2597,3 +2597,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Found on the way: 11 of Onda's 12 pictures sit on ondaresidences.com, whose security certificate is for another name, so browsers show them broken. The listing page now skips that host (`GONE_HOSTS`); the database still holds the links. A check of every listing picture was stopped by a safety check and not run; one picture per host was tested, and the other three hosts answer.
 - **Research idea:** copies of outside listing pictures on our own storage, where the source allows it, so a developer's site going down cannot break a listing.
 - **Next round:** SEO/content: the 31 unfinished projects without an "Is it going ahead?" line, then listings without their own text.
+
+## 29 Dec 2026, 21:35 UTC round: "Is it going ahead?" on the last listings
+- **30 more unfinished projects have the line**: 149 of 150. Each names its source and date. The pipeline CSV and the chat use the same lines.
+- **Corrected from sources** (`data/corrections/2026-12-29-is-it-going-ahead-2.json`): Surf House was called nearly finished, but the town's own July report has it at the foundation, so it is under construction now. Elle 2027 to 2028. Midtown Park 2028 to 2029. Sereno 76 to 88 homes, with 113 hotel rooms. 130 Biscayne (now "146 Biscayne"): newest plan 77 storeys, about 1,008 ft, 354 homes, 200 hotel rooms, given in the text; the filed 87 storeys and 414 homes stay in the fields.
+- **Left without a line:** Smart Brickell II. A loan closed in December 2023 with delivery in late 2025, and nothing was found since. Its address is 258 SW 9th St, but its pin sits on the county's 243 to 259 lots across the street: check.
+- **Sources disagree:** The Avenue Coral Gables (built 2025 against no proof of it; the county layer gives no year for its lot), One Twenty Signature (work begun against planned), Atelier (the developer says ground was broken, no permit seen), The Village at Coral Gables (finished against no certificate found).
+- **New good sources:** Surfside Town Manager's reports (June and July 2026 have a table of every project and its stage; November has none), the county parcel layer in `scripts/county/years/q.py`, which answers live with the year built, and Citizen Portal for Bay Harbor Islands committee votes. Search in "extended" mode finds far more than "standard".
+- Checks: 57 tests, 953 pages with 0 errors, four listings at 1440 and 390 with no page errors.
+- **Research idea:** ask the county layer once a month for the year built on every unfinished Miami-Dade lot. The day one appears, that building is finished, and we would know before the guides do.
+- **Next round:** towers or that monthly county check. Then listings without their own text.
