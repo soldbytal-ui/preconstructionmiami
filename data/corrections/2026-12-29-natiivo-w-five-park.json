@@ -1,0 +1,22 @@
+{
+ "why": "Natiivo Fort Lauderdale: foreclosure judgment January 2026, deposits being returned, work never started (The Real Deal 26 Feb 2026, SFBJ 25 Feb 2026, CondoBlackBook Feb 2026); we said 'pre-construction, 2028'. W Pompano: ground broken (Florida YIMBY 9 Dec 2026). Five Park: 227 homes, 132 + 95 (The Real Deal 27 Nov 2024; Elliman says 226). Texts brought in line. Before -> after.",
+ "natiivo-fort-lauderdale": {
+  "estCompletion": [
+   "2028",
+   null
+  ]
+ },
+ "w-pompano-beach-hotel-residences": {
+  "status": [
+   "PRE_CONSTRUCTION",
+   "UNDER_CONSTRUCTION"
+  ],
+  "text": "'priced from $1.04M' removed; the sourced price is in sourced.ts"
+ },
+ "five-park-miami-beach": {
+  "totalUnits": [
+   268,
+   227
+  ]
+ }
+}

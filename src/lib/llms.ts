@@ -77,7 +77,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   for (const p of P) {
     const facts = [
       p.neighborhood?.name,
-      onHold(p) ? `On hold: ${ON_HOLD[p.slug].replace('W', 'w')}` : STATUS_LABELS[p.status] || p.status,
+      onHold(p) ? `On hold: ${ON_HOLD[p.slug][0].toLowerCase()}${ON_HOLD[p.slug].slice(1)}` : STATUS_LABELS[p.status] || p.status,
       p.soldOut ? 'sold out' : null,
       p.developer?.name ? `by ${p.developer.name}` : null,
       p.floors ? `${p.floors} storeys` : null,

@@ -19,7 +19,7 @@ const stageOf = (p: MapProject): Stage => (p.status === 'COMPLETED' ? 'done' : o
 /** Stage colours, the same as on our other maps. */
 const HUE: Record<string, string> = { PRE_CONSTRUCTION: LEGEND[0].color, UNDER_CONSTRUCTION: LEGEND[1].color, NEAR_COMPLETION: LEGEND[2].color };
 /** The date on a tower's tag. An estimate that has already passed is never shown as if it still stood. */
-const tagFor = (p: MapProject) => { const y = Number((p.estCompletion || '').match(/20\d\d/)?.[0]) || NO_DATE, late = y < new Date().getFullYear(); return { year: late ? NO_DATE : y, tag: onHold(p) ? 'Work on hold' : y === NO_DATE || late ? (stageOf(p) === 'building' ? 'Being built now' : 'Coming soon') : `Coming ${y}` }; };
+const tagFor = (p: MapProject) => { const y = Number((p.estCompletion || '').match(/20\d\d/)?.[0]) || NO_DATE, late = y < new Date().getFullYear(); return { year: late ? NO_DATE : y, tag: onHold(p) ? 'On hold' : y === NO_DATE || late ? (stageOf(p) === 'building' ? 'Being built now' : 'Coming soon') : `Coming ${y}` }; };
 const compass = (b: number) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((((b % 360) + 360) % 360) / 45) % 8];
 
 const CSS = `

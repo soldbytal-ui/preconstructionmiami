@@ -284,4 +284,98 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'Commercial Observer', date: 'September 30, 2026', url: 'https://commercialobserver.com/2026/09/mercedes-benz-miami-construction-jpmorgan/' }, { name: 'The Real Deal', date: 'April 6, 2026', url: 'https://therealdeal.com/miami/2026/04/06/jds-mercedes-benz-miami-condo-project-facing-foreclosure/' }, { name: 'Bisnow', date: 'April 6, 2026', url: 'https://www.bisnow.com/news/south-florida/multifamily/lender-moves-to-foreclose-on-mercedes-benz-branded-condo-site-133977' }],
   },
+  'natiivo-fort-lauderdale': {
+    text: [
+      'Do not count on this project being built as planned. Newgard bought the site in December 2023 with a loan from the seller, Kushner Companies. The loan came due in June 2025 and was not repaid. In January 2026 a court gave Kushner a foreclosure judgment of about $25.7 million, and the site was set for auction on March 11, 2026. Construction had not started.',
+      'In February 2026 the developer, Harvey Hernandez, said buyers’ deposits were being returned while he kept working on an agreement with the lender. We have not found a report on the auction result or a new start.',
+      'The plan was 384 furnished condos for short stays, about 50,000 square feet of offices and close to 16,000 square feet of shops. If you paid a deposit and have not had it back, speak to a Florida attorney.',
+    ],
+    src: [{ name: 'The Real Deal', date: 'February 26, 2026', url: 'https://therealdeal.com/miami/2026/02/26/kushner-wins-26-million-south-florida-dev-site-foreclosure/' }, { name: 'South Florida Business Journal', date: 'February 25, 2026', url: 'https://www.bizjournals.com/southflorida/news/2026/02/25/fort-lauderdale-condo-loses-foreclosure-judgment.html' }, { name: 'CondoBlackBook', date: 'February 2026', url: 'https://www.condoblackbook.com/blog/february-2026-fort-lauderdale-and-palm-beach-pre-construction-condo-news-update' }],
+  },
+  'w-pompano-beach-hotel-residences': {
+    text: [
+      'Related Group and BH Group announced the start of construction in December 2026. The $1 billion tower has two kinds of homes: 77 private residences and 296 furnished condo-hotel suites under the W name. They are bought and used differently, so check which one a price refers to.',
+      'The private residences have two to four bedrooms and private elevator entries. Nine are penthouses of about 3,250 to more than 6,200 square feet, and three of those have roof terraces with their own pools. Meyer Davis designed the interiors.',
+      'The W’s pool deck covers 60,000 square feet, with cabanas and pickleball and padel courts. There is also a spa of 6,800 square feet, a fitness center, a restaurant and a lounge. Owners of the private residences have a separate lobby, lounge and gym, and a pool deck of 12,000 square feet.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'December 9, 2026', url: 'https://floridayimby.com/2026/12/the-related-group-and-bh-group-break-ground-on-w-pompano-beach-hotel-residences.html' }],
+  },
+  'mr-c-residences-west-palm-beach': {
+    sizes: 'About 830 to 2,700 sq ft',
+    text: [
+      'There are 146 homes and 110 hotel rooms in the tower. Broker materials divide the homes in two: 57 furnished Resort Residences on floors 2 to 8, and 89 Tower Residences on floors 9 to 20. They describe different rental rules for each, with a six-month minimum for the Tower Residences. Check the condo documents before you rely on either.',
+      'Ground was broken in August 2025, with a $285 million construction loan. The frame had reached about the 16th floor in early August 2026, and the developers said in July that more than 85% was sold.',
+      'Homes have 10-foot ceilings, terrazzo counters, Italian cabinets, and Wolf and Sub-Zero appliances. Shared spaces include a lap pool with cabanas, a spa, a fitness center, a library, an outdoor cinema and a bocce court. The rooftop lounge is a private members’ club and does not come with the home.',
+    ],
+    src: [{ name: 'Haute Residence', date: 'November 20, 2026', url: 'https://www.hauteresidence.com/news/mr-c-residences-west-palm-beach-the-complete-2026-guide/' }],
+  },
+  'the-st-regis-resort-residences-bahia-mar': {
+    sizes: 'About 2,600 to 3,550 sq ft inside (private residences)',
+    text: [
+      'The plan has three towers beside the Bahia Mar marina. Two hold 160 Private Residences, with three or four bedrooms and a den. The third has 79 furnished Resort Residences above a St. Regis hotel of about 200 rooms, with two to four bedrooms.',
+      'Work had not started when we read the latest reports, in autumn 2026. One gave late 2026 or early 2027 for the start, another 2030 for completion. The developer has not published a date.',
+      'Residents would share two resort pools, a beach club, a spa and a fitness center, plus a residents-only club with tennis and padel courts and a lap pool. The marina has 250 slips for yachts up to 350 feet. It is run by a separate company, and a slip is not part of the home price.',
+    ],
+    src: [{ name: 'Haute Residence', date: 'November 20, 2026', url: 'https://www.hauteresidence.com/news/inside-st-regis-bahia-mar-fort-lauderdale/' }],
+  },
+  'the-ritz-carlton-residences-fort-lauderdale-beach': {
+    sizes: 'About 1,550 to 3,480 sq ft',
+    text: [
+      'Two linked 13-story buildings are planned between the beach and the Intracoastal Waterway. The 83 homes have two or three bedrooms and a den, and six are penthouses with ceilings up to 11 feet. Some penthouses add a roof terrace and a plunge pool.',
+      'Dan Fink Studio designed the interiors, with white oak floors, Shaker-style cabinets, Sub-Zero and Wolf appliances and Waterworks fittings. Some homes have a private elevator lobby.',
+      'There is a lap pool and a separate leisure pool, cabanas, gardens, a lounge with a kitchen, a screening room, a sports simulator and a fitness center. The number of dock slips is limited, so ask whether one is available and at what price.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'July 8, 2026', url: 'https://floridayimby.com/2026/07/new-interior-renderings-revealed-for-the-ritz-carlton-residences-fort-lauderdale-beach-at-551-bayshore-drive.html' }],
+  },
+  'armani-casa-residences-pompano-beach': {
+    sizes: 'About 3,500 sq ft inside, plus 1,300 to 1,625 sq ft of terrace',
+    text: [
+      'Each floor of the two towers is a single home, so there are only 28 in all. The standard plans have three bedrooms and four and a half bathrooms, and those in the west tower add a den. Homes start on the fifth floor. Penthouses are larger, up to 6,800 square feet.',
+      'Every home has a private foyer, 10-foot ceilings, wraparound terraces with a summer kitchen, Armani/Casa cabinets and Molteni closets. Two parking spaces come with a home and three with a penthouse.',
+      'Shared spaces include a pool with cabanas, a 45-foot lap pool on the ocean side, a spa with sauna, steam room and cold plunge, a Technogym fitness center and a golf simulator. The Dutch firm West 8 designed the landscape.',
+    ],
+    src: [{ name: 'CondoBlackBook', date: 'read December 29, 2026', url: 'https://www.condoblackbook.com/pompano-beach/armani-casa-residences' }, { name: 'The Real Deal', date: 'November 18, 2024', url: 'https://therealdeal.com/miami/2024/11/18/two-tower-armani-casa-condo-project-planned-in-pompano-beach' }],
+  },
+  'domus-brickell-center': {
+    sizes: 'About 400 to just over 1,000 sq ft',
+    text: [
+      'All 579 homes are studios, one-bedrooms and two-bedrooms, sold furnished. They have 9-foot ceilings, a balcony, Bosch appliances and a washer and dryer. Ground was broken in September 2025.',
+      'The building is sold as open to short stays, with bookings handled through the developer’s own app and rental company. Check the condo documents and the city’s rules before you count on rental income, and ask what the rental company charges.',
+      'On the roof are a pool, a hot tub and a yoga deck. Lower down are co-working rooms, a fitness center, a 4,000-square-foot lounge called the Cypress Room, and a cafe and wine bar with a small market.',
+    ],
+    src: [{ name: 'Traded', date: 'September 15, 2025', url: 'https://traded.co/blog/north-development-breaks-ground-on-579-unit-short-term-rental-domus-brickell-center-project/' }, { name: 'Florida YIMBY', date: 'July 5, 2025', url: 'https://floridayimby.com/2025/07/domus-brickell-center-secures-utilities-agreement-35-story-tower-with-579-units-set-to-break-ground.html' }],
+  },
+  'the-ritz-carlton-residences-pompano-beach': {
+    text: [
+      'The 205 homes are in two buildings. The ocean tower has 32 floors and 117 homes. The one on the Intracoastal Waterway has 14 floors and 88 homes. Check which building a home is in, because the view and the walk to the sand differ.',
+      'In May 2026 the glass was in, the cranes were down, and painting and planting had begun. Completion was then given as 2026.',
+      'Residents of both buildings share more than 35,000 square feet: a pool on each side, a private marina, a beach club, a spa with sauna, a fitness center, pickleball courts and private dining rooms. The penthouses have their own pools.',
+    ],
+    src: [{ name: 'Discover South Florida', date: 'May 14, 2026', url: 'https://www.discoversouthflorida.com/blog/ritz-carlton-residences-pompano-beach-construction-update/' }],
+  },
+  'olara-west-palm-beach': {
+    sizes: 'About 1,500 to 4,200 sq ft',
+    text: [
+      'The condo tower had reached the 11th of its 26 floors in May 2026. Completion was first given as 2026, then 2027, and is now 2028. A rental building of about 170 apartments shares the site.',
+      'Homes have two to four bedrooms, each with a den. Two-bedroom homes on the market in October 2026 measured about 1,480 to 1,910 square feet, and three-bedroom homes about 2,360 to 3,290. Gabellini Sheppard designed the interiors.',
+      'More than 80,000 square feet is shared, including a 13,000-square-foot fitness center, a spa with an onsen and cold plunge, an Olympic-length lap pool and a private marina 192 feet long. A restaurant by José Andrés Group is planned on the ground floor, and a generator is sized to back up every home.',
+    ],
+    src: [{ name: 'RehubMiami', date: 'October 20, 2026', url: 'https://www.rehubmiami.com/blog/olara-west-palm-beach-guide' }],
+  },
+  'st-regis-residences-brickell': {
+    text: [
+      'The tower reached its full 50 floors in December 2026, with more than 80% of its 152 homes under contract. Delivery is expected in 2027. Robert A.M. Stern Architects shaped it after the golden age of ocean liners, with curved corners and floors that step back.',
+      'Besides the regular homes there are seven larger ones: two Garden Villas with their own roofs and pools, three Sky Villas, and two penthouses that each take a full floor, with nearly 10,000 square feet inside.',
+      'Residents share more than 50,000 square feet, with a private marina, a pool on the bay, a salt spa, an indoor lap pool and a pickleball court. Rockwell Group designed the lobby, library, bar and tea room. The chef Fabio Trabocchi leads the residents’ restaurant.',
+    ],
+    src: [{ name: 'Off the MRKT', date: 'December 9, 2026', url: 'https://www.offthemrkt.com/blogs/st-regis-residences-miami-tops-off-50-stories-biscayne-bay' }],
+  },
+  'five-park-miami-beach': {
+    text: [
+      'At 48 floors this is the tallest building in Miami Beach. It was finished in November 2024 with 227 condos in two groups: 132 on floors 8 to 25, called The Park, and 95 from floor 26 up, called the Canopy Residences.',
+      'Everyone uses the sixth floor, with a pool deck, spa, fitness center, cafe, screening room and co-working space. The 26th floor is a separate club for owners of the upper homes only, so check which group a home belongs to.',
+      'The three-acre Canopy Park next door is public, with a playground, dog park, lawn and botanical garden. A footbridge with colored glass panels by the French artist Daniel Buren crosses toward South Pointe Park. The building is not on the beach; it runs its own small car there.',
+    ],
+    src: [{ name: 'The Real Deal', date: 'November 27, 2024', url: 'https://therealdeal.com/miami/2024/11/27/david-martin-russell-galbut-complete-five-park-miami-beach' }, { name: 'Terra', date: 'read December 29, 2026', url: 'https://terragroup.com/projects/five-park' }, { name: 'Florida YIMBY', date: 'November 25, 2024', url: 'https://floridayimby.com/2024/11/five-park-miami-beachs-tallest-tower-is-now-complete-at-500-alton-road.html' }],
+  },
 };

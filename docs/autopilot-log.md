@@ -2524,3 +2524,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: 56 tests, 952 pages with 0 errors, two towers in the test city, three listings at two widths.
 - **Research:** three.js is at r187; the core work goes to the new WebGPU renderer. Our city view uses the older renderer and the tile library that goes with it, so staying on 0.169 is still right.
 - **Next round:** SEO and content, listings with short descriptions, fourth batch.
+
+## 29 Dec 2026, 03:28 UTC round: thin listings, fourth batch
+- **Eleven more listings got a sourced section** (44 in all): Natiivo Fort Lauderdale, W Pompano Beach, Mr. C West Palm Beach, St. Regis Bahia Mar, Ritz-Carlton Fort Lauderdale Beach, Armani/Casa Pompano, Domus Brickell Center, Ritz-Carlton Pompano Beach, Olara, St. Regis Brickell, Five Park.
+- **Natiivo Fort Lauderdale was wrong here** ("pre-construction, 2028"): the lender won foreclosure of the site in January 2026, work never started and deposits were being returned. Now "On hold" everywhere. The 28 December check for stalled projects missed it, because that search went by news of stalled work and not project by project. The remaining thin listings get a "canceled or foreclosure" search each.
+- **W Pompano Beach** is under construction (December 2026). **Five Park** has 227 homes, not 268 (The Real Deal; Elliman says 226). All in `data/corrections/2026-12-29-natiivo-w-five-park.json`.
+- Unresolved: Ritz-Carlton Fort Lauderdale Beach from $2.5M (Haute Residence, ours) or $3.4M (Florida YIMBY, July 2026). St. Regis Bahia Mar: 79 resort homes are not in our count of 160.
+- Checks: 56 tests, 952 pages with 0 errors, two listings at two widths. The build took over two minutes this time (normally 35 to 90 seconds); the database answered in 2 to 5 seconds. Watch it.
+- **Research idea:** a short "Is this project still going ahead?" line on every unbuilt listing, with the date we last checked and the source. No other Miami site we saw dates this.
+- **Next round:** towers, or the dated "last checked" line.

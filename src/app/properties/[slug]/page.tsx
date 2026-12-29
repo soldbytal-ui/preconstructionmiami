@@ -26,7 +26,7 @@ import InquiryForm from '@/components/projects/InquiryForm';
 import { heroPhone } from '@/lib/hero-phone';
 import { pairsWith, pairSlug } from '@/lib/compare';
 import { DETAILS } from '@/lib/listing-details';
-import { ON_HOLD, SALES_PAUSED } from '@/lib/on-hold';
+import { ON_HOLD, SALES_PAUSED, holdWord } from '@/lib/on-hold';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices } from '@/lib/sourced';
 import FloorStory from '@/components/next/FloorStory';
 import TulaPicker from '@/components/next/TulaPicker';
@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]);
   // Built from the listing's own fields so search results never show a stale storey count or price
   const stage: Record<string, string> = { PRE_LAUNCH: 'planned', PRE_CONSTRUCTION: 'planned', UNDER_CONSTRUCTION: 'under-construction', NEAR_COMPLETION: 'nearly finished', COMPLETED: 'completed' };
-  const what = `${project.floors ? `${project.floors}-storey ` : ''}${ON_HOLD[slug] ? 'unfinished' : stage[project.status] || 'new'} condo ${project.floors && project.floors >= 12 ? 'tower' : 'project'}`;
+  const what = `${project.floors ? `${project.floors}-storey ` : ''}${ON_HOLD[slug] ? holdWord(slug) : stage[project.status] || 'new'} condo ${project.floors && project.floors >= 12 ? 'tower' : 'project'}`;
   const description = fitDesc([
     `${project.name} is a ${what} in ${area}${project.developer?.name ? ` by ${project.developer.name.replace(/\.$/, '')}` : ''}.`,
     project.totalUnits ? `${project.totalUnits.toLocaleString()} residences${project.soldOut ? ', sold out' : project.priceMin ? ` from ${formatPrice(project.priceMin)}` : ''}.` : project.priceMin && !project.soldOut ? `From ${formatPrice(project.priceMin)}.` : '',
@@ -253,7 +253,7 @@ export default async function PropertyDetailPage({ params }: Props) {
           <div><dt>{ci.label === 'Est. Completion' ? 'Estimated completion' : ci.label}</dt><dd>{ci.value}</dd></div>
           {project.developer && <div><dt>Developer</dt><dd><Link href={`/developers/${project.developer.slug}`}>{project.developer.name}</Link></dd></div>}
           {project.architect && <div><dt>Architect</dt><dd><ArchitectLinks field={project.architect} profiles={architectProfiles} /></dd></div>}
-          <div><dt>Status</dt><dd>{[project.soldOut ? 'Sold out' : ON_HOLD[project.slug] ? '' : STATUS_LABELS[project.status] || project.status, ON_HOLD[project.slug]].filter(Boolean).join('. ')}</dd></div>
+          <div><dt>Status</dt><dd>{[project.soldOut ? 'Sold out' : ON_HOLD[project.slug] ? 'On hold' : STATUS_LABELS[project.status] || project.status, ON_HOLD[project.slug]].filter(Boolean).join('. ')}</dd></div>
           <div className="keep g"><FollowButton gpt projectId={project.id} projectName={project.name} /></div>
         </dl>
 

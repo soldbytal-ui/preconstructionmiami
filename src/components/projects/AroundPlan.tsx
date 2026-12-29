@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { direction, eyeHeight, RADIUS_M, sayAbove, spread, type AroundTower, type Stage } from '@/lib/around';
 
-const STAGE_TEXT: Record<Stage, string> = { proposed: 'proposed, not approved yet', planned: 'planned', building: 'being built', near: 'nearly finished', hold: 'started, work on hold' };
+const STAGE_TEXT: Record<Stage, string> = { proposed: 'proposed, not approved yet', planned: 'planned', building: 'being built', near: 'nearly finished', hold: 'on hold' };
 const R = 200, S = R / RADIUS_M, FIRST = 6;
 const feet = (m: number) => Math.max(10, Math.round((m * 3.28084) / 10) * 10).toLocaleString('en-US');
 

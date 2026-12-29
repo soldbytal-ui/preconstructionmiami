@@ -427,3 +427,6 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 
 ## 2026-12-28 21:26 UTC: accuracy of project stages
 - "On hold" stage added across pages, guides and llms.txt; two disputed projects now carry sourced notes; one wrong developer credit removed; llms.txt no longer prices sold-out projects. Audit 952 pages, 0 errors.
+
+## 2026-12-29 03:28 UTC: thin listings, fourth batch
+- Eleven more listings carry their own sourced text; 44 done, about 134 left. Natiivo Fort Lauderdale corrected to "on hold" in guides, lists and llms.txt. Audit 952 pages, 0 errors.
