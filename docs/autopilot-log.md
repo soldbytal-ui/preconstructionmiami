@@ -2516,3 +2516,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Recheck in early January:** did the Mercedes-Benz loan close? Did Mandarin Oriental restart sales? Did Legacy restart?
 - **Research idea:** a public "stalled and disputed projects" page, dated and sourced. Two broker sites already publish one; ours could link each to its place on the map. Needs a lawyer's read first because it names companies in court.
 - **Next round:** tower batch 24.
+
+## 29 Dec 2026, 00:27 UTC round: tower batch 24, and a pin on the wrong building
+- **Five more hand-built towers** (125 of 177), `heroBatch24.ts`: Four Seasons Fort Lauderdale (from an aerial of the finished building), Casa Cipriani Miami Beach and Gaia (one full published view each), Armani/Casa Pompano and 72 Carlyle (close views only, so the outline is our reading). Skyline pictures, two listing drawings and two share cards redrawn.
+- **Four Seasons Fort Lauderdale stood on the Conrad**, one block north. Pin, outline and 3D position moved about 80 m; before and after in `data/corrections/2026-12-29-four-seasons-position.json`. This is the second wrong pin found while building towers (The Crosby was the first): check the pin against the aerial for each remaining one.
+- Avenia left out: only rooms are published in what we could open.
+- Checks: 56 tests, 952 pages with 0 errors, two towers in the test city, three listings at two widths.
+- **Research:** three.js is at r187; the core work goes to the new WebGPU renderer. Our city view uses the older renderer and the tile library that goes with it, so staying on 0.169 is still right.
+- **Next round:** SEO and content, listings with short descriptions, fourth batch.

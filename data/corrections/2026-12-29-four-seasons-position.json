@@ -1,0 +1,87 @@
+{
+ "why": "The Four Seasons pin and outline stood on the Conrad (551 N Fort Lauderdale Beach Blvd, named as such in OpenStreetMap), one block north. 525 is the ship-shaped block to its south, plain in the Esri aerial. Outline traced from that aerial. Before -> after.",
+ "four-seasons-fort-lauderdale": {
+  "latitude": [
+   26.130828,
+   26.130125
+  ],
+  "longitude": [
+   -80.104099,
+   -80.10438
+  ],
+  "footprint": [
+   "Conrad outline",
+   {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1048203,
+       26.1300082
+      ],
+      [
+       -80.1047302,
+       26.1299417
+      ],
+      [
+       -80.1045401,
+       26.1299364
+      ],
+      [
+       -80.1045301,
+       26.1299094
+      ],
+      [
+       -80.1035996,
+       26.1299094
+      ],
+      [
+       -80.1035996,
+       26.1300981
+      ],
+      [
+       -80.1036088,
+       26.1301608
+      ],
+      [
+       -80.1036484,
+       26.1302372
+      ],
+      [
+       -80.1037148,
+       26.1302967
+      ],
+      [
+       -80.1037998,
+       26.1303323
+      ],
+      [
+       -80.1038697,
+       26.1303406
+      ],
+      [
+       -80.1045301,
+       26.1303406
+      ],
+      [
+       -80.1045401,
+       26.1303136
+      ],
+      [
+       -80.1047302,
+       26.1303083
+      ],
+      [
+       -80.1048203,
+       26.1302418
+      ],
+      [
+       -80.1048203,
+       26.1300082
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+}
