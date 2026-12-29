@@ -2563,3 +2563,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: 56 tests, 3D city, Map and Satellite at 1440 and 390, one city start per visit, no page errors. Mapbox test needs a `composite` source in the empty style, or the detailed towers never load.
 - Google openings by us: 0 for this item.
 - Next (functions): sun by floor slider, or registered-name search. "Circle this tower" is already there ("Fly around").
+
+## 29 Dec 2026, 12:31 UTC round: "Is it going ahead?" on the listings
+- **97 of the 150 unfinished projects now answer "Is it going ahead?"**: begun, not begun as far as we have found, or a warning, with the last published word, its source and the day we last looked (`src/lib/progress.ts`; section `#progress` on the listing; the chat has it too). A test fails when that line and the listing's status disagree.
+- **Collecting it showed seven listings that were wrong** (`data/corrections/2026-12-29-is-it-going-ahead.json`). Raleigh at Rosewood was shown as under construction for 2027 by SHVO: the site was sold to Nahla Capital in October 2025, nothing has begun, 52 homes, 2031, and its old price is gone. Bungalow East has not begun. Onix Delray Beach and Shoma Bay have. The Berkeley 2029, ORA 2030, EDITION Edgewater 2029.
+- The best source by far: CondoBlackBook's monthly tables of groundbreaking and completion dates (Miami-Dade, and Broward with Palm Beach). Go through both each month, then change `LOOKED`.
+- **53 still without a line.** Check these first, because we call them under construction with no source read: rosewood-residences-hillsboro-beach, botanic, nobe-parc, riva, glass-house-boca-raton, andare, villa17, millux-place, smart-brickell-iii, one-w12, palma, the-delmore, ocean-house, la-mare, cassia, waldorf-astoria-pompano-beach.
+- Unresolved: Shoma Bay completion late 2027 (developer) or mid-2028 (CondoBlackBook, October 2026). Ombelle: work on the ground reported before the official start.
+- Checks: 57 tests, 950 pages with 0 errors, three listings at two widths, five guides read.
+- **Research idea:** the same last word as a column in the pipeline table and its CSV download. No other site we saw offers that list, and reporters could link to it.
+- **Next round:** the 16 unverified "under construction" listings, then the pipeline column. After that, towers.

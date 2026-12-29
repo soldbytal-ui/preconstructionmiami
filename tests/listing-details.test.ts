@@ -19,3 +19,14 @@ test('a stopped project is never called under construction', () => {
   assert.ok(onHold(p)); assert.equal(projectFacts([p]).building.length, 0);
   for (const s of [...Object.keys(ON_HOLD), ...Object.keys(SALES_PAUSED)]) assert.ok(DETAILS[s], s);
 });
+
+test('the last word on building work agrees with the status on the listing', async () => {
+  const { gunzipSync } = await import('node:zlib'), { readFileSync } = await import('node:fs');
+  const { PROGRESS_SLUGS, progressOf } = await import('../src/lib/progress');
+  const rows: any[] = JSON.parse(gunzipSync(readFileSync('data/saved-copy.json.gz')).toString()).tables.projects, status = new Map(rows.map((p) => [p.slug, p.status]));
+  for (const slug of PROGRESS_SLUGS) {
+    const p = progressOf(slug)!, st = status.get(slug); assert.ok(p.source?.url, slug);
+    if (p.stage === 'started') assert.ok(st === 'UNDER_CONSTRUCTION' || st === 'NEAR_COMPLETION' || st === 'COMPLETED', `${slug} ${st}`);
+    if (p.stage === 'waiting') assert.equal(st, 'PRE_CONSTRUCTION', slug);
+  }
+});

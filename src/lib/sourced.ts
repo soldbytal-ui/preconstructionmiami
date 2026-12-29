@@ -9,6 +9,7 @@ const CBB = 'https://www.condoblackbook.com/blog/';
 export const SRC: Record<string, Src> = {
   nov: { name: 'CondoBlackBook', date: 'November 30, 2026', url: CBB + 'november-2026-miami-dade-luxury-preconstruction-condo-updates' },
   oct: { name: 'CondoBlackBook', date: 'October 16, 2026', url: CBB + 'october-2026-miami-dade-luxury-preconstruction-condo-updates' },
+  sep: { name: 'CondoBlackBook', date: 'September 11, 2026', url: CBB + 'september-2026-miami-dade-luxury-preconstruction-condo-updates' },
   aug: { name: 'CondoBlackBook', date: 'August 21, 2026', url: CBB + 'august-2026-miami-dade-luxury-preconstruction-condo-updates' },
   jun: { name: 'CondoBlackBook', date: 'June 17, 2026', url: CBB + 'june-2026-miami-new-development-and-preconstruction-condo-news' },
   may: { name: 'CondoBlackBook', date: 'May 29, 2026', url: CBB + 'may-2026-miami-new-development-and-preconstruction-condo-news' },
@@ -158,7 +159,6 @@ export const FACTS: Record<string, Sourced> = {
   'the-links-estates': { from: 34000000, src: 'stein' },
   'origin-residences': { from: 1200000, src: 'stein' },
   'shoma-bay': { from: 400000, words: 'The $400,000s', src: 'stein' },
-  'raleigh-at-rosewood-residences': { from: 8000000, words: 'About $8 million', src: 'steinMia' },
   '72-carlyle-miami-beach': { from: 1800000, src: 'steinMia' },
   'mercedes-benz-places-miami': { from: 750000, note: 'as given at launch', src: 'lux' },
   'elle-residences-miami': { from: 600000, note: 'as given at launch', src: 'lux' },

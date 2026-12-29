@@ -26,6 +26,7 @@ import InquiryForm from '@/components/projects/InquiryForm';
 import { heroPhone } from '@/lib/hero-phone';
 import { pairsWith, pairSlug } from '@/lib/compare';
 import { DETAILS } from '@/lib/listing-details';
+import { progressOf, HEAD, LOOKED } from '@/lib/progress';
 import { ON_HOLD, SALES_PAUSED, holdWord } from '@/lib/on-hold';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices } from '@/lib/sourced';
 import FloorStory from '@/components/next/FloorStory';
@@ -217,7 +218,7 @@ export default async function PropertyDetailPage({ params }: Props) {
   const two = [...new Set(galleryImages.map((x) => x.url).filter((u) => u && u !== hero && u !== project.mainImageUrl))].slice(0, 2);
   const backdrop: string | null = galleryImages.map((x) => x.url).find((u) => u && u !== hero) || project.mainImageUrl;
   const credit = projectImages.credit?.label ? String(projectImages.credit.label) : done ? 'Picture supplied by the developer' : 'Developer’s rendering';
-  const detail = DETAILS[project.slug];
+  const detail = DETAILS[project.slug], progress = done ? null : progressOf(project.slug);
   const sourced = done ? undefined : FACTS[project.slug], source = sourced?.src ? SRC[sourced.src] : null, steps = sourced?.steps || [];
   const stageLine: Record<string, string> = { PRE_LAUNCH: 'Construction has not started', PRE_CONSTRUCTION: 'Construction has not started', UNDER_CONSTRUCTION: 'It is under construction', NEAR_COMPLETION: 'It is nearly finished', COMPLETED: 'It is finished' };
   const opening = `${[project.totalUnits && `${Number(project.totalUnits).toLocaleString('en-US')} homes`, project.floors && `${project.floors} ${project.floors === 1 ? 'floor' : 'floors'}`].filter(Boolean).join(' on ') || 'New homes'}${project.neighborhood ? ` in ${project.neighborhood.name}` : ''}${project.developer ? `, by ${project.developer.name.replace(/\.$/, '')}` : ''}. ${ON_HOLD[project.slug] || (SALES_PAUSED[project.slug] ? `${stageLine[project.status]}. ${SALES_PAUSED[project.slug]}` : stageLine[project.status]) || ''}${!done && !SALES_PAUSED[project.slug] && !ci.overdue && /20\d\d/.test(ci.value) ? `, with completion expected in ${ci.value}` : ''}.`;
@@ -311,6 +312,14 @@ export default async function PropertyDetailPage({ params }: Props) {
                     {project.longDescription || project.description}
                   </Markdown>
                 </div>
+              )}
+
+              {progress && (
+                <section className="gblock" id="progress">
+                  <div className="sectitle"><div><h2>Is it going ahead?</h2></div></div>
+                  <div className="story"><p><strong>{HEAD[progress.stage]}</strong> {progress.text}</p></div>
+                  <p className="muted">Source: <a href={progress.source.url} target="_blank" rel="noopener nofollow">{progress.source.name}</a>, {progress.source.date}. We last looked on {LOOKED}. A newer report may exist.</p>
+                </section>
               )}
 
               {detail && (

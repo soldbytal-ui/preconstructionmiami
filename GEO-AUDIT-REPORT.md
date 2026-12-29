@@ -433,3 +433,6 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 
 ## 2026-12-29 09:30 UTC: thin listings, fifth batch
 - Twelve more listings carry their own text with named, dated sources; 56 done, about 120 left. Six facts corrected in listings, FAQ answers and llms.txt. Audit 0 errors.
+
+## 2026-12-29 12:31 UTC: question and answer with a date on 97 listings
+- "Is it going ahead?" with a direct first sentence, a named and dated source and the day we last looked: the kind of answer AI search quotes. Seven listings corrected on the way. Audit 950 pages, 0 errors.
