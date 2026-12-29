@@ -2588,3 +2588,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: 57 tests, 953 pages with 0 errors, two listings and the pipeline page at two widths, CSV read back.
 - **Research idea:** a link from each unbuilt listing to the city's own permit search (Miami has iBuild, the county its own), so a buyer can check the building work without us.
 - **Next round:** towers (52 left without a hand-built model). Then the rest of the projects without a line.
+
+## 29 Dec 2026, 18:34 UTC round: tower batch 25
+- **Five more hand-built towers** (130 of 177), `heroBatch25.ts`, all finished buildings: Arte Surfside, Villa Valencia, The Standard Residences Midtown, NoMad Residences Wynwood and Onda. Shapes from published views and an aerial photo of each lot; every outline was laid over the aerial and fits. Skyline pictures redrawn; Villa Valencia's listing drawing and share card too.
+- The Standard's roof sign is left out on purpose (a brand mark).
+- Not done, no usable outside picture: The Well Bay Harbor, Domus Brickell Park, District 225, ONE W12, Smart Brickell II, Avenia. Rosewood Hillsboro Beach has only close views, and its pin is on the Intracoastal side.
+- Checks: 57 tests, 953 pages with 0 errors, three listings opened at 1440 and 390 with no page errors.
+- **Research idea:** the finished buildings have hand-built models now, so their pages could show "which floor is this home on?": pick a floor and the model lights that floor up.
+- **Next round:** SEO/content: the 31 unfinished projects without an "Is it going ahead?" line, then listings without their own text.
