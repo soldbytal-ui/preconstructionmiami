@@ -2546,3 +2546,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - No outline yet: 130 Biscayne, 1250 West, 9301 East Bay Harbor. The Standard Midtown's outline is slightly skewed.
 - **Research idea:** the same overlay for the construction-sites list (offices, rentals), which has not been checked this way.
 - **Next round:** SEO and content, thin listings, fifth batch, each with a "canceled or foreclosure" search.
+
+## 29 Dec 2026, 09:30 UTC round: thin listings, fifth batch
+- **Twelve more listings got a sourced section** (56 in all): E11EVEN Beyond, The Standard Brickell, Ocean Terrace, The Cloud One, Atelier, 72 Carlyle, Alhambra Parc, Frida Kahlo Wynwood, Vista Harbor, Seven Park, HUB Miami, Season One.
+- **Facts corrected** (`data/corrections/2026-12-29-thin-listings-5.json`): Seven Park is under construction (ground broken November 2025). HUB Miami no longer shows 2027: no start, loan or progress found since its 2023 launch. Alhambra Parc 2028. Atelier 146 homes, no confirmed date. Vista Harbor 2029. The Standard Brickell 46 floors.
+- **HUB Miami is not marked "On hold"**, because only one brokerage page calls it halted. Its listing says plainly what we did not find. Move it to `ON_HOLD` if a newspaper or the developer confirms.
+- Unresolved: E11EVEN Beyond 449 (developer), 456 (contractor), 461 (launch, ours) or 550 (Florida YIMBY) homes. Vista Harbor 234, 242 or 253 homes. Seven Park 121 or 124.
+- **Research idea:** six of these twelve had a published start date that passed with no report of a start (HUB, Cloud One, Alhambra Parc, Frida Kahlo, Ocean Terrace, 72 Carlyle). A "start date passed, no start reported" note could be a small standard line on every unbuilt listing.
+- **Next round:** towers, or the dated "last checked" line.

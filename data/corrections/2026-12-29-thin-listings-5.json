@@ -1,0 +1,43 @@
+{
+ "why": "Fifth batch of thin listings, sources in src/lib/listing-details.ts. Texts, FAQ and meta description brought in line. Before -> after.",
+ "alhambra-parc": {
+  "estCompletion": [
+   "2027",
+   "2028"
+  ]
+ },
+ "seven-park": {
+  "status": [
+   "PRE_CONSTRUCTION",
+   "UNDER_CONSTRUCTION"
+  ]
+ },
+ "hub-miami": {
+  "estCompletion": [
+   "2027",
+   null
+  ]
+ },
+ "atelier-residences-miami": {
+  "estCompletion": [
+   "2027",
+   null
+  ],
+  "totalUnits": [
+   148,
+   146
+  ]
+ },
+ "vista-harbor-residences-and-yacht-club": {
+  "estCompletion": [
+   "TBD",
+   "2029"
+  ]
+ },
+ "the-standard-residences-brickell": {
+  "floors": [
+   45,
+   46
+  ]
+ }
+}

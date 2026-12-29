@@ -430,3 +430,6 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 
 ## 2026-12-29 03:28 UTC: thin listings, fourth batch
 - Eleven more listings carry their own sourced text; 44 done, about 134 left. Natiivo Fort Lauderdale corrected to "on hold" in guides, lists and llms.txt. Audit 952 pages, 0 errors.
+
+## 2026-12-29 09:30 UTC: thin listings, fifth batch
+- Twelve more listings carry their own text with named, dated sources; 56 done, about 120 left. Six facts corrected in listings, FAQ answers and llms.txt. Audit 0 errors.

@@ -387,4 +387,109 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'The Real Deal', date: 'October 14, 2025', url: 'https://therealdeal.com/miami/2025/10/14/brickell-condo-hotel-rebrands-offers-higher-commissions/' }, { name: 'Florida YIMBY', date: 'June 2025', url: 'https://floridayimby.com/2025/06/construction-starts-on-visions-at-brickell-station-at-1120-sw-3rd-avenue-miami-fl-33130.html' }, { name: 'Josh Stein Realtor', date: 'read December 29, 2026', url: 'https://joshsteinrealtor.com/new-construction/visions-at-brickell-station/' }],
   },
+  'e11even-residences-beyond': {
+    sizes: 'About 400 to 2,700 sq ft',
+    text: [
+      'This is the second of two 65-floor towers side by side. The first, E11EVEN Hotel & Residences, has the hotel. Work here began in June 2023, the structure had reached floor 62 in March 2026, and in May the contractor said it was near full height. Delivery was last given as May 2027.',
+      'The number of homes differs by source: 449 on the developer’s own page, 456 from the contractor, and 461 when sales began, which is the figure we use. The recorded condo declaration will settle it. Homes are sold furnished, from studios to two bedrooms.',
+      'Launch papers set a minimum stay of 30 days for rentals here, while the first tower was sold with daily rentals. Check the condo documents and the city’s rules before you count on rental income.',
+    ],
+    src: [{ name: 'JM&A (contractor)', date: 'May 20, 2026', url: 'https://www.jm-a.com/about/news/e11even-beyond-topping-out/' }, { name: 'Florida YIMBY', date: 'March 18, 2026', url: 'https://floridayimby.com/2026/03/construction-nears-topping-out-on-e11even-club-residences-beyond-in-downtown-miami.html' }, { name: 'RehubMiami', date: 'October 27, 2026', url: 'https://www.rehubmiami.com/blog/e11even-residences-beyond-guide' }],
+  },
+  'the-standard-residences-brickell': {
+    sizes: 'About 500 to 1,100 sq ft',
+    text: [
+      'The tower reached its full 46 floors in the first half of 2026. It was announced with 45. It stands beside LOFTY Brickell, a 44-floor tower by the same developers, and both are expected to be finished in August 2027. One $513 million loan pays for the two.',
+      'All 422 homes are sold furnished: studios, one-bedroom and two-bedroom homes.',
+      'Shared spaces include a rooftop pool, a spa with a hammam on the tenth floor, a restaurant on the ninth, a bowling alley and a screening room. We found no published rental rules, so ask for them before you sign if you plan to rent.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'June 24, 2026', url: 'https://floridayimby.com/2026/06/lofty-brickell-and-the-standard-residences-brickell-reach-full-architectural-height-at-one-brickell-riverfront.html' }, { name: 'RehubMiami', date: 'October 27, 2026', url: 'https://www.rehubmiami.com/blog/standard-residences-brickell-miami-guide' }],
+  },
+  'ocean-terrace-residences': {
+    text: [
+      'The 76 homes are of two kinds. The 20-floor tower has 52 residences, from one bedroom with a den to five bedrooms. Another 24 are furnished resort residences. A 42-room hotel shares the site, so check which kind of home a price is for.',
+      'Robert A.M. Stern Architects designed the interiors and Enea the gardens. A public park by Raymond Jungles is part of the plan. The spa belongs to a private members’ club, so ask whether membership comes with a home.',
+      'We found no report that building has begun. A demolition permit was issued in January 2026, and a permit for the new building followed in October. Completion is given as 2029.',
+    ],
+    src: [{ name: 'Josh Stein Realtor', date: 'checked December 27, 2026', url: 'https://joshsteinrealtor.com/new-construction/ocean-terrace-residences/' }],
+  },
+  'the-cloud-one-hotel-and-residences': {
+    sizes: 'About 450 to 2,200 sq ft',
+    text: [
+      'The 85 homes fill the top three of eight floors, above a hotel run by the German brand The Cloud One. Fifteen of them are two-level penthouses with ceilings up to 22 feet.',
+      'Sales began in June 2025. Building was due to start later that year and finish in late 2027. We found no report of a start, so ask about it before you rely on that date.',
+      'MAWD designed the interiors. Residents and hotel guests get a rooftop pool, a restaurant, a fitness center and a sauna.',
+    ],
+    src: [{ name: 'PROFILE Miami', date: 'June 10, 2025', url: 'https://profilemiami.com/miamirealestate/2025/6/10/german-based-lifestyle-brand-the-cloud-one-hotels-launches-sales-of-the-cloud-one-hotel-amp-residences-wynwood' }],
+  },
+  'atelier-residences-miami': {
+    sizes: 'About 360 to 1,500 sq ft',
+    text: [
+      'Most of this building is studios: 118 of the 146 homes. There are also 12 one-bedroom homes, 12 with two bedrooms, and four villas. The sizes above come from the 2024 plan, which had 148 homes, so check them against the current floor plan.',
+      'The developer reported a groundbreaking in August 2026. The 2027 completion date of the earlier plans has not been confirmed since, so we show no date.',
+      'Homes come furnished, with interiors by Pfeifer Haus, and owners can join a rental program if they wish. Check the condo documents and the city’s rules before you count on rental income.',
+    ],
+    src: [{ name: 'RehubMiami', date: 'October 27, 2026', url: 'https://www.rehubmiami.com/blog/atelier-residences-miami-guide' }],
+  },
+  '72-carlyle-miami-beach': {
+    text: [
+      'The building is in North Beach, not on the ocean itself. Owners get beach service through a club run by Boucher Brothers.',
+      'The 134 homes have one to three bedrooms, plus penthouses, with 10-foot ceilings and Gaggenau kitchens. Arquitectonica is the architect, and Piero Lissoni designed the interiors.',
+      'More than 35,000 square feet is shared, with a pool, a padel court, a spa and a music room. Short-term rentals are not allowed. Completion is given as late 2028, and we found no report yet that building has begun.',
+    ],
+    src: [{ name: 'RehubMiami', date: 'October 21, 2026', url: 'https://www.rehubmiami.com/blog/72-carlyle-north-beach-guide' }],
+  },
+  'alhambra-parc': {
+    sizes: 'About 860 to 2,800 sq ft',
+    text: [
+      'The project closed a construction loan of about $100 million in June 2026. At that point 22 of the 74 homes were presold, and building was due to begin in the fall. We found no report that it has. Delivery is now given as 2028; earlier papers said 2027.',
+      'The loan announcement describes 74 homes on eight floors. The project’s own site has also shown 78 homes on nine. We use the first, so ask which plan is in the contract.',
+      'Owners may rent a home once a year, on a long lease. That rules out short stays. Residents share rooftop pools, a garden with outdoor kitchens and a gym with Technogym equipment.',
+    ],
+    src: [{ name: 'The Real Deal', date: 'June 5, 2026', url: 'https://therealdeal.com/miami/2026/06/05/mg-developer-vertical-developments-nab-alhambra-parc-loan/' }, { name: 'OFTMW', date: 'read December 29, 2026', url: 'https://www.oftmw.com/projects/alhambra-parc/' }, { name: 'citybiz', date: 'June 8, 2026', url: 'https://www.citybiz.co/article/856928/berkadia-arranges-100m-construction-loan-for-luxury-mixed-use-condominium-development-in-coral-gables-florida/' }, { name: 'RehubMiami', date: 'read December 29, 2026', url: 'https://www.rehubmiami.com/blog/alhambra-parc-coral-gables-guide' }],
+  },
+  'frida-kahlo-wynwood-residences': {
+    sizes: 'About 400 to 1,170 sq ft',
+    text: [
+      'The 244 homes are in two connected buildings on NW 29th Street, one of 8 floors and one of 14. Many have a separate office space. The drawings show the painter’s likeness on one of the walls.',
+      'PMG and LNDMRK Development bought the one-acre site for $20 million in 2023. Building was expected to begin in November 2026. We have not seen a report that it did. Completion is given as 2029.',
+      'The plan includes a 5,000-square-foot health center by Baker Health. The project is sold as open to short-term rentals. Check the condo documents and the city’s rules before you count on rental income.',
+    ],
+    src: [{ name: 'Mason Real Estate', date: 'January 27, 2026', url: 'https://masonre.com/pmg-lndmrk-launch-frida-kahlo-branded-condos-in-wynwood/' }, { name: 'OFTMW', date: 'verified November 9, 2026', url: 'https://www.oftmw.com/projects/frida-kahlo-wynwood-residences/' }],
+  },
+  'vista-harbor-residences-and-yacht-club': {
+    sizes: 'About 500 to 930 sq ft',
+    text: [
+      'The plan has changed several times. In November 2025 it had 234 homes on 12 floors, in March 2026 it had 242, and a project page read in November 2026 gives 253 homes and 15 floors. We show the first figures until the final plan is filed, so ask which one the contract uses.',
+      'The site has 650 feet along the Miami River. A private marina is planned for yachts up to 250 feet, with a boardwalk along the water. About 37,000 square feet is shared, including a rooftop pool, a fitness center and two pickleball courts.',
+      'The two towers have their own lobbies, and at launch only the west tower was sold with stays from seven days. Check the condo documents and the city’s rules before you count on rental income. Building is expected to begin in 2027 and finish in 2029.',
+    ],
+    src: [{ name: 'Florida Condo News', date: 'March 25, 2026', url: 'https://floridacondonews.com/vista-harbor-residences-yacht-club-sales/' }, { name: 'OFTMW', date: 'November 13, 2026', url: 'https://www.oftmw.com/projects/vista-harbor-residences/' }],
+  },
+  'seven-park': {
+    sizes: 'About 500 to 1,650 sq ft',
+    text: [
+      'Ground was broken in November 2025. By November 2026 more than 65% of the deep foundation work was done. A $32.5 million loan covers the foundation stage. The structure is planned to top out, and the building to be finished, in 2027.',
+      'Homes range from studios to three bedrooms. Reports give 121 or 124 homes. The building stands across from Peter Bluesten Park, and has shops at street level.',
+      'About 30,000 square feet is shared, with a pool, two hot tubs, a sauna and a cold plunge. Sales papers say short-term rentals are allowed. Check the condo documents and the city’s rules before you count on rental income.',
+    ],
+    src: [{ name: 'Discover South Florida', date: 'December 17, 2026', url: 'https://www.discoversouthflorida.com/blog/seven-park-lands-a-32m-loan-for-small-hallandale-condos' }, { name: 'Florida YIMBY', date: 'November 2025', url: 'https://floridayimby.com/2025/11/seven-park-residences-breaks-ground-at-218-to-220-se-seventh-street-in-hallandale-beach.html' }],
+  },
+  'hub-miami': {
+    text: [
+      'The project was launched in November 2023 with building due to start in early 2024. We found no report of a start, a construction loan or any progress since, and one brokerage page now lists it as halted. The 2027 date given at launch is no longer realistic, so we show none.',
+      'The plan is 306 homes, from studios to two bedrooms, above about 245,000 square feet of offices, next to the Brightline station. The shared floors would be the 22nd, with a gym, a spa and work rooms, and the roof, with a pool and a bar.',
+      'Before you pay a deposit, ask the sales team in writing whether contracts are being signed, when work will begin and how your deposit is held.',
+    ],
+    src: [{ name: 'Miami Condo Investments', date: 'updated December 5, 2026', url: 'https://www.miamicondoinvestments.com/hub-miami-condos' }, { name: 'JMC Real Estate', date: 'November 4, 2026', url: 'https://jmc.realestate/neighborhoods/overtown/condominiums/hub-miami-residences/' }],
+  },
+  'season-one-brickell': {
+    sizes: '432 to 1,017 sq ft',
+    text: [
+      'The plan puts 88 homes and 60 hotel rooms in one tower. Some pages say 80 homes and 21 floors; the count here follows the plan reported in March 2025.',
+      'Homes are sold furnished. There is a pool deck on the eighth floor, a bar on the roof, a gym, and a restaurant and shops at street level.',
+      'In late 2026 it was still taking reservations, which is a step before contracts. An office building from 1950 stood on the site when the plan was reported, and we found no report that work has begun. Completion is given as 2028.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'March 2025', url: 'https://floridayimby.com/2025/03/season-one-brickell-planned-for-1200-sw-2nd-avenue-miami-fl.html' }, { name: 'Miami Condo Lifestyle', date: 'read December 29, 2026', url: 'https://www.miamicondolifestyle.com/season-one-brickell.php' }],
+  },
 };
