@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { dataFetch } from './dataFetch';
 import { honest } from './sourced';
+import { withoutMerged } from './merged';
 
 const SUPABASE_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://fnyrtptmcazhmoztmuay.supabase.co';
@@ -15,8 +16,8 @@ const SUPABASE_ANON_KEY =
 // deployment instead of over 6 hours. Change it only with `node scripts/bump-data-version.mjs`, which also records the version
 // now live: that one's saved answers are the safety net while the database is down. Use it sparingly: each change makes the
 // build re-read everything once.
-const DATA_VERSION = '2026-12-29T03:30';
-const PREVIOUS_VERSION = '2026-12-29T00:36';
+const DATA_VERSION = '2026-12-29T06:38';
+const PREVIOUS_VERSION = '2026-12-29T03:30';
 
 // The redesign shows a price only when lib/sourced.ts has its source, so stored ones are swapped here, once, for every page.
 const walk = (v: any): any => (Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? (() => { const o: any = {}; for (const k in v) o[k] = walk(v[k]); return 'priceMin' in o ? honest(o) : o; })() : v);
@@ -49,7 +50,8 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     // 6 hours. The database is a free-tier instance that has frozen at the same hour on 30 Nov and 1 Dec 2026, after
     // busy mornings of ~700 pages re-reading it. Edits made through the admin tower editor or the listing pipeline
     // refresh their pages at once (POST /api/revalidate); only edits made directly in the Supabase dashboard wait.
-    fetch: async (input: RequestInfo | URL, init?: RequestInit) => {
+    fetch: async (asked: RequestInfo | URL, init?: RequestInit) => {
+      const input = asked instanceof Request ? asked : withoutMerged(String(asked));
       if (typeof window !== 'undefined') return init?.method && init.method !== 'GET' ? fetch(input, init) : sourcedOnly(await fetch(input, init));
       const res = await dataFetch(input, init, { version: DATA_VERSION, previous: PREVIOUS_VERSION, saved: () => savedAnswer(String(input instanceof Request ? input.url : input), init), savedFirst: savedFirst(String(input instanceof Request ? input.url : input)) });
       return init?.method && init.method !== 'GET' ? res : sourcedOnly(res);

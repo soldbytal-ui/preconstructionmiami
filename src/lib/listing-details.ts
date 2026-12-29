@@ -378,4 +378,13 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'The Real Deal', date: 'November 27, 2024', url: 'https://therealdeal.com/miami/2024/11/27/david-martin-russell-galbut-complete-five-park-miami-beach' }, { name: 'Terra', date: 'read December 29, 2026', url: 'https://terragroup.com/projects/five-park' }, { name: 'Florida YIMBY', date: 'November 25, 2024', url: 'https://floridayimby.com/2024/11/five-park-miami-beachs-tallest-tower-is-now-complete-at-500-alton-road.html' }],
   },
+  'melia-residences-miami': {
+    sizes: '490 to 675 sq ft',
+    text: [
+      'This is the building first sold as Visions at Brickell Station. Meliá Hotels joined in October 2025 and the name changed, so older plans and prices carry the old one. Some papers give the address as 1120 SW 3rd Avenue and others as 1136; it is one site.',
+      'The 110 furnished studios and one-bedroom homes are sold as condo-hotel units. Check the condo documents and the city’s rules before you count on rental income, and ask what the hotel company keeps.',
+      'Ground was broken in May 2025. By October 2025, 58 homes were presold and a $30 million construction loan was in place, with completion about 20 months away.',
+    ],
+    src: [{ name: 'The Real Deal', date: 'October 14, 2025', url: 'https://therealdeal.com/miami/2025/10/14/brickell-condo-hotel-rebrands-offers-higher-commissions/' }, { name: 'Florida YIMBY', date: 'June 2025', url: 'https://floridayimby.com/2025/06/construction-starts-on-visions-at-brickell-station-at-1120-sw-3rd-avenue-miami-fl-33130.html' }, { name: 'Josh Stein Realtor', date: 'read December 29, 2026', url: 'https://joshsteinrealtor.com/new-construction/visions-at-brickell-station/' }],
+  },
 };

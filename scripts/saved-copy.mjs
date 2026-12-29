@@ -16,6 +16,7 @@ for (const t of ['projects', 'neighborhoods', 'developers', 'blog_posts', 'build
   }
   const had = old?.tables[t]?.length || 0;
   if (rows.length < had && !process.argv.includes('--allow-fewer')) throw new Error(`${t}: ${rows.length} rows, ${had} before. Nothing written.`);
+  if (t === 'projects') { const gone = [...readFileSync('src/lib/merged.ts', 'utf8').matchAll(/'([\w-]+)': '[\w-]+'/g)].map((m) => m[1]); for (const g of gone) { const i = rows.findIndex((r) => r.slug === g); if (i >= 0) rows.splice(i, 1); } }
   tables[t] = rows; console.log(t, rows.length);
 }
 writeFileSync(f, gzipSync(JSON.stringify({ at: new Date().toISOString(), tables }), { level: 9 }));

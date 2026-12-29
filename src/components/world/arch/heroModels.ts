@@ -192,7 +192,7 @@ export const HERO_LITE = new Set(['four-seasons-fort-lauderdale', 'casa-cipriani
 // Models whose metal and glass need a sky with contrast to mirror (heroSurface.cityEnvironment)
 export const HERO_REFLECT = new Set([...HERO_LITE, 'mercedes-benz-places-miami', 'villa-miami', 'aria-reserve-north-tower', 'casa-bella', 'delano-residences-miami']);
 // Compass bearing each model's front looks toward. Faena's V opens onto the Miami River, to the south-south-east of the site.
-export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 165, 'waldorf-astoria-residences-miami': 180,
+export const HERO_FACING: Record<string, number> = { 'faena-residences-miami': 142, 'waldorf-astoria-residences-miami': 180,
   // Aria Reserve's broad sides look at the bay (east) and the city: flow-through homes, bay views east and sunset views west
   // (developer fact sheet). Mercedes-Benz Places has a north and a south tower whose homes face east and west (its floor
   // plans); the front rendering looks east over it to the bay, so that side is the west one. Villa's long side runs along

@@ -2533,3 +2533,15 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: 56 tests, 952 pages with 0 errors, two listings at two widths. The build took over two minutes this time (normally 35 to 90 seconds); the database answered in 2 to 5 seconds. Watch it.
 - **Research idea:** a short "Is this project still going ahead?" line on every unbuilt listing, with the date we last checked and the source. No other Miami site we saw dates this.
 - **Next round:** towers, or the dated "last checked" line.
+
+## 29 Dec 2026, 06:29 UTC round: every pin laid over an aerial photo
+- **All 177 projects' pins and outlines checked against an aerial** (tool: /home/claude/m5/pins; Esri picture for viewing only). Lots that are empty or under construction in the picture can only be checked for being the right lot, not the exact spot.
+- **Faena stood on Wind by Neo**, an existing condo tower. Moved about 100 m south to the empty riverfront lot at 24 SW 4th St. Outline traced from the aerial; the model now faces 142 degrees, square to the river, so both towers fit the lot. The model is a little wide for it (113 m, measured off a rendering).
+- **The Crosby's 3D tower was still one block south.** Its pin moved on 28 December, but the 3D tower stands on the middle of the *outline*, which had not. Lesson: always move pin and outline together, and look at `placeProfiles.ts` (SPOT).
+- Eight pins stood on a street or a neighbor's lot, 18 to 60 m out: Meliá, JEM, Palma, Ocean House, The Avenue, The Village, The Links, Miami Design Residences. Moved to the middle of their own outline.
+- **Two listings were one building:** Visions at Brickell Station was renamed Meliá in October 2025. The row stays in the database; `src/lib/merged.ts` leaves it out everywhere and its address leads to Meliá. 176 projects now. Meliá got a sourced section.
+- Everything before and after: `data/corrections/2026-12-29-pins-and-outlines.json`.
+- Checks: 56 tests, 950 pages with 0 errors, three pages at two widths.
+- No outline yet: 130 Biscayne, 1250 West, 9301 East Bay Harbor. The Standard Midtown's outline is slightly skewed.
+- **Research idea:** the same overlay for the construction-sites list (offices, rentals), which has not been checked this way.
+- **Next round:** SEO and content, thin listings, fifth batch, each with a "canceled or foreclosure" search.

@@ -1,0 +1,224 @@
+{
+ "why": "Every project's pin and outline was laid over an aerial photo (Esri) on 29 Dec 2026. Faena's outline was on Wind by Neo, an existing condo tower; its site is the vacant riverfront lot just south (24 SW 4th St; The Real Deal 18 Nov 2025: '1.8-acre vacant riverfront site', beside Wind, Ivy and Mint; address point in OpenStreetMap 25.77006,-80.19419). The Crosby's outline was still one block south although its pin was moved on 28 Dec, and the 3D tower stands on the outline. The other pins stood on the street or a neighbor's lot, outside their own outline: moved to the middle of it. Before -> after.",
+ "faena-residences-miami": {
+  "latitude": [
+   25.770948,
+   25.769883
+  ],
+  "longitude": [
+   -80.193847,
+   -80.19425
+  ],
+  "footprint": [
+   {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1937202,
+       25.7709613
+      ],
+      [
+       -80.1936946,
+       25.7702307
+      ],
+      [
+       -80.1945872,
+       25.7702032
+      ],
+      [
+       -80.1946137,
+       25.7709333
+      ],
+      [
+       -80.1937202,
+       25.7709613
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.19457,
+       25.7702201
+      ],
+      [
+       -80.19372,
+       25.7702201
+      ],
+      [
+       -80.19372,
+       25.7699185
+      ],
+      [
+       -80.193775,
+       25.7698194
+      ],
+      [
+       -80.194015,
+       25.7696528
+      ],
+      [
+       -80.19425,
+       25.7694817
+      ],
+      [
+       -80.194525,
+       25.7693422
+      ],
+      [
+       -80.19457,
+       25.7693557
+      ],
+      [
+       -80.19457,
+       25.7702201
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "the-crosby-miami-worldcenter": {
+  "footprint": [
+   {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.193718,
+       25.779497
+      ],
+      [
+       -80.19297,
+       25.779515
+      ],
+      [
+       -80.19297,
+       25.779922
+      ],
+      [
+       -80.193718,
+       25.779904
+      ],
+      [
+       -80.193718,
+       25.779497
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1936946,
+       25.780046
+      ],
+      [
+       -80.1932425,
+       25.780046
+      ],
+      [
+       -80.1932425,
+       25.7803451
+      ],
+      [
+       -80.1936946,
+       25.7803451
+      ],
+      [
+       -80.1936946,
+       25.780046
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "visions-at-brickell-station": "Same building as melia-residences-miami, renamed in October 2025 (The Real Deal 14 Oct 2025). Row kept; the site leaves it out (src/lib/merged.ts) and its address leads to the Melia page. Melia: architect added (DTI Architects, Florida YIMBY June 2025).",
+ "melia-residences-miami": {
+  "latitude": [
+   25.762988,
+   25.762802
+  ],
+  "longitude": [
+   -80.199038,
+   -80.199185
+  ]
+ },
+ "jem-private-residences": {
+  "latitude": [
+   25.784009,
+   25.784345
+  ],
+  "longitude": [
+   -80.190681,
+   -80.190985
+  ]
+ },
+ "palma-miami-beach": {
+  "latitude": [
+   25.855949,
+   25.855774
+  ],
+  "longitude": [
+   -80.124233,
+   -80.124336
+  ]
+ },
+ "ocean-house-surfside": {
+  "latitude": [
+   25.881999,
+   25.882042
+  ],
+  "longitude": [
+   -80.122189,
+   -80.121593
+  ]
+ },
+ "the-avenue-coral-gables": {
+  "latitude": [
+   25.732183,
+   25.732377
+  ],
+  "longitude": [
+   -80.261535,
+   -80.26137
+  ]
+ },
+ "the-village-at-coral-gables": {
+  "latitude": [
+   25.742755,
+   25.742893
+  ],
+  "longitude": [
+   -80.265235,
+   -80.265404
+  ]
+ },
+ "the-links-estates": {
+  "latitude": [
+   25.76261,
+   25.762449
+  ],
+  "longitude": [
+   -80.14528,
+   -80.145241
+  ]
+ },
+ "miami-design-residences": {
+  "latitude": [
+   25.813135,
+   25.812889
+  ],
+  "longitude": [
+   -80.194679,
+   -80.194573
+  ]
+ }
+}

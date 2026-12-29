@@ -52,6 +52,7 @@ const nextConfig = {
       { source: '/blog/top-pre-construction-condos-in-sunny-isles-beach-2026', destination: '/new-condos-sunny-isles-beach', permanent: true },
       { source: '/blog/top-pre-construction-condos-sunny-isles-beach-2026', destination: '/new-condos-sunny-isles-beach', permanent: true },
       // Listings removed from the site
+      { source: '/properties/visions-at-brickell-station', destination: '/properties/melia-residences-miami', permanent: true },
       { source: '/properties/riva-fort-lauderdale', destination: '/new-condos-fort-lauderdale', permanent: true },
       { source: '/properties/gale-fort-lauderdale', destination: '/new-condos-fort-lauderdale', permanent: true },
       { source: '/properties/solemar-residences', destination: '/new-condos-hollywood', permanent: true },
