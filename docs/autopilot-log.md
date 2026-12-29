@@ -2573,3 +2573,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: 57 tests, 950 pages with 0 errors, three listings at two widths, five guides read.
 - **Research idea:** the same last word as a column in the pipeline table and its CSV download. No other site we saw offers that list, and reporters could link to it.
 - **Next round:** the 16 unverified "under construction" listings, then the pipeline column. After that, towers.
+
+## 29 Dec 2026: daily news check
+- Published three: Mount Sinai's Little Havana hospital plan; Atlas Air to the former Spirit campus in Dania Beach; Industrious at Miami Worldcenter. Photos from Wikimedia Commons, 4 Firecrawl credits.
+- New good source: https://www.groundbreak.city/miami (dated stories, reads with WebFetch). The Real Deal does not open from here.
+- Not used: Flow's full control of the Biscayne 85 site (first reported 4 December), T3 FAT Village office finished, the year-end lists. Shorecrest closed a $157M construction loan in February 2026 (Haute Residence): check that listing's status.
