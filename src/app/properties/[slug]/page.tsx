@@ -47,6 +47,9 @@ import FloorPlans from '@/components/projects/FloorPlans';
 import ArchitectLinks from '@/components/projects/ArchitectLinks';
 import { architectProfileSlugs } from '@/lib/architects';
 
+// Picture hosts browsers can no longer open (the Onda site's security certificate is for another name, December 2026). The listing keeps the links.
+const GONE_HOSTS = /^https:\/\/ondaresidences\.com\//;
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -192,7 +195,7 @@ export default async function PropertyDetailPage({ params }: Props) {
     try { amenities = JSON.parse(project.amenities); } catch { amenities = []; }
   }
   const projectImages = (project.images as any) || {};
-  const galleryImages = Array.isArray(projectImages.gallery) ? projectImages.gallery as { url: string; alt?: string; type?: 'rendering' | 'photo' | 'aerial' }[] : [];
+  const galleryImages = (Array.isArray(projectImages.gallery) ? projectImages.gallery as { url: string; alt?: string; type?: 'rendering' | 'photo' | 'aerial' }[] : []).filter((g) => !GONE_HOSTS.test(g?.url || ''));
   const floorPlanImages = Array.isArray(projectImages.floorPlans) ? projectImages.floorPlans as { url: string; label?: string }[] : [];
 
   // The 3D tile: this tower with the nearest listed towers from the same area, tallest first

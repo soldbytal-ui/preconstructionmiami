@@ -2594,5 +2594,6 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - The Standard's roof sign is left out on purpose (a brand mark).
 - Not done, no usable outside picture: The Well Bay Harbor, Domus Brickell Park, District 225, ONE W12, Smart Brickell II, Avenia. Rosewood Hillsboro Beach has only close views, and its pin is on the Intracoastal side.
 - Checks: 57 tests, 953 pages with 0 errors, three listings opened at 1440 and 390 with no page errors.
-- **Research idea:** the finished buildings have hand-built models now, so their pages could show "which floor is this home on?": pick a floor and the model lights that floor up.
+- Found on the way: 11 of Onda's 12 pictures sit on ondaresidences.com, whose security certificate is for another name, so browsers show them broken. The listing page now skips that host (`GONE_HOSTS`); the database still holds the links. A check of every listing picture was stopped by a safety check and not run; one picture per host was tested, and the other three hosts answer.
+- **Research idea:** copies of outside listing pictures on our own storage, where the source allows it, so a developer's site going down cannot break a listing.
 - **Next round:** SEO/content: the 31 unfinished projects without an "Is it going ahead?" line, then listings without their own text.
