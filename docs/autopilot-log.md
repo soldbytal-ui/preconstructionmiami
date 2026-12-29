@@ -2578,3 +2578,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Published three: Mount Sinai's Little Havana hospital plan; Atlas Air to the former Spirit campus in Dania Beach; Industrious at Miami Worldcenter. Photos from Wikimedia Commons, 4 Firecrawl credits.
 - New good source: https://www.groundbreak.city/miami (dated stories, reads with WebFetch). The Real Deal does not open from here.
 - Not used: Flow's full control of the Biscayne 85 site (first reported 4 December), T3 FAT Village office finished, the year-end lists. Shorecrest closed a $157M construction loan in February 2026 (Haute Residence): check that listing's status.
+
+## 29 Dec 2026, 15:33 UTC round: the "under construction" listings with no source, checked
+- All 16 checked, and Shorecrest and Ombelle too (`data/corrections/2026-12-29-under-construction-check.json`). **Not begun after all:** NoBe PARC, Villa17 and Riva Residenze. **Begun, though we said planned:** Shorecrest (April 2026; now 98 homes, 28 floors, 2027, from $3.5M) and Ombelle (August 2026).
+- **The Delmore, Surfside:** work reported halted since February 2026 for want of construction insurance; DAMAC says it is going ahead for 2029. The listing gives both sides. It is not marked "On hold", because the developer disputes it.
+- "Is it going ahead?" now covers 119 projects. The pipeline CSV has four new columns: last report, source, date and link.
+- Villa17 sources disagree: RehubMiami (October, county roll shows a parking lot) against OFTMW ("broke ground 2024, estimated"). We follow the first.
+- New good source: https://www.miamibuilds.com/blog/B7, 66 towers with the stage reached and a date.
+- Checks: 57 tests, 953 pages with 0 errors, two listings and the pipeline page at two widths, CSV read back.
+- **Research idea:** a link from each unbuilt listing to the city's own permit search (Miami has iBuild, the county its own), so a buyer can check the building work without us.
+- **Next round:** towers (52 left without a hand-built model). Then the rest of the projects without a line.

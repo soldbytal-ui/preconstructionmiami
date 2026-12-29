@@ -1,0 +1,52 @@
+{
+ "why": "Check of the listings called under construction without a source read. Sources in src/lib/progress.ts. Before -> after.",
+ "nobe-parc-miami-beach": {
+  "status": [
+   "UNDER_CONSTRUCTION",
+   "PRE_CONSTRUCTION"
+  ],
+  "timeline": "'Ground broken early 2026' removed"
+ },
+ "villa17": {
+  "status": [
+   "UNDER_CONSTRUCTION",
+   "PRE_CONSTRUCTION"
+  ],
+  "estCompletion": [
+   "2027",
+   null
+  ]
+ },
+ "riva-residenze": {
+  "status": [
+   "UNDER_CONSTRUCTION",
+   "PRE_CONSTRUCTION"
+  ]
+ },
+ "shorecrest-west-palm-beach": {
+  "status": [
+   "PRE_CONSTRUCTION",
+   "UNDER_CONSTRUCTION"
+  ],
+  "estCompletion": [
+   "2028",
+   "2027"
+  ],
+  "totalUnits": [
+   100,
+   98
+  ],
+  "floors": [
+   27,
+   28
+  ],
+  "price": "from $2.7M to $3.5M"
+ },
+ "ombelle-residences": {
+  "status": [
+   "PRE_CONSTRUCTION",
+   "UNDER_CONSTRUCTION"
+  ]
+ },
+ "the-delmore-surfside": "kept as under construction; the listing now says work was reported halted, with the developer's answer"
+}

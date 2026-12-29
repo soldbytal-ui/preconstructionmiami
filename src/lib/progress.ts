@@ -7,7 +7,24 @@ import { SRC } from './sourced';
 import { DETAILS } from './listing-details';
 export const LOOKED = 'December 29, 2026';
 export type Stage = 'started' | 'waiting' | 'stopped';
-type Row = [Stage, string, /** a key in SRC, or an index into the project's own DETAILS sources */ keyof typeof SRC | number];
+const MORE = {
+  mb: { name: 'Miami Builds', date: 'October 12, 2026', url: 'https://www.miamibuilds.com/blog/B7' },
+  yRosewood: { name: 'Florida YIMBY', date: 'February 9, 2026', url: 'https://floridayimby.com/2026/02/vertical-construction-tops-out-at-rosewood-residences-hillsboro-beach.html' },
+  yGlass: { name: 'Florida YIMBY', date: 'December 1, 2026', url: 'https://floridayimby.com/2026/12/glass-house-boca-raton-tops-out-at-280-east-palmetto-park-road-in-downtown-boca-raton.html' },
+  traded: { name: 'Traded', date: 'February 19, 2026', url: 'https://traded.co/blog/forth-development-tops-off-51-unit-botanic-residences-with-no-rental-restrictions-in-west-brickell/' },
+  nichols: { name: 'Nichols Architects', date: 'May 6, 2026', url: 'https://www.nicholsarch.com/posts/waldorf-astoria-residences-pompano-beach-reaches-topping-off-milestone/' },
+  desimone: { name: 'DeSimone, the structural engineer', date: 'August 28, 2026', url: 'https://www.desimone.com/newsroom/ocean-house-surfside-tops-out-in-florida' },
+  mci: { name: 'Miami Condo Investments', date: 'January 21, 2026', url: 'https://www.miamicondoinvestments.com/construction-watch/cassia-residences-at-coral-gables-tops-off' },
+  millux: { name: 'Miami Condo Investments', date: 'December 4, 2026', url: 'https://www.miamicondoinvestments.com/millux-place-miami-condos' },
+  ziegel: { name: 'Ziegelbaum Group', date: 'December 20, 2026', url: 'https://ziegelbaumgroup.com/fort-lauderdale-development-tracker/' },
+  shore: { name: 'RehubMiami', date: 'October 5, 2026', url: 'https://www.rehubmiami.com/blog/shorecrest-west-palm-beach-guide' },
+  ombelle: { name: 'OFTMW', date: 'November 12, 2026', url: 'https://www.oftmw.com/projects/ombelle/' },
+  nobe: { name: 'RehubMiami', date: 'October 27, 2026', url: 'https://www.rehubmiami.com/blog/nobe-parc-miami-beach-pre-construction-guide' },
+  villa17: { name: 'RehubMiami', date: 'October 23, 2026', url: 'https://www.rehubmiami.com/blog/villa17-miami-beach-guide' },
+  riva: { name: 'The Florida Real Estate Specialist', date: 'reviewed December 2026', url: 'https://thefloridarealestatespecialist.com/new-construction/riva-residenze/' },
+  delmore: { name: 'Josh Stein Realtor, quoting Insurance Business and Moneywise', date: 'December 26, 2026', url: 'https://joshsteinrealtor.com/new-construction/the-delmore-surfside/' },
+} as const;
+type Row = [Stage, string, /** a key in SRC, or an index into the project's own DETAILS sources */ keyof typeof SRC | keyof typeof MORE | number];
 const ROWS: Record<string, Row> = {
   // Work has begun
   '14roc-miami': ['started', 'Ground was broken in June 2026, and the permit for the structure followed.', 'dec'],
@@ -20,7 +37,7 @@ const ROWS: Record<string, Row> = {
   'cora': ['started', 'Ground was broken in April 2026, and a $67.5 million construction loan closed.', 'jul'],
   'cove-miami': ['started', 'Ground was broken in March 2026.', 'aug'],
   'edge-house-miami': ['started', 'Ground was broken in March 2025. The structure was going up in October 2026.', 'oct'],
-  'ella-miami-beach': ['started', 'It was listed as under construction in December 2026.', 'stein'],
+  'ella-miami-beach': ['started', 'The building reached its full height in March 2026. Completion is expected in early 2027.', 'mb'],
   'faena-residences-miami': ['started', 'An $817 million construction loan closed, and ground was broken in November 2026.', 'dec'],
   'four-seasons-private-residences-coconut-grove': ['started', 'Ground was broken in November 2025. The structure was going up in August 2026.', 'aug'],
   'icon-beach-residences': ['started', 'Ground was reported broken in the July 2026 update.', 'bJul'],
@@ -47,7 +64,7 @@ const ROWS: Record<string, Row> = {
   'the-lincoln-coconut-grove': ['started', 'Ground was broken in June 2026.', 'oct'],
   'the-links-estates': ['started', 'It was listed as under construction in December 2026.', 'stein'],
   'the-perigon': ['started', 'The building has reached its full height.', 'stein'],
-  'the-residences-at-shell-bay': ['started', 'It was listed as under construction in December 2026.', 'stein'],
+  'the-residences-at-shell-bay': ['started', 'The building reached its full height in March 2026.', 'mb'],
   'the-residences-at-six-fisher-island': ['started', 'Ground was broken in September 2024. The balcony glass was going in during September 2026.', 'sep'],
   'the-rider-residences': ['started', 'Ground was broken in February 2025, and the building reached its full height in September 2026.', 'oct'],
   'the-st-regis-residences-sunny-isles': ['started', 'The south tower is going up. The north tower had not started in November 2026.', 'nov'],
@@ -69,6 +86,25 @@ const ROWS: Record<string, Row> = {
   'domus-brickell-center': ['started', 'Ground was broken in September 2025.', 0],
   'olara-west-palm-beach': ['started', 'The tower had reached the 11th of its 26 floors in May 2026.', 0],
   'one-twenty-brickell-residences': ['started', 'Ground was broken in April 2025.', 1],
+  'ombelle-residences': ['started', 'Ground was broken in August 2026, and the foundations were being drilled in the fall. Completion is expected in 2028.', 'ombelle'],
+  'shorecrest-west-palm-beach': ['started', 'Ground was broken in April 2026, after a $157 million construction loan closed in February.', 'shore'],
+  'rosewood-residences-hillsboro-beach': ['started', 'The building reached its full height in February 2026. Completion was expected in early 2027.', 'yRosewood'],
+  'botanic-residences': ['started', 'The building had reached its full height of eight floors by February 2026.', 'traded'],
+  'glass-house-boca-raton': ['started', 'The building reached its full height in November 2026. Completion is expected in late 2027.', 'yGlass'],
+  'waldorf-astoria-pompano-beach': ['started', 'The tower had reached its full height by May 2026.', 'nichols'],
+  'ocean-house-surfside': ['started', 'The building had reached its full 12 floors by August 2026.', 'desimone'],
+  'cassia-residences': ['started', 'The building had reached its full height by January 2026.', 'mci'],
+  'millux-place-miami': ['started', 'It was listed as under construction, with completion in 2027.', 'millux'],
+  'andare-residences-by-pininfarina': ['started', 'Ground was broken in May 2025. It was still going up in December 2026.', 'ziegel'],
+  'smart-brickell-iii': ['started', 'Work began in December 2024, and completion was expected in March 2028.', 'mb'],
+  'one-w12-residences': ['started', 'Ground was broken in October 2025. Completion is expected in 2028.', 'mb'],
+  'palma-miami-beach': ['started', 'Ground was broken in December 2025. Completion is expected in late 2027.', 'mb'],
+  'la-mare-bay-harbor-islands': ['started', 'It was due in the second quarter of 2026. By October no finish had been reported, so ask for the present date.', 'mb'],
+  'okan-tower': ['started', 'The tower had reached its 50th floor in April 2026. Completion is expected in 2027.', 'mb'],
+  'baccarat-residences-miami': ['started', 'The tower had reached its 40th floor in March 2026. Completion is expected in early 2028.', 'mb'],
+  '9900-west': ['started', 'The building reached its full height in September 2025. A year later its completion had not been confirmed.', 'mb'],
+  'bay-harbor-towers': ['started', 'The building reached its full height in November 2025.', 'mb'],
+  'oasis-hallandale-east-tower': ['started', 'The west tower was delivered in August 2026. This east tower is due in 2027.', 'mb'],
   // Not begun, as far as published reports say
   '1250-west-avenue-miami-beach': ['waiting', 'A $507 million loan was reported in November 2026, with sales to open in 2027. No start date was given.', 'nov'],
   '619-brickell-by-nobu': ['waiting', 'The start is planned for 2027. A court has ordered a new hearing on the historic site. The report says the approvals already given still stand.', 'sep'],
@@ -84,7 +120,6 @@ const ROWS: Record<string, Row> = {
   'miami-design-residences': ['waiting', 'The start is planned for 2027.', 'may'],
   'ocean-terrace-residences': ['waiting', 'The permit for the new building was issued in the fall of 2026. We have found no report of a start.', 'nov'],
   'olin-palm-beach': ['waiting', 'The old buildings were being cleared in November 2026. We have found no report that the new building has begun.', 'bNov'],
-  'ombelle-residences': ['waiting', 'In September 2026 work on the ground was reported, with the official start still to come that year.', 'bSep'],
   'ora-by-casa-tua': ['waiting', 'The start is planned for the first quarter of 2027, with completion in 2030.', 'dec'],
   'palm-tree-residences-miami': ['waiting', 'The start is planned for April 2027.', 'jun'],
   'raffles-residences-coconut-grove': ['waiting', 'It is planned. The developer has bought the old condo on the site, and sales had not opened in November 2026.', 'nov'],
@@ -105,7 +140,11 @@ const ROWS: Record<string, Row> = {
   'season-one-brickell': ['waiting', 'It was taking reservations in late 2026. We have found no report of a start.', 1],
   'hub-miami': ['waiting', 'The start was planned for early 2024. We have found no report that it happened, and one brokerage page lists the project as halted.', 0],
   'mandarin-oriental-residences-west-palm-beach': ['waiting', 'Its early sales were reported paused in November 2026.', 0],
+  'nobe-parc-miami-beach': ['waiting', 'The site was cleared by May 2026, but no groundbreaking had been reported by October. Completion is given as late 2028.', 'nobe'],
+  'villa17': ['waiting', 'In October 2026 the county still listed the site as a parking lot, and the developer had published no delivery date.', 'villa17'],
+  'riva-residenze': ['waiting', 'The start was planned for 2025. We have found no report that it happened. Completion dates of late 2027 and 2028 are both given.', 'riva'],
   // Stopped, or in court
+  'the-delmore-surfside': ['stopped', 'The ground work was done by November 2025. Work was then reported halted from February 2026, because construction insurance could not be arranged. The developer, DAMAC, said in June 2026 that the project is going ahead and is on track for 2029. We have found no newer report that work has restarted.', 'delmore'],
   'legacy-at-miami-worldcenter': ['stopped', 'Work stopped in March 2024 at about the 16th of 50 floors. We have found no report of a restart.', 2],
   'natiivo-fort-lauderdale': ['stopped', 'It never began. A lender won the site in court in January 2026.', 0],
   'mercedes-benz-places-miami': ['stopped', 'Ground was broken in 2024, but a lender sued to foreclose in 2026. New financing was agreed in outline in September 2026, and we have found no report that it closed.', 0],
@@ -113,7 +152,7 @@ const ROWS: Record<string, Row> = {
 export const HEAD: Record<Stage, string> = { started: 'Yes, building has begun.', waiting: 'Building has not begun, as far as we have found.', stopped: 'Read this before you sign anything.' };
 export function progressOf(slug: string) {
   const r = ROWS[slug]; if (!r) return null;
-  const s = typeof r[2] === 'number' ? DETAILS[slug].src[r[2]] : SRC[r[2]];
+  const s = typeof r[2] === 'number' ? DETAILS[slug].src[r[2]] : r[2] in MORE ? MORE[r[2] as keyof typeof MORE] : SRC[r[2] as keyof typeof SRC];
   return { stage: r[0], text: r[1], source: s };
 }
 export const PROGRESS_SLUGS = Object.keys(ROWS);

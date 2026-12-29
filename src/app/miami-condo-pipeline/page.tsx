@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { onHold } from '@/lib/on-hold';
+import { progressOf, LOOKED } from '@/lib/progress';
 import type { Metadata } from 'next';
 import { throwIfOutage } from '@/lib/supabase';
 import { DEFAULT_OG, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo';
@@ -76,6 +77,7 @@ export default async function PipelinePage() {
   const building = byStage.filter((g) => g.key !== 'Planned' && g.key !== 'On hold').reduce((s, g) => s + g.units, 0);
   const tall = rows.filter((p) => p.heightIsPublished && (p.heightM || 0) >= 182.88).sort((a, b) => (b.heightM || 0) - (a.heightM || 0));
   const biggest = [...rows].sort((a, b) => (b.totalUnits || 0) - (a.totalUnits || 0)).slice(0, 10);
+  const withReport = rows.filter((p) => progressOf(p.slug)).length;
   const changed = await lastProjectUpdate();
   const updated = longDay(changed);
   const iso = isoDay(changed);
@@ -92,7 +94,7 @@ export default async function PipelinePage() {
     dateModified: iso, license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,
     creator: { '@type': 'Organization', name: 'PreConstructionMiami', url: 'https://preconstructionmiami.net' },
     spatialCoverage: 'Miami-Dade, Broward and Palm Beach counties, Florida, United States',
-    variableMeasured: ['Projects', 'Residences', 'Expected completion year', 'Construction stage', 'Storeys', 'Starting price'],
+    variableMeasured: ['Projects', 'Residences', 'Expected completion year', 'Construction stage', 'Storeys', 'Starting price', 'Last published report on building work'],
     distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${URL}/data.csv` }],
   };
 
@@ -161,6 +163,7 @@ export default async function PipelinePage() {
             <li>It covers condo projects listed on PreConstructionMiami in Miami-Dade, Broward and Palm Beach counties. It is not a census: projects we have not listed are not counted, and rental buildings are left out. Condos just announced are in <Link href="/construction#new-condos">All construction</Link>.</li>
             <li>Residence counts, storeys and completion dates come from developer announcements, city approvals and press reports, checked project by project.</li>
             <li>Finished buildings are excluded. Completion years are developer estimates.</li>
+            <li>The CSV also gives, for {withReport} of the {rows.length} projects, the last published report on the building work, with its source, date and link. We last went through them on {LOOKED}.</li>
           </ul>
           <p>Free to use with credit: <strong>PreConstructionMiami, &ldquo;Miami condo pipeline,&rdquo; {updated}, preconstructionmiami.net/miami-condo-pipeline</strong>.</p>
           <a href="/miami-condo-pipeline/data.csv" className="btn">Download the project list (CSV)</a>

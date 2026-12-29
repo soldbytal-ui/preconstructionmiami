@@ -436,3 +436,6 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 
 ## 2026-12-29 12:31 UTC: question and answer with a date on 97 listings
 - "Is it going ahead?" with a direct first sentence, a named and dated source and the day we last looked: the kind of answer AI search quotes. Seven listings corrected on the way. Audit 950 pages, 0 errors.
+
+## 2026-12-29 15:33 UTC: status facts and open data
+- 119 listings answer "Is it going ahead?" with a dated source; five statuses corrected. The pipeline dataset carries the last report and its link for each. Audit 953 pages, 0 errors.
