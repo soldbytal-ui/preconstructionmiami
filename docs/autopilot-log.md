@@ -2542,6 +2542,7 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Two listings were one building:** Visions at Brickell Station was renamed Meliá in October 2025. The row stays in the database; `src/lib/merged.ts` leaves it out everywhere and its address leads to Meliá. 176 projects now. Meliá got a sourced section.
 - Everything before and after: `data/corrections/2026-12-29-pins-and-outlines.json`.
 - Checks: 56 tests, 950 pages with 0 errors, three pages at two widths.
+- Looked at Faena once in the live 3D city: on its riverfront lot, Wind behind it (1 of 3 openings used on 29 December).
 - No outline yet: 130 Biscayne, 1250 West, 9301 East Bay Harbor. The Standard Midtown's outline is slightly skewed.
 - **Research idea:** the same overlay for the construction-sites list (offices, rentals), which has not been checked this way.
 - **Next round:** SEO and content, thin listings, fifth batch, each with a "canceled or foreclosure" search.
