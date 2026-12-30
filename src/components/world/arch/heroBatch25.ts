@@ -6,14 +6,7 @@ import { std, common, glazing, skyward } from './heroFive';
 import { flatEdge, floors, round } from './heroBatch3';
 import { buffers } from './heroBatch5';
 import { rect, corners, posts, tree, pave, dense, PAVE } from './heroBatch21';
-import { at, palms, bushes, side, rounds } from './heroFaces';
-
-/** A four-sided tiled roof with a flat top and a timber underside. */
-const hip = (B, x: number, z: number, w: number, d: number, y: number, h: number, run: number) => {
-  const a = [x - w / 2, x + w / 2, z - d / 2, z + d / 2], c = [a[0] + run, a[1] - run, a[2] + run, a[3] - run], l = Math.hypot(run, h), o = h / l, up = run / l;
-  const f = (p, q, r, s, n) => quad(B.tile, p, q, r, s, n, n, n, n); f([a[0], y, a[3]], [a[1], y, a[3]], [c[1], y + h, c[3]], [c[0], y + h, c[3]], [0, up, o]); f([a[1], y, a[2]], [a[0], y, a[2]], [c[0], y + h, c[2]], [c[1], y + h, c[2]], [0, up, -o]); f([a[1], y, a[3]], [a[1], y, a[2]], [c[1], y + h, c[2]], [c[1], y + h, c[3]], [o, up, 0]); f([a[0], y, a[2]], [a[0], y, a[3]], [c[0], y + h, c[3]], [c[0], y + h, c[2]], [-o, up, 0]);
-  lid(B.tile, rect(c[0], c[1], c[2], c[3]), y + h); sweep(B.wood, rect(a[0], a[1], a[2], a[3]), y - 0.3, flatEdge(0.32)); lid(B.wood, rect(a[0], a[1], a[2], a[3]), y - 0.3, false);
-};
+import { at, palms, bushes, side, rounds, hip } from './heroFaces';
 
 /* Arte, Surfside (Antonio Citterio Patricia Viel with Kobi Karp). A stepped pyramid seen from the ocean: thin travertine floors reach far past dark bronze-framed glass, and
  * from the middle up every floor or two is shorter on all sides, down to a small cap under one wide slab. Pool, lawn and timber deck lie toward the sand.

@@ -2649,3 +2649,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Nothing can be pushed since about 10:00 UTC:** GitHub answers 403 and shows this session with read access only. Local commits wait. A request for push access was opened at 12:43 UTC and got no answer. No rounds were built at 11:10 or 12:43.
 - Two stories written and checked, held in `data/news-held.json`: Mondrian South Beach (36 stories, 179 homes) and MiLine II ($84M loan). Only the photos are missing: Wikimedia answered 429, so wait before asking again.
 - 14 ROC is on our list already (`14roc-miami`).
+
+## 30 December 2026, 18:45 UTC round: Alina, Boca Raton, built by hand (135 of 177)
+- `heroBatch27.ts` `createAlina`: six blocks round the garden, laid out from an aerial photo, with cream bays, tiled roofs, terraces with pergolas and glass canopies, after the listing's own photo. It had been three plain blocks. SPOT is the middle of the whole campus. The 3D city does not draw finished buildings; it shows on the listing, Map and Satellite. `hip` (tiled roof) moved to `heroFaces.ts`.
+- Checks: types, 57 tests, 953 pages 0 errors, the listing at 1440 and 390 with no page errors.
+- **Still no push access (403). Three commits wait.** Wikimedia still refuses us; the two news stories wait for photos.
+- 15:43 UTC round built nothing.
