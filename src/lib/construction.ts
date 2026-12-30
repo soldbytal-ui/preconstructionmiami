@@ -15,6 +15,8 @@ export type ConstructionProject = {
   floors: number; floorsNote?: string; heightFt?: number; heightNote?: string;
   units?: number; unitsNote?: string; developer?: string; architect?: string; completion?: string; priceNote?: string;
   summary: string;
+  /** Slug of our own listing when the project has since been named and listed: the maps then draw that one */
+  listedAs?: string;
   /** Set when the 3D shape follows a published rendering rather than the generic block */
   modelNote?: string;
   modelSource?: { label: string; url: string }; sources: ConstructionSource[];

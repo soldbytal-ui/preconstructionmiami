@@ -108,7 +108,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
               <dl className="facts">
                 {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
               </dl>
-              <div className="chips"><Link href={`/miami-3d?construction=${p.slug}`}>See it on Miami 3D</Link><Link href="/construction">All construction</Link>{p.use === 'condo' && p.status !== 'completed' && <Link href="/contact-us">Ask about this condo</Link>}</div>
+              <div className="chips"><Link href={p.listedAs ? `/miami-3d?project=${p.listedAs}` : `/miami-3d?construction=${p.slug}`}>See it on Miami 3D</Link>{p.listedAs && <Link href={`/properties/${p.listedAs}`}>See the listing</Link>}<Link href="/construction">All construction</Link>{p.use === 'condo' && p.status !== 'completed' && <Link href="/contact-us">Ask about this condo</Link>}</div>
             </div>
             {render && (
               <figure className="render">

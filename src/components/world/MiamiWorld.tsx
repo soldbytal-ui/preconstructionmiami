@@ -171,7 +171,7 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
   const [sat, setSat] = useState(satellite);
   // Rail lines and stations (county open data), drawn only when asked for; ?transit=1 opens the map with them on
   // "All construction": offices, rental towers and other big non-condo towers, drawn as their own models
-  const [cons, setCons] = useState(false);
+  const [cons, setCons] = useState(true);
   // Simulated city motion (cars, boats, trains, planes): an illustration, set in the options panel. Off for reduced motion.
   const [traffic, setTraffic] = useState<'off' | 'light' | 'normal' | 'rush'>('normal');
   const motionRef = useRef<{ setNight: (v: boolean) => void; setTraffic: (t: 'off' | 'light' | 'normal' | 'rush') => void; setPaused: (p: boolean) => void } | null>(null);
@@ -186,7 +186,7 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
   }, []);
   const consPoints = useMemo<GeoJSON.FeatureCollection>(() => ({
     type: 'FeatureCollection',
-    features: constructionProjects.map((c) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [c.longitude, c.latitude] }, properties: { slug: c.slug, name: c.name, kind: C_USE[c.use].replace(' (tenure not stated)', ''), color: C_COLOR[c.use], floors: c.floors } })),
+    features: constructionProjects.filter((c) => !c.listedAs).map((c) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [c.longitude, c.latitude] }, properties: { slug: c.slug, name: c.name, kind: C_USE[c.use].replace(' (tenure not stated)', ''), color: C_COLOR[c.use], floors: c.floors } })),
   }), []);
   const [transit, setTransit] = useState(false);
   const [transitData, setTransitData] = useState<GeoJSON.FeatureCollection | null>(null);
@@ -733,9 +733,9 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
     Promise.all([import('./archLayer'), fetch('/construction-models.json').then((r) => (r.ok ? r.json() : null))]).then(([mod, json]) => {
       if (cancelled || !json?.projects) return;
       if (map.getLayer('w-cons')) map.removeLayer('w-cons');
-      const made = mod.createArchLayer('w-cons', json.projects, { night, sun, mobile: isTouch || narrow, onShown: () => {} });
+      const plan = json.projects.filter((m: any) => !constructionBySlug(m.slug)?.listedAs), made = mod.createArchLayer('w-cons', plan, { night, sun, mobile: isTouch || narrow, onShown: () => {} });
       map.addLayer(made.layer, map.getLayer('w-ex-pad') ? 'w-ex-pad' : undefined);
-      made.setActive(json.projects.map((m: any) => m.slug));
+      made.setActive(plan.map((m: any) => m.slug));
       consRef.current = made;
       // /miami-3d?construction=<slug> flies to that tower and opens its card
       const want = consLinked.current && constructionBySlug(consLinked.current);
@@ -1125,7 +1125,7 @@ export default function MiamiWorld({ satellite = false, onCity }: { satellite?: 
               <span className={`font-normal ${transit ? 'text-white/80' : 'text-[#506176]'}`}>{transit ? 'On' : 'Off'}</span>
             </button>
             <button type="button" onClick={() => setCons((v) => !v)} aria-pressed={cons} className={`mt-2 flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-medium ${cons ? 'border-[#081B30] bg-[#081B30] text-white' : 'border-black/10 text-[#081B30]'}`}>
-              <span>All construction: offices, rentals</span>
+              <span>Other proposed towers: offices, rentals</span>
               <span className={`font-normal ${cons ? 'text-white/80' : 'text-[#506176]'}`}>{cons ? 'On' : 'Off'}</span>
             </button>
             <div className="mt-2 rounded-lg border border-black/10 px-2.5 py-2">

@@ -33,6 +33,7 @@ export class LotsPlugin {
     lot.n = Math.ceil(lot.r * 2) + 2; lot.grid = new Int8Array(lot.n * lot.n);
     this.lots.set(id, lot); this.dirty.add(lot);
   }
+  remove(id: string) { const l = this.lots.get(id); if (l && this.lots.delete(id)) this.dirty.add(l); }
   private covers(l: Lot, x: number, z: number) {
     const gx = Math.floor(x - l.x + l.r) + 1, gz = Math.floor(z - l.z + l.r) + 1, i = gz * l.n + gx; if (gx < 0 || gz < 0 || gx >= l.n || gz >= l.n) return false;
     if (!l.grid[i]) { const cx = gx - 0.5 + l.x - l.r, cz = gz - 0.5 + l.z - l.r; l.grid[i] = l.rings.some((r) => inside(r, cx, cz)) ? 1 : -1; } return l.grid[i] === 1;

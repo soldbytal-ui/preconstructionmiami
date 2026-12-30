@@ -2626,3 +2626,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: 57 tests, 953 pages with 0 errors, three listings at 1440 and 390 with no page errors.
 - **Research idea:** three.js r188 (December 2026) fades between near and far versions of a model, but only with its newer renderer. We already have near and far versions; a simple fade of our own would hide the jump on the map.
 - **Next round:** SEO/content: first promised date against the date now, on the listings.
+
+## 30 December 2026, 06:39 UTC round (Tal's question: "do we not have a tower for everything thats proposed?")
+
+- Cause: the 3D city drew towers for homes on our own list only. The 114 other projects (offices, rentals, hotels, homes with no stated tenure) had models but showed only a name there; on Map and Satellite they were behind a switch that was off.
+- Now 112 of them stand in the 3D city, switched on from the start in all three maps ("Other proposed towers: offices, rentals"). Not drawn: the one that is finished, and 635 S. Dixie Highway, which is Banyan Tree Residences West Palm Beach on our own list (same developer, 88 homes, same corner; source added).
+- 79 pins moved onto their own lots with the county and state parcel registers, and models turned or slimmed to fit (`scripts/county/construction-lots.py`, `scripts/construction/lots.py --save`, then `models.py`). Before and after: `data/corrections/2026-12-30-construction-pins.json`. 3350 Biscayne had stood on 3333 Biscayne.
+- Clicking one flies to the tower; search finds them; the switch also puts back what stands on their lots today. Not shown behind the home page headline until the map is used, nor on listing maps.
+- Weak fits to look at some day: The HueHub, Arch Creek, Terrasse, Croissant Park, 125 N Birch (no lot found).
+- Checks: types, 57 tests, 953 pages 0 errors, 1280 and 390 wide, Map view. First tower 2.2 s, tenth 2.6 s on a 10 Mbit line.
+- Parked: first promised completion date against today's.

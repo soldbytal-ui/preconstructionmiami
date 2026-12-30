@@ -1,0 +1,875 @@
+{
+ "why": "Pins of other construction moved onto their own lots in the county and state parcel registers (public record), so the 3D towers stand on the right ground.",
+ "source": "Miami-Dade and Florida statewide parcel layers, read 30 December 2026",
+ "changes": [
+  {
+   "slug": "one-bayfront-plaza",
+   "before": [
+    25.772931,
+    -80.187829
+   ],
+   "after": [
+    25.773039,
+    -80.187949
+   ]
+  },
+  {
+   "slug": "namdar-250-sw-7th-street",
+   "before": [
+    25.766935,
+    -80.198391
+   ],
+   "after": [
+    25.766935,
+    -80.198571
+   ]
+  },
+  {
+   "slug": "miami-starlite-128-sw-7th-street",
+   "before": [
+    25.76688,
+    -80.196338
+   ],
+   "after": [
+    25.766826,
+    -80.196338
+   ]
+  },
+  {
+   "slug": "2900-terrace",
+   "before": [
+    25.80454,
+    -80.18841
+   ],
+   "after": [
+    25.804594,
+    -80.18823
+   ]
+  },
+  {
+   "slug": "mohawk-at-wynwood",
+   "before": [
+    25.803736,
+    -80.193868
+   ],
+   "after": [
+    25.803682,
+    -80.193808
+   ]
+  },
+  {
+   "slug": "forma-suites-200-ne-30th-street",
+   "before": [
+    25.805101,
+    -80.190914
+   ],
+   "after": [
+    25.804993,
+    -80.190674
+   ]
+  },
+  {
+   "slug": "livwrk-wynwood",
+   "before": [
+    25.800599,
+    -80.195367
+   ],
+   "after": [
+    25.800599,
+    -80.195666
+   ]
+  },
+  {
+   "slug": "biscayne-18-melo",
+   "before": [
+    25.793895,
+    -80.188386
+   ],
+   "after": [
+    25.794166,
+    -80.188626
+   ]
+  },
+  {
+   "slug": "7737-ne-2nd-avenue",
+   "before": [
+    25.846187,
+    -80.19257
+   ],
+   "after": [
+    25.846241,
+    -80.192211
+   ]
+  },
+  {
+   "slug": "palm-beach-atlantic-university-residence-hall",
+   "before": [
+    26.702787,
+    -80.053684
+   ],
+   "after": [
+    26.702733,
+    -80.053385
+   ]
+  },
+  {
+   "slug": "8000-east-drive-north-bay-village",
+   "before": [
+    25.854186,
+    -80.157569
+   ],
+   "after": [
+    25.854619,
+    -80.157509
+   ]
+  },
+  {
+   "slug": "70-nw-36th-street",
+   "before": [
+    25.810126,
+    -80.196814
+   ],
+   "after": [
+    25.81018,
+    -80.196814
+   ]
+  },
+  {
+   "slug": "7501-ne-2nd-avenue-little-river",
+   "before": [
+    25.844605,
+    -80.192451
+   ],
+   "after": [
+    25.844389,
+    -80.192391
+   ]
+  },
+  {
+   "slug": "rio-vista-apartments-413-nw-3rd-street",
+   "before": [
+    25.777109,
+    -80.201454
+   ],
+   "after": [
+    25.777109,
+    -80.201394
+   ]
+  },
+  {
+   "slug": "13400-sw-248th-street-homestead",
+   "before": [
+    25.536256,
+    -80.410122
+   ],
+   "after": [
+    25.536094,
+    -80.410062
+   ]
+  },
+  {
+   "slug": "2000-wynwood",
+   "before": [
+    25.795652,
+    -80.195331
+   ],
+   "after": [
+    25.79576,
+    -80.195331
+   ]
+  },
+  {
+   "slug": "the-aurelian-coral-gables",
+   "before": [
+    25.762624,
+    -80.257583
+   ],
+   "after": [
+    25.76257,
+    -80.257583
+   ]
+  },
+  {
+   "slug": "croissant-park-north-and-south",
+   "before": [
+    26.099219,
+    -80.141803
+   ],
+   "after": [
+    26.098624,
+    -80.141983
+   ]
+  },
+  {
+   "slug": "astor-progreso-village",
+   "before": [
+    26.131542,
+    -80.144003
+   ],
+   "after": [
+    26.131271,
+    -80.144542
+   ]
+  },
+  {
+   "slug": "sixty-uptown-magic-city",
+   "before": [
+    25.831784,
+    -80.190264
+   ],
+   "after": [
+    25.831784,
+    -80.190623
+   ]
+  },
+  {
+   "slug": "anatomia-allapattah",
+   "before": [
+    25.787001,
+    -80.220273
+   ],
+   "after": [
+    25.787001,
+    -80.220213
+   ]
+  },
+  {
+   "slug": "arthaus-fort-lauderdale",
+   "before": [
+    26.115927,
+    -80.146152
+   ],
+   "after": [
+    26.115927,
+    -80.146032
+   ]
+  },
+  {
+   "slug": "shelton-miami",
+   "before": [
+    25.89981,
+    -80.156412
+   ],
+   "after": [
+    25.899702,
+    -80.156412
+   ]
+  },
+  {
+   "slug": "1210-nw-2nd-avenue-overtown",
+   "before": [
+    25.786203,
+    -80.198743
+   ],
+   "after": [
+    25.786203,
+    -80.198923
+   ]
+  },
+  {
+   "slug": "wyn-tower",
+   "before": [
+    25.807897,
+    -80.199144
+   ],
+   "after": [
+    25.807897,
+    -80.198964
+   ]
+  },
+  {
+   "slug": "the-waterway-riviera-beach",
+   "before": [
+    26.787998,
+    -80.052052
+   ],
+   "after": [
+    26.788052,
+    -80.052052
+   ]
+  },
+  {
+   "slug": "calle-8-brickell",
+   "before": [
+    25.766015,
+    -80.197075
+   ],
+   "after": [
+    25.765961,
+    -80.197075
+   ]
+  },
+  {
+   "slug": "namdar-towers-50-ne-3rd-street",
+   "before": [
+    25.776824,
+    -80.19262
+   ],
+   "after": [
+    25.776608,
+    -80.19244
+   ]
+  },
+  {
+   "slug": "1725-kennedy-causeway-north-bay-village",
+   "before": [
+    25.84849,
+    -80.14966
+   ],
+   "after": [
+    25.848436,
+    -80.14984
+   ]
+  },
+  {
+   "slug": "helm-design-district",
+   "before": [
+    25.815027,
+    -80.190736
+   ],
+   "after": [
+    25.815243,
+    -80.190736
+   ]
+  },
+  {
+   "slug": "avalon-south-miami-ii",
+   "before": [
+    25.703702,
+    -80.289535
+   ],
+   "after": [
+    25.703648,
+    -80.289535
+   ]
+  },
+  {
+   "slug": "11-north-andrews-avenue",
+   "before": [
+    26.122468,
+    -80.14357
+   ],
+   "after": [
+    26.12263,
+    -80.14381
+   ]
+  },
+  {
+   "slug": "nema-3180-biscayne-boulevard",
+   "before": [
+    25.806936,
+    -80.189713
+   ],
+   "after": [
+    25.806774,
+    -80.189833
+   ]
+  },
+  {
+   "slug": "3516-nw-7th-avenue-allapattah",
+   "before": [
+    25.809595,
+    -80.207772
+   ],
+   "after": [
+    25.809433,
+    -80.207772
+   ]
+  },
+  {
+   "slug": "nomi-7-90",
+   "before": [
+    25.857677,
+    -80.209143
+   ],
+   "after": [
+    25.857623,
+    -80.209143
+   ]
+  },
+  {
+   "slug": "32-hundred-coral-springs",
+   "before": [
+    26.269451,
+    -80.250249
+   ],
+   "after": [
+    26.26983,
+    -80.250728
+   ]
+  },
+  {
+   "slug": "635-s-dixie-highway-west-palm-beach",
+   "before": [
+    26.708286,
+    -80.053988
+   ],
+   "after": [
+    26.708178,
+    -80.054048
+   ]
+  },
+  {
+   "slug": "1826-collins-avenue",
+   "before": [
+    25.794512,
+    -80.129636
+   ],
+   "after": [
+    25.794512,
+    -80.129696
+   ]
+  },
+  {
+   "slug": "soleste-palm-station-two",
+   "before": [
+    26.716664,
+    -80.056126
+   ],
+   "after": [
+    26.716772,
+    -80.056066
+   ]
+  },
+  {
+   "slug": "nexo-residences",
+   "before": [
+    25.903896,
+    -80.158343
+   ],
+   "after": [
+    25.903896,
+    -80.158283
+   ]
+  },
+  {
+   "slug": "120-s-dixie-highway-west-palm-beach",
+   "before": [
+    26.712481,
+    -80.0534
+   ],
+   "after": [
+    26.712643,
+    -80.05322
+   ]
+  },
+  {
+   "slug": "lev-2520-ne-191st-street",
+   "before": [
+    25.95196,
+    -80.150513
+   ],
+   "after": [
+    25.951798,
+    -80.150453
+   ]
+  },
+  {
+   "slug": "the-pattah",
+   "before": [
+    25.809218,
+    -80.216144
+   ],
+   "after": [
+    25.809218,
+    -80.216324
+   ]
+  },
+  {
+   "slug": "alida-residences-west-palm-beach",
+   "before": [
+    26.712337,
+    -80.055474
+   ],
+   "after": [
+    26.712121,
+    -80.055534
+   ]
+  },
+  {
+   "slug": "gwen-cherry-residences",
+   "before": [
+    25.836273,
+    -80.193192
+   ],
+   "after": [
+    25.836273,
+    -80.192952
+   ]
+  },
+  {
+   "slug": "grand-hyatt-miami-beach",
+   "before": [
+    25.792807,
+    -80.135496
+   ],
+   "after": [
+    25.792861,
+    -80.135436
+   ]
+  },
+  {
+   "slug": "gateway-2-ojus",
+   "before": [
+    25.963695,
+    -80.148656
+   ],
+   "after": [
+    25.963966,
+    -80.148836
+   ]
+  },
+  {
+   "slug": "3333-biscayne-boulevard",
+   "before": [
+    25.808258,
+    -80.189303
+   ],
+   "after": [
+    25.808258,
+    -80.189123
+   ]
+  },
+  {
+   "slug": "residences-at-464-fern-street",
+   "before": [
+    26.710178,
+    -80.054694
+   ],
+   "after": [
+    26.710124,
+    -80.054634
+   ]
+  },
+  {
+   "slug": "7915-east-drive-north-bay-village",
+   "before": [
+    25.850648,
+    -80.15724
+   ],
+   "after": [
+    25.850648,
+    -80.15712
+   ]
+  },
+  {
+   "slug": "7410-collins-avenue",
+   "before": [
+    25.85982,
+    -80.121322
+   ],
+   "after": [
+    25.859874,
+    -80.121382
+   ]
+  },
+  {
+   "slug": "534-datura-street",
+   "before": [
+    26.712278,
+    -80.056824
+   ],
+   "after": [
+    26.71217,
+    -80.056704
+   ]
+  },
+  {
+   "slug": "1836-biscayne-boulevard",
+   "before": [
+    25.794363,
+    -80.189379
+   ],
+   "after": [
+    25.794471,
+    -80.189439
+   ]
+  },
+  {
+   "slug": "magic-city-275-ne-60th-street",
+   "before": [
+    25.831206,
+    -80.190564
+   ],
+   "after": [
+    25.831206,
+    -80.190504
+   ]
+  },
+  {
+   "slug": "109-ne-2nd-street-fort-lauderdale",
+   "before": [
+    26.124231,
+    -80.142469
+   ],
+   "after": [
+    26.124447,
+    -80.142409
+   ]
+  },
+  {
+   "slug": "1680-alton-road",
+   "before": [
+    25.791559,
+    -80.141627
+   ],
+   "after": [
+    25.791343,
+    -80.141627
+   ]
+  },
+  {
+   "slug": "150-sw-7th-street",
+   "before": [
+    25.767015,
+    -80.196828
+   ],
+   "after": [
+    25.767015,
+    -80.197008
+   ]
+  },
+  {
+   "slug": "1008-east-ponce-coral-gables",
+   "before": [
+    25.761694,
+    -80.258307
+   ],
+   "after": [
+    25.761694,
+    -80.258427
+   ]
+  },
+  {
+   "slug": "namdar-101",
+   "before": [
+    25.773507,
+    -80.191734
+   ],
+   "after": [
+    25.773074,
+    -80.191494
+   ]
+  },
+  {
+   "slug": "283-catalonia-avenue-coral-gables",
+   "before": [
+    25.744962,
+    -80.260175
+   ],
+   "after": [
+    25.744962,
+    -80.260055
+   ]
+  },
+  {
+   "slug": "215-5th-street-west-palm-beach",
+   "before": [
+    26.718111,
+    -80.051207
+   ],
+   "after": [
+    26.718111,
+    -80.051327
+   ]
+  },
+  {
+   "slug": "spoke-aventura",
+   "before": [
+    25.96318,
+    -80.14918
+   ],
+   "after": [
+    25.963126,
+    -80.14912
+   ]
+  },
+  {
+   "slug": "12350-biscayne-boulevard",
+   "before": [
+    25.890388,
+    -80.163867
+   ],
+   "after": [
+    25.890442,
+    -80.163987
+   ]
+  },
+  {
+   "slug": "20-west-las-olas-boulevard",
+   "before": [
+    26.119394,
+    -80.143512
+   ],
+   "after": [
+    26.119069,
+    -80.144171
+   ]
+  },
+  {
+   "slug": "650-ne-2nd-ave",
+   "before": [
+    25.78098,
+    -80.190919
+   ],
+   "after": [
+    25.780872,
+    -80.190919
+   ]
+  },
+  {
+   "slug": "unidos-1445-north-miami-avenue",
+   "before": [
+    25.78899,
+    -80.194405
+   ],
+   "after": [
+    25.789044,
+    -80.194345
+   ]
+  },
+  {
+   "slug": "1428-nw-14th-ave",
+   "before": [
+    25.787975,
+    -80.219273
+   ],
+   "after": [
+    25.787975,
+    -80.219333
+   ]
+  },
+  {
+   "slug": "5225-nw-85th-ave",
+   "before": [
+    25.81916,
+    -80.33566
+   ],
+   "after": [
+    25.818565,
+    -80.33572
+   ]
+  },
+  {
+   "slug": "1251-sw-7th-st",
+   "before": [
+    25.766945,
+    -80.215754
+   ],
+   "after": [
+    25.766891,
+    -80.215694
+   ]
+  },
+  {
+   "slug": "800-nw-15th-st",
+   "before": [
+    25.788961,
+    -80.208986
+   ],
+   "after": [
+    25.789015,
+    -80.208986
+   ]
+  },
+  {
+   "slug": "850-nw-13th-ave",
+   "before": [
+    25.782596,
+    -80.217257
+   ],
+   "after": [
+    25.782271,
+    -80.217616
+   ]
+  },
+  {
+   "slug": "2901-nw-2nd-ave",
+   "before": [
+    25.804116,
+    -80.199037
+   ],
+   "after": [
+    25.804224,
+    -80.198857
+   ]
+  },
+  {
+   "slug": "hotel-at-6747-collins-avenue",
+   "before": [
+    25.851397,
+    -80.11975
+   ],
+   "after": [
+    25.851451,
+    -80.11975
+   ]
+  },
+  {
+   "slug": "atma-miami-brickell",
+   "before": [
+    25.76329,
+    -80.1893
+   ],
+   "after": [
+    25.763019,
+    -80.1893
+   ]
+  },
+  {
+   "slug": "b-residences-miami-brickell",
+   "before": [
+    25.767694,
+    -80.194015
+   ],
+   "after": [
+    25.767694,
+    -80.193716
+   ]
+  },
+  {
+   "slug": "419-ne-19th-street-edgewater",
+   "before": [
+    25.795123,
+    -80.187608
+   ],
+   "after": [
+    25.795123,
+    -80.187668
+   ]
+  },
+  {
+   "slug": "veneto-aventura-2850-ne-187th-street",
+   "before": [
+    25.948027,
+    -80.144236
+   ],
+   "after": [
+    25.947919,
+    -80.144056
+   ]
+  },
+  {
+   "slug": "3350-biscayne-boulevard",
+   "before": [
+    25.808258,
+    -80.189303
+   ],
+   "after": [
+    25.80835,
+    -80.189806
+   ],
+   "note": "lots 264 and 272 NE 34 St, the vacant corner west of Biscayne Boulevard; it had stood on 3333 Biscayne"
+  }
+ ],
+ "banyan": {
+  "slug": "635-s-dixie-highway-west-palm-beach",
+  "before": {
+   "use": "residential",
+   "status": "proposed",
+   "statusNote": "Stage as reported by Florida YIMBY on 14 Mar 2026; check the source for anything newer.",
+   "floors": 24,
+   "summary": "A 24-storey mixed-use building with 88 residences replacing a low-rise office building on a 0.85-acre site."
+  }
+ }
+}

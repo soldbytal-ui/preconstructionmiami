@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { LEGEND, loadBuildings, loadOnce, shortPrice, type MapProject } from '@/components/map/mapShared';
 import { STATUS_LABELS, completionInfo, thumbUrl } from '@/lib/utils';
 import { search } from '@/lib/place-search';
-import type { RealCity, RealPin, Stage } from './realCity';
+import type { RealCity, RealPin, RealSite, Stage } from './realCity';
 import { CITY_AREAS, nearestArea, viewNear } from './cityAreas';
 import type { CityMapProps } from './CityMap';
 import BuildingPhotos from './BuildingPhotos';
@@ -28,12 +28,16 @@ const CSS = `
 .pcm-tag.on{opacity:1;visibility:visible;pointer-events:auto}.pcm-tag:hover,.pcm-tag.sel{background:#64F4D0;color:#081B30}.pcm-tag:hover span,.pcm-tag.sel span{color:#00453e}
 .pcm-tag.pin{height:34px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.94);color:#081B30;border-color:rgba(8,27,48,.18);box-shadow:0 2px 8px rgba(8,27,48,.2)}.pcm-tag.pin b{font-size:11.5px}.pcm-tag.pin span{font-size:10.5px;color:#506176}
 .pcm-tag.dot{height:16px;width:16px;min-width:0!important;min-height:0!important;padding:0;border-radius:50%;background:#fff;border:4px solid #081B30;box-shadow:0 1px 5px rgba(8,27,48,.5)}.pcm-tag.dot b,.pcm-tag.dot span{display:none}.pcm-tag.dot:hover{background:#64F4D0;height:28px;width:auto;padding:0 10px;border-width:1px;border-radius:9px;z-index:5}.pcm-tag.dot:hover b{display:block}
+.pcm-tag.other{height:36px;border-color:rgba(255,255,255,.45);box-shadow:0 2px 8px rgba(8,27,48,.3)}.pcm-tag.other b{font-size:11.5px}.pcm-tag.other span{font-size:10.5px;color:#cfdde4}
+.pcm-tag.other:hover span,.pcm-tag.other.sel span{color:#00453e}
 .solo .pcm-tag:not(.pin){border:2px solid var(--stage,#64F4D0);box-shadow:0 0 14px var(--stage,#64F4D0)}.solo .pcm-tag:not(.pin):not(:hover):not(.sel) span{color:var(--stage,#64F4D0)}
 .quiet .pcm-tag{height:32px;background:#fff;color:#081B30;border:0;box-shadow:0 3px 14px rgba(4,30,42,.28)}.quiet .pcm-tag{max-width:260px}.quiet .pcm-tag b{max-width:236px}.quiet .pcm-tag span{display:none}.quiet .pcm-tag:hover{background:#081B30;color:#fff}
 .pcm-tag.rail{height:26px}.pcm-tag.rail span{display:none}.pcm-tag.rail.on{pointer-events:none}`;
 
 /** The home page's opening view, over Bayside marina towards the Waldorf Astoria: Tal's own view of 26 Dec 2026, a little lower so there is sky behind the headline */
 const HOME_VIEW = (small: boolean) => (small ? { lat: 25.7752, lng: -80.1884, from: 74, dist: 900, up: 330 } : { lat: 25.7755, lng: -80.1884, from: 63, dist: 1000, up: 300 });
+
+const CONS_STAGE: Record<string, [Stage, string]> = { proposed: ['planned', 'PRE_CONSTRUCTION'], approved: ['planned', 'PRE_CONSTRUCTION'], construction: ['building', 'UNDER_CONSTRUCTION'], 'topped-out': ['building', 'NEAR_COMPLETION'] };
 
 const HOW = (touch: boolean) => (touch ? 'Double-tap a spot to go there. Slide two fingers to move.' : 'Double-click a spot to go there. Drag to turn, right-drag to slide.');
 
@@ -45,7 +49,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   const [ready, setReady] = useState(false), [busy, setBusy] = useState(true), [credits, setCredits] = useState('');
   const [projects, setProjects] = useState<MapProject[]>([]), [card, setCard] = useState<Card | null>(null);
   const [area, setArea] = useState(0), [stage, setStage] = useState<Stage>('all'), [year, setYear] = useState(NO_DATE);
-  const [finished, setFinished] = useState(true), [cons, setCons] = useState(false), [rail, setRail] = useState(false);
+  const [finished, setFinished] = useState(true), [cons, setCons] = useState(true), [rail, setRail] = useState(false);
   const [solo, setSolo] = useState(startSolo);
   const [q, setQ] = useState(''), [at, setAt] = useState(0), [options, setOptions] = useState(false);
   const [spinning, setSpinning] = useState(false), [floor, setFloor] = useState(20), [inside, setInside] = useState(false), [bearing, setBearing] = useState(90);
@@ -70,7 +74,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
       engine.current = mod.createRealCity(el, {
         apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY!, mobile, start: first, embed, backdrop, onDrift: (on) => says.current.onDrift?.(on),
         onReady: () => { setReady(true); if (backdrop) setTimeout(() => reveal.current(), 9000); }, onBusy: (b) => { setBusy(b); if (!b) reveal.current(); }, onCredits: setCredits, onFail, onLook: setBearing, onSpin: setSpinning,
-        onPick: (slug) => { if (slug) { if (quiet.current) says.current.onUse?.(); open.current(slug, quiet.current); } else if (!tower) setCard(null); },     // a listing's map always has one tower chosen
+        onPick: (slug) => { if (slug?.startsWith('c:')) { const pin = all.current.pins.find((x) => x.id === slug); if (pin) openPin.current(pin); } else if (slug) { if (quiet.current) says.current.onUse?.(); open.current(slug, quiet.current); } else if (!tower) setCard(null); },     // a listing's map always has one tower chosen
         onPin: (p) => { if (!tower) openPin.current(p); },
       });
       const [d, models, filed, place] = await data; if (gone || !d) return;
@@ -85,12 +89,16 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
       if (want && bySlug.has(want)) open.current(want, true, bySlug.get(want));
       // Finished buildings can wait until the city itself is up
       if (!tower) setTimeout(async () => {
-        const [ex, c] = await Promise.all([loadOnce('/api/existing-buildings'), import('@/lib/construction')]); if (gone) return;
+        const [ex, c, shapes] = await Promise.all([loadOnce('/api/existing-buildings'), import('@/lib/construction'), fetch('/construction-models.json').then((r) => r.json()).catch(() => null)]); if (gone) return;
         const pins: RealPin[] = list.filter((p) => p.status === 'COMPLETED').map((p) => ({ id: 'p:' + p.slug, kind: 'done', name: p.name, note: 'Completed', lat: p.latitude, lng: p.longitude, top: all.current.heights[p.slug] || (p.floors || 10) * 3.4, big: true }));
         for (const f of ex?.features || []) { const x = f.properties, [lng, lat] = f.geometry.coordinates; all.current.existing[x.slug] = x; pins.push({ id: 'b:' + x.slug, kind: 'done', name: x.name, note: x.yearBuilt ? `Built ${x.yearBuilt}` : 'Finished building', lat, lng, top: Number(x.heightM) || (x.floors || 8) * 3.4, big: (x.floors || 0) >= 12 || (x.units || 0) >= 75 || (!x.units && !!x.yearBuilt) }); }
-        for (const x of c.constructionProjects) { all.current.cons[x.slug] = { ...x, facts: `${c.STATUS_LABEL[x.status]}, ${c.USE_LABEL[x.use].toLowerCase()}, ${c.sizeLine(x)}` }; pins.push({ id: 'c:' + x.slug, kind: 'cons', name: x.name, note: c.STATUS_LABEL[x.status], lat: x.latitude, lng: x.longitude, top: 30 }); }
-        all.current.pins = pins; engine.current?.addPins(pins);
-        const u = new URLSearchParams(window.location.search), id = u.has('building') ? 'b:' + u.get('building') : u.has('construction') ? 'c:' + u.get('construction') : ''; if (!embed && id) { const pin = pins.find((x) => x.id === id); if (pin) { if (id[0] === 'c') setCons(true); flyTo.current(pin); } }
+        for (const x of c.constructionProjects) { if (x.listedAs) continue; all.current.cons[x.slug] = { ...x, facts: `${c.STATUS_LABEL[x.status]}, ${c.USE_LABEL[x.use].toLowerCase()}, ${c.sizeLine(x)}` }; pins.push({ id: 'c:' + x.slug, kind: 'cons', name: x.name, note: c.STATUS_LABEL[x.status], lat: x.latitude, lng: x.longitude, top: 30 }); }
+        all.current.pins = pins;
+        // Offices, rentals and other proposals: each stands on its lot as a plain model. The finished one is in the photographs already
+        const byName = new Map(c.constructionProjects.map((x) => [x.slug, x])), others: RealSite[] = [];
+        for (const m of shapes?.projects || []) { const x = byName.get(m.slug); if (!x || x.listedAs || x.status === 'completed') continue; const [now, colour] = CONS_STAGE[x.status] || CONS_STAGE.proposed; others.push({ profile: { ...m, slug: 'c:' + m.slug }, name: m.name, rings: m.lot || [], stage: now, hue: HUE[colour], year: NO_DATE, tag: c.STATUS_LABEL[x.status], other: true }); }
+        const drawn = new Set(others.map((s) => s.profile.slug)); engine.current?.addPins(pins.filter((x) => !drawn.has(x.id))); engine.current?.addSites(others);
+        const u = new URLSearchParams(window.location.search), id = u.has('building') ? 'b:' + u.get('building') : u.has('construction') ? 'c:' + u.get('construction') : ''; if (!embed && id) { const pin = pins.find((x) => x.id === id); if (pin) { flyTo.current(pin); } }
       }, /[?&](building|construction)=/.test(window.location.search) ? 0 : 1200);
     })();
     boot.catch((e) => { console.warn('city map', e); if (!gone) onFail(); });
@@ -106,6 +114,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   useEffect(() => { if (embed) return; if (card) document.body.dataset.mapcard = '1'; else delete document.body.dataset.mapcard; return () => { delete document.body.dataset.mapcard; }; }, [card, embed]);
   useEffect(() => { engine.current?.filter(stage, year); }, [stage, year, projects]);
   useEffect(() => { engine.current?.showPins([...((finished && !solo) || stage === 'done' ? ['done' as const] : []), ...(cons ? ['cons' as const] : []), ...(rail ? ['rail' as const] : [])]); }, [finished, cons, rail, stage, ready, solo]);
+  useEffect(() => { engine.current?.others(cons && !backdrop); }, [cons, ready, backdrop]);
   useEffect(() => { engine.current?.solo(solo); }, [solo, ready]);
   useEffect(() => { if (!embed && new URLSearchParams(window.location.search).get('transit') === '1') setRail(true); }, [embed]);
   // The address follows the chosen tower, so it can be copied and shared
@@ -136,7 +145,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   const openPin = useRef((_: RealPin) => {});
   openPin.current = (pin) => {
     const [k, slug] = [pin.id[0], pin.id.slice(2)]; if (k === 'p') { open.current(slug, false); engine.current?.frame(pin.lat, pin.lng, pin.top); return; }
-    leave(); engine.current?.frame(pin.lat, pin.lng, pin.top); if (k === 'b') { const x = all.current.existing[slug]; setCard({ kind: 'building', name: x.name, href: `/buildings/${slug}`, facts: [x.yearBuilt && `Built ${x.yearBuilt}`, x.floors && `${x.floors} floors`, x.units && `${Number(x.units).toLocaleString()} residences`].filter(Boolean).join(', '), img: x.img, credit: x.credit, lat: pin.lat, lng: pin.lng, floors: x.floors, address: x.address }); }
+    leave(); if (k === 'c') { setCons(true); if (stage !== 'all' || year !== NO_DATE) { setStage('all'); setYear(NO_DATE); } engine.current?.select(pin.id); } else engine.current?.frame(pin.lat, pin.lng, pin.top); if (k === 'b') { const x = all.current.existing[slug]; setCard({ kind: 'building', name: x.name, href: `/buildings/${slug}`, facts: [x.yearBuilt && `Built ${x.yearBuilt}`, x.floors && `${x.floors} floors`, x.units && `${Number(x.units).toLocaleString()} residences`].filter(Boolean).join(', '), img: x.img, credit: x.credit, lat: pin.lat, lng: pin.lng, floors: x.floors, address: x.address }); }
     if (k === 'c') { const x = all.current.cons[slug]; setCard({ kind: 'cons', name: x.name, href: `/construction/${slug}`, facts: x.facts, text: x.summary }); }
   };
   const close = () => { leave(); setCard(null); engine.current?.select(null); };
@@ -150,6 +159,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
     CITY_AREAS.forEach((a, i) => { const s = rank(a.name); if (s) out.push({ key: 'a' + i, name: a.name, note: 'Area', score: s.score + 0.3, go: () => visit(i) }); });
     for (const p of projects) { const s = rank(p.name, p.address); if (s) out.push({ key: p.id, name: p.name, note: [s.byAddress && street(p.address), p.status === 'COMPLETED' ? 'Completed project' : 'New project', !s.byAddress && p.neighborhood?.name].filter(Boolean).join(', '), score: s.score + 0.2, go: () => open.current(p.slug, true) }); }
     for (const pin of all.current.pins) if (pin.id[0] === 'b') { const a = all.current.existing[pin.id.slice(2)]?.address, s = rank(pin.name, a); if (s) out.push({ key: pin.id, name: pin.name, note: a ? street(a) : 'Finished building', score: s.score, go: () => flyTo.current(pin) }); }
+    for (const pin of all.current.pins) if (pin.id[0] === 'c') { const a = all.current.cons[pin.id.slice(2)]?.address, s = rank(pin.name, a); if (s) out.push({ key: pin.id, name: pin.name, note: [pin.note, a && street(a)].filter(Boolean).join(', '), score: s.score, go: () => flyTo.current(pin) }); }
     return out;
   }).sort((x, y) => y.score - x.score || x.name.length - y.name.length).slice(0, 7), [q, projects]);   // eslint-disable-line react-hooks/exhaustive-deps
   const choose = (h?: Hit) => { if (!h) return; setQ(''); setOptions(false); h.go(); };
@@ -234,7 +244,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
                 </label>
               )}
               <Toggle on={(finished && !solo) || stage === 'done'} set={(v) => { setFinished(v); if (v) setSolo(false); }} label="Finished buildings with a profile" />
-              <Toggle on={cons} set={setCons} label="Other construction: offices, rentals" />
+              <Toggle on={cons} set={(v) => { if (!v && card?.kind === 'cons') close(); setCons(v); }} label="Other proposed towers: offices, rentals" />
               <Toggle on={rail} set={setRail} label="Rail lines and stations" />
               <p className="border-t border-black/10 pt-2 text-xs leading-snug text-[#506176]">{HOW(touch)}</p>
             </div>
@@ -264,7 +274,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
               {!inside && <Link href={`/properties/${p.slug}`} className={`mt-3 text-center ${spinning ? 'hidden sm:block' : 'block'} text-sm font-medium text-[#00665C] underline underline-offset-2`}>See full details</Link>}
             </>
           ) : (
-            <>{card.kind === 'building' && !card.img && card.lat && <BuildingPhotos key={card.href} name={card.name} address={card.address} lat={card.lat} lng={card.lng!} floors={card.floors} />}{card.kind === 'building' && card.img && <figure className="mt-2">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={card.img} alt={`${card.name}, Miami`} loading="lazy" className="h-36 w-full rounded-xl object-cover" />{card.credit && <figcaption className="mt-1 text-[10px] text-[#506176]">Photo: {card.credit}</figcaption>}</figure>}<p className="mt-1 text-sm text-[#506176]">{(card as any).facts}</p>{card.kind === 'cons' && <p className="mt-2 line-clamp-4 text-sm leading-snug">{card.text}</p>}
+            <>{card.kind === 'building' && !card.img && card.lat && <BuildingPhotos key={card.href} name={card.name} address={card.address} lat={card.lat} lng={card.lng!} floors={card.floors} />}{card.kind === 'building' && card.img && <figure className="mt-2">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={card.img} alt={`${card.name}, Miami`} loading="lazy" className="h-36 w-full rounded-xl object-cover" />{card.credit && <figcaption className="mt-1 text-[10px] text-[#506176]">Photo: {card.credit}</figcaption>}</figure>}<p className="mt-1 text-sm text-[#506176]">{(card as any).facts}</p>{card.kind === 'cons' && <p className="mt-2 line-clamp-4 text-sm leading-snug">{card.text}</p>}{card.kind === 'cons' && <p className="mt-2 text-[11px] leading-snug text-[#506176]">The tower on the map is a plain illustration from the published floors and height, not the architect&rsquo;s design.</p>}
               {round(wide)}
               <Link href={(card as any).href} className="mt-3 block rounded-xl bg-[#00665C] py-3 text-center text-sm font-semibold text-white">{card.kind === 'cons' ? 'Open profile and sources' : 'Open building profile'}</Link></>
           )}

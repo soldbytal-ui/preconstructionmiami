@@ -27,13 +27,16 @@ import { hasHero, hero as heroOf, loadHero, HERO_FACING, HERO_REFLECT, HERO_LITE
 
 export type Stage = 'all' | 'planned' | 'building' | 'done';
 /** One of our planned towers. `year` 9999: no date given. */
-export type RealSite = { profile: any; name: string; rings: number[][][]; tag: string; year: number; stage: Stage; /** Colour of its stage, for the view of new towers only */ hue?: string };
+export type RealSite = { profile: any; name: string; rings: number[][][]; tag: string; year: number; stage: Stage; /** Colour of its stage, for the view of new towers only */ hue?: string;
+  /** Offices, rentals and other proposals that are not on our list of homes for sale: a tower with a plain label and its own switch */ other?: boolean };
 /** A name on something that is already in the photographs, or that we have no model for. */
 export type RealPin = { id: string; kind: 'done' | 'cons' | 'rail'; name: string; note: string; lat: number; lng: number; top: number; big?: boolean };
 export type Spot = { lat: number; lng: number; from: number; dist: number; up: number };
 export type RealCity = {
   addSites: (s: RealSite[]) => void; addPins: (p: RealPin[]) => void; showPins: (kinds: RealPin['kind'][]) => void;
   filter: (stage: Stage, year: number) => void;
+  /** Show or hide the towers marked `other`. */
+  others: (on: boolean) => void;
   select: (slug: string | null) => void; go: (to: Spot) => void;
   /** Fly close to a building that is in the photographs. */
   frame: (lat: number, lng: number, topM: number) => void;
@@ -167,12 +170,18 @@ export function createRealCity(box: HTMLElement, o: {
 
   // ---- our towers. They are put up as the visitor gets near them, and taken down again far away
   const sites = new Map<string, RealSite>(), recs = new Map<string, Rec>();
+  /** How much ground a tower takes, across and deep. The plain models of other projects can hold several blocks side by side. */
+  function footOf(site: RealSite): [number, number] {
+    const p = site.profile, w = p.podiumWidthM || p.widthM * 1.2, d = p.podiumDepthM || p.depthM * 1.2; if (!site.other) return [w, d];
+    const reach = (k: 'x' | 'y', m: 'widthM' | 'depthM') => 2 * Math.max(...(p.towers || []).map((t: any) => Math.abs(t[k] || 0) + (t.rotation ? Math.max(t.widthM, t.depthM) : t[m]) / 2), 0);
+    return [Math.max(p.widthM * (p.podiumWidthFactor || 1), reach('x', 'widthM')) + 3, Math.max(p.depthM * (p.podiumDepthFactor || 1), reach('y', 'depthM')) + 3];
+  }
   /** Clear a tower's lot: everything photographed inside it goes down to street level. */
   function clearLot(site: RealSite) {
     const p = site.profile, c = at(p.latitude, p.longitude, GROUND), rings = site.rings.map((r) => r.map(([lng, lat]) => { const v = at(lat, lng, 0); return [v.x, v.z] as [number, number]; })).filter((r) => r.length > 3);
-    const w = (p.podiumWidthM || p.widthM * 1.2) / 2 + 2, d = (p.podiumDepthM || p.depthM * 1.2) / 2 + 2, a = Math.PI + (p.rotation || 0) * DEG;
+    const [fw, fd] = footOf(site), w = fw / 2 + 2, d = fd / 2 + 2, a = Math.PI + (p.rotation || 0) * DEG;
     rings.push([[-w, -d], [w, -d], [w, d], [-w, d]].map(([x, z]) => [c.x + x * Math.cos(a) + z * Math.sin(a), c.z - x * Math.sin(a) + z * Math.cos(a)] as [number, number]));
-    lots.set(p.slug, rings, c.y - 0.4, toWorld);
+    lots.set(p.slug, rings, (recs.get(p.slug)?.ground ?? c.y) - 0.4, toWorld);
   }
   /** Speed: a hand-built tower arrives as many small meshes; those that share a material become one. */
   function joined(hero: THREE.Object3D) {
@@ -221,7 +230,7 @@ export function createRealCity(box: HTMLElement, o: {
   shafts.setColorAt(0, MINT); rings.setColorAt(0, MINT);
   shafts.frustumCulled = rings.frustumCulled = false; shafts.renderOrder = 3; rings.renderOrder = 2; shafts.count = rings.count = 0; scene.add(shafts, rings);
   function light() {                                                  // one draw for every beam and one for every ring
-    const on = floor ? [] : [...recs.values()].filter((r) => r.up > 0.9 && r.group.visible).slice(0, ROOM), sign = newOnly + on.map((r) => r.site.profile.slug + r.ground.toFixed(1) + Math.round(r.pos.x)).join(); if (sign === lit) return; lit = sign;
+    const on = floor ? [] : [...recs.values()].filter((r) => r.up > 0.9 && r.group.visible && (newOnly || !r.site.other)).slice(0, ROOM), sign = newOnly + on.map((r) => r.site.profile.slug + r.ground.toFixed(1) + Math.round(r.pos.x)).join(); if (sign === lit) return; lit = sign;
     on.forEach((r, i) => { const c = newOnly && r.site.hue ? hue.set(r.site.hue) : MINT; shafts.setColorAt(i, c); rings.setColorAt(i, c); shafts.setMatrixAt(i, put.compose(new THREE.Vector3(r.pos.x, r.ground + r.top, r.pos.z), noTurn, new THREE.Vector3(5, 260, 5))); rings.setMatrixAt(i, put.compose(new THREE.Vector3(r.pos.x, r.ground + 2, r.pos.z), noTurn, new THREE.Vector3(r.r * 4.6, r.r * 4.6, r.r * 4.6))); });
     shafts.count = rings.count = on.length; shafts.instanceMatrix.needsUpdate = rings.instanceMatrix.needsUpdate = shafts.instanceColor!.needsUpdate = rings.instanceColor!.needsUpdate = true;
   }
@@ -233,14 +242,14 @@ export function createRealCity(box: HTMLElement, o: {
     const n = document.createElement('b'), t = document.createElement('span'); n.textContent = name; t.textContent = note; el.append(n, t);
     if (click) el.addEventListener('click', click); overlay.appendChild(el); return el;
   }
-  let stage: Stage = 'all', shownYear = 9999;
-  const wanted = (s: RealSite) => s.year <= shownYear && (stage === 'all' || stage === s.stage);
+  let stage: Stage = 'all', shownYear = 9999, othersOn = !o.backdrop;
+  const wanted = (s: RealSite) => (!s.other || othersOn) && s.year <= shownYear && (stage === 'all' || stage === s.stage);
   function build(site: RealSite) {
     const p = site.profile, model = new THREE.Group(), group = new THREE.Group(); group.add(model);      // empty until `fill`
-    const pos = at(p.latitude, p.longitude, GROUND), r = Math.max(p.podiumWidthM || p.widthM || 40, p.podiumDepthM || p.depthM || 40) / 2;
+    const pos = at(p.latitude, p.longitude, GROUND), r = site.other ? Math.max(...footOf(site)) / 2 : Math.max(p.podiumWidthM || p.widthM || 40, p.podiumDepthM || p.depthM || 40) / 2;
     group.position.set(pos.x, pos.y - p.height - 30, pos.z);
     const rec: Rec = { site, group, model, full: false, ok: false, ground: pos.y, fixed: false, pos, r, top: p.height, up: 0, want: wanted(site) ? 1 : 0, wait: 0 };
-    tagList.push({ el: makeTag(site.name, site.tag, '', () => { select(p.slug); o.onPick(p.slug); }), rec, pos: new THREE.Vector3(), hidden: false });
+    tagList.push({ el: makeTag(site.name, site.tag, site.other ? 'other' : '', () => { select(p.slug); o.onPick(p.slug); }), rec, pos: new THREE.Vector3(), hidden: false });
     if (site.hue) tagList[tagList.length - 1].el.style.setProperty('--stage', site.hue);
     if (!lots.has(p.slug)) clearLot(site); group.visible = false; scene.add(group); recs.set(p.slug, rec);
     // speed: the code of its hand-built model is fetched now, and only for towers near what is being looked at
@@ -261,14 +270,19 @@ export function createRealCity(box: HTMLElement, o: {
   }
   const distTo = (s: RealSite, p: THREE.Vector3) => { const q = at(s.profile.latitude, s.profile.longitude, 0); return Math.hypot(q.x - p.x, q.z - p.z); };
   const near = new Map<string, number>();                            // how far each site is from what is being looked at
-  function survey() { near.clear(); for (const [k, s] of sites) { const d = distTo(s, controls.target); near.set(k, d); if (d < 5600 && !lots.has(k)) clearLot(s); } for (const r of [...recs.values()]) if ((near.get(r.site.profile.slug) || 0) > 9000 && r !== chosen) takeDown(r); }
-  function nextSite() { let best: RealSite | null = null, d = 5200; for (const [k, s] of sites) { const n = near.get(k) ?? Infinity; if (n < d && !recs.has(k) && wanted(s)) { d = n; best = s; } } return best; }
+  function survey() { near.clear(); for (const [k, s] of sites) { const d = distTo(s, controls.target); near.set(k, d); if (d < 5600 && !lots.has(k) && (!s.other || othersOn)) clearLot(s); } for (const r of [...recs.values()]) if ((near.get(r.site.profile.slug) || 0) > 9000 && r !== chosen) takeDown(r); }
+  function nextSite() { let best: RealSite | null = null, d = 5200; for (const [k, s] of sites) { const n = (near.get(k) ?? Infinity) + (s.other ? 600 : 0); if (n < d && !recs.has(k) && wanted(s)) { d = n; best = s; } } return best; }
   /** Raise the towers that match out of the ground, west to east like a wave, and lower the rest. */
   function filter(st: Stage, y: number) {
     stage = st; shownYear = y; const list = [...recs.values()].filter((r) => (wanted(r.site) ? 1 : 0) !== r.want).sort((a, b) => a.pos.x - b.pos.x);
     list.forEach((r, i) => { r.want = wanted(r.site) ? 1 : 0; r.wait = Math.min(1.6, i * 0.07); });
   }
 
+  /** Off: the towers go down and what stands on their lots today comes back. */
+  function others(on: boolean) {
+    if (on === othersOn) return; othersOn = on; if (!on) for (const [k, s] of sites) if (s.other) lots.remove(k);
+    if (chosen?.site.other && !on) chosen = about = null; survey(); filter(stage, shownYear); wake();
+  }
   /** Read street level off the tiles around a tower, once they are detailed enough, and set the tower on it. */
   const ray = new THREE.Raycaster(); (ray as any).firstHitOnly = true;
   function settle(rec: Rec) {
@@ -476,6 +490,7 @@ export function createRealCity(box: HTMLElement, o: {
     const dx = to.x - c.x, dz = to.z - c.z, k = ((q.pos.x - c.x) * dx + (q.pos.z - c.z) * dz) / (dx * dx + dz * dz || 1);
     return k > 0.02 && k < 0.98 && Math.hypot(c.x + dx * k - q.pos.x, c.z + dz * k - q.pos.z) < (q.site.profile.widthM || 30) * 0.45 && c.y + (to.y - c.y) * k < q.ground + q.top;
   };
+  const rank = (t: Tag) => (t.pin ? 2 : t.rec!.site.other ? 1 : 0);      // names of homes for sale find their place first
   function placeTags() {
     const w = box.clientWidth, h = box.clientHeight, top0 = o.embed ? 8 : w < 700 ? 168 : 12, max = quiet ? (w < 760 ? 1 : 3) : o.mobile || o.embed ? 8 : 16, room = Math.round(Math.min(1, (w * h) / 1.3e6) * 46);
     const taken: number[][] = quiet ? (w < 760 ? [[0, h * 0.5, w, h], [w - 70, 0, w, 70]] : [[0, 0, w * 0.5, h], [0, h - 150, w, h]]) : o.embed ? [[0, 0, 230, 56], [w - 270, 0, w, w < 560 ? 100 : 160]] : w < 700 ? [[0, 0, w, 168]] : chosen ? [[0, 0, 350, 210], [w - 350, h - 470, w, h]] : [[0, 0, 350, 210]];
@@ -483,7 +498,7 @@ export function createRealCity(box: HTMLElement, o: {
       if (t.rec) t.pos.set(t.rec.pos.x, t.rec.ground + t.rec.top + 6, t.rec.pos.z);
       const d = t.pos.distanceTo(camera.position); v.copy(t.pos).project(camera);
       return { t, d, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, on: !floor && !(quiet && t.pin) && (t.rec ? t.rec.up > 0.9 && d < 4200 : d < (t.pin!.kind !== 'done' ? 2600 : t.pin!.big ? 4200 : 1500)) && v.z < 1 && Math.abs(v.x) < 0.98 && v.y < 1 && v.y > -0.7 };
-    }).sort((a, b) => (a.t.rec && a.t.rec === chosen ? -1 : b.t.rec && b.t.rec === chosen ? 1 : (a.t.pin ? 1 : 0) - (b.t.pin ? 1 : 0) || a.d * (a.t.pin && !a.t.pin.big ? 2 : 1) - b.d * (b.t.pin && !b.t.pin.big ? 2 : 1)));
+    }).sort((a, b) => (a.t.rec && a.t.rec === chosen ? -1 : b.t.rec && b.t.rec === chosen ? 1 : rank(a.t) - rank(b.t) || a.d * (a.t.pin && !a.t.pin.big ? 2 : 1) - b.d * (b.t.pin && !b.t.pin.big ? 2 : 1)));
     // our own towers are checked every time; the photographed city, which costs more, one tag at a time
     const inView = seen.filter((s) => s.on), began = performance.now();
     // Puts a finished building's name on its roof in the photographs. A street address often falls on the pavement in front of
@@ -630,7 +645,7 @@ export function createRealCity(box: HTMLElement, o: {
       // speed: the code of the nearest towers comes in while the city itself is still loading
       list.map((s) => s.profile.slug as string).filter(hasHero).sort((a, b) => near.get(a)! - near.get(b)!).slice(0, 8).forEach((k) => { if (near.get(k)! < 5200) loadHero(k); }); },
     addPins: (list) => { pins.push(...list); stockPins(); }, showPins: (k) => { kinds = k; stockPins(); },
-    solo: (on) => { newOnly = on; overlay.classList.toggle('solo', on); }, filter, select, go: (to) => { chosen = about = null; go(to); }, frame, floorView, spin, drift,
+    solo: (on) => { newOnly = on; overlay.classList.toggle('solo', on); }, filter, others, select, go: (to) => { chosen = about = null; go(to); }, frame, floorView, spin, drift,
     backdrop: (on) => { quiet = on; if (!on) holdStill(); overlay.classList.toggle('quiet', on); },
     rail: (lines) => { railLines = lines; drawRail(); },
     dispose() {

@@ -6,6 +6,7 @@ Run: python3 scripts/construction/models.py"""
 import json, math, os
 R = os.path.dirname(os.path.abspath(__file__)) + '/../..'
 data = json.load(open(f'{R}/data/construction.json'))
+fits = json.load(open(f'{R}/data/construction-fit.json'))
 known = json.load(open(f'{R}/public/tower-models.json'))['projects']
 
 PALETTE = {   # glass, slab, frame, accent: one family per use, so the layer reads apart from homes for sale
@@ -63,6 +64,11 @@ for p in data['projects']:
         out[-1].update(m)
         if ('widthM' in m or 'depthM' in m) and 'towers' not in m:
             out[-1]['towers'] = [{'x': 0, 'y': 0, 'widthM': out[-1]['widthM'], 'depthM': out[-1]['depthM'], 'heightRatio': 1, 'rotation': 0}]
+    q = fits.get(p['slug'])   # turned and, where the lot is narrow, slimmed to stand on its own lots (scripts/construction/lots.py)
+    if q:
+        o = out[-1]; z = q['scale']; o.update(rotation=q['rotation'], podiumWidthFactor=q['podiumWidthFactor'], podiumDepthFactor=q['podiumDepthFactor'], widthM=round(o['widthM'] * z, 1), depthM=round(o['depthM'] * z, 1), lot=q['lot'])
+        if len(q['lot']) == 0: o.pop('lot')
+        o['towers'] = [{**t, **{k: round(t[k] * z, 1) for k in ('x', 'y', 'widthM', 'depthM')}} for t in o['towers']]
 json.dump({'version': 1, 'disclaimer': 'Illustrative shapes; position, storeys and published heights from the sources in data/construction.json.', 'projects': out},
           open(f'{R}/public/construction-models.json', 'w'), separators=(',', ':'))
 print(len(out), 'models', [(m['slug'], m['height'], m['rotation']) for m in out])
