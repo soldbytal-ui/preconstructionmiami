@@ -1,0 +1,37 @@
+{
+ "why": "Checked 30 December 2026; add as a listing once the site can be published again (row, own text, picture and saved copy together).",
+ "projects": [
+  {
+   "slug": "bayshore-point-miami",
+   "name": "Bayshore Point",
+   "address": "7860-7880 NE Bayshore Court, Miami, FL 33138",
+   "area": "Upper East Side",
+   "developer": "Stratus Capital Management",
+   "floors": 5,
+   "units": 20,
+   "homes": "all three-bedroom, from 1,392 sq ft",
+   "priceFrom": 675000,
+   "hoaSeen": "$1,865 a month for a 1,446 sq ft home",
+   "completion": 2028,
+   "groundbreaking": "early 2027",
+   "status": "PRE_CONSTRUCTION",
+   "stillNeeded": [
+    "pin and lot from the county register",
+    "a permitted picture",
+    "rental rule in the condo documents: the listings say both \"flexible\" and \"limited, no daily rentals\""
+   ],
+   "sources": [
+    "https://www.condoblackbook.com/blog/december-2026-miami-dade-luxury-preconstruction-condo-updates",
+    "https://insidenetworkco.com/properties/7880-ne-bayshore-ct-2d-miami-fl-us-33138-9464f54da2373edd1657aead0476bb7f",
+    "https://www.miltongarciaproperties.com/homes/7860-NE-Bayshore-Ct/Miami/FL/33138/177120963/"
+   ]
+  }
+ ],
+ "notYet": [
+  {
+   "name": "The Estate Residences Coral Gables",
+   "why": "No address, homes, height or date published; sales planned for 2027 (DaGrosa Capital Development Partners with The Estate by sbe).",
+   "source": "https://www.prnewswire.com/news-releases/the-estate-by-sbe-announces-today-the-future-of-living-with-over-1-billion-in-branded-luxury-residential-development-302944417.html"
+  }
+ ]
+}

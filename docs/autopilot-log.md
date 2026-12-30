@@ -2655,3 +2655,7 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: types, 57 tests, 953 pages 0 errors, the listing at 1440 and 390 with no page errors.
 - **Still no push access (403). Three commits wait.** Wikimedia still refuses us; the two news stories wait for photos.
 - 15:43 UTC round built nothing.
+
+## 30 December 2026, 21:47 UTC round: one missing project checked, held
+- Still 403 on push, Wikimedia still 429. Nothing built that needs publishing.
+- `data/new-listings-held.json`: Bayshore Point, Upper East Side (5 storeys, 20 homes, from $675,000, 2028) is ready to add. Not put in the database, so that the live site never shows a listing without its picture and map pin. The Estate Residences Coral Gables has no address or numbers yet.
