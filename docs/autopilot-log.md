@@ -2644,3 +2644,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: types, 57 tests, 953 pages with 0 errors, one listing at 1440 and 390 with no page errors, CSV read back.
 - **Research (CondoBlackBook, 17 December 2026):** names three projects we do not have: 14 ROC (Arts & Entertainment District, groundbreaking June 2026, 2028), Bayshore Point (Upper East Side, 2028), The Estate Residences Coral Gables (sales 2027). First check whether they are in `data/construction.json` under an address. It also has The Well Coconut Grove for late 2028, ORA for 2030, Pagani for winter 2028.
 - **Next round:** towers (Alina Boca Raton first), or those three projects with their own sources.
+
+## 30 December 2026, 13:00 UTC: news check, and GitHub access lost
+- **Nothing can be pushed since about 10:00 UTC:** GitHub answers 403 and shows this session with read access only. Local commits wait. A request for push access was opened at 12:43 UTC and got no answer. No rounds were built at 11:10 or 12:43.
+- Two stories written and checked, held in `data/news-held.json`: Mondrian South Beach (36 stories, 179 homes) and MiLine II ($84M loan). Only the photos are missing: Wikimedia answered 429, so wait before asking again.
+- 14 ROC is on our list already (`14roc-miami`).

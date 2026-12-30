@@ -60,5 +60,151 @@
         "url": "https://miamilookout.com/article/coral-gables-300-block-aragon-avenue-rezoning-190-feet-first-vote-december-15"
       }
     ]
+  },
+  {
+    "category": "Development",
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "related": [
+      {
+        "name": "Miami condo pipeline",
+        "href": "/miami-condo-pipeline"
+      }
+    ],
+    "heldBecause": "Complete and checked 30 Dec 2026. Only the photo is missing (Wikimedia was refusing requests). Add image, then move to development-news.json.",
+    "slug": "mondrian-south-beach-36-story-tower-proposal",
+    "title": "36-story tower proposed for the Mondrian in South Beach",
+    "summary": "The owners want to replace the bayfront hotel at 1100 West Avenue with 179 homes and 54 hotel rooms. Miami Beach has not approved it.",
+    "area": "Miami Beach",
+    "address": "1100 West Avenue, Miami Beach",
+    "eventDate": "2026-12-29",
+    "eventDateLabel": "Filed",
+    "status": "Pre-application filed; not approved",
+    "facts": [
+      {
+        "label": "Height",
+        "value": "36 stories, in place of 17"
+      },
+      {
+        "label": "Homes",
+        "value": "179, including 72 workforce rentals"
+      },
+      {
+        "label": "Hotel",
+        "value": "54 rooms, down from 330"
+      },
+      {
+        "label": "Owners",
+        "value": "GFO Investments, Oak Row Equities and partners"
+      },
+      {
+        "label": "Architect",
+        "value": "Kohn Pedersen Fox"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "What is planned",
+        "paragraphs": [
+          "The owners of the Mondrian South Beach asked Miami Beach on December 29 for a first meeting on a plan to replace it. A 36-story tower would hold 179 residences, 54 hotel rooms and a small restaurant. The building there now has 17 stories and 330 units. It dates from 1964 and became a hotel in 2007.",
+          "A 300-foot living seawall, made with a 3D printer, would replace the current one. The plan also has a park on the bay and a better public baywalk."
+        ]
+      },
+      {
+        "heading": "The state law behind it",
+        "paragraphs": [
+          "The request uses Florida’s Live Local Act, which can override local zoning when a project includes enough lower-cost housing. Here, 72 of the homes, about 40 percent, would be kept for 30 years for households earning up to 120 percent of the area’s median income.",
+          "In October, Russell Galbut of GFO Investments withdrew three other Live Local projects in Miami Beach after strong opposition and talks with city officials."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "The city has not approved the plan. The reports we read give no prices, no start date and no word on what happens to people who own units in the building today."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Miami Herald via Yahoo News, Dec. 29, 2026",
+        "url": "https://www.yahoo.com/news/us/articles/miami-beach-hotel-seeks-cut-170000718.html"
+      },
+      {
+        "name": "WRE News, Dec. 29, 2026",
+        "url": "https://wrenews.com/mondrian-south-beach-owners-propose-36-story-miami-beach-tower-with-179-residences-including-72-workforce-rentals/"
+      },
+      {
+        "name": "Florida YIMBY, Dec. 30, 2026",
+        "url": "https://floridayimby.com/2026/12/36-story-tower-proposed-to-replace-mondrian-south-beach-at-1100-west-avenue-in-miami-beach.html"
+      }
+    ]
+  },
+  {
+    "category": "Financing",
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "related": [
+      {
+        "name": "Miami condo pipeline",
+        "href": "/miami-condo-pipeline"
+      }
+    ],
+    "heldBecause": "Complete and checked 30 Dec 2026. Only the photo is missing (Wikimedia was refusing requests). Add image, then move to development-news.json.",
+    "slug": "miline-ii-ludlam-trail-84m-loan",
+    "title": "MiLine II apartments near Ludlam Trail get $84M loan",
+    "summary": "Santander Bank is lending $84 million for 346 homes in Glenvar Heights.",
+    "area": "Glenvar Heights",
+    "address": "7040 and 7050 SW 44th Street, Miami-Dade County",
+    "eventDate": "2026-12-29",
+    "eventDateLabel": "Reported",
+    "status": "Construction loan reported",
+    "facts": [
+      {
+        "label": "Loan",
+        "value": "$84 million"
+      },
+      {
+        "label": "Lender",
+        "value": "Santander Bank"
+      },
+      {
+        "label": "Homes",
+        "value": "314 apartments and 32 townhomes"
+      },
+      {
+        "label": "Land",
+        "value": "2.8 acres, bought in 2019 for $11.7 million"
+      },
+      {
+        "label": "Total cost",
+        "value": "About $113.5 million"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The loan",
+        "paragraphs": [
+          "Santander Bank added $77.8 million to a 2023 loan that still had $6.2 million outstanding, Commercial Observer reported. The borrower is a venture led by Zom Living, with Mattoni Group, Scout Capital and AEW Capital Management."
+        ]
+      },
+      {
+        "heading": "What it pays for",
+        "paragraphs": [
+          "MiLine II will have 314 apartments in a six-story building and 32 townhomes in a three-story one. They replace two-story industrial buildings. The first phase, 338 homes at 6970 SW 40th Street, was finished in 2022."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "The Ludlam Trail, which the project sits near, has not opened. The report gives no completion date."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Commercial Observer, Dec. 29, 2026",
+        "url": "https://commercialobserver.com/2026/12/zom-living-miline-ii-ludlam-trail-miami/"
+      }
+    ]
   }
 ]
