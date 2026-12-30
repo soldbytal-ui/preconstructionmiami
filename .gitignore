@@ -8,3 +8,4 @@ node_modules/
 *.tsbuildinfo
 .local
 data/construction-lots.json
+__pycache__/
