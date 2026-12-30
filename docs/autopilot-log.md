@@ -2607,3 +2607,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: 57 tests, 953 pages with 0 errors, four listings at 1440 and 390 with no page errors.
 - **Research idea:** ask the county layer once a month for the year built on every unfinished Miami-Dade lot. The day one appears, that building is finished, and we would know before the guides do.
 - **Next round:** towers or that monthly county check. Then listings without their own text.
+
+## 30 Dec 2026, 00:36 UTC round: monthly county check, and four pins moved
+- **New tool: `scripts/county/finished-check.py`.** Asks the county property layers for the year built on every unfinished project's lot. First run saved in `data/county-finished-check.csv` (150 projects). Run it at the start of each month (about 7 minutes) and compare: the day a new year appears, that building is finished. Today none of the 150 shows a new building.
+- **It found four projects standing on a neighbour's finished building**, now moved to their own lots (`data/corrections/2026-12-30-four-pins.json`): Mr. C West Palm Beach (was on One City Plaza), W Pompano Beach (was on a 1970 condo, now the old beach parking lot), Rosewood Hillsboro Beach (was on a 1982 condo, now the ocean half of its site) and Sereno (was on a 1969 condo). The "nearest projects" distances were redone.
+- **Five "Is it going ahead?" lines refreshed:** Bay Harbor Towers (early 2027), 9900 West, Sixth & Rio, Origin, The Avenue.
+- **Not moved:** Armani/Casa Pompano. We stand on 1504 N Ocean Blvd (a 1964 condo). The empty lot at 1550, its address, is next door but only 79 by 31 m, too small for our two towers. Needs a source for the site.
+- Checks: 57 tests, 953 pages with 0 errors, four listings at 1440 and 390 with no page errors.
+- **Research idea:** joshsteinrealtor.com has a delivery tracker, first promised date against the date now. We have the dated reports to show the same on each listing: "first promised 2025, now 2028".
+- **Next round:** towers (47 left without a hand-built model; Rosewood and Sereno now stand in the right place, so they can be built). Then the promised-against-now dates.
