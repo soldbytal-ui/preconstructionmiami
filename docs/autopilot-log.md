@@ -2637,3 +2637,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: types, 57 tests, 953 pages 0 errors, 1280 and 390 wide, Map view. First tower 2.2 s, tenth 2.6 s on a 10 Mbit line.
 - Parked: first promised completion date against today's.
 - Live look in the real city at 150 SW 7th Street (one billed opening, 13 of 60 this month): the towers stand on their lots.
+
+## 30 December 2026, 09:41 UTC round: first finish date found against the date now
+- **31 unfinished listings** say, under "Is it going ahead?", the first finish year we found, with the Florida YIMBY article and its date, and the year listed now (`src/lib/first-dates.ts`). The line disappears by itself if the date stops being later. Three new columns in the pipeline CSV; the chat knows it too. On purpose no ranking or "most delayed" page.
+- **Left out:** Domus Brickell Center (the article is about the other Domus), La Maré (two phases, two dates), Shore Club and The Raleigh (hotel openings), Okan and Rivage (the magazine's own guess), Oasis Hallandale (whole site), Legacy and 42 Pine (no date now).
+- Checks: types, 57 tests, 953 pages with 0 errors, one listing at 1440 and 390 with no page errors, CSV read back.
+- **Research (CondoBlackBook, 17 December 2026):** names three projects we do not have: 14 ROC (Arts & Entertainment District, groundbreaking June 2026, 2028), Bayshore Point (Upper East Side, 2028), The Estate Residences Coral Gables (sales 2027). First check whether they are in `data/construction.json` under an address. It also has The Well Coconut Grove for late 2028, ORA for 2030, Pagani for winter 2028.
+- **Next round:** towers (Alina Boca Raton first), or those three projects with their own sources.

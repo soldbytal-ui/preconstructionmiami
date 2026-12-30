@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase';
 import { ON_HOLD, onHold } from '@/lib/on-hold';
 import { DETAILS } from '@/lib/listing-details';
 import { progressOf, LOOKED } from '@/lib/progress';
+import { firstDate } from '@/lib/first-dates';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices, placeOnly } from '@/lib/sourced';
 import { STAGE_OF } from '@/lib/pipeline';
 import { currentCompletion } from '@/lib/utils';
@@ -216,6 +217,7 @@ async function openPage(k: K, raw: string): Promise<string> {
       f?.types && `Starting prices by home: ${f.types.map(([t, n]) => `${t} from $${n.toLocaleString('en-US')}`).join('; ')}`,
       f?.deposits ? `Deposits: ${f.deposits.plan.map(([n, w]) => `${n}% ${w}`).join('; ')}. Source: ${f.deposits.src}` : `Deposits: ${p.depositStructure || 'not published'}`,
       f?.steps && `Timeline: ${f.steps.map(([w, t]) => `${w}: ${t}`).join(' ')}`,
+      p.status !== 'COMPLETED' && firstDate(slug, p.estCompletion) && `First finish year we found: ${firstDate(slug, p.estCompletion)!.first} (Florida YIMBY, ${firstDate(slug, p.estCompletion)!.day}); now listed for ${firstDate(slug, p.estCompletion)!.now}`,
       p.status !== 'COMPLETED' && progressOf(slug) && `Is it going ahead: ${progressOf(slug)!.text} (${progressOf(slug)!.source.name}, ${progressOf(slug)!.source.date}; last looked ${LOOKED})`,
       p.sizeRangeMin && p.sizeRangeMax && `Home sizes: ${p.sizeRangeMin.toLocaleString('en-US')} to ${p.sizeRangeMax.toLocaleString('en-US')} sq ft`,
       p.heightM && `Height: ${p.heightIsPublished ? '' : 'about '}${Math.round(Number(p.heightM) * M_FT)} ft`,
