@@ -2616,3 +2616,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: 57 tests, 953 pages with 0 errors, four listings at 1440 and 390 with no page errors.
 - **Research idea:** joshsteinrealtor.com has a delivery tracker, first promised date against the date now. We have the dated reports to show the same on each listing: "first promised 2025, now 2028".
 - **Next round:** towers (47 left without a hand-built model; Rosewood and Sereno now stand in the right place, so they can be built). Then the promised-against-now dates.
+
+## 30 Dec 2026, 03:38 UTC round: tower batch 26
+- **Four more hand-built towers** (134 of 177), `heroBatch26.ts`: Rosewood Hillsboro Beach (from February 2026 drone photos of the building at full height), Sereno, The Darwyn and Ella. Skyline pictures redrawn; The Darwyn's and Sereno's listing drawings and share cards too.
+- **Limits:** Rosewood's lower sister building across the road is not drawn. Sereno follows the published first plan of 76 homes; no picture of the larger plan approved in May 2026 was found. The Darwyn's painted stripes are our own, not the mural in the rendering.
+- Shared helpers moved to `arch/heroFaces.ts` (`heroKit.ts` is an older file with other helpers: do not mix them up).
+- Small thing seen: on Sereno the "Floor 8" marker floats beside the tower, because the tower stands at one end of its lot. The viewer could take the tower's own middle.
+- No usable outside picture found yet for Frida Kahlo, NoBe PARC and Vista Harbor. Alina (Boca Raton) has a good one and is next.
+- Checks: 57 tests, 953 pages with 0 errors, three listings at 1440 and 390 with no page errors.
+- **Research idea:** three.js r188 (December 2026) fades between near and far versions of a model, but only with its newer renderer. We already have near and far versions; a simple fade of our own would hide the jump on the map.
+- **Next round:** SEO/content: first promised date against the date now, on the listings.
