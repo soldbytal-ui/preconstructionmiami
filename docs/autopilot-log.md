@@ -2696,3 +2696,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Open: WLRN counts 360 condos at Waldorf Astoria, the developers 387 (kept).
 - **Research:** nothing new worth building; competitors add building-by-building fee and rental guides, which we have.
 - **Next round:** towers (The Lincoln, Sixth & Rio). Then text for Aman, Mandarin Oriental, Shell Bay, 888 Brickell, St. Regis Sunny Isles, Rivage: 113 listings left.
+
+## 31 December 2026, 11:10 UTC: daily 3D map work (a function)
+- **Direct sun by floor and side, in the 3D city.** Standing on a floor of a planned tower, the panel now gives June and December hours with clock times for the side being looked at. It changes with the floor slider and when turning. Shade comes from the planned and finished towers named on the map (their heights, within 1.2 km, taken as 32 m wide); other buildings are not counted, and the panel says so.
+- `src/lib/sun.ts` holds the sun sums, moved out of `MiamiWorld.tsx` (the second map uses the same). New `tests/sun.test.ts`: 4 tests.
+- Example, Cipriani facing east in December: about 3 hours on floor 3, 3.5 on floor 60.
+- Checks on the fictional city: 1440 and 390, no page errors, three maps switch, one city request per visit as before; 61 tests, 953 pages. No live Google opening used: today 0 of 3, December 13 of 60.
+- **Next (speed):** what else sits in the 445 KB before the city starts.

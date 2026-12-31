@@ -1,6 +1,7 @@
 'use client';
 
 /** Search, filters and cards around the city map (realCity.ts). Started by CityMap.tsx. */
+import { saySun, sunOnSide, tallAround } from '@/lib/sun';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { onHold } from '@/lib/on-hold';
 import Link from 'next/link';
@@ -174,6 +175,12 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   const Toggle = ({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) => (
     <button type="button" aria-pressed={on} onClick={() => set(!on)} className={`flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-medium ${on ? 'border-[#081B30] bg-[#081B30] text-white' : 'border-black/10 text-[#081B30]'}`}><span>{label}</span><span className={on ? 'text-white/80' : 'text-[#506176]'}>{on ? 'On' : 'Off'}</span></button>
   );
+  // Direct sun on the side being looked at, at this height, with the shade of every tower here whose height we have
+  const side = Math.round(bearing / 5) * 5, sun = useMemo(() => {
+    if (!inside || !p) return null;
+    const at = { lat: p.latitude, lng: p.longitude }, tall = tallAround(at, [...projects.filter((x) => x.status !== 'COMPLETED' && x.slug !== p.slug).map((x) => ({ lat: x.latitude, lng: x.longitude, top: all.current.heights[x.slug] || 0 })), ...all.current.pins.filter((x) => x.kind === 'done')]);
+    const [june, dec] = [5, 11].map((m) => sunOnSide(at.lat, at.lng, side, m, eye, tall)); return { june, dec };
+  }, [inside, p, projects, side, eye]);
   const FloorTools = () => (
     <div className="rounded-xl bg-[#e6ecee] p-3">
       <div className="flex items-center justify-between text-xs text-[#506176]"><span>{inside ? `Looking ${compass(bearing)}` : 'See the view from'}</span><span className="font-semibold text-[#081B30]">Floor {floor}, about {Math.round(eye * 3.281)} ft up</span></div>
@@ -183,7 +190,9 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
           <button type="button" onClick={() => stand(floor, bearing - 45)} className="rounded-lg bg-white py-2">Turn left</button>
           <button type="button" onClick={() => stand(floor, bearing + 45)} className="rounded-lg bg-white py-2">Turn right</button>
           <button type="button" onClick={leave} className="rounded-lg bg-[#081B30] py-2 text-white">Step back</button>
-        </div><p className="mt-2 text-[11px] leading-snug text-[#506176]">Drag to look around. An illustration from the middle of the building, not the view from a particular residence.</p></>
+        </div>
+        {sun && <dl className="mt-2.5 text-xs leading-snug text-[#081B30]"><dt className="font-semibold">Direct sun on this side</dt><dd>June: {saySun(sun.june)}</dd><dd>December: {saySun(sun.dec)}</dd><dd className="mt-0.5 text-[11px] text-[#506176]">An estimate. Of the buildings around, only those named on this map are counted as shade.</dd></dl>}
+        <p className="mt-2 text-[11px] leading-snug text-[#506176]">Drag to look around. An illustration from the middle of the building, not the view from a particular residence.</p></>
       ) : <button type="button" onClick={() => stand(floor)} className="mt-2 w-full rounded-lg bg-white py-2 text-[13px] font-medium text-[#081B30]">Stand on this floor</button>}
     </div>
   );
