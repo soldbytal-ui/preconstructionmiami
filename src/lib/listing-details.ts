@@ -492,4 +492,52 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'Florida YIMBY', date: 'March 2025', url: 'https://floridayimby.com/2025/03/season-one-brickell-planned-for-1200-sw-2nd-avenue-miami-fl.html' }, { name: 'Miami Condo Lifestyle', date: 'read December 29, 2026', url: 'https://www.miamicondolifestyle.com/season-one-brickell.php' }],
   },
+  'bentley-residences-sunny-isles': {
+    text: [
+      'You drive into a lift, and it carries you and the car up to your own garage beside your home. The developer calls this patented lift the Dezervator. The garages hold three or four cars.',
+      'Homes have three to five bedrooms. Each comes with a terrace with a summer kitchen, a private pool and an outdoor shower, and the main bathroom has a sauna and a soaking tub.',
+      'Residents share more than 20,000 square feet: a restaurant by chef Todd English that is only for them, a spa, a gym, a cinema, a whiskey bar, a cigar lounge and a beach club. In early June 2026 the structure stood seven levels above the ground and was adding about a floor every five to six working days.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'June 4, 2026', url: 'https://floridayimby.com/?p=40286' }, { name: 'Dezeen', date: 'October 9, 2023', url: 'https://www.dezeen.com/2023/10/09/bentley-branded-residences-miami-patented-car-elevator/' }],
+  },
+  'waldorf-astoria-residences-miami': {
+    text: [
+      'The tower is nine glass cubes stacked slightly out of line. A 205-room Waldorf Astoria hotel and shared spaces fill the first three, with most of the bottom cube used for parking, and the condos start in the fourth.',
+      'At 1,049 feet it is about as tall as buildings can go on this site, because of the flight paths of Miami International Airport. The site is about one acre, across the street from Bayside Marketplace.',
+      'Owners have their own lobby, lounge, kids’ club and raised pool deck. A second pool deck with cabanas, a spa, a gym and a restaurant are shared with the hotel. The top four floors form one penthouse with a private gym, cinema and spa. It was listed at $50 million in 2023.',
+    ],
+    src: [{ name: 'WLRN', date: 'November 9, 2026', url: 'https://www.wlrn.org/light/business/2026-11-09/miami-waldorf-astoria-supertall-building-condo' }, { name: 'Florida YIMBY', date: 'December 2025', url: 'https://floridayimby.com/2025/12/waldorf-astoria-hotel-residences-miami-reaches-construction-milestone-as-superstructure-passes-the-50th-floor.html' }, { name: 'Dezeen', date: 'December 17, 2026', url: 'https://dezeen.com/2026/12/17/waldorf-astoria-miami-supertall-tops-out' }],
+  },
+  'cipriani-residences-miami': {
+    text: [
+      'Homes have one to four bedrooms. The highest ones are sold as the Canaletto Collection, priced from $4.1 million in April 2026.',
+      'There are more than 50,000 square feet of shared space. It includes a restaurant only for residents, private dining rooms, a speakeasy on the 37th floor and a pool deck with cabanas. Cipriani also offers dining at home and a concierge.',
+      'The tower reached its full height of 950 feet in July 2026. More than 80% of the homes were sold by then, a spokesperson told Newsweek, and the building was expected to be ready by summer 2027.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'April 21, 2026', url: 'https://floridayimby.com/2026/04/cipriani-residences-miami-reaches-872-feet-becomes-miamis-tallest-residential-tower.html' }, { name: 'Newsweek', date: 'July 17, 2026', url: 'https://www.newsweek.com/miami-tallest-residential-tower-south-nyc-reaches-milestone-full-height-12211931' }],
+  },
+  'baccarat-residences-miami': {
+    text: [
+      'The tower has 324 homes with one to four bedrooms. Another 28 flats and duplexes sit along the river, and eight penthouses are at the top. Homes have private elevator entrances and terraces 8 feet deep.',
+      'The largest penthouse has nearly 12,000 square feet, six bedrooms, its own cinema and a roof terrace of about 1,400 square feet with a pool. Two duplex penthouses went on sale around the time the tower reached its full height.',
+      'In December 2026 the developers said 98% of the 324 tower homes were under contract. Residents will have a marina with more than 300 feet of dock space, a shared yacht and use of the beach club at 1 Hotel South Beach. Starwood Hotels will manage the services.',
+    ],
+    src: [{ name: 'Traded', date: 'December 16, 2026', url: 'https://traded.co/blog/baccarat-residences-miami-tops-out-at-848-feet-as-1-billion-brickell-development-nears-2028-completion/' }],
+  },
+  'the-perigon': {
+    text: [
+      'Homes have two to four bedrooms. The largest regular homes, called the 01 Collection, start at 4,869 square feet inside, with another 1,512 square feet of terraces.',
+      'The upper penthouse went on sale in December 2026 for $78 million. It has 8,700 square feet inside, 10,129 square feet of planted terraces, a wine cellar for more than 700 bottles and a four-car garage.',
+      'Services include a butler, a house car, and pool and beach attendants. Homes still for sale started at $12.55 million, and move-ins are planned for summer 2027.',
+    ],
+    src: [{ name: 'Resident', date: 'December 7, 2026', url: 'https://resident.com/real-estate/2026/12/07/the-perigon-78-million-upper-penthouse-miami-beach' }, { name: 'Florida YIMBY', date: 'March 6, 2026', url: 'https://floridayimby.com/2026/03/the-perigon-miami-beach-tops-out-at-5333-collins-avenue-in-mid-beach.html' }],
+  },
+  'the-residences-at-1428-brickell': {
+    text: [
+      'About 500 windows on the west side also work as solar panels. They cover nearly 20,000 square feet and could make up to about 175,000 kilowatt-hours a year, which goes to the shared parts of the building.',
+      'Homes have two to four bedrooms and fill floors 10 to 65. The lobby and some shared rooms are below them. More shared space and a rooftop observatory are above.',
+      'Shared space adds up to more than 80,000 square feet, with several pools, private dining rooms and guest suites. Work on the building started in November 2024.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'September 3, 2026', url: 'https://floridayimby.com/?p=41865' }, { name: 'Dezeen', date: 'March 24, 2025', url: 'https://www.dezeen.com/2025/03/24/residences-1428-skyscraper-acpv-architects-under-construction-miami/' }],
+  },
 };

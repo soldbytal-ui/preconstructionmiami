@@ -136,7 +136,7 @@ export function create130Biscayne({ night = false, lite = false } = {}) {
 /* Cipriani Residences Miami (Arquitectonica). A rounded tower whose long sides draw in at the waist, wrapped in white balcony
  * ribbons. Near the top the floors step back twice, each time on the bay side, with warm soffits under the wide overhangs. */
 export function createCipriani({ night = false, lite = false } = {}) {
-  const H = 282, N = 80, F = H / N, A = 18.8, C = 27, BASE = 31.3, M = {
+  const H = 289.6, N = 80, F = H / N, A = 18.8, C = 27, BASE = 31.3, M = {
     ...common(night), glass: glazing(night, { top: '#33485a', bottom: '#a3bccb', mullion: '#e2e4e2', seed: 111 }), band: std({ color: 0xf1ede4, roughness: 0.5 }), soffit: std({ color: 0xb9b2a6, roughness: 0.85 }), warm: std({ color: 0xc88a55, roughness: 0.55 }),
     screen: std({ color: 0xc79b7c, metalness: 0.25, roughness: 0.5, emissive: 0xff9a50, emissiveIntensity: night ? 0.55 : 0.06 }),
   };

@@ -102,7 +102,7 @@ export const FACTS: Record<string, Sourced> = {
   'midtown-park-residences-by-proper': { from: 600000, words: 'Low $600,000s', src: 'dec', steps: [due('2029')] },
   'the-perigon': { from: 12550000, src: 'mar', steps: [broke('April 2024'), top('March 2026'), due('2027')] },
   'ella-miami-beach': { from: 600000, src: 'mar', steps: [broke('February 2025'), due('Early 2027')] },
-  'baccarat-residences-miami': { from: 1100000, src: 'mar', steps: [broke('October 2023'), ['March 2026', 'The tower reaches its 40th floor.'], due('Early 2028')] },
+  'baccarat-residences-miami': { from: 1100000, src: 'mar', steps: [broke('October 2023'), ['March 2026', 'The tower reaches its 40th floor.'], ['December 2026', 'The tower tops out at 848 feet.'], due('2028')] },
   'okan-tower': { from: 750000, note: 'condo-hotel suites; condos from $3.6 million', src: 'mar', types: [['Condo-hotel suite', 750000], ['Condo', 3600000]], steps: [broke('June 2022'), ['March 2026', 'The tower nears its 50th floor.'], due('2027')] },
   'bay-harbor-towers': { from: 4500000, src: 'mar', steps: [broke('September 2024'), top('December 2025')] },
   'surf-row-residences': { from: 1400000, src: 'mar', steps: [broke('November 2025'), due('2027')] },

@@ -2686,3 +2686,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Research idea:** ROOV (Japan) lays train lines and hazard maps over the photorealistic city; we have rail lines and flood zones, so a flood-zone layer in the 3D city is worth a trial.
 - **Next round:** SEO or content; then The Lincoln and Sixth & Rio models.
 - **Seen live in Satellite view:** all three stand on their lots; Vita fits the shoreline. Its first new pin fell inside the older tower beside it and hid that tower in the map; the pin is now on the building itself. That last change is live but not looked at: Vercel's bot check refused the test browser (six loads in a row was too many; plain requests answer 200). Look once at Vita next round.
+
+## 31 December 2026, 09:52 UTC round: six well-known towers get their own text
+- **"The homes and the building"** written from dated sources for Bentley Residences, Waldorf Astoria Miami, Cipriani, Baccarat, The Perigon and 1428 Brickell (`listing-details.ts`, now 63 listings; the chat reads it too).
+- **Baccarat was behind its own news story:** the listing still said 40th floor. It now says the tower reached 848 feet in December 2026.
+- **Final heights:** Baccarat 848 ft (was 835), Cipriani 950 ft (was 925), in the database, the 3D models and the skyline pictures. Before/after: `data/corrections/2026-12-31-topped-out-heights.json`.
+- **Vita checked live** in Satellite view: its three older neighbours are back and the picture matches the rendering.
+- Checks: types, 57 tests, 953 pages, four listings at 1440/390, no page errors.
+- Open: WLRN counts 360 condos at Waldorf Astoria, the developers 387 (kept).
+- **Research:** nothing new worth building; competitors add building-by-building fee and rental guides, which we have.
+- **Next round:** towers (The Lincoln, Sixth & Rio). Then text for Aman, Mandarin Oriental, Shell Bay, 888 Brickell, St. Regis Sunny Isles, Rivage: 113 listings left.

@@ -117,7 +117,7 @@ export const createMandarinNorth = (o) => mandarin(false, o);
 /* Baccarat Residences Miami (Arquitectonica). Three rounded bays side by side, each a little further forward and a little taller
  * than the last, the tallest at the river end (+x). White floor edges and glass rails run round them without a break. */
 export function createBaccarat({ night = false, lite = false } = {}) {
-  const H = 254.5, N = 75, F = H / N, BASE = 28, M = {
+  const H = 258.5, N = 75, F = H / N, BASE = 28, M = {
     ...common(night), glass: glazing(night, { top: '#2c3f50', bottom: '#8aa6ba', mullion: '#1c2730', seed: 171 }), edge: std({ color: 0xe6e9ea, metalness: 0.1, roughness: 0.4 }), under: std({ color: 0x8d949a, roughness: 0.8 }),
     crown: std({ color: 0xb9d2de, metalness: 0.5, roughness: 0.12, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }), stone: std({ color: 0xd9d6cf, roughness: 0.65 }),
   };

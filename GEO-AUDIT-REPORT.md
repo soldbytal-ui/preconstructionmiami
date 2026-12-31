@@ -25,6 +25,10 @@ Thin or template content: 149 of 150 unfinished listings now answer "Is it going
 
 Freshness at the year change: all 953 pages built and read as if it were 2 January 2027. Four places that would have presented 2026 as a future date were fixed. No titles, headings, addresses or structured data types changed. Scores unchanged.
 
+## Update, 31 December 2026 (content)
+
+Six high-demand listings gained original, dated and sourced text; two published heights corrected. 113 unfinished or recent listings still rely on the standard description. Scores unchanged.
+
 ## Scores
 
 | Area | Before | After fixes | Notes |
