@@ -2726,3 +2726,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - 888 Brickell: the developer's own page says "under construction"; no report of a start found, so the status is unchanged.
 - **Research idea:** a January page on what 2027 holds for condo buyers, from our pipeline numbers (homes due, homes unsold where published).
 - **Next round:** improve older tower models; then text for the next six.
+
+## 31 December 2026, 18:56 UTC round: older tower models looked at again, Waldorf Astoria rebuilt on the outside
+- Looked at the first 20 hand-built models beside their listing pictures. **Waldorf Astoria** (the first one, now Miami's tallest building) stood out: its cubes read as white panels. It now wears bronze-grey glass with a fine pale grid, scattered darker balconies and a few lit windows; same cubes, positions and height. 12,800 to 30,000 triangles, below most others. Skyline picture redrawn.
+- The other 19 read well. Many listing pictures show only a base or an interior, so they cannot be checked further without a new source.
+- Checks: types, 61 tests, 957 pages, the listing at 1440/390, no page errors.
+- **Research:** nothing new in Google's or Mapbox's release pages that we need.
+- **Next round:** text for the next six listings; then models from batches 5 to 10.

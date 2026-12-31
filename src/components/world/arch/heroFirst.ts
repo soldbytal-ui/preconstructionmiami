@@ -3,6 +3,11 @@
 import * as THREE from 'three';
 import { createWaldorfAstra } from './waldorfAstra';
 import { roundCorners, mirrorX, offsetPlan, walls, cap, slab, newBuf, toGeometry, facadeTexture } from './heroKit';
+import { wall, sweep, assemble } from './heroSurface';
+import { std, common, glazing, skyward } from './heroFive';
+import { buffers } from './heroBatch5';
+import { rect } from './heroBatch21';
+import { side } from './heroFaces';
 
 /* ------------------------------------------------------------------------------------------------------------
  * Faena Residences Miami (Rafael Viñoly's design for the Miami River site).
@@ -131,8 +136,25 @@ export function createFaenaModel({ night = false } = {}) {
 }
 
 /* Waldorf Astoria Residences Miami: nine offset glass cubes on a stone plinth, hand-built by GPT (see waldorfAstra.js). */
+/** Roof height, shift east and shift north of each cube, as in the drawing the model was built from; the second one is wider. */
+const CUBES = [[48.8, 0.35, 0.5, 15], [84, 6.4, -0.3, 11], [116, 0.35, -0.75, 10], [151.2, 0, 0, 11], [183.2, -2.3, -1.75, 10], [215.2, 2.15, 1.7, 10], [250.4, 0, 0, 11], [283, -2.1, -1.9, 10], [319.74, 6.45, 3.9, 12]];
+/** Bronze-grey glass with a fine pale grid and scattered dark balconies, worn over cubes two to nine. */
+function waldorfSkin(night: boolean) {
+  const M = { ...common(night), glass: glazing(night, { top: '#7a8692', bottom: '#bbb0a0', mullion: '#615e59', seed: 2101 }, { roughness: 0.1, envMapIntensity: 1.35 }), line: std({ color: 0xc4c0b7, roughness: 0.4, metalness: 0.4 }), dark: std({ color: 0x4c5258, roughness: 0.3, metalness: 0.3 }) }, B = buffers('line', 'dark');
+  for (let c = 1; c < CUBES.length; c++) {
+    const [top, e, n, fl] = CUBES[c], x = 15.15 + e, z = -1.05 + n, hx = c === 1 ? 21.5 : 18.835, z0 = c === 1 ? -21 : z - 18.835, z1 = c === 1 ? 2 * z + 21 : z + 18.835, y0 = CUBES[c - 1][0], y1 = top - (c === CUBES.length - 1 ? 0 : 1.2), F = (y1 - y0) / fl, P = rect(x - hx - 0.14, x + hx + 0.14, z0 - 0.14, z1 + 0.14);
+    wall(B.glass, P, y0, y1, { tileW: 11, tileH: F * 8, v0: y0 });
+    for (let i = 0; i <= fl; i++) sweep(B.line, P, Math.min(y0 + i * F, y1 - 0.3) - (i ? 0.1 : 0), [[0, 0], [0.1, 0], [0.1, 0.2], [0, 0.2]]);
+    const zc = (z0 + z1) / 2, hz = (z1 - z0) / 2; [[side(x, z1 + 0.14, 0), hx], [side(x + hx + 0.14, zc, 90), hz], [side(x, z0 - 0.14, 180), hx], [side(x - hx - 0.14, zc, -90), hz]].forEach(([s, L]: any, k) => {
+      const m = Math.round((2 * L) / 2.7), w = (2 * L) / m; for (let i = 0; i <= m; i++) s.bx(B.line, -L + i * w, y0, 0.04, 0.13, y1 - y0, 0.14);
+      for (let f = 0; f < fl; f++) for (let i = 0; i < m; i++) { const r = (Math.sin((c * 71 + k * 37 + f * 13.7 + i * 5.3)) * 4375.85) % 1, q = Math.abs(r), near = i < 2 || i > m - 3 ? 0.3 : 0.1; if (q < near) s.bx(q < near * 0.14 ? B.glow : B.dark, -L + (i + 0.5) * w, y0 + f * F + 0.3, 0.02, w - 0.2, F - 0.42, 0.07); }
+    });
+  }
+  return assemble(B, M, skyward(320));
+}
 export function createWaldorfModel({ night = false } = {}) {
   const g = createWaldorfAstra(THREE);
   if (night) g.traverse((o: any) => { if (o.material?.name === 'lobby') o.material.emissiveIntensity = 1.65; });
+  const skin = waldorfSkin(night); skin.rotation.y = (2.045 * Math.PI) / 180; g.add(skin);   // the first model is turned by the same angle
   return g;
 }
