@@ -2680,7 +2680,7 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 ## 31 December 2026, 06:50 UTC round: tower batch 28 (138 of 177)
 - **Built by hand:** Vita at Grove Isle (half-ring traced from the finished building in an aerial photo), 2200 Brickell and Seven Park, `heroBatch28.ts`, from the listings' own renderings and aerials. Light versions 7,500 / 5,300 / 4,900 triangles.
 - **Facing:** Vita 45 (the bay), 2200 Brickell 143 (Brickell Avenue), Seven Park 180 (its garden side; the bar runs along SE 7th Street to the north).
-- **Vita's pin was wrong:** it stood by an older tower at the other end of the island, about 295 m away. Moved; before/after in `data/corrections/2026-12-31-vita-pin.json`.
+- **Vita's pin was wrong:** it stood by an older tower at the other end of the island, about 365 m away. Moved; before/after in `data/corrections/2026-12-31-vita-pin.json`.
 - Skyline pictures redrawn, saved copy refreshed. Checks: types, 57 tests, 953 pages, three listings at 1440/390 with no page errors.
 - **39 left without a hand-built model.** No outside view on the listing for The Avenue, The Well Coconut Grove, Alhambra Parc and Botanic; no picture at all for Silver Sands, Twenty-Nine Indian Creek, Indian Creek Residences, La Mare, Melia and Olin. Raffles Coconut Grove shows its top floors only. The Lincoln and Sixth & Rio have a small far view.
 - **Research idea:** ROOV (Japan) lays train lines and hazard maps over the photorealistic city; we have rail lines and flood zones, so a flood-zone layer in the 3D city is worth a trial.
