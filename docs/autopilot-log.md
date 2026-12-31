@@ -2664,3 +2664,6 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Miami-Dade renamed the address field in its parcel layer (`TRUE_SITE_ADDR` is now `TRUE_SITE_ADDR_NO_UNIT`). `finished-check.py` and `construction-lots.py` would have failed in January; both fixed. A partial run (99 of 150 projects) matches the saved baseline, apart from Mr. C West Palm Beach, whose pin was moved on 30 December. `years/pull.py` still has the old name, and its parent-folio field is gone as well: rework before using it again.
 - Bayshore Point now has its two lots and pin in `data/new-listings-held.json` (both vacant in the register). It still needs a permitted picture.
 - Push still 403, Wikimedia still 429.
+
+## 31 December 2026, 02:40 UTC: push access back
+- The five waiting commits are published and checked live (first finish dates, Alina, county-check fix, held news and Bayshore Point notes).
