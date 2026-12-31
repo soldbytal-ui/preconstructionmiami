@@ -2712,3 +2712,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Noted: developer's 16 June 2026 release has Sixth & Rio finishing in November 2026; no proof of completion found, so it stays "nearly finished".
 - **Research:** nothing new; Realtor.com's flood, fire and noise layers support trying a flood-zone layer in the 3D city.
 - **Next round:** text for Aman, Mandarin Oriental, Shell Bay, 888 Brickell, St. Regis Sunny Isles, Rivage.
+
+## 31 December 2026, 13:00 UTC: daily news check
+- Published 4: SoMi Walk financing ($139.2M, Commercial Observer; TRD and SFBJ headlines say $108M, not readable), 616 Palm Beach County apartments ($160M, two loans), and the two held stories (Mondrian South Beach, MiLine II with the ZOM Chapter 11 note). 31 stories in the archive.
+- Photos reused from our own free-licence set, with captions saying they are not the buildings: Wikimedia still answers 429. `data/news-held.json` now holds only Aragon Avenue.
+- Firecrawl credits used: 0.

@@ -1,5 +1,358 @@
 [
   {
+    "slug": "somi-walk-south-miami-student-housing-139m-loan",
+    "title": "SoMi Walk in South Miami gets $139M in construction debt",
+    "summary": "The 16-story student building beside the South Miami Metrorail station will have 673 beds. Its developer had already put it up for sale in September.",
+    "category": "Financing",
+    "area": "South Miami",
+    "address": "7090 SW 59th Place, South Miami",
+    "eventDate": "2026-12-29",
+    "eventDateLabel": "Reported",
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "status": "Construction financing reported; building under way",
+    "facts": [
+      {
+        "label": "Senior loan",
+        "value": "$120 million, Madison Realty Capital"
+      },
+      {
+        "label": "Second loan",
+        "value": "$19.25 million, Cottonwood Group"
+      },
+      {
+        "label": "Developer",
+        "value": "Alta Development"
+      },
+      {
+        "label": "Size",
+        "value": "16 stories, 173 apartments, 673 beds"
+      },
+      {
+        "label": "Parking",
+        "value": "194 spaces"
+      },
+      {
+        "label": "Opening",
+        "value": "Planned for fall 2028"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The financing",
+        "paragraphs": [
+          "Alta Development has $139.2 million in debt for SoMi Walk, Commercial Observer reported. Madison Realty Capital made the main loan of $120 million. Cottonwood Group added $19.25 million behind it.",
+          "Other outlets put the loan at $108 million. We could not read those reports in full, so we use the figures for the two lenders above."
+        ]
+      },
+      {
+        "heading": "The building",
+        "paragraphs": [
+          "The 16-story tower at 7090 SW 59th Place will have 173 apartments with one to five bedrooms, rented by the bed. It stands next to a Metrorail station, one stop from the University of Miami’s Coral Gables campus. The developer says it is not affiliated with the university.",
+          "Plans include two pools, a gym, a yoga studio and private study rooms."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "In September, Alta said the foundation was complete and offered the project for sale, with no asking price. It expected permission to open in June 2028, before the fall term. No sale has been reported."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Commercial Observer, Dec. 29, 2026",
+        "url": "https://commercialobserver.com/2026/12/madison-realty-capital-university-of-miami-student-housing/"
+      },
+      {
+        "name": "WRE News, Dec. 29, 2026",
+        "url": "https://wrenews.com/madison-realty-capital-leads-139-2-million-construction-financing-for-alta-developments-673-bed-somi-walk-near-university-of-miami/"
+      },
+      {
+        "name": "Alta Development via Yahoo Finance, Sept. 22, 2026",
+        "url": "https://finance.yahoo.com/real-estate/articles/alta-development-offers-somi-walk-201300363.html"
+      }
+    ],
+    "related": [
+      {
+        "name": "Miami condo pipeline",
+        "href": "/miami-condo-pipeline"
+      }
+    ],
+    "image": {
+      "src": "/news/shops-at-sunset-place-2023.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "The Shops at Sunset Place in South Miami in September 2023, in the same downtown as SoMi Walk (not the building)",
+      "credit": "Shops at Sunset Place nearby, not SoMi Walk. Phillip Pessar (2023)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Shops_at_Sunset_Place,_South_Miami_Florida,_September_2023_-_Exterior_entrance.jpg",
+      "modified": "cropped"
+    }
+  },
+  {
+    "slug": "boca-raton-west-palm-beach-616-apartments-160m-loans",
+    "title": "616 Palm Beach County apartments get $160M in loans",
+    "summary": "Bank OZK is lending $93 million for a building in Boca Raton. Santander is lending about $67 million for three on a former church site in West Palm Beach.",
+    "category": "Financing",
+    "area": "Palm Beach County",
+    "eventDate": "2026-12-28",
+    "eventDateLabel": "Reported",
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "status": "Two construction loans reported",
+    "facts": [
+      {
+        "label": "Boca Raton loan",
+        "value": "$93 million, Bank OZK"
+      },
+      {
+        "label": "Boca Raton project",
+        "value": "Bocora, 298 apartments"
+      },
+      {
+        "label": "West Palm Beach loan",
+        "value": "$66.8 million, Santander Bank"
+      },
+      {
+        "label": "West Palm Beach project",
+        "value": "Alton West Palm Beach, 318 apartments"
+      },
+      {
+        "label": "Workforce homes",
+        "value": "4 in Boca Raton, 44 in West Palm Beach"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Bocora, Boca Raton",
+        "paragraphs": [
+          "Beztak, a developer from Michigan, will build 298 apartments at 6419 Congress Avenue. The six-story project was designed by Arcadis and has a garage for 636 cars. Beztak bought the land in 2021 for $12.7 million."
+        ]
+      },
+      {
+        "heading": "Alton, West Palm Beach",
+        "paragraphs": [
+          "Kolter Multifamily and Carlyle Group plan 318 apartments in three six-story buildings at 5710 North Haverhill Road. They replace two church buildings on 8.53 acres, which the partners bought for $11.5 million. The plan has a half-acre lake, a park and a pool.",
+          "Under the city’s density program, 44 apartments will have limited rents for 30 years."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "Both projects are rentals. The reports we read give no opening date for either one."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "WRE News, Dec. 29, 2026",
+        "url": "https://wrenews.com/bank-ozk-and-santander-provide-160-million-in-construction-loans-for-616-apartments-in-boca-raton-and-west-palm-beach/"
+      },
+      {
+        "name": "South Florida Business Journal, Dec. 29, 2026 (summary)",
+        "url": "https://www.bizjournals.com/southflorida/news/2026/12/29/carlyle-kolter-land-668m-loan-for-apartments.html"
+      },
+      {
+        "name": "The Real Deal via Yahoo Finance, Dec. 30, 2026",
+        "url": "https://finance.yahoo.com/real-estate/articles/zom-living-nabs-84m-construction-171949429.html"
+      }
+    ],
+    "related": [
+      {
+        "name": "New condos in West Palm Beach",
+        "href": "/new-condos-west-palm-beach"
+      },
+      {
+        "name": "New condos in Boca Raton",
+        "href": "/new-condos-boca-raton"
+      }
+    ],
+    "image": {
+      "src": "/news/west-palm-beach-2026.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Downtown West Palm Beach in August 2026; the Alton site is in another part of the city",
+      "credit": "Downtown West Palm Beach, not the building sites. Farragutful (2026)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Palm_Beach_2026_01.jpg",
+      "modified": "cropped"
+    }
+  },
+  {
+    "category": "Development",
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "related": [
+      {
+        "name": "Miami condo pipeline",
+        "href": "/miami-condo-pipeline"
+      }
+    ],
+    "slug": "mondrian-south-beach-36-story-tower-proposal",
+    "title": "36-story tower proposed for the Mondrian in South Beach",
+    "summary": "The owners want to replace the bayfront hotel at 1100 West Avenue with 179 homes and 54 hotel rooms. Miami Beach has not approved it.",
+    "area": "Miami Beach",
+    "address": "1100 West Avenue, Miami Beach",
+    "eventDate": "2026-12-29",
+    "eventDateLabel": "Filed",
+    "status": "Pre-application filed; not approved",
+    "facts": [
+      {
+        "label": "Height",
+        "value": "36 stories, in place of 17"
+      },
+      {
+        "label": "Homes",
+        "value": "179, including 72 workforce rentals"
+      },
+      {
+        "label": "Hotel",
+        "value": "54 rooms, down from 330"
+      },
+      {
+        "label": "Owners",
+        "value": "GFO Investments, Oak Row Equities and partners"
+      },
+      {
+        "label": "Architect",
+        "value": "Kohn Pedersen Fox"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "What is planned",
+        "paragraphs": [
+          "The owners of the Mondrian South Beach asked Miami Beach on December 29 for a first meeting on a plan to replace it. A 36-story tower would hold 179 residences, 54 hotel rooms and a small restaurant. The building there now has 17 stories and 330 units. It dates from 1964 and became a hotel in 2007.",
+          "A 300-foot living seawall, made with a 3D printer, would replace the current one. The plan also has a park on the bay and a better public baywalk."
+        ]
+      },
+      {
+        "heading": "The state law behind it",
+        "paragraphs": [
+          "The request uses Florida’s Live Local Act, which can override local zoning when a project includes enough lower-cost housing. Here, 72 of the homes, about 40 percent, would be kept for 30 years for households earning up to 120 percent of the area’s median income.",
+          "In October, Russell Galbut of GFO Investments withdrew three other Live Local projects in Miami Beach after strong opposition and talks with city officials."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "The city has not approved the plan. The reports we read give no prices, no start date and no word on what happens to people who own units in the building today."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Miami Herald via Yahoo News, Dec. 29, 2026",
+        "url": "https://www.yahoo.com/news/us/articles/miami-beach-hotel-seeks-cut-170000718.html"
+      },
+      {
+        "name": "WRE News, Dec. 29, 2026",
+        "url": "https://wrenews.com/mondrian-south-beach-owners-propose-36-story-miami-beach-tower-with-179-residences-including-72-workforce-rentals/"
+      },
+      {
+        "name": "Florida YIMBY, Dec. 30, 2026",
+        "url": "https://floridayimby.com/2026/12/36-story-tower-proposed-to-replace-mondrian-south-beach-at-1100-west-avenue-in-miami-beach.html"
+      }
+    ],
+    "image": {
+      "src": "/news/indian-creek-drive-miami-beach.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Another part of Miami Beach: an art deco building on Indian Creek Drive in 2025 (not the Mondrian)",
+      "credit": "Another Miami Beach building, not the Mondrian. P. Hughes (2025)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miami_Beach_-_3101_Indian_Creek_Drive.jpg",
+      "modified": "cropped"
+    }
+  },
+  {
+    "category": "Financing",
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "related": [
+      {
+        "name": "Miami condo pipeline",
+        "href": "/miami-condo-pipeline"
+      }
+    ],
+    "slug": "miline-ii-ludlam-trail-84m-loan",
+    "title": "MiLine II apartments near Ludlam Trail get $84M loan",
+    "summary": "Santander Bank is lending $84 million for 346 homes in Glenvar Heights.",
+    "area": "Glenvar Heights",
+    "address": "7040 and 7050 SW 44th Street, Miami-Dade County",
+    "eventDate": "2026-12-29",
+    "eventDateLabel": "Reported",
+    "status": "Construction loan reported",
+    "facts": [
+      {
+        "label": "Loan",
+        "value": "$84 million"
+      },
+      {
+        "label": "Lender",
+        "value": "Santander Bank"
+      },
+      {
+        "label": "Homes",
+        "value": "314 apartments and 32 townhomes"
+      },
+      {
+        "label": "Land",
+        "value": "2.8 acres, bought in 2019 for $11.7 million"
+      },
+      {
+        "label": "Total cost",
+        "value": "About $113.5 million"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The loan",
+        "paragraphs": [
+          "Santander Bank added $77.8 million to a 2023 loan that still had $6.2 million outstanding, Commercial Observer reported. The borrower is a venture led by Zom Living, with Mattoni Group, Scout Capital and AEW Capital Management."
+        ]
+      },
+      {
+        "heading": "What it pays for",
+        "paragraphs": [
+          "MiLine II will have 314 apartments in a six-story building and 32 townhomes in a three-story one. They replace two-story industrial buildings. The first phase, 338 homes at 6970 SW 40th Street, was finished in 2022."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "The Ludlam Trail, which the project sits near, has not opened. The report gives no completion date.",
+          "In October, ZOM Holding and related companies filed for Chapter 11 bankruptcy protection. The Real Deal reports that the ZOM companies behind MiLine were not named in the filing."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Commercial Observer, Dec. 29, 2026",
+        "url": "https://commercialobserver.com/2026/12/zom-living-miline-ii-ludlam-trail-miami/"
+      },
+      {
+        "name": "The Real Deal via Yahoo Finance, Dec. 30, 2026",
+        "url": "https://finance.yahoo.com/real-estate/articles/zom-living-nabs-84m-construction-171949429.html"
+      }
+    ],
+    "image": {
+      "src": "/news/kendall-drive-dadeland-2008.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Dadeland, the office district about three miles south of the site, in July 2008",
+      "credit": "Dadeland, about three miles from the site. Averette (2008)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kendall_Dadeland_ramp.png",
+      "modified": "cropped"
+    }
+  },
+  {
     "slug": "mount-sinai-little-havana-15-story-hospital-plan",
     "title": "Mount Sinai files plan for a Little Havana hospital tower",
     "summary": "The Miami Beach hospital wants to build a 15-story tower on the 9.5-acre Silver Court mobile home park. The land sale has not closed, and residents are in court.",
