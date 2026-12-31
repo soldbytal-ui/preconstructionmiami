@@ -116,7 +116,7 @@ export default async function HomePage() {
       </div>
 
       <BuySteps />
-      {yearly.length > 5 && <YearByYear towers={yearly} />}
+      {yearly.length > 5 && <YearByYear towers={yearly} now={new Date().getFullYear()} />}
 
       <div className="n">
         <HeightsYard towers={yardTowers(skyline)} start={['waldorf-astoria-residences-miami', 'cipriani-residences-miami', 'bentley-residences-sunny-isles', 'jem-private-residences']} />

@@ -21,6 +21,10 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 
 Thin or template content: 149 of 150 unfinished listings now answer "Is it going ahead?" with a named, dated source (119 before). Five listings corrected from sources. No titles, headings, addresses or structured data types changed. Scores unchanged until the next full audit.
 
+## Update, 31 December 2026
+
+Freshness at the year change: all 953 pages built and read as if it were 2 January 2027. Four places that would have presented 2026 as a future date were fixed. No titles, headings, addresses or structured data types changed. Scores unchanged.
+
 ## Scores
 
 | Area | Before | After fixes | Notes |

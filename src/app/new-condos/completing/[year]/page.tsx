@@ -130,7 +130,7 @@ export default async function CompletingPage({ params }: { params: Promise<{ yea
               {[2026, 2027, 2028, 2029, 2030].filter((y) => y !== year).map((y) =>
                 YEARS.includes(y)
                   ? <Link key={y} href={`/new-condos/completing/${y}`}>Completing in {y}</Link>
-                  : GUIDES[y] ? <Link key={y} href={GUIDES[y]}>Completing in {y} (guide)</Link> : null
+                  : GUIDES[y] ? <Link key={y} href={GUIDES[y]}>{y < new Date().getFullYear() ? `${y}: what finished and what is left` : `Completing in ${y} (guide)`}</Link> : null
               )}
               <Link href="/new-condos/move-in-ready">Move-in ready now</Link>
               <Link href="/new-condos/boutique">Boutique buildings</Link>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import CompareTable from '@/components/next/CompareTable';
+import CompareTable, { late } from '@/components/next/CompareTable';
 import { differences, findPair, low, getCompareRows, milesApart, pairs, pairSlug, pairsWith } from '@/lib/compare';
 import { throwIfOutage } from '@/lib/supabase';
 import { DEFAULT_OG, fitDesc, generateBreadcrumbSchema, generateFAQSchema, pickTitle } from '@/lib/seo';
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!d) return { title: 'Comparison not found' };
   const { a, b, pair } = d, t = `${a.name} vs ${b.name}`, s = `${short(a.name)} vs ${short(b.name)}`;
   const title = pickTitle([`${t}: Price, Height, Dates`, `${t}, Compared`, t, `${s}: Price, Height, Dates`, `${s}, Compared`, s]);
-  const say = (r: typeof a) => [r.price && low(r.price), r.homes && `${r.homes} homes`, r.floors && `${r.floors} floors`, r.due && `due ${r.due}`].filter(Boolean).join(', ');
+  const say = (r: typeof a) => [r.price && low(r.price), r.homes && `${r.homes} homes`, r.floors && `${r.floors} floors`, r.due && `${late(r) ? 'was due' : 'due'} ${r.due}`].filter(Boolean).join(', ');
   const description = fitDesc(`${short(a.name)} (${say(a)}) against ${short(b.name)} (${say(b)}). Side by side, with sources.`);
   const url = `${BASE}/compare/${pair}`;
   return { title: { absolute: title }, description, alternates: { canonical: url }, openGraph: { title, description, url, type: 'article', images: DEFAULT_OG }, twitter: { card: 'summary_large_image', title, description } };

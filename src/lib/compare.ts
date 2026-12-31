@@ -6,7 +6,7 @@ import PAIRS from '@/lib/compare-pairs.json';
 import { FACTS, SRC, fromPrice } from '@/lib/sourced';
 import { stationsNear, distanceText } from '@/lib/transit';
 import { STAGE_OF } from '@/lib/pipeline';
-import type { CompareRow } from '@/components/next/CompareTable';
+import { late, type CompareRow } from '@/components/next/CompareTable';
 
 /** Every condo project still being sold or built, with only the facts the comparison shows. Prices come from sourced.ts through the read layer. */
 export async function getCompareRows() {
@@ -66,8 +66,8 @@ export function differences(a: CompareRow, b: CompareRow): { title: string; text
     out.push({ title: 'Height', text: d < 10 ? `The two are close to the same height, about ${n(ft(hi))} feet.` : `${hi.name} is taller: ${hi.about ? 'about ' : ''}${n(ft(hi))} feet against ${lo.about ? 'about ' : ''}${n(ft(lo))} feet.${ab ? ' “About” marks a height we worked out from the number of floors.' : ''}` });
   }
   const ya = year(a), yb = year(b);
-  if (ya && yb) { const [e, l] = ya <= yb ? [a, b] : [b, a]; out.push({ title: 'Completion', text: ya === yb ? `Both are expected in ${ya}. Dates come from the developers and often move.` : `${e.name} is expected first, in ${year(e)}. ${l.name} follows in ${year(l)}. Dates come from the developers and often move.` }); }
-  else if (ya || yb) { const [k, u] = ya ? [a, b] : [b, a]; out.push({ title: 'Completion', text: `${k.name} is expected in ${year(k)}. We have not found a published date for ${u.name}.` }); }
+  if (ya && yb) { const [e, l] = ya <= yb ? [a, b] : [b, a]; out.push({ title: 'Completion', text: late(a) && late(b) ? `Both were due by ${Math.max(ya, yb)} and neither is listed as finished yet.` : late(e) ? `${e.name} was due in ${year(e)} and is not listed as finished yet. ${l.name} is expected in ${year(l)}. Dates come from the developers and often move.` : ya === yb ? `Both are expected in ${ya}. Dates come from the developers and often move.` : `${e.name} is expected first, in ${year(e)}. ${l.name} follows in ${year(l)}. Dates come from the developers and often move.` }); }
+  else if (ya || yb) { const [k, u] = ya ? [a, b] : [b, a]; out.push({ title: 'Completion', text: `${k.name} ${late(k) ? `was due in ${year(k)} and is not listed as finished yet` : `is expected in ${year(k)}`}. We have not found a published date for ${u.name}.` }); }
   if (a.stage && b.stage) out.push({ title: 'Stage', text: a.stage === b.stage ? `Both are ${a.stage === 'Planned' ? 'planned' : a.stage.toLowerCase()}.` : `${a.name} is ${a.stage.toLowerCase()} and ${b.name} is ${b.stage.toLowerCase()}.` });
   const mi = milesApart(a, b);
   if (mi !== null) out.push({ title: 'Location', text: `${a.name} is ${a.address ? `at ${a.address.split(',')[0]}` : `in ${a.area}`}${a.area !== b.area ? ` in ${a.area}` : ''} and ${b.name} ${b.address ? `at ${b.address.split(',')[0]}` : `in ${b.area}`}${a.area !== b.area ? ` in ${b.area}` : ''}. They are ${mi < 0.1 ? `about ${Math.max(100, Math.round((mi * 5280) / 100) * 100)} feet` : `${mi.toFixed(1)} miles`} apart in a straight line.${a.rail && b.rail ? ` The nearest station is ${a.rail} away from ${a.name}, and ${b.rail} away from ${b.name}.` : ''}` });

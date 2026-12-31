@@ -5,6 +5,8 @@ export type CompareRow = {
   due: string | null; homes: number | null; floors: number | null; /** metres */ h: number | null; about: boolean; types: string | null; deposits: string[] | null;
   dev: { name: string; slug: string } | null; architect: string | null; rail: string | null; at: [number, number] | null; /** width and height of its picture in metres */ art: [number, number] | null;
 };
+/** The year the developer gave has passed; finished buildings are never in these rows. */
+export const late = (r: { due: string | null }) => /^20\d\d$/.test(r.due || '') && Number(r.due) < new Date().getFullYear();
 const num = (x: number) => x.toLocaleString('en-US');
 const none = <i>Not published</i>;
 
@@ -13,7 +15,7 @@ export default function CompareTable({ rows }: { rows: CompareRow[] }) {
   const top = Math.max(...rows.map((r) => (r.art ? r.h || r.art[1] : 0)), 1);
   const facts: [string, (r: CompareRow) => React.ReactNode][] = [
     ['Starting price', (r) => r.price ? <><b>{r.price}</b>{r.priceNote && <small>{r.priceNote}</small>}{r.src && <small><a href={r.src.url} target="_blank" rel="noopener nofollow">{r.src.name}</a>, {r.src.date}</small>}</> : <i>Ask for current prices</i>],
-    ['Expected completion', (r) => r.due || none],
+    ['Expected completion', (r) => (r.due ? (late(r) ? `Was due ${r.due}` : r.due) : none)],
     ['Stage', (r) => r.stage || none],
     ['Homes', (r) => (r.homes ? num(r.homes) : none)],
     ['Floors', (r) => r.floors || none],

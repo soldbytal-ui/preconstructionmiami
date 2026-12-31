@@ -2667,3 +2667,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 
 ## 31 December 2026, 02:40 UTC: push access back
 - The five waiting commits are published and checked live (first finish dates, Alina, county-check fix, held news and Bayshore Point notes).
+
+## 31 December 2026, 03:49 UTC round: the site read as if it were 2 January 2027
+- New `scripts/as-of-date.js` builds and serves the site on another date. Used it for all 953 pages: 0 errors. Listings, cards and guides already say "Originally due 2026" by themselves.
+- Four places would still have called 2026 a future date, now fixed: comparison pages (table, answers and description: "was due in 2026 and is not listed as finished yet"), the home page's "skyline, year by year", the year links on the completing-in pages, and the chat's project list. Nothing changes until midnight on 31 December.
+- The home page takes the year from the server, so a page kept over New Year does not break in the browser.
+- Checks: types, 57 tests, 953 pages, nine pages at 1440 and three at 390 with no page errors.
+- Photos for the two held stories: Wikimedia and Openverse still answer 429 to this workspace. Good candidate for the Mondrian story: File:Flamingo_South_Beach_apartments.jpg (public domain, neighbour on the same bayfront, 960 x 1280). Glenvar Heights has only File:Sunset_Drive.jpg.
+- **Research idea:** in January, a short "finished in 2026" picture row on Move-in ready, from the finished statuses.
+- **Next round:** towers (heights and shapes), then the held Bayshore Point listing once there is a picture.

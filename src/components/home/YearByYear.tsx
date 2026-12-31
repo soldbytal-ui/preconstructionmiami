@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 export type YearTower = { slug: string; name: string; year: number; h: number; w: number; imgH: number; x: number };
 
-export default function YearByYear({ towers }: { towers: YearTower[] }) {
+export default function YearByYear({ towers, now }: { towers: YearTower[]; /** this year, from the server: a page kept over New Year must match */ now: number }) {
   const years = useMemo(() => [...new Set(towers.map((t) => t.year))].sort(), [towers]);
   const track = useRef<HTMLElement>(null);
   const [i, setI] = useState(0), [near, setNear] = useState(false);
@@ -29,7 +29,7 @@ export default function YearByYear({ towers }: { towers: YearTower[] }) {
         <div className="yy-text">
           <h2 id="yy-h">The skyline, year by year</h2>
           <p className="yy-year" aria-live="polite">{year}</p>
-          <p>{fresh.length} of these towers {fresh.length === 1 ? 'is' : 'are'} due in {year}. The tallest: <Link href={`/properties/${fresh[0].slug}`}>{fresh[0].name}</Link>.</p>
+          <p>{fresh.length} of these towers {year < now ? `${fresh.length === 1 ? 'was' : 'were'} due in ${year} and not finished yet` : `${fresh.length === 1 ? 'is' : 'are'} due in ${year}`}. The tallest: <Link href={`/properties/${fresh[0].slug}`}>{fresh[0].name}</Link>.</p>
         </div>
         <div className="yy-row" aria-hidden="true">
           {near && [...towers].sort((a, b) => b.h - a.h).map((t) => (

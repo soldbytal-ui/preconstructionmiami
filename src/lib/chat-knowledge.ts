@@ -81,7 +81,7 @@ function architectsOf(projects: any[]) {
 
 /** One listing on one line */
 export function line(p: any): string {
-  return [`${p.name} (/properties/${p.slug})`, p.neighborhood?.name, stageOf(p), priceOf(p), p.status === 'COMPLETED' ? p.estCompletion && `finished ${p.estCompletion}` : yearDue(p) ? `due ${p.estCompletion}` : 'no date published', p.totalUnits && `${p.totalUnits} homes`, p.floors && `${p.floors} floors`, p.unitTypes, p.developer?.name && `by ${p.developer.name}`].filter(Boolean).join(' | ');
+  return [`${p.name} (/properties/${p.slug})`, p.neighborhood?.name, stageOf(p), priceOf(p), p.status === 'COMPLETED' ? p.estCompletion && `finished ${p.estCompletion}` : yearDue(p) ? `${/^20\d\d$/.test(p.estCompletion) && Number(p.estCompletion) < new Date().getFullYear() ? 'was due (not listed as finished)' : 'due'} ${p.estCompletion}` : 'no date published', p.totalUnits && `${p.totalUnits} homes`, p.floors && `${p.floors} floors`, p.unitTypes, p.developer?.name && `by ${p.developer.name}`].filter(Boolean).join(' | ');
 }
 
 /** The part every question gets: how to answer, what the site has, and all listings. */
