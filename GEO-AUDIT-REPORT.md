@@ -29,6 +29,10 @@ Freshness at the year change: all 953 pages built and read as if it were 2 Janua
 
 Six high-demand listings gained original, dated and sourced text; two published heights corrected. 113 unfinished or recent listings still rely on the standard description. Scores unchanged.
 
+## Update, 31 December 2026 (content, second batch)
+
+Seven more listings gained original, dated text. FAQ answers and search descriptions on seven listings contradicted the page; all now match, with a script to catch it. Scores unchanged.
+
 ## Scores
 
 | Area | Before | After fixes | Notes |

@@ -1,0 +1,33 @@
+{
+ "changes": [
+  {
+   "slug": "rivage-bal-harbour",
+   "before": {
+    "floors": 25,
+    "totalUnits": 88,
+    "heightM": null
+   },
+   "after": {
+    "floors": 24,
+    "totalUnits": 56,
+    "heightM": 83.8
+   },
+   "source": [
+    "https://floridayimby.com/?p=30188",
+    "https://www.condoblackbook.com/blog/august-2026-miami-dade-luxury-preconstruction-condo-updates",
+    "https://www.som.com/projects/rivage-bal-harbour/ (275 feet, 24 stories; counts 61 homes)"
+   ]
+  },
+  {
+   "slug": "aman-residences-miami-beach",
+   "before": {
+    "soldOut": false
+   },
+   "after": {
+    "soldOut": true
+   },
+   "source": "https://therealdeal.com/miami/2025/08/14/doronin-blavatniks-aman-miami-beach-progressing"
+  }
+ ],
+ "text_fields": "longDescription, faqJson and metaDescription brought in line with the database for Rivage (25/88 to 24/56), Baccarat (835 to 848 feet), Cipriani (925 to 950 feet), Shore Club (18 to 20 storeys), La Mare (7 to 8), One Twenty Brickell (search description, 34 to 37) and Okan (developer paragraph, 70 to 72). The numbers themselves were sourced in earlier corrections."
+}

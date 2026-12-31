@@ -540,4 +540,60 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'Florida YIMBY', date: 'September 3, 2026', url: 'https://floridayimby.com/?p=41865' }, { name: 'Dezeen', date: 'March 24, 2025', url: 'https://www.dezeen.com/2025/03/24/residences-1428-skyscraper-acpv-architects-under-construction-miami/' }],
   },
+  'aman-residences-miami-beach': {
+    text: [
+      'All 22 homes sold in 2021, at an average of about $5,000 per square foot. A home here can now only come up as a resale.',
+      'Kengo Kuma’s tower steps back in curved tiers so that every home looks at the ocean. Beside it, the historic Versailles hotel is being rebuilt as an Aman hotel with 55 or 56 rooms. Jean-Michel Gathy of Denniston is designing it.',
+      'The date has moved from 2024 to 2026 and then 2027 because of difficult site work. In August 2025 the two-story underground garage was finished and the tower had started to rise.',
+    ],
+    src: [{ name: 'The Real Deal', date: 'August 14, 2025', url: 'https://therealdeal.com/miami/2025/08/14/doronin-blavatniks-aman-miami-beach-progressing' }, { name: 'OKO Group', date: 'read December 31, 2026', url: 'https://okogroup.com/portfolio/aman-miami-beach' }],
+  },
+  'the-residences-at-mandarin-oriental': {
+    text: [
+      'This is the taller of two towers going up on Brickell Key, where the first Mandarin Oriental hotel in Miami stood for 25 years. Its 228 homes are all private residences. Most have two to five bedrooms and about 2,300 to more than 5,800 square feet.',
+      'Tristan Auer designed the interiors. The two towers share a base with 100,000 square feet of pools, gardens and dining rooms.',
+      'Work officially started in October 2026. The developer, Swire Properties, said then that sales in the two towers had passed $1.7 billion.',
+    ],
+    src: [{ name: 'Hotel Online', date: 'October 6, 2026', url: 'https://www.hotel-online.com/news/mandarin-oriental-celebrates-groundbreaking-of-mandarin-oriental-miami-hotel-and-residences' }, { name: 'CoStar', date: 'May 21, 2025', url: 'https://www.costar.com/article/1127668286/condo-sales-at-mandarin-orientals-miami-redevelopment-hit-1-billion' }],
+  },
+  'mandarin-oriental-north-tower': {
+    text: [
+      'The new Mandarin Oriental hotel will be in this tower. It will have 121 guest rooms, 28 furnished hotel residences and 70 private homes.',
+      'Laura Gonzalez designed the private homes. Residents share a 100,000 square foot base of pools, gardens and dining rooms with the taller South Tower next door.',
+      'The tower will be 426 feet tall. Work officially started in October 2026, and both towers are expected in 2030.',
+    ],
+    src: [{ name: 'Hotel Online', date: 'October 6, 2026', url: 'https://www.hotel-online.com/news/mandarin-oriental-celebrates-groundbreaking-of-mandarin-oriental-miami-hotel-and-residences' }, { name: 'CoStar', date: 'May 21, 2025', url: 'https://www.costar.com/article/1127668286/condo-sales-at-mandarin-orientals-miami-redevelopment-hit-1-billion' }],
+  },
+  'the-residences-at-shell-bay': {
+    text: [
+      'The tower stands on a private 150-acre golf property. Its homes have one to four bedrooms, ceilings of 10 feet or more and wraparound terraces. Some penthouses have plunge pools.',
+      'Greg Norman designed the 7,250-yard course. There is also a nine-hole par-3 course and a 12-acre practice area.',
+      'Homes can be rented, but the developer’s fact sheet sets a minimum stay of 180 days. Check the current condo documents before buying, because rental rules can change.',
+    ],
+    src: [{ name: 'Developer’s fact sheet', date: 'read December 31, 2026', url: 'https://issuu.com/miltiadiskastanispa/docs/shellbay_factsheet' }],
+  },
+  '888-brickell-by-dolce-gabbana': {
+    text: [
+      'Homes have one to four bedrooms, with interiors by the fashion house. They are planned so that an owner can split one into separate suites, each with its own entrance, for guests or for hotel use.',
+      'The front is ivory travertine with black steel beams and a bronze cap. At 1,049 feet the tower would match the Waldorf Astoria, now the tallest building in Miami.',
+      'Hotel guests and owners would share a pool club, a lounge and a ballroom, and owners would also have rooms of their own.',
+    ],
+    src: [{ name: 'JDS Development Group', date: 'read December 31, 2026', url: 'https://jdsdevelopment.com/portfolio/888-brickell-avenue' }, { name: 'Dezeen', date: 'April 3, 2024', url: 'https://www.dezeen.com/2024/04/03/dolce-gabbana-first-branded-supertall-hotel-miami/amp/' }],
+  },
+  'the-st-regis-residences-sunny-isles': {
+    text: [
+      'There are two towers, each 62 stories and 750 feet tall. The South Tower, built first, has 170 homes. The North Tower will have 150.',
+      'The site has 435 feet of oceanfront. The developers say that is the longest of any luxury condo now being built in South Florida.',
+      'The South Tower’s foundation was poured over three days in July 2026. It took about 10,000 cubic yards of concrete and is 13 feet thick. The North Tower was due to start late in 2026.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'August 2026', url: 'https://floridayimby.com/2026/08/foundation-work-completed-for-south-tower-of-the-st-regis-residences-sunny-isles-beach-at-18801-collins-avenue.html' }],
+  },
+  'rivage-bal-harbour': {
+    text: [
+      'This is a small building for its size: 56 homes on 24 floors. They have three to eight bedrooms and about 3,300 to 13,000 square feet.',
+      'The floors curve so that more rooms face the water and neighbors see less of each other. The garden has one pool placed for sunrise and one for sunset, a sculpture garden and two pavilions, one for fitness and one for dining.',
+      'Reports differ slightly on the number of homes. The architects, SOM, list 61, while sales reports say 56.',
+    ],
+    src: [{ name: 'CondoBlackBook', date: 'August 2026', url: 'https://www.condoblackbook.com/blog/august-2026-miami-dade-luxury-preconstruction-condo-updates' }, { name: 'SOM', date: 'read December 31, 2026', url: 'https://www.som.com/projects/rivage-bal-harbour/' }, { name: 'Florida YIMBY', date: 'November 24, 2024', url: 'https://floridayimby.com/?p=30188' }],
+  },
 };
