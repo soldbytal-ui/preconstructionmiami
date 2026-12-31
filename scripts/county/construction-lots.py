@@ -8,7 +8,7 @@ try: done = json.load(open(OUT))
 except Exception: done = {}
 for p in json.load(open('data/construction.json'))['projects']:
     if p['slug'] in done: continue
-    dade = p['latitude'] < 25.974; ad = 'TRUE_SITE_ADDR' if dade else 'PHY_ADDR1'; yr = 'YEAR_BUILT' if dade else 'ACT_YR_BLT'
+    dade = p['latitude'] < 25.974; ad = 'TRUE_SITE_ADDR_NO_UNIT' if dade else 'PHY_ADDR1'; yr = 'YEAR_BUILT' if dade else 'ACT_YR_BLT'
     k = dict(f='json', returnGeometry='true', outSR='4326', geometryPrecision='6', geometry=f"{p['longitude']},{p['latitude']}", geometryType='esriGeometryPoint', inSR='4326', spatialRel='esriSpatialRelIntersects', distance='45', units='esriSRUnit_Meter', outFields=f'{ad},{yr}', resultRecordCount='400')
     r = subprocess.run(['curl', '-s', '-m', '60', '-G', (MD if dade else FL) + '/query'] + sum([['--data-urlencode', f'{a}={b}'] for a, b in k.items()], []), capture_output=True, text=True).stdout
     time.sleep(2.5)

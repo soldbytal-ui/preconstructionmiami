@@ -2659,3 +2659,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 ## 30 December 2026, 21:47 UTC round: one missing project checked, held
 - Still 403 on push, Wikimedia still 429. Nothing built that needs publishing.
 - `data/new-listings-held.json`: Bayshore Point, Upper East Side (5 storeys, 20 homes, from $675,000, 2028) is ready to add. Not put in the database, so that the live site never shows a listing without its picture and map pin. The Estate Residences Coral Gables has no address or numbers yet.
+
+## 31 December 2026, 00:48 UTC round: county check repaired
+- Miami-Dade renamed the address field in its parcel layer (`TRUE_SITE_ADDR` is now `TRUE_SITE_ADDR_NO_UNIT`). `finished-check.py` and `construction-lots.py` would have failed in January; both fixed. A partial run (99 of 150 projects) matches the saved baseline, apart from Mr. C West Palm Beach, whose pin was moved on 30 December. `years/pull.py` still has the old name, and its parent-folio field is gone as well: rework before using it again.
+- Bayshore Point now has its two lots and pin in `data/new-listings-held.json` (both vacant in the register). It still needs a permitted picture.
+- Push still 403, Wikimedia still 429.

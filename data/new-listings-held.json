@@ -16,7 +16,6 @@
    "groundbreaking": "early 2027",
    "status": "PRE_CONSTRUCTION",
    "stillNeeded": [
-    "pin and lot from the county register",
     "a permitted picture",
     "rental rule in the condo documents: the listings say both \"flexible\" and \"limited, no daily rentals\""
    ],
@@ -24,7 +23,56 @@
     "https://www.condoblackbook.com/blog/december-2026-miami-dade-luxury-preconstruction-condo-updates",
     "https://insidenetworkco.com/properties/7880-ne-bayshore-ct-2d-miami-fl-us-33138-9464f54da2373edd1657aead0476bb7f",
     "https://www.miltongarciaproperties.com/homes/7860-NE-Bayshore-Ct/Miami/FL/33138/177120963/"
-   ]
+   ],
+   "latitude": 25.847436,
+   "longitude": -80.17349,
+   "lots": [
+    [
+     [
+      -80.173341,
+      25.847421
+     ],
+     [
+      -80.173376,
+      25.847229
+     ],
+     [
+      -80.173676,
+      25.847273
+     ],
+     [
+      -80.173642,
+      25.847467
+     ],
+     [
+      -80.173341,
+      25.847421
+     ]
+    ],
+    [
+     [
+      -80.173341,
+      25.847421
+     ],
+     [
+      -80.173642,
+      25.847467
+     ],
+     [
+      -80.173617,
+      25.847616
+     ],
+     [
+      -80.173304,
+      25.847626
+     ],
+     [
+      -80.173341,
+      25.847421
+     ]
+    ]
+   ],
+   "lotNote": "Both lots vacant in the Miami-Dade parcel register, read 31 December 2026"
   }
  ],
  "notYet": [

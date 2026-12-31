@@ -15,10 +15,10 @@ for p in sorted(json.load(gzip.open('data/saved-copy.json.gz'))['tables']['proje
     if p['status'] == 'COMPLETED' or not p['latitude']: continue
     dade = p['latitude'] < 25.974
     for n in range(3):
-        r = ask(MD if dade else FL, p['latitude'], p['longitude'], 'TRUE_SITE_ADDR,YEAR_BUILT,DOR_DESC,DOS_1,PRICE_1' if dade else 'PHY_ADDR1,ACT_YR_BLT,DOR_UC,SALE_YR1,SALE_PRC1')
+        r = ask(MD if dade else FL, p['latitude'], p['longitude'], 'TRUE_SITE_ADDR_NO_UNIT,YEAR_BUILT,DOR_DESC,DOS_1,PRICE_1' if dade else 'PHY_ADDR1,ACT_YR_BLT,DOR_UC,SALE_YR1,SALE_PRC1')
         time.sleep(2.5 * (n + 1))
         if r is not None: break
     if r is None: w.writerow([p['slug'], p['status'], p['estCompletion'], 'no answer']); continue
-    Y, D, A, S, C = ('YEAR_BUILT', 'DOR_DESC', 'TRUE_SITE_ADDR', 'DOS_1', 'PRICE_1') if dade else ('ACT_YR_BLT', 'DOR_UC', 'PHY_ADDR1', 'SALE_YR1', 'SALE_PRC1')
+    Y, D, A, S, C = ('YEAR_BUILT', 'DOR_DESC', 'TRUE_SITE_ADDR_NO_UNIT', 'DOS_1', 'PRICE_1') if dade else ('ACT_YR_BLT', 'DOR_UC', 'PHY_ADDR1', 'SALE_YR1', 'SALE_PRC1')
     yr = [int(x[Y] or 0) for x in r]
     w.writerow([p['slug'], p['status'], p['estCompletion'], len(r), top(yr), sum(y >= 2023 for y in yr), top(x[D] for x in r), top(x[A] for x in r), max([str(x[S]) for x in r if x[S] and (x[C] or 0) > 1000] or [''])]); sys.stdout.flush()
