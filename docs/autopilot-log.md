@@ -2703,3 +2703,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Example, Cipriani facing east in December: about 3 hours on floor 3, 3.5 on floor 60.
 - Checks on the fictional city: 1440 and 390, no page errors, three maps switch, one city request per visit as before; 61 tests, 953 pages. No live Google opening used: today 0 of 3, December 13 of 60.
 - **Next (speed):** what else sits in the 445 KB before the city starts.
+
+## 31 December 2026, 12:54 UTC round: tower batch 29 (140 of 177)
+- **Built by hand:** The Lincoln Coconut Grove (faces 0, Lincoln Avenue; the slanting panels are on the SW 27th Avenue side) and Sixth & Rio (faces 270, Smoker Park; river end north), `heroBatch29.ts`, from the listings' own aerial renderings and photos of the lots before building. Light versions 3,300 / 5,100 triangles.
+- Sixth & Rio: how far the south block reaches west is read from the lot and the rendering's perspective, not a plan.
+- Checks: types, 61 tests, 953 pages, both listings at 1440/390, no page errors.
+- **37 left.** None of them has a usable outside view on its listing; more towers now need new pictures or filed drawings. So the next tower rounds should improve older models instead.
+- Noted: developer's 16 June 2026 release has Sixth & Rio finishing in November 2026; no proof of completion found, so it stays "nearly finished".
+- **Research:** nothing new; Realtor.com's flood, fire and noise layers support trying a flood-zone layer in the 3D city.
+- **Next round:** text for Aman, Mandarin Oriental, Shell Bay, 888 Brickell, St. Regis Sunny Isles, Rivage.
