@@ -596,4 +596,56 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'CondoBlackBook', date: 'August 2026', url: 'https://www.condoblackbook.com/blog/august-2026-miami-dade-luxury-preconstruction-condo-updates' }, { name: 'SOM', date: 'read December 31, 2026', url: 'https://www.som.com/projects/rivage-bal-harbour/' }, { name: 'Florida YIMBY', date: 'November 24, 2024', url: 'https://floridayimby.com/?p=30188' }],
   },
+  'the-residences-at-six-fisher-island': {
+    sizes: '3,872 to 15,000 sq ft',
+    text: [
+      'Fisher Island is a private 216-acre island, and the developer calls this its last building site. Homes have three to eight bedrooms and run from 3,872 to 15,000 square feet. Some have a private pool and an outdoor kitchen.',
+      'The building has two pool decks with cabanas, a spa, a wellness center, a virtual reality game room and a playground. The golf course, tennis courts and yacht marina belong to the Fisher Island Club, not to the building, so ask what membership costs and whether it is separate.',
+      'Construction began in September 2024 with a 2026 finish in mind. By September 2026 the balcony glass was going in and the finish was given as late 2026 to 2027. Two penthouses had recently sold for a combined $150 million, and the homes left started at $15 million at that time.',
+    ],
+    src: [{ name: 'CondoBlackBook', date: 'September 2026', url: 'https://www.condoblackbook.com/blog/september-2026-miami-dade-luxury-preconstruction-condo-updates' }, { name: 'Florida YIMBY', date: 'September 13, 2024', url: 'https://floridayimby.com/2024/09/residences-at-six-fisher-island-breaks-ground-expected-to-complete-in-2026.html' }],
+  },
+  'the-delmore-surfside': {
+    sizes: 'Average over 7,000 sq ft',
+    text: [
+      'The plan is for 37 homes that each take half a floor or a whole one, with an average of more than 7,000 square feet. They would be sold fully furnished.',
+      'The building has two wings, joined near the roof by a 75-foot clear-bottomed pool about 125 feet above the ground. The plan also has an indoor lap pool, a restaurant for residents only and a 20,000-square-foot garden by the beach.',
+      'Check the status before anything else. In June 2026 Insurance Business reported that work had been halted since February, because the developer could not get construction insurance, and that no homes had been sold. The developer said it hoped to restart sales toward the end of 2026, once it had a partner, insurance and permits in place.',
+    ],
+    src: [{ name: 'Insurance Business', date: 'June 23, 2026', url: 'https://www.insurancebusinessmag.com/us/news/property/no-cover-no-buyers-the-insurance-gap-that-stopped-a-1-6bn-surfside-tower-in-its-tracks-580008.aspx' }, { name: 'Florida YIMBY', date: 'February 18, 2026', url: 'https://floridayimby.com/?p=38179' }, { name: 'Architectural Record', date: 'August 19, 2025', url: 'https://www.architecturalrecord.com/articles/17706-zaha-hadid-architects-luxury-development-in-surfside-reaches-critical-milestone' }],
+  },
+  'south-flagler-house': {
+    text: [
+      'South Flagler House is two matching 28-story towers on the West Palm Beach waterfront, facing Palm Beach island and the ocean beyond it. The 105 homes have two to five bedrooms.',
+      'Both towers reached their full height in November 2025. The interiors are by Pembrooke & Ives. About 50,000 square feet is shared space, including a pool deck, an indoor pickleball court, a theater, a library and card room, private dining rooms and three places to eat.',
+      'In September 2025 The Real Deal reported that close to half the homes were presold, according to its sources; the developer would not comment. Prices then ran from $7.9 million to $73 million.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'November 22, 2025', url: 'https://floridayimby.com/?p=36695' }, { name: 'CoStar', date: 'November 24, 2025', url: 'https://www.costar.com/article/2096495808/related-ross-wraps-up-vertical-construction-on-its-first-south-florida-condo-project' }, { name: 'The Real Deal', date: 'September 4, 2025', url: 'https://therealdeal.com/miami/2025/09/04/here-is-west-palm-beachs-condo-pipeline/' }],
+  },
+  'shore-club-private-collection': {
+    sizes: 'About 1,900 to more than 10,000 sq ft in the tower',
+    text: [
+      'The 49 homes are in three places on one oceanfront site: a new tower, the restored Cromwell building, and a separate beach house of about 8,000 square feet with its own entrance and pool. Homes in the tower have two to six bedrooms.',
+      'The tower reached its full height by December 2026. A penthouse there went under contract in 2024 for more than $120 million. It has about 10,500 square feet inside, 7,500 square feet of terraces and a pool on the roof. A contract is not yet a completed sale.',
+      'The original 1949 Shore Club beside it becomes a hotel run by Auberge. Owners have their own gym, library, lounge and pool, and can use the hotel’s restaurant and other facilities.',
+    ],
+    src: [{ name: 'Traded', date: 'December 1, 2026', url: 'https://traded.co/blog/witkoff-and-monroe-capital-top-off-120m-penthouse-project-at-miami-beach-s-shore-club/' }, { name: 'Hospitality Design', date: 'April 1, 2024', url: 'https://hospitalitydesign.com/news/shore-club-resort-residences-auberge-miami-beach/161488' }],
+  },
+  'four-seasons-private-residences-coconut-grove': {
+    sizes: '2,025 to 3,975 sq ft; penthouses up to about 9,690 sq ft',
+    text: [
+      'This is a Four Seasons building with homes only and no hotel, the first of its kind in Florida. Staff from the brand run it, with housekeeping, butler service, valet and dining at home.',
+      'Homes have two to four bedrooms, a private elevator entry and ceilings of 10 to 11 feet. Michele Bönan designed the interiors, with Molteni kitchens and Miele appliances. The four penthouses are far larger, at about 6,430 to 9,690 square feet.',
+      'The spa has a cold plunge, a hydromassage pool and saunas. There is also a restaurant, a library, a pool deck and a children’s area. A $323.8 million construction loan was in place in 2026, and in July the structure was starting to rise above the ground floor.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'July 2, 2026', url: 'https://floridayimby.com/?p=40795' }, { name: 'Four Seasons', date: 'April 23, 2024', url: 'https://press.fourseasons.com/news-releases/2024/new-four-seasons-private-residences-in-coconut-grove' }],
+  },
+  'villa-miami': {
+    text: [
+      'Every home takes half a floor or a whole one, so there are at most two on each level. Half-floor homes have three or four bedrooms and full-floor homes have four or five. All have terraces on both the sunrise and the sunset side.',
+      'The outside is finished in copper. Mario Carbone of Major Food Group designed the kitchens, and the group is to run a restaurant by the water where residents get priority. The sales brochure also shows a boat dock, a floating pool and a rooftop helipad, and says that these still needed permits and might not be built. Ask which are now approved.',
+      'The top three floors are a single furnished home with five bedrooms and 12,752 square feet inside. It was priced at $55 million in December 2025.',
+    ],
+    src: [{ name: 'Villa Miami, in Resident', date: 'December 11, 2025', url: R + 'press-releases/2025/12/11/three-story-estate-in-the-sky-unveiled-at-villa-miami-in-edgewater' }, { name: 'Traded', date: 'May 12, 2026', url: 'https://traded.co/blog/villa-miami-reaches-37th-floor-in-edgewater/' }, { name: 'Developer’s fact sheet', date: '2023', url: 'https://www.miamicondoinvestments.com/wp-content/uploads/2023/04/Villa-Miami-Fact-Sheet-English.pdf' }],
+  },
 };

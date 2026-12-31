@@ -2733,3 +2733,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: types, 61 tests, 957 pages, the listing at 1440/390, no page errors.
 - **Research:** nothing new in Google's or Mapbox's release pages that we need.
 - **Next round:** text for the next six listings; then models from batches 5 to 10.
+
+## 31 December 2026, 21:57 UTC round: text for six more listings
+- **"The homes and the building"** for Six Fisher Island, The Delmore, South Flagler House, Shore Club, Four Seasons Coconut Grove and Villa Miami (76 listings now, 100 left).
+- **Two status lines were too vague and are now dated:** South Flagler House reached full height in November 2025, Shore Club by December 2026.
+- The Delmore's text says plainly that work was reported halted and no homes sold (Insurance Business, 23 June 2026). Villa Miami's says the dock, floating pool and helipad still needed permits in the developer's own fact sheet.
+- Sources disagree on: homes in Shore Club's Cromwell building (4 or 6, left out), Villa Miami's number of homes on the Terra page (49; all newer reports say 70). No database change.
+- Checks: types, 61 tests, 957 pages, all six listings at 1440/390, no page errors.
+- **Next round:** tower models from batches 5 to 10; then the January page on what 2027 holds for condo buyers.
