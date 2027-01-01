@@ -42,6 +42,8 @@ export const SRC: Record<string, Src> = {
   nora: { name: 'Commercial Observer', date: 'December 2026', url: 'https://commercialobserver.com/2026/12/nora-district-west-palm-beach-george-florida/' },
   broadway: { name: 'Resident', date: 'November 15, 2026', url: 'https://resident.com/real-estate/2026/11/15/ytech-75-broadway-brickell-boutique-residential-tower' },
   olin: { name: 'Fortune', date: 'December 1, 2026', url: 'https://fortune.com/2026/12/01/olin-palm-beach-first-new-condos-20-years-billionaire-vlad-doronin-aman/' },
+  mann: { name: 'Mann Report', date: 'November 23, 2026', url: 'https://www.mannpublications.com/mannreport/2026/11/23/glass-house-boca-raton-celebrates-topping-off-marking-major-construction-milestone-in-downtown-boca-raton/' },
+  rivaT: { name: 'Traded', date: 'August 5, 2025', url: 'https://traded.co/blog/fort-lauderdale-s-yacht-branded-riva-residenze-converts-to-contract/' },
   tula: { name: 'Resident', date: 'April 5, 2025', url: 'https://resident.com/real-estate-news/2025/04/05/tula-residences-launches-sales-in-north-bay-village-marking-a-defining-moment-for-south-floridas-waterfront-real-estate' },
 };
 export type Sourced = {
@@ -148,7 +150,7 @@ export const FACTS: Record<string, Sourced> = {
   'sereno-fort-lauderdale': { from: 1400000, src: 'bJun' },
   'shorecrest-west-palm-beach': { from: 3500000, src: 'shore' },
   'the-residences-at-shell-bay': { from: 2000000, src: 'bMar' },
-  'glass-house-boca-raton': { from: 2700000, src: 'bMar' },
+  'glass-house-boca-raton': { from: 3800000, note: 'three- and four-bedroom homes still for sale', src: 'mann' },
   'gaia-residences-hollywood': { from: 400000, words: 'The $400,000s', src: 'bFeb' },
   'delano-residences-miami': { from: 758900, src: 'hres' },
   'the-residences-at-1428-brickell': { from: 3800000, src: 'hres' },
@@ -157,6 +159,7 @@ export const FACTS: Record<string, Sourced> = {
   'andare-residences-by-pininfarina': { from: 2216900, src: 'man' },
   'armani-casa-residences-pompano-beach': { from: 5000000, src: 'man' },
   'visions-at-brickell-station': { from: 495000, src: 'stein' },
+  'riva-residenze': { from: 3500000, src: 'rivaT' },
   'the-links-estates': { from: 34000000, src: 'stein' },
   'origin-residences': { from: 1200000, src: 'stein' },
   'shoma-bay': { from: 400000, words: 'The $400,000s', src: 'stein' },

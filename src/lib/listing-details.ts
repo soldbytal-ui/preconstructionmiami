@@ -751,4 +751,57 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'Ennismore, the brand’s owner', date: 'read January 1, 2027', url: 'https://ennismore.com/?p=13747' }, { name: 'Traded', date: 'February 19, 2026', url: 'https://traded.co/blog/pmg-and-ennismore-launch-90-story-delano-residences-marking-miami-s-next-supertall/' }, { name: 'The Real Deal', date: 'February 19, 2026', url: 'https://therealdeal.com/miami/2026/02/19/pmg-launches-delano-branded-supertall-in-miami' }],
   },
+  'the-links-estates': {
+    sizes: 'About 8,500 to over 18,000 sq ft',
+    text: [
+      'The county lists 12 house lots along Links Drive. Madar Group bought its sites here for $40 million in 2024 and is building six finished houses, sold as The Mansions on Fisher Island. Each stands on more than 13,000 square feet of land. Portuondo Perotti Architects designed them and ASR Construction is building them.',
+      'The houses have rooftop terraces for wellness, private elevators, office suites and four-car garages. The largest is about 18,000 square feet on half an acre. Three were reported sold by May 2026, and the other three were priced from $34 million, with one at $57 million. The sold houses were due between late 2026 and mid-2027.',
+      'Fisher Island can be reached only by ferry, boat or helicopter. It has a golf course, tennis and padel courts, a marina and a beach club that was under construction in July 2026. The Fisher Island Club was reported to cost $500,000 to join. Ask whether membership comes with the house, and get the yearly dues in writing.',
+    ],
+    src: [{ name: 'The Real Deal', date: 'May 26, 2026', url: 'https://therealdeal.com/miami/2026/05/26/madar-group-sells-fisher-island-mansions-asking-106-million/' }, { name: 'Haute Living', date: 'July 2026', url: 'https://hauteliving.com/2026/07/the-mansions-on-fisher-island/793342/' }, { name: 'Josh Stein Realtor', date: 'December 27, 2026', url: 'https://www.joshsteinrealtor.com/?p=68737' }],
+  },
+  'shorecrest-west-palm-beach': {
+    text: [
+      'Shorecrest has only four homes on each floor. They have two or three bedrooms, with views over the Intracoastal Waterway to Palm Beach and the ocean. Roger Ferris + Partners designed the tower and Rottet Studio the interiors.',
+      'Shared spaces cover 18,355 square feet. The roof has a 75-foot lap pool, a hot tub, a cold plunge, saunas and steam rooms. Inside are a golf simulator, a game lounge, a private dining room and meeting rooms. Equinox is a partner in the amenities.',
+      'Related Ross broke ground in April 2026 with a $157 million loan from GoldenTree Asset Management. Prices started at $3.5 million at that time, and the company said the first residents would move in during 2027.',
+    ],
+    src: [{ name: 'Related Ross, the developer', date: 'April 3, 2026', url: 'https://www.relatedross.com/press-releases/2026-04-03/related-ross-breaks-ground-shorecrest-ushering-new-chapter-west-palm' }],
+  },
+  '9900-west': {
+    sizes: '1,202 to 3,206 sq ft',
+    text: [
+      '9900 West faces Indian Creek. Homes have two to four bedrooms, 9-foot ceilings, Miele appliances and glass from floor to ceiling. Some have a private roof terrace with an outdoor kitchen.',
+      'The roof covers 9,000 square feet, with a saltwater pool, a spa pool and a lounge. Downstairs are a gym, a sauna and cold plunge, a party room with a catering kitchen, a playroom and a pet grooming room. Ten boat slips, for boats up to 30 feet, are sold separately to owners.',
+      'Nearly half of the homes were sold by December 2025, and the rest were priced from $3.2 million to $5.1 million. The finish was planned for summer 2026. Ask whether the building has its certificate of occupancy, and when closings start.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'December 11, 2025', url: 'https://floridayimby.com/?p=37047' }, { name: 'CondoBlackBook', date: 'read January 1, 2027', url: 'https://www.condoblackbook.com/bay-harbor-islands/9900-west' }],
+  },
+  'riva-residenze': {
+    sizes: '2,000 to 4,493 sq ft; two penthouses over 8,000 sq ft',
+    text: [
+      'Riva Residenze carries the name of the Italian yacht maker Riva. It is planned on two waterfront lots with about 200 feet on the Intracoastal Waterway, close to Fort Lauderdale Beach. Arquitectonica designed the tower, and yacht designer Giuseppina Arena the interiors.',
+      'Homes have two to six bedrooms, private elevator foyers and ceilings of 10 to 14 feet. Shared spaces cover more than 20,000 square feet on three levels, with a 75-foot lap pool, a spa, a gym, and a deck with an infinity pool high in the building. Reports give six or seven yacht slips, so ask how many there are and whether one comes with the home.',
+      'Prices started at $3.5 million in August 2025, when buyers began signing contracts. We have found no report that building has started. Ask for the start date, and what happens to your deposit if it moves.',
+    ],
+    src: [{ name: 'Traded', date: 'August 5, 2025', url: 'https://traded.co/blog/fort-lauderdale-s-yacht-branded-riva-residenze-converts-to-contract/' }, { name: 'Florida YIMBY', date: 'November 2, 2024', url: 'https://floridayimby.com/2024/11/developers-unveil-first-yacht-branded-residential-tower-riva-residenze-in-fort-lauderdale.html' }],
+  },
+  'glass-house-boca-raton': {
+    sizes: '2,504 to 3,865 sq ft',
+    text: [
+      'Glass House is on East Palmetto Park Road in downtown Boca Raton, less than a mile from the beach. The 28 homes are on nine floors, with two to four bedrooms. Terraces are 8 to 12 feet deep.',
+      'The 10th floor is the shared roof, with a pool, a hot tub, cabanas, an outdoor kitchen and a fire pit. Lower down are a gym with an outdoor lane, a sauna, a steam room, a plunge pool and a lounge for residents. Membership at The Boca Raton resort is offered with some homes only, so ask which.',
+      'The building reached its full height on November 20, 2026, and the finish is expected in late 2027. The three- and four-bedroom homes still for sale then started at $3.8 million and went above $8 million.',
+    ],
+    src: [{ name: 'Mann Report', date: 'November 23, 2026', url: 'https://www.mannpublications.com/mannreport/2026/11/23/glass-house-boca-raton-celebrates-topping-off-marking-major-construction-milestone-in-downtown-boca-raton/' }],
+  },
+  '619-brickell-by-nobu': {
+    sizes: '1,160 to 5,500 sq ft',
+    text: [
+      'This tower is planned on about two acres by the bay, on part of the First Miami Presbyterian Church property. The church itself stays. Foster + Partners designed the building as five stacked sections that turn toward the water.',
+      'Homes have one to five bedrooms. There is more than 90,000 square feet of shared space, with four pools, padel courts, game rooms and a spa. A Nobu restaurant on the ground floor will be open to the public, and a Nobu cafe and bar on the 11th floor is for residents only.',
+      'Prices were about $3 million to more than $60 million in June 2026, an average of $2,500 to $2,700 per square foot. The developers reported more than $1 billion in reservations, which are not yet contracts. They said building could start in spring 2027 and take about four and a half years.',
+    ],
+    src: [{ name: 'The Real Deal', date: 'June 4, 2026', url: 'https://therealdeal.com/miami/2026/06/04/nobu-residences-miami-tower-launches-sales/' }, { name: 'Construction Review', date: 'May 1, 2026', url: 'https://constructionreviewonline.com/nobu-residences-at-619-brickell-miami-75-story-foster-and-partners-tower-launches-sales/' }],
+  },
 };

@@ -1,0 +1,10 @@
+{
+ "date": "2027-01-01",
+ "what": "Listing text and questions named the wrong place. Only the place name changed, in description and faqJson.",
+ "source": "The listings' own addresses (Fisher Island FL 33109; Pompano Beach)",
+ "changes": {
+  "the-links-estates": { "old": "in Key Biscayne", "new": "on Fisher Island" },
+  "the-residences-at-six-fisher-island": { "old": "in Key Biscayne", "new": "on Fisher Island" },
+  "waldorf-astoria-pompano-beach": { "old": "in Fort Lauderdale", "new": "in Pompano Beach" }
+ }
+}

@@ -2815,3 +2815,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Research:** RehubMiami's Ziggurat guide gives sold share by date. It dated the groundbreaking to 23 February 2026; PROFILEmiami confirms it, so our page now says February, not January.
 - Checks: types, 62 tests, 958 pages, no page errors.
 - **Next round:** content: text for the next six listings.
+
+## 1 January 2027, 22:11 UTC round: text for six more listings
+- **"The homes and the building"** for The Links Estates, Shorecrest, 9900 West, Riva Residenze, Glass House Boca Raton and 619 Brickell by Nobu. 94 listings have it now; about 63 unfinished projects are left.
+- **Prices with a source:** Riva from $3.5M (Traded, August 2025; no sourced price was shown before), Glass House from $3.8M for the homes still for sale (Mann Report, November 2026; was $2.7M).
+- **Wrong place names fixed in the database text:** both Fisher Island listings said Key Biscayne, Waldorf Astoria Pompano said Fort Lauderdale. Record: data/corrections/2027-01-01-place-names-in-text.json. `scripts/text-vs-facts.mjs` now checks the place name too.
+- Checked: about 100 listings still hold an old unsourced starting price in their database text. None of it reaches a page or the chat (`withoutPrices` and `honest` in sourced.ts), so it was left alone.
+- Recheck: 9900 West's certificate of occupancy; whether Riva has started; 619 Brickell's start in spring 2027.
+- **Research:** Million Luxury compares projects by when each deposit falls due. We hold sourced deposit plans for some projects, so a "what you pay and when" line for a chosen price could go on the compare pages.
+- Checks: types, 62 tests, 958 pages, seven listings at 1440/390, no page errors.
+- **Next round:** something other than listing text: the deposit dates idea on the compare pages, or the city-votes list.
