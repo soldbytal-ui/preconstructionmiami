@@ -648,4 +648,55 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'Villa Miami, in Resident', date: 'December 11, 2025', url: R + 'press-releases/2025/12/11/three-story-estate-in-the-sky-unveiled-at-villa-miami-in-edgewater' }, { name: 'Traded', date: 'May 12, 2026', url: 'https://traded.co/blog/villa-miami-reaches-37th-floor-in-edgewater/' }, { name: 'Developer’s fact sheet', date: '2023', url: 'https://www.miamicondoinvestments.com/wp-content/uploads/2023/04/Villa-Miami-Fact-Sheet-English.pdf' }],
   },
+  'surf-house-at-the-surf-club': {
+    sizes: '2,262 to 7,780 sq ft',
+    text: [
+      'Surf House has only 17 homes on 11 floors, with two to five bedrooms. It comes from Fort Partners, the developer of the Four Seasons hotel and homes at The Surf Club, and Four Seasons is to manage it.',
+      'Jerome Engelking designed the building, with Kobi Karp as architect of record. Fabrizio Casiraghi is doing the interiors and Peter Wirtz the gardens. The plan has a rooftop pool, a spa with a steam room and sauna, a residents’ club room and a garden with an outdoor kitchen.',
+      'Owners are expected to have use of the pools, spa and restaurants at the Four Seasons resort. The exact rights and fees depend on the condo documents, so read that part before you sign.',
+    ],
+    src: [{ name: 'ManhattanMiami', date: 'read January 1, 2027', url: 'https://www.manhattanmiami.com/miami-pre-construction/surf-house' }],
+  },
+  'casa-cipriani-miami-beach': {
+    text: [
+      'The plan for 3611 Collins Avenue joins three things on one oceanfront site: 23 homes, a hotel with 40 suites and a private members club. The Cipriani family is doing it with 13th Floor Investments and Midtown Equities, and Brandon Haw is the architect.',
+      'Residents are to have private dining from Cipriani’s chefs, catering at home, a fitness center, a spa and a pool with service. Ask whether club membership comes with a home or costs extra.',
+      'The site is now the Westgate South Beach timeshare resort, which the developer’s group bought for $73 million in 2023. When the plan was announced in March 2025, prices were expected to start at about $25 million but were not final.',
+    ],
+    src: [{ name: 'The Real Deal', date: 'March 25, 2025', url: 'https://therealdeal.com/miami/2025/03/25/13th-floor-midtown-equities-cipriani-plan-miami-beach-tower' }, { name: 'Traded', date: 'March 25, 2025', url: 'https://traded.co/blog/casa-cipriani-lands-on-miami-beach-with-condo-hotel-priced-at-25m/' }],
+  },
+  'ocean-house-surfside': {
+    sizes: '2,100 to 6,300 sq ft; penthouse about 9,476 sq ft',
+    text: [
+      'Ocean House has 25 homes on 12 floors, right on the beach. They have two to five bedrooms. Arquitectonica designed the building and Carla Guilhem the interiors.',
+      'The penthouse covers the whole top floor and has its own roof above it. It has about 9,476 square feet inside and 5,051 square feet of terraces, and was priced at $70 million in January 2026.',
+      'Shared spaces include a rooftop pool with a summer kitchen, a spa, a gym with a private training room, a cinema and a game room with a bar. Two buildings from 1951 stood here before. They were emptied as unsafe in 2021.',
+    ],
+    src: [{ name: 'Ocean House, in Resident', date: 'January 18, 2026', url: 'https://resident.com/amp/story/press-releases/2026/01/18/ocean-house-unveils-70-million-penthouse-in-surfside' }, { name: 'The Real Deal', date: 'August 15, 2024', url: 'https://therealdeal.com/miami/2024/08/15/multiplan-launches-sales-for-oceanfront-surfside-condos' }],
+  },
+  'surf-row-residences': {
+    text: [
+      'Surf Row is a low building with 24 homes of one to three bedrooms. Some homes can be joined into a larger one, and some come with a small plunge pool and a summer kitchen. Finished, furnished homes are also offered.',
+      'The shared space is over 6,400 square feet. It has a rooftop pool deck with an ocean view, a fire pit, a spa with a sauna and cold plunge, a fitness studio, shared work space and beach service.',
+      'A $30.5 million construction loan from Maxim Capital Group was announced in March 2026. Prices started at $1.4 million at that time.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'March 25, 2026', url: 'https://floridayimby.com/?p=38900' }],
+  },
+  'kempinski-residences-miami': {
+    sizes: 'About 2,100 to 3,100 sq ft inside',
+    text: [
+      'The plan is two 23-story towers joined by a sky bridge on the fourth floor, with 128 homes of two to four bedrooms. There are also six townhomes, and 18 guest suites that only residents can buy. Arquitectonica designed the building and Rockwell Group the interiors.',
+      'There are two pool decks, a lap pool, saunas, a cold plunge and a padel court. Indoors there is a restaurant, a library, a screening room, golf and racing simulators, and playrooms for children.',
+      'The developer began turning reservations into contracts in September 2026, with 10 percent due at signing and prices from about $3.7 million. Reports differ on the finish: the end of 2029, or early 2030 on the project’s own website.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'July 17, 2026', url: 'https://floridayimby.com/2026/07/41096.html' }, { name: 'Traded', date: 'September 28, 2026', url: 'https://traded.co/blog/dagrosa-s-kempinski-residences-miami-converts-reservations-to-contracts/' }],
+  },
+  'faena-residences-miami': {
+    text: [
+      'Faena Residences is two 68-story towers on the Miami River, each about 800 feet tall, with 434 homes between them. They have one to four bedrooms, plus penthouses. The late Rafael Viñoly designed the towers.',
+      'A raised bridge joins the two and holds Faena Rose, a private club of about 45,000 square feet. It has an infinity-edge pool over the river, a restaurant and bar, a library, a screening room and a billiards room. At the river there is more than 300 feet of private dock. Ask what the club costs owners.',
+      'Work began in November 2026 after an $817 million construction loan closed. About 45 percent of the homes were reported sold at that time, and the finish is planned for 2030.',
+    ],
+    src: [{ name: 'Traded', date: 'November 13, 2026', url: 'https://traded.co/blog/fortune-international-group-and-kar-properties-break-ground-on-817m-faena-residences-miami-twin-towers/' }, { name: 'The Real Deal', date: 'November 18, 2025', url: 'https://therealdeal.com/miami/2025/11/18/kar-fortune-launch-sales-of-faena-residences-on-miami-river/' }],
+  },
 };

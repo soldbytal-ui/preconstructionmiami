@@ -2768,3 +2768,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Research:** the 3D tools now sold to developers let a buyer click one home in the building and see its plan, price and view. We have floor views and sun; click-a-home needs unit plans from developers, so it waits on the floor-plan requests.
 - Checks: types, 62 tests, 957 pages, the three listings at 1440/390, no page errors.
 - **Next round:** text for the next six listings (Surf House has none yet), then batches 20 to 27.
+
+## 1 January 2027, 10:01 UTC round: text for six more listings
+- **"The homes and the building"** for Surf House, Casa Cipriani Miami Beach, Ocean House Surfside, Surf Row, Kempinski Residences and Faena Residences. 82 listings have it now; 76 unfinished projects are left.
+- Sources disagree on: Kempinski's finish (end of 2029, or early 2030 on its own website; the text gives both); Surf House's homes (17, 16 or 19; kept 17); Faena's homes (434 or 440; kept the newer 434). No database change.
+- **To watch:** Surf House is listed for 2027 everywhere, but the town said in July 2026 that the foundation was only being closed. Recheck with the next Surfside town manager's report.
+- Research: that town report is monthly and names every Surfside project, so it is a good free source for status lines. Check it each month.
+- Checks: types, 62 tests, 957 pages, all six at 1440/390, no page errors.
+- **Next round:** tower models from batches 20 to 27, or flood zones in the 3D city.

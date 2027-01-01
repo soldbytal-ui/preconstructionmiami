@@ -462,3 +462,6 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 
 ## 2027-01-01 03:59 UTC: completion-year pages
 - /new-condos/completing/2027, 2029 and 2030 went from a table to a full answer: dated status with a named source per building, homes per area, and buyer points linking the calculators and the rights guide. Titles, headings and addresses unchanged.
+
+## 2027-01-01 10:01 UTC: thin listings, next batch
+- Six more listings carry their own text with named, dated sources; 82 done. Audit 957 pages, 0 errors.
