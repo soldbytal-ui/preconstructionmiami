@@ -754,7 +754,7 @@ export const DETAILS: Record<string, Detail> = {
   'the-links-estates': {
     sizes: 'About 8,500 to over 18,000 sq ft',
     text: [
-      'The county lists 12 house lots along Links Drive. Madar Group bought its sites here for $40 million in 2024 and is building six finished houses, sold as The Mansions on Fisher Island. Each stands on more than 13,000 square feet of land. Portuondo Perotti Architects designed them and ASR Construction is building them.',
+      'The county lists 12 house lots along Links Drive. Madar Group bought its sites here for $40 million in 2024 and is building six houses, sold as The Mansions on Fisher Island. Each stands on more than 13,000 square feet of land. Portuondo Perotti Architects designed them and ASR Construction is building them.',
       'The houses have rooftop terraces for wellness, private elevators, office suites and four-car garages. The largest is about 18,000 square feet on half an acre. Three were reported sold by May 2026, and the other three were priced from $34 million, with one at $57 million. The sold houses were due between late 2026 and mid-2027.',
       'Fisher Island can be reached only by ferry, boat or helicopter. It has a golf course, tennis and padel courts, a marina and a beach club that was under construction in July 2026. The Fisher Island Club was reported to cost $500,000 to join. Ask whether membership comes with the house, and get the yearly dues in writing.',
     ],
