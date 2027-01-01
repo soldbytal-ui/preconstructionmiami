@@ -2758,3 +2758,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - `atFullHeight` in src/lib/progress.ts reads the report ("near its full height" does not count); test added (62 pass). Projects whose work stopped are not grouped or named there; their own page says it.
 - **Research:** Haute Residence's 2027 list covers 11 towers and was last touched in December. Ours covers 44 with a source for each. Idea: the same progress groups on the larger area pages.
 - **Next round:** outreach check (replies in Gmail), then tower models or the next six listing texts.
+
+## 1 January 2027, 07:00 UTC round: tower models from batches 11 to 19 looked at again
+- All 46 set beside their listing pictures. Three did not match well and were improved; same height, position and facing:
+  - **Surf House at The Surf Club:** the arches between the columns, its best-known feature, now show from a distance; columns moved nearer the slab edge, warmer stone, darker glass behind. The far-away version has them too.
+  - **Six Fisher Island:** was pale; now bronze-brown frames, wider terraces, tall blue glass bays and a dark cornice.
+  - **Ritz-Carlton Residences Fort Lauderdale Beach:** darker set-back balconies, blue glass rails, thinner white frames round the sliding glass bays.
+- The rest read well, or their listing picture shows only an interior or a detail. St. Regis Bahia Mar has no listing picture to compare.
+- **Research:** the 3D tools now sold to developers let a buyer click one home in the building and see its plan, price and view. We have floor views and sun; click-a-home needs unit plans from developers, so it waits on the floor-plan requests.
+- Checks: types, 62 tests, 957 pages, the three listings at 1440/390, no page errors.
+- **Next round:** text for the next six listings (Surf House has none yet), then batches 20 to 27.
