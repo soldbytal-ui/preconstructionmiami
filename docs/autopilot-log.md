@@ -2807,3 +2807,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Research:** Haute Residence prints a monthly calendar of South Florida board votes. Ours could list the votes that touch projects on this site, from the cities' own agendas.
 - Checks: types, 62 tests, 958 pages, all six at 1440/390, no page errors.
 - **Next round:** towers still without a hand-built model, or the upcoming-votes list.
+
+## 1 January 2027, 19:10 UTC round: Ziggurat built by hand
+- **Ziggurat, Coconut Grove** (`heroBatch30.ts`): the five-story office block of coral-stone piers and planted terraces at Grand Avenue and Matilda Street, and the three-story house of 18 homes along Florida Avenue facing Kirk Munroe Park, round a garden court. From the developer's five published views on the listing and an aerial photo. The old pin had it on the east edge of the lot; the model now stands on the middle of the 1.7-acre block. Heights are not published, so the model uses ordinary floor heights. 26,400 triangles, 7,100 light.
+- Where the two buildings stand: the developer says the homes overlook the park (north), and the press pictures are named for their street corners.
+- 35 projects are still without a hand-built model. Of those with a good outside picture only La Baia, Arbor and Alana are left, all finished, so the 3D city already shows the real buildings.
+- **Research:** RehubMiami's Ziggurat guide gives sold share by date. To check next time: it dates the groundbreaking to 23 February 2026, our page says January 2026.
+- Checks: types, 62 tests, 958 pages, no page errors.
+- **Next round:** content: text for the next six listings, and the Ziggurat groundbreaking date.
