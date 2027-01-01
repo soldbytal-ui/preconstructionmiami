@@ -2783,3 +2783,9 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Before and after**, same test (all data that arrives before the city is asked for, fictional city, middle of 5 runs, building file left out): 1440 wide at 3 Mbit 3.3 → 2.1 s and 1,043 → 545 KB; at 10 Mbit 1.4 → 1.1 s. 390 wide at 3 Mbit 2.4 → 2.1 s and 681 → 545 KB; at 10 Mbit no real change (1.04 → 1.00 s). First tower at 3 Mbit 3.8 → 2.8 s (single run each).
 - Checks: types, 62 tests, 957 pages, maps switch, header links work and are fetched on pointing, footer picture appears on scroll at both widths, no page errors. No Google opening used; billed requests per visit unchanged.
 - **Next (functions):** the "circle this tower" item in MAP-DAILY.md looks done on the Map view ("Circle the building"); check the 3D city, then keyboard control. **Next (speed):** styles are 54 KB before the city; the same early fetching happens behind the home page's city.
+
+## 1 January 2027, 13:00 UTC: daily news check
+- **Published:** judge approves $29.7M sale of the closed Sixty Sixty Resort, Miami Beach (condo-hotel; buyers plan to end the association). **Updated and corrected:** the Seaquarium lease story said the lease rights had been bought; the sale has not closed, its deadline moved to 1 March 2027, and an amended lawsuit was filed.
+- **Held:** Alton Cutler Bay, 330 apartments in Princeton (no permitted photo; Wikimedia still answers 429). Facts and the wanted photo are in data/news-held.json.
+- The Real Deal's daily deal pages and Bisnow's index could not be read today. Firecrawl: 3 credits.
+- Recheck: Sixty Sixty closing (due 15 Jan), Seaquarium appeal deadline (19 Jan) and closing (1 March).

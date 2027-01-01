@@ -1,5 +1,106 @@
 [
   {
+    "slug": "sixty-sixty-resort-miami-beach-bankruptcy-sale",
+    "title": "Judge approves $29.7M sale of closed Sixty Sixty Resort",
+    "summary": "The empty Miami Beach condo-hotel at 6060 Indian Creek Drive is being sold in bankruptcy. The buyers plan to end its condo association.",
+    "category": "Acquisitions",
+    "area": "Miami Beach",
+    "address": "6060 Indian Creek Drive, Miami Beach",
+    "eventDate": "2026-12-17",
+    "eventDateLabel": "Sale order entered",
+    "publishedAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "status": "Sale approved by the court; closing not confirmed",
+    "facts": [
+      {
+        "label": "Price",
+        "value": "$29.7 million"
+      },
+      {
+        "label": "Size",
+        "value": "85 to 87 units (reports differ)"
+      },
+      {
+        "label": "Built",
+        "value": "1992; made a condo-hotel in 2005"
+      },
+      {
+        "label": "Today",
+        "value": "Closed and vacant"
+      },
+      {
+        "label": "Seller",
+        "value": "Bloom Hotels 6060, in Chapter 11"
+      },
+      {
+        "label": "Closing",
+        "value": "Due by January 15, 2027"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The sale",
+        "paragraphs": [
+          "A federal bankruptcy judge has approved the sale of the Sixty Sixty Resort, a closed condo-hotel in Miami Beach, for about $29.7 million. The order was entered on December 17, after a hearing two days earlier. It was a private sale without an auction.",
+          "Two companies are buying the property together, 6060 IC Partners and Whitmore & Blackwell. One of them is run by the manager of the company that is selling, and the court papers state that link."
+        ]
+      },
+      {
+        "heading": "How it got here",
+        "paragraphs": [
+          "A lender won a $23.7 million foreclosure judgment against the owner in December 2025. The owner filed for bankruptcy in February 2026. The sale is expected to pay all creditors in full, including the lender and the unpaid property taxes."
+        ]
+      },
+      {
+        "heading": "Why it matters to condo owners",
+        "paragraphs": [
+          "The buyers intend to end the condominium association once they own the building. Under Florida law, unit owners then generally lose the right to keep their units and are paid a share of the proceeds instead. Ending a condo by vote normally takes 80 percent approval, and 5 percent of the votes against can block it. The reports do not say how the buyers will do it, or what the buyers plan to do with the building."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "The closing is due by January 15. We have seen no report that it has happened yet."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Roca Law, Dec. 25, 2026",
+        "url": "https://rocalaw.com/insights/sixty-sixty-resort-bankruptcy-sale/"
+      },
+      {
+        "name": "Bondoro, summary of the purchase agreement",
+        "url": "https://app.bondoro.com/preview/cases/Bloom_Hotels_6060_LLC/apa-summary"
+      },
+      {
+        "name": "Florida Statutes 718.117, ending a condominium",
+        "url": "https://m.flsenate.gov/statutes/718.117"
+      }
+    ],
+    "related": [
+      {
+        "name": "New condos in Miami Beach",
+        "href": "/new-condos-miami-beach"
+      },
+      {
+        "name": "Florida condo buyer rights",
+        "href": "/florida-condo-buyer-rights"
+      }
+    ],
+    "image": {
+      "src": "/news/indian-creek-drive-miami-beach.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Another building on the same street: 3101 Indian Creek Drive, Miami Beach, in 2025 (not the Sixty Sixty)",
+      "credit": "3101 Indian Creek Drive, not the Sixty Sixty. P. Hughes (2025)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miami_Beach_-_3101_Indian_Creek_Drive.jpg",
+      "modified": "cropped"
+    }
+  },
+  {
     "slug": "somi-walk-south-miami-student-housing-139m-loan",
     "title": "SoMi Walk in South Miami gets $139M in construction debt",
     "summary": "The 16-story student building beside the South Miami Metrorail station will have 673 beds. Its developer had already put it up for sale in September.",
@@ -2357,15 +2458,15 @@
   {
     "slug": "virginia-key-seaquarium-lease-signed",
     "title": "Miami-Dade signs lease for former Seaquarium site",
-    "summary": "Mayor Daniella Levine Cava signed the 99-year lease for the former Miami Seaquarium after a judge rejected a bid to force a voter referendum.",
+    "summary": "The county has signed a 99-year lease for the former Miami Seaquarium. It takes effect only when the lease rights change hands, now due by March 1, 2027.",
     "category": "Development",
     "area": "Virginia Key",
     "address": "4400 Rickenbacker Causeway, Miami",
     "eventDate": "2026-12-19",
     "eventDateLabel": "Signing announced",
     "publishedAt": "2026-12-21",
-    "updatedAt": "2026-12-21",
-    "status": "Lease signed; permits and environmental reviews pending",
+    "updatedAt": "2027-01-01",
+    "status": "Lease signed but not yet in effect; transfer due by March 1, 2027, and a lawsuit is pending",
     "facts": [
       {
         "label": "Land area",
@@ -2390,10 +2491,17 @@
     ],
     "sections": [
       {
+        "heading": "Update, January 1",
+        "paragraphs": [
+          "The sale of the lease rights has not closed yet. The deadline was December 30. The buyer, a company led by Martin, paid part of the price early, and that moved the deadline to March 1, 2027. The new county lease does not take effect until the sale closes.",
+          "The residents who sued over the lease filed an amended complaint at the end of December. The judge had refused to block the lease on December 17, but he did not dismiss the case. The seller and the developer’s lawyer both reject the new claims. A trial is projected for September 2027."
+        ]
+      },
+      {
         "heading": "The agreement",
         "paragraphs": [
           "Miami-Dade Mayor Daniella Levine Cava signed the 99-year lease for the former Miami Seaquarium on Virginia Key, it was announced on December 19. The signing followed a December 17 ruling by Circuit Judge Peter Lopez rejecting environmental groups' bid to send the lease to a voter referendum. County commissioners had approved the lease 9–2 at a special meeting on December 8.",
-          "The site is led by developer David Martin's Terra, which bought the lease rights out of the Seaquarium bankruptcy for $22.5 million. The reported $100 million plan includes a new aquarium without dolphins or whales, restaurants, a marina and public waterfront access. The lease bars marine mammals, and future work must go through all applicable state and county environmental reviews and permits. The county keeps ownership of the land."
+          "The site is led by developer David Martin's Terra, which agreed to buy the lease rights out of the Seaquarium bankruptcy for $22.5 million. The reported $100 million plan includes a new aquarium without dolphins or whales, restaurants, a marina and public waterfront access. The lease bars marine mammals, and future work must go through all applicable state and county environmental reviews and permits. The county keeps ownership of the land."
         ]
       },
       {
@@ -2405,11 +2513,19 @@
       {
         "heading": "What to watch",
         "paragraphs": [
-          "According to NBC 6, the approval does not allow construction to start yet, and design and permitting could take about two years. Watch for environmental permits, site-plan submissions, lease milestones and any appeal of the court ruling."
+          "Watch for the closing by March 1, any appeal by the January 19 deadline, and then environmental permits and site plans. NBC 6 reported that the approval does not allow construction to start yet, and that design and permitting could take about two years."
         ]
       }
     ],
     "sources": [
+      {
+        "name": "MS Leisure via PR Newswire, Dec. 31, 2026",
+        "url": "https://www.prnewswire.com/news-releases/county-approval-and-resilient-aquariums-early-payment-preserve-miami-seaquarium-lease-transfer-302977158.html"
+      },
+      {
+        "name": "Political Cortadito, Dec. 31, 2026",
+        "url": "https://politicalcortadito.com/2026/12/31/miami-seaquarium-lease-drop-dead-deadline-extended/"
+      },
       {
         "name": "WLRN, Dec. 19, 2026",
         "url": "https://www.wlrn.org/environment/2026-12-19/miami-dade-mayor-daniella-levine-cava-signs-miami-seaquarium-lease-after-judge-denies-injunction"
