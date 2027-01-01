@@ -80,7 +80,7 @@ export const FACTS: Record<string, Sourced> = {
   'kempinski-residences-miami': { from: 3700000, src: 'aug', steps: [['July 2026', 'The sales gallery opens.'], ['February 2027', 'Construction is planned to begin.'], due('Q4 2029')] },
   '619-brickell-by-nobu': { from: 3000000, src: 'aug', steps: [['July 2026', 'The city’s Urban Development Review Board approves the design.'], ['2027', 'Construction is planned to begin.'], due('2030')] },
   '7200-collins': { from: 600000, src: 'aug', steps: [broke('March 2026'), due('Late 2027')] },
-  'ziggurat': { from: 3500000, src: 'aug', steps: [broke('January 2026'), due('Early 2028')] },
+  'ziggurat': { from: 3500000, src: 'aug', steps: [broke('February 2026'), due('Early 2028')] },
   'four-seasons-private-residences-coconut-grove': { from: 6000000, words: 'Just under $6 million', src: 'aug', steps: [broke('November 2025'), due('Mid-2028')] },
   'twenty-sixth-and-2nd-wynwood': { from: 500000, src: 'aug', steps: [broke('May 2026'), ['July 2026', 'The foundation is complete.'], ['December 2026', 'The eight-story building reaches its full height.'], due('Q2 2028')] },
   'ponce-park': { from: 3100000, src: 'aug', steps: [broke('December 2025'), due('Early 2028')] },
