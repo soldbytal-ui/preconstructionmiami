@@ -2751,3 +2751,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Research:** four Miami agents' sites have published 2027 outlooks (Haute Residence ranks 15 buildings due in 2027; miamibeachrealestateblog has a pipeline report). Ours can be better with live counts: homes due in 2027 by area, sourced status of each, and what closings mean for a buyer.
 - Checks: types, 61 tests, 957 pages, the three listings at 1440/390, no page errors.
 - **Next round:** the 2027 page.
+
+## 1 January 2027, 03:59 UTC round: the 2027 page
+- We already had /new-condos/completing/2027, so it was made better instead of starting a rival page. Title, heading and address unchanged. 2029 and 2030 get the same.
+- **New on it:** how far along each building is (19 of 44 at full height, 22 started, 3 with no report of a start), each with the last report and its source; homes planned (6,165) and homes per area; five plain points for someone buying in a building due that year, built from our sourced guides.
+- `atFullHeight` in src/lib/progress.ts reads the report ("near its full height" does not count); test added (62 pass). Projects whose work stopped are not grouped or named there; their own page says it.
+- **Research:** Haute Residence's 2027 list covers 11 towers and was last touched in December. Ours covers 44 with a source for each. Idea: the same progress groups on the larger area pages.
+- **Next round:** outreach check (replies in Gmail), then tower models or the next six listing texts.

@@ -217,4 +217,6 @@ export function progressOf(slug: string) {
   const s = typeof r[2] === 'number' ? DETAILS[slug].src[r[2]] : r[2] in MORE ? MORE[r[2] as keyof typeof MORE] : SRC[r[2] as keyof typeof SRC];
   return { stage: r[0], text: r[1], source: s };
 }
+/** True when the last report says the structure is at its full height (not "near" it). */
+export const atFullHeight = (text: string) => /(reached (its|their) full (height|\d+ floors)|reached its full \d+)/.test(text);
 export const PROGRESS_SLUGS = Object.keys(ROWS);

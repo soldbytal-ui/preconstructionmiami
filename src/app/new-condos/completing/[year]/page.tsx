@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { supabase, throwIfOutage } from '@/lib/supabase';
 import { CARD_COLUMNS } from '@/lib/queries';
 import { formatPrice, STATUS_LABELS } from '@/lib/utils';
+import { progressOf, atFullHeight, LOOKED } from '@/lib/progress';
 import { DEFAULT_OG, generateBreadcrumbSchema } from '@/lib/seo';
 
 export const revalidate = 21600;
@@ -45,16 +46,29 @@ export default async function CompletingPage({ params }: { params: Promise<{ yea
   if (!YEARS.includes(year)) notFound();
   const rows = await load(year);
   const url = `${BASE}/new-condos/completing/${year}`;
-  const areas = new Map<string, { name: string; slug: string; n: number }>();
+  const areas = new Map<string, { name: string; slug: string; n: number; homes: number }>();
   for (const p of rows) if (p.neighborhood?.slug) {
-    const a = areas.get(p.neighborhood.slug) || { name: p.neighborhood.name, slug: p.neighborhood.slug, n: 0 };
-    a.n++; areas.set(p.neighborhood.slug, a);
+    const a = areas.get(p.neighborhood.slug) || { name: p.neighborhood.name, slug: p.neighborhood.slug, n: 0, homes: 0 };
+    a.n++; a.homes += p.totalUnits || 0; areas.set(p.neighborhood.slug, a);
   }
   const topAreas = [...areas.values()].sort((a, b) => b.n - a.n);
   const priced = rows.filter((p) => p.priceMin);
   const lowest = priced.length ? Math.min(...priced.map((p) => p.priceMin)) : null;
   const tallest = rows[0];
   const building = rows.filter((p) => p.status === 'UNDER_CONSTRUCTION' || p.status === 'NEAR_COMPLETION').length;
+
+  const homes = rows.reduce((t, p) => t + (p.totalUnits || 0), 0);
+  const count = (n: number, one: string, many: string) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
+
+  // the last published word on each building, grouped; a project we have no dated report for is left out
+  const told = rows.map((p) => ({ p, w: progressOf(p.slug) })).filter((x) => x.w).sort((a, b) => a.p.name.localeCompare(b.p.name));
+  const groups = [
+    { id: 'full-height', title: 'Reported at full height', note: 'The structure is up. Glass, interiors and inspections still have to be finished before anyone can close.', rows: told.filter(({ w }) => w!.stage === 'started' && atFullHeight(w!.text)) },
+    { id: 'rising', title: 'Started, full height not reported', note: 'Work has begun. The last report we found does not say that the structure is complete.', rows: told.filter(({ w }) => w!.stage === 'started' && !atFullHeight(w!.text)) },
+    { id: 'not-started', title: 'No report of a start', note: `They are still listed for ${year}, but we have found no report that building has begun. Ask for the outside completion date in the contract.`, rows: told.filter(({ w }) => w!.stage === 'waiting') },
+  ].filter((g) => g.rows.length);
+  const shown = groups.reduce((t, g) => t + g.rows.length, 0);
+  const full = groups.find((g) => g.id === 'full-height')?.rows.length || 0;
 
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', url: BASE },
@@ -88,10 +102,34 @@ export default async function CompletingPage({ params }: { params: Promise<{ yea
 
           <dl className="stats">
             <div><dt>Projects</dt><dd>{rows.length}</dd></div>
+            {homes ? <div><dt>Homes planned</dt><dd>{homes.toLocaleString('en-US')}</dd></div> : null}
             <div><dt>Under construction</dt><dd>{building}</dd></div>
             {lowest ? <div><dt>Lowest published starting price</dt><dd>{formatPrice(lowest)}</dd></div> : null}
             {tallest?.floors ? <div><dt>Tallest</dt><dd>{tallest.floors} storeys</dd></div> : null}
           </dl>
+
+          {told.length > 0 && (
+            <section className="gblock" id="progress">
+              <div className="sectitle"><div><h2>How far along each building is</h2>
+                <p>{full ? `${full} of the ${rows.length} are reported at full height. ` : ''}Each line is the last published report we found, with its source. We last looked on {LOOKED}, so newer reports may exist.{told.length > shown ? ' Not every project fits these groups: read its own page too.' : ''}</p></div></div>
+              {groups.map((g) => (
+                <div key={g.id} id={g.id} className="mt-10">
+                  <h3 className="text-2xl">{g.title} ({g.rows.length})</h3>
+                  <p className="mt-2">{g.note}</p>
+                  <ul style={{ paddingLeft: 0, listStyle: 'none' }} className="mt-5 grid gap-x-10 min-[900px]:grid-cols-2">
+                    {g.rows.map(({ p, w }) => (
+                      <li key={p.id} className="border-t border-black/15 py-4">
+                        <Link href={`/properties/${p.slug}`} className="font-semibold underline underline-offset-4">{p.name}</Link>
+                        {p.neighborhood ? <span>, {p.neighborhood.name}</span> : null}
+                        <p className="mt-1">{w!.text}</p>
+                        <p className="muted mt-1">Source: <a href={w!.source.url} target="_blank" rel="noopener nofollow" className="underline">{w!.source.name}</a>, {w!.source.date}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          )}
 
           <section className="gblock" id="projects">
             <div className="sectitle"><div><h2>Every project with a {year} date</h2></div></div>
@@ -119,10 +157,24 @@ export default async function CompletingPage({ params }: { params: Promise<{ yea
             <section className="gblock" id="areas">
               <div className="sectitle"><div><h2>Where they are</h2></div></div>
               <div className="chips">
-                {topAreas.map((a) => <Link key={a.slug} href={`/new-condos-${a.slug}`}>{a.name} ({a.n})</Link>)}
+                {topAreas.map((a) => <Link key={a.slug} href={`/new-condos-${a.slug}`}>{a.name}: {count(a.n, 'building', 'buildings')}{a.homes ? `, ${count(a.homes, 'home', 'homes')}` : ''}</Link>)}
               </div>
             </section>
           )}
+
+          <section className="gblock" id="buying">
+            <div className="sectitle"><div><h2>If you buy in a building due in {year}</h2></div></div>
+            <div className="story"><div><div>
+              <ul>
+                <li><strong>Ask for the outside date.</strong> The advertised year is an estimate. The contract says how late the developer may be and what you can do after that.</li>
+                <li><strong>You can still cancel a new contract.</strong> Florida law gives you 15 days after you sign and receive all the required documents. That right ends at closing. See <Link href="/florida-condo-buyer-rights">buyer rights and deposits</Link>.</li>
+                <li><strong>Plan for the cash due at closing.</strong> On top of the rest of the price come the deed tax, title insurance, recording and often a developer closing fee. The <Link href="/closing-cost-calculator">closing cost calculator</Link> adds them up.</li>
+                <li><strong>Expect the property tax to change.</strong> The county values your condo as of January 1, so the first bill may not show what you will pay later. The <Link href="/monthly-cost-calculator">monthly cost calculator</Link> uses each city&rsquo;s rate.</li>
+                <li><strong>Want to move sooner?</strong> Look at buildings that are <Link href="/new-condos/move-in-ready">finished and ready now</Link>.</li>
+              </ul>
+            </div></div></div>
+            <p className="muted">General information, not legal or tax advice.</p>
+          </section>
 
           <section className="gblock" id="years">
             <div className="sectitle"><div><h2>Other completion years</h2></div></div>
