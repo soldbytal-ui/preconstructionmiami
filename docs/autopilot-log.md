@@ -2741,3 +2741,13 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Sources disagree on: homes in Shore Club's Cromwell building (4 or 6, left out), Villa Miami's number of homes on the Terra page (49; all newer reports say 70). No database change.
 - Checks: types, 61 tests, 957 pages, all six listings at 1440/390, no page errors.
 - **Next round:** tower models from batches 5 to 10; then the January page on what 2027 holds for condo buyers.
+
+## 1 January 2027, 00:58 UTC round: tower models from batches 5 to 10 looked at again
+- All 30 set beside their listing pictures. Three did not match and were redone; same height, position and facing:
+  - **Mandarin Oriental West Palm Beach:** the two halves now open out toward the top and share one thick crown that dips where they meet; thinner terraces with darker glass between.
+  - **Ritz-Carlton Pompano Beach:** both buildings had a white grid; now smooth blue glass fronts with balconies at the corners.
+  - **Shorecrest West Palm Beach:** was balconies all round; now tall flush glass bays with two columns of set-back balconies, and an all-glass end.
+- The other 27 read well, or their listing picture shows only an interior or a base and cannot settle it. Triangles 16,000 to 37,000 full, 3,300 to 4,900 light. Skyline pictures redrawn.
+- **Research:** four Miami agents' sites have published 2027 outlooks (Haute Residence ranks 15 buildings due in 2027; miamibeachrealestateblog has a pipeline report). Ours can be better with live counts: homes due in 2027 by area, sourced status of each, and what closings mean for a buyer.
+- Checks: types, 61 tests, 957 pages, the three listings at 1440/390, no page errors.
+- **Next round:** the 2027 page.
