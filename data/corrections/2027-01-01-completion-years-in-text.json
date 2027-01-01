@@ -41,6 +41,11 @@
   "the-ritz-carlton-residences-pompano-beach": {
    "old": "is expected in 2027",
    "new": "was expected in 2026"
+  },
+  "shore-club-private-collection": {
+   "old": 2027,
+   "new": 2028,
+   "fields": "longDescription, faqJson"
   }
  }
 }

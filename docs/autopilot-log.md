@@ -2796,6 +2796,6 @@ Changes made today outside the autopilot. Please do not undo them; details and s
   - **Delano Residences:** the black-and-white balcony strips looked like a ladder; now glass-coloured, with the dark bronze line along the building's edge.
 - Many listing pictures show only an interior or a detail, so those towers could not be settled from them.
 - **Research:** Mapbox GL JS can now be loaded as modules (`mapbox-gl/esm`, 3.32 and later; we are on 3.34), up to 27% less code. Worth trying in the next map speed round for the Map and Satellite views and the area maps.
-- **Found on the way and fixed:** ten listings still gave an old completion year in their written text and questions (Faena said 2029, its facts 2030). The text now matches the sourced year; list in data/corrections/2027-01-01-completion-years-in-text.json. `scripts/text-vs-facts.mjs` checks years too now. Faena's "from $6.9M" is right: it is for the homes left (CondoBlackBook, December 2026).
+- **Found on the way and fixed:** eleven listings still gave an old completion year in their written text and questions (Faena said 2029, its facts 2030). The text now matches the sourced year; list in data/corrections/2027-01-01-completion-years-in-text.json. `scripts/text-vs-facts.mjs` checks years too now. Faena's "from $6.9M" is right: it is for the homes left (CondoBlackBook, December 2026).
 - Checks: types, 62 tests, 958 pages, both listings at 1440/390, no page errors.
 - **Next round:** content or SEO: text for the next six listings.
