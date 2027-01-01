@@ -10,6 +10,7 @@ for (const p of rows) for (const k of ['description', 'longDescription', 'metaDe
   if (SKIP.has(p.slug)) continue;
   for (const m of s.matchAll(/(?:has|at) ([\d,]+) (?:storeys|stories) (?:and|with) ([\d,]+) residences/g)) if (n(m[1]) !== p.floors || n(m[2]) !== p.totalUnits) say(m[0], `${p.floors} and ${p.totalUnits}`);
   for (const m of s.matchAll(/\ban? (\d+)-store?y/g)) if (n(m[1]) !== p.floors) say(m[0], p.floors);
+  for (const m of s.matchAll(/ompletion (?:is|was) (?:currently )?expected in [^."]{0,20}?(20\d\d)/g)) if (p.estCompletion && p.status !== 'COMPLETED' && !String(p.estCompletion).includes(m[1])) say(m[0], p.estCompletion);
   for (const m of s.matchAll(/height is about ([\d,]+) feet/g)) if (p.heightM && Math.abs(n(m[1]) - p.heightM * 3.2808) > 3) say(m[0], `${Math.round(p.heightM * 3.2808)} feet`);
 }
 console.log(bad ? `${bad} to fix` : 'All listing texts match the database.');

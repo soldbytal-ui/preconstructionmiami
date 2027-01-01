@@ -1,0 +1,46 @@
+{
+ "date": "2027-01-01",
+ "what": "The completion year inside the listing text (description, longDescription, faqJson) still gave the year from before the 28 December correction. Text now matches estCompletion, whose sources are in src/lib/sourced.ts and progress.ts. Only the year in the sentence 'Completion is (currently) expected in ...' changed.",
+ "changes": {
+  "619-brickell-by-nobu": {
+   "old": 2029,
+   "new": 2030
+  },
+  "bay-harbor-towers": {
+   "old": 2026,
+   "new": 2027
+  },
+  "faena-residences-miami": {
+   "old": 2029,
+   "new": 2030
+  },
+  "jean-georges-miami-tropic-residences": {
+   "old": 2029,
+   "new": 2028
+  },
+  "lilli-miami-edgewater": {
+   "old": 2029,
+   "new": 2030
+  },
+  "millux-place-miami": {
+   "old": 2026,
+   "new": 2027
+  },
+  "pagani-residences-miami": {
+   "old": 2027,
+   "new": 2028
+  },
+  "ritz-carlton-residences-south-beach": {
+   "old": 2027,
+   "new": 2028
+  },
+  "seventeen-gables": {
+   "old": 2027,
+   "new": 2028
+  },
+  "the-ritz-carlton-residences-pompano-beach": {
+   "old": "is expected in 2027",
+   "new": "was expected in 2026"
+  }
+ }
+}

@@ -66,7 +66,7 @@ export const FACTS: Record<string, Sourced> = {
   'lilli-miami-edgewater': { from: 1650000, src: 'nov', steps: [['May 2026', 'Sales launch.'], ['July 2026', 'The city’s Urban Development Review Board approves the design.'], ['2027', 'Construction is planned to begin.'], due('2030')] },
   'the-residences-at-mandarin-oriental': { from: 7000000, note: 'South Tower private residences', src: 'nov', steps: [['April 2026', 'The former hotel on the site is demolished.'], broke('October 2026'), due('2030')] },
   'mandarin-oriental-north-tower': { from: 4000000, note: 'North Tower condo-hotel homes', src: 'nov', steps: [['April 2026', 'The former hotel on the site is demolished.'], broke('October 2026'), due('2030')] },
-  'faena-residences-miami': { from: 6900000, note: 'remaining homes', src: 'nov', steps: [['October 2026', 'An $817 million construction loan closes.'], broke('November 2026'), due('Early 2030')] },
+  'faena-residences-miami': { from: 6900000, note: 'remaining homes', src: 'dec', steps: [['October 2026', 'An $817 million construction loan closes.'], broke('November 2026'), due('Early 2030')] },
   'the-st-regis-residences-sunny-isles': { from: 5000000, src: 'nov', steps: [['August 2023', 'Construction of the South Tower begins.'], ['Late 2026', 'Construction of the North Tower is planned to begin.'], ['2028', 'The South Tower is expected to finish.'], ['2029', 'The North Tower is expected to finish.']] },
   'twenty-nine-indian-creek': { from: 1500000, src: 'nov', steps: [broke('November 2025'), ['November 2026', 'About a quarter of the work is done.'], due('2027')] },
   'ocean-terrace-residences': { from: 6000000, words: 'Over $6 million', src: 'nov', steps: [due('2029')] },
