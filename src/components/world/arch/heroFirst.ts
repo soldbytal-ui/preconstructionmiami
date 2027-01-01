@@ -22,17 +22,17 @@ export function createFaenaModel({ night = false } = {}) {
   // Left tower plan, x measured from the tower's centre (outer edge -24.5, gap edge +24.5), z toward the river.
   const PLAN: [number, number][] = [[-24.5, -13], [-20, BACK], [24.5, BACK], [24.5, NECK], [RIDGE, FRONT], [-24.5, 17]];
 
-  const glassTex = facadeTexture({ top: '#101d30', bottom: '#587aa3', lit: night ? 0.3 : 0.035, seed: 11 });
-  const warmTex = facadeTexture({ top: '#3a2c30', bottom: '#b58a78', lit: night ? 0.8 : 0.5, warm: '#ffbf85', seed: 23, even: true });
-  const litTex = facadeTexture({ top: '#2c2019', bottom: '#b07c4c', lit: 0.6, warm: '#f0a050', mullion: '#3a2a1f', seed: 5, even: true });
+  const glassTex = facadeTexture({ top: '#4a6f9a', bottom: '#b3cae0', lit: night ? 0.3 : 0.02, seed: 11 });
+  const warmTex = facadeTexture({ top: '#4a3a3c', bottom: '#c99f86', lit: night ? 0.8 : 0.5, warm: '#ffbf85', seed: 23, even: true });
+  const litTex = facadeTexture({ top: '#8d7a68', bottom: '#eedcc0', lit: 0.6, warm: '#ffe0ae', mullion: '#8a7762', seed: 5, even: true });
   const std = (o) => new THREE.MeshStandardMaterial(o);
   const M = {
     glass: std({ map: glassTex.map, emissiveMap: glassTex.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.0 : 0.25, metalness: 0.45, roughness: 0.18, envMapIntensity: 0.9, vertexColors: true }),
     warm: std({ map: warmTex.map, emissiveMap: warmTex.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.1 : 0.5, metalness: 0.3, roughness: 0.25, envMapIntensity: 0.6, vertexColors: true }),
     lit: std({ map: litTex.map, emissiveMap: litTex.emissiveMap, emissive: 0xffffff, emissiveIntensity: night ? 1.5 : 0.32, metalness: 0.05, roughness: 0.5 }),
-    slab: std({ color: 0xc3ccdb, metalness: 0.25, roughness: 0.42 }),
+    slab: std({ color: 0xd3dbe6, metalness: 0.25, roughness: 0.42 }),
     under: std({ color: 0x3d4656, metalness: 0.1, roughness: 0.8 }),
-    rail: std({ color: 0xd4e6f3, metalness: 0.1, roughness: 0.06, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }),
+    rail: std({ color: 0xbfd8ec, metalness: 0.1, roughness: 0.06, transparent: true, opacity: 0.26, depthWrite: false, side: THREE.DoubleSide }),
     soffit: std({ color: 0x23232c, metalness: 0.65, roughness: 0.36, side: THREE.DoubleSide }),
     gold: std({ color: 0xe0ac58, metalness: 0.9, roughness: 0.22, emissive: 0xffa53a, emissiveIntensity: night ? 1.8 : 0.7 }),
     roof: std({ color: 0x8a94a3, metalness: 0.1, roughness: 0.8 }),

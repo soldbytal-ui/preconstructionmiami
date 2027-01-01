@@ -178,11 +178,11 @@ export function createCasaBella({ night = false } = {}) {
  * blades, the rear one taller. Terraces are cut as vertical strips beside the seams. */
 export function createDelano({ night = false } = {}) {
   const H = 300, F = H / 90, A = 25, D = 18.5, TOP = { back: H, front: H * 0.95 }, M = {
-    ...common(night), glass: sheet(night, { top: '#86a6ba', bottom: '#a5c1d0', bays: 10, seed: 71, line: 'rgba(30,50,66,.42)', lineH: 0.07 }, { metalness: 0.68, roughness: 0.08, side: THREE.DoubleSide }),
+    ...common(night), glass: sheet(night, { top: '#6f93ab', bottom: '#a9c2cd', bays: 10, seed: 71, line: 'rgba(30,50,66,.42)', lineH: 0.07 }, { metalness: 0.68, roughness: 0.08, side: THREE.DoubleSide }),
     crown: std({ color: 0xa9c6d6, metalness: 0.7, roughness: 0.08, transparent: true, opacity: 0.78, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false }),
-    metal: std({ color: 0xdfe4e6, metalness: 0.8, roughness: 0.2, envMapIntensity: 1.5 }), slab: std({ color: 0xe6e6e1, roughness: 0.55 }), dark: std({ color: 0x1a242d, metalness: 0.4, roughness: 0.3 }), stone: std({ color: 0xd9d3c7, roughness: 0.75 }),
+    metal: std({ color: 0xdfe4e6, metalness: 0.8, roughness: 0.2, envMapIntensity: 1.5 }), slab: std({ color: 0xe6e6e1, roughness: 0.55 }), dark: std({ color: 0x3f5868, metalness: 0.6, roughness: 0.2 }), fascia: std({ color: 0xb4c6d0, metalness: 0.5, roughness: 0.25 }), frame: std({ color: 0x4a4038, metalness: 0.8, roughness: 0.28 }), stone: std({ color: 0xd9d3c7, roughness: 0.75 }),
   };
-  const B = { glass: nb(), crown: nb(), metal: nb(), slab: nb(), dark: nb(), stone: nb(), rail: nb(), glow: nb(), leaf: nb(), trunk: nb(), deck: nb(), pool: nb(), roof: nb() };
+  const B = { glass: nb(), crown: nb(), metal: nb(), slab: nb(), dark: nb(), fascia: nb(), frame: nb(), stone: nb(), rail: nb(), glow: nb(), leaf: nb(), trunk: nb(), deck: nb(), pool: nb(), roof: nb() };
   const ease = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
   const S0 = H * 0.7, along = (y) => (1 - 0.52 * ease((y - S0) / (H * 0.25))) * (0.9 + 0.1 * ease(y / (H * 0.45))), deep = (y) => (1 - 0.72 * ease((y - S0) / (H * 0.27))) * (0.93 + 0.07 * ease(y / (H * 0.35)));
   // the seam slides toward one end as it rises, which gives the flame its lean
@@ -201,7 +201,7 @@ export function createDelano({ night = false } = {}) {
     for (const [a, b] of strips) {
       const sh = (p) => [p[0] * 0.92, p[1], p[2] * 0.8] as any;
       for (let y = cut0; y < cut1; y += F) { const Y = y + F; quad(B.dark, sh(pt(a, y, s)), sh(pt(b, y, s)), sh(pt(b, Y, s)), sh(pt(a, Y, s)), nrm(a, y, s), nrm(b, y, s), nrm(b, Y, s), nrm(a, Y, s)); const p = pt(a, y, s), q = pt(b, y, s), pi = sh(p), qi = sh(q), up = [0, 1, 0] as any, dn = [0, -1, 0] as any, lift = (v, h) => [v[0], v[1] + h, v[2]] as any; const o = nrm((a + b) / 2, y, s);
-        quad(B.slab, lift(pi, 0.4), lift(qi, 0.4), lift(q, 0.4), lift(p, 0.4), up, up, up, up); quad(B.slab, pi, qi, q, p, dn, dn, dn, dn); quad(B.slab, p, q, lift(q, 1.25), lift(p, 1.25), o, o, o, o); }
+        quad(B.fascia, lift(pi, 0.4), lift(qi, 0.4), lift(q, 0.4), lift(p, 0.4), up, up, up, up); quad(B.fascia, pi, qi, q, p, dn, dn, dn, dn); quad(B.fascia, p, q, lift(q, 0.5), lift(p, 0.5), o, o, o, o); }
     }
     // crown blade: clear glass, a metal outline, and on the tall blade an open window high up
     const cy = solid, blade = TS.filter((t) => Math.abs(t) <= 0.88), hole = s < 0 ? [H * 0.93, H * 0.962] : null;
@@ -212,7 +212,7 @@ export function createDelano({ night = false } = {}) {
     for (const t of [-0.35, 0, 0.35]) for (let y = cy; y < top - 0.01; y += F) if (!hole || y < hole[0] - 1 || y > hole[1] - 1) beam(B.metal, pt(t, y, s), pt(t, Math.min(top, y + F), s), 0.18, 0.18);
   }
   // the bright seams where the two shells meet, bow and stern
-  for (const e of [-1, 1]) { let p = null; for (let y = POD; y <= H * 0.93; y += F) { const q = [e * A * along(y) + drift(y) + e * 0.1, y, 0]; if (p) beam(B.metal, p, q as any, 1.1, 1.3); p = q; } }
+  for (const e of [-1, 1]) { let p = null; for (let y = POD; y <= H * 0.93; y += F) { const q = [e * A * along(y) + drift(y) + e * 0.1, y, 0]; if (p) { beam(B.metal, p, q as any, 1.1, 1.3); for (const s of [1, -1]) beam(B.frame, [p[0] - e * 0.5, p[1], s * 1.5], [q[0] - e * 0.5, q[1], s * 1.5], 0.9, 1.6); } p = q as any; } }
   // roof between the blades
   { const y = H * 0.89, r = ccw([...TS.map((t) => { const p = pt(t, y, 1); return [p[0], p[2]] as Pt; }), ...[...TS].reverse().map((t) => { const p = pt(t, y, -1); return [p[0], p[2]] as Pt; })]); lid(B.roof, r, y - 0.2); }
   // stone and glass base, pool deck

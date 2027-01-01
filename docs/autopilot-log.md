@@ -2789,3 +2789,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Held:** Alton Cutler Bay, 330 apartments in Princeton (no permitted photo; Wikimedia still answers 429). Facts and the wanted photo are in data/news-held.json.
 - The Real Deal's daily deal pages and Bisnow's index could not be read today. Firecrawl: 3 credits.
 - Recheck: Sixty Sixty closing (due 15 Jan), Seaquarium appeal deadline (19 Jan) and closing (1 March).
+
+## 1 January 2027, 13:02 UTC round: last tower batches looked at again
+- Batches 1 to 4, 20 to 27 and the first hand-built towers (58) set beside their listing pictures. With the earlier rounds every hand-built tower has now had this second look. Two were improved, colours and details only; shape, height, position and facing unchanged:
+  - **Faena Residences:** was too dark; outer faces now silver-blue glass, the sides toward the gap a lighter bronze, and the amenity floors and bridge pale warm white instead of gold.
+  - **Delano Residences:** the black-and-white balcony strips looked like a ladder; now glass-coloured, with the dark bronze line along the building's edge.
+- Many listing pictures show only an interior or a detail, so those towers could not be settled from them.
+- **Research:** Mapbox GL JS can now be loaded as modules (`mapbox-gl/esm`, 3.32 and later; we are on 3.34), up to 27% less code. Worth trying in the next map speed round for the Map and Satellite views and the area maps.
+- Checks: types, 62 tests, 958 pages, both listings at 1440/390, no page errors.
+- **Next round:** content or SEO: text for the next six listings.
