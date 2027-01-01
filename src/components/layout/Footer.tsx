@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Logo from './Logo';
+import LateImg from './LateImg';
 import ZekalFooterSignature from '@/components/zekal/ZekalFooterSignature';
 
 export const MIAMI_DADE = [
@@ -38,8 +39,7 @@ export default function Footer() {
     <footer className="mf">
       <div className="mf-blocks">
         <section className="mf-door">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/home/brickell.webp" srcSet="/home/brickell-800.webp 800w, /home/brickell.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" width={1600} height={900} alt="" loading="lazy" />
+          <LateImg src="/home/brickell.webp" srcSet="/home/brickell-800.webp 800w, /home/brickell.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" width={1600} height={900} alt="" />
           <div>
             <p className="mf-title">See it before it’s built</p>
             <p>New condos and the buildings around them across South Florida.</p>

@@ -2776,3 +2776,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Research: that town report is monthly and names every Surfside project, so it is a good free source for status lines. Check it each month.
 - Checks: types, 62 tests, 957 pages, all six at 1440/390, no page errors.
 - **Next round:** tower models from batches 20 to 27, or flood zones in the 3D city.
+
+## 1 January 2027, 11:10 UTC: daily 3D map work, speed
+- **Found:** on the 3D map page, things nobody had asked for were fetched in the same moments as the city: eight to eleven other pages (Next.js fetches every visible menu link ahead) and the big picture in the footer, far below the map.
+- **Changed:** header links on the map pages are fetched ahead only once the header is pointed at or focused; links under the map not at all; the footer picture waits until the reader is 500 px away (`LateImg.tsx`, every page).
+- **Before and after**, same test (all data that arrives before the city is asked for, fictional city, middle of 5 runs, building file left out): 1440 wide at 3 Mbit 3.3 → 2.1 s and 1,043 → 545 KB; at 10 Mbit 1.4 → 1.1 s. 390 wide at 3 Mbit 2.4 → 2.1 s and 681 → 545 KB; at 10 Mbit no real change (1.04 → 1.00 s). First tower at 3 Mbit 3.8 → 2.8 s (single run each).
+- Checks: types, 62 tests, 957 pages, maps switch, header links work and are fetched on pointing, footer picture appears on scroll at both widths, no page errors. No Google opening used; billed requests per visit unchanged.
+- **Next (functions):** the "circle this tower" item in MAP-DAILY.md looks done on the Map view ("Circle the building"); check the 3D city, then keyboard control. **Next (speed):** styles are 54 KB before the city; the same early fetching happens behind the home page's city.

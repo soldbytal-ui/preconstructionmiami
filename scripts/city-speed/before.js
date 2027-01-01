@@ -1,0 +1,6 @@
+// total bytes of everything that arrives before the city is asked for, and when, 3 runs, 1440 and 390
+const {chromium}=require('playwright');(async()=>{for(const [w,h] of [[1440,900],[390,844]])for(const mbit of [3,10]){const A=[],K=[],N=[];for(let i=0;i<5;i++){const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:w,height:h}});
+const c=await p.context().newCDPSession(p);await c.send('Network.enable');await c.send('Network.emulateNetworkConditions',{offline:false,latency:60,downloadThroughput:mbit*125000,uploadThroughput:1e6});let t0=Date.now(),k=0,n=0;
+c.on('Network.dataReceived',e=>k+=e.encodedDataLength);c.on('Network.requestWillBeSent',()=>n++);
+let done;const P=new Promise(r=>done=r);await p.route('https://tile.googleapis.com/**',r=>{A.push(Date.now()-t0);K.push(k/1000);N.push(n);r.abort();done()});await p.route('**/api/leads',r=>r.abort());await p.route('**/api/buildings-geojson',r=>r.abort());t0=Date.now();await p.goto('http://localhost:3111/miami-3d',{waitUntil:'commit'});await P;await b.close()}
+const m=a=>a.sort((x,y)=>x-y)[2];console.log(w,mbit+'Mbit','asked',m(A),'KB',m(K).toFixed(0),'requests',m(N))}})()

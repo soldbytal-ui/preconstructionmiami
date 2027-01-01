@@ -62,9 +62,9 @@ export default function Miami3DPage() {
               <p>
                 This map places every pre-construction and under-construction condo development we track into the photographed city, so you can see where each
                 tower stands, what surrounds it and what the outlook is from any floor. Use it to compare locations in{' '}
-                <Link href="/new-condos-brickell">Brickell</Link>, <Link href="/new-condos-downtown-miami">Downtown Miami</Link>,{' '}
-                <Link href="/new-condos-edgewater">Edgewater</Link> and <Link href="/new-condos-miami-beach">Miami Beach</Link>, or browse the full list of{' '}
-                <Link href="/new-condos">new condos in Miami</Link>.
+                <Link prefetch={false} href="/new-condos-brickell">Brickell</Link>, <Link prefetch={false} href="/new-condos-downtown-miami">Downtown Miami</Link>,{' '}
+                <Link prefetch={false} href="/new-condos-edgewater">Edgewater</Link> and <Link prefetch={false} href="/new-condos-miami-beach">Miami Beach</Link>, or browse the full list of{' '}
+                <Link prefetch={false} href="/new-condos">new condos in Miami</Link>.
               </p>
             </div>
           </section>
@@ -83,10 +83,10 @@ export default function Miami3DPage() {
             </div>
           </section>
           <div className="chips mt-10">
-            <Link href="/preconstruction-3d">Pre-construction 3D</Link>
-            <Link href="/tallest-buildings">Tallest buildings</Link>
-            <Link href="/construction">All construction</Link>
-            <Link href="/areas">Neighbourhoods</Link>
+            <Link prefetch={false} href="/preconstruction-3d">Pre-construction 3D</Link>
+            <Link prefetch={false} href="/tallest-buildings">Tallest buildings</Link>
+            <Link prefetch={false} href="/construction">All construction</Link>
+            <Link prefetch={false} href="/areas">Neighbourhoods</Link>
           </div>
         </div>
       </div>

@@ -44,7 +44,10 @@ export default function Navbar() {
   const [hoods, setHoods] = useState(false);
   const pathname = usePathname() || '';
   const isActive = (href: string) => href === '/new-condos-' ? pathname.startsWith('/new-condos-') || pathname.startsWith('/areas') : pathname === href || pathname.startsWith(href + '/') || (href === '/new-condos' && pathname.startsWith('/properties/')) || (href === '/miami-3d' && pathname === '/preconstruction-3d');
-  const item = ([href, label]: [string, string]) => <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</Link>;
+  // On the 3D map the city comes first: other pages are fetched ahead once the header is pointed at or focused
+  const [used, setUsed] = useState(false);
+  const ahead = !used && (pathname === '/miami-3d' || pathname === '/preconstruction-3d') ? false : undefined;
+  const item = ([href, label]: [string, string]) => <Link key={href} href={href} prefetch={ahead} aria-current={isActive(href) ? 'page' : undefined}>{label}</Link>;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -63,14 +66,14 @@ export default function Navbar() {
   }, [open, hoods]);
 
   return (
-    <header className={`mh${pathname === '/' ? ' mh-over' : ''}${scrolled ? ' scrolled' : ''}${open || hoods ? ' is-solid' : ''}`}>
+    <header className={`mh${pathname === '/' ? ' mh-over' : ''}${scrolled ? ' scrolled' : ''}${open || hoods ? ' is-solid' : ''}`} onPointerEnter={() => setUsed(true)} onFocusCapture={() => setUsed(true)}>
       <div className="mh-strip">
-        <Link href="/areas">Miami, Fort Lauderdale and Palm Beach</Link>
-        <span><Link href="/news">Development news</Link><AccountLink className="mh-sign" /></span>
+        <Link prefetch={ahead} href="/areas">Miami, Fort Lauderdale and Palm Beach</Link>
+        <span><Link prefetch={ahead} href="/news">Development news</Link><AccountLink className="mh-sign" /></span>
       </div>
       <div className="mh-bar">
         <button type="button" className="mh-burger" aria-expanded={open} aria-label={open ? 'Close the menu' : 'Open the menu'} onClick={() => { setHoods(false); setOpen(!open); }}><span /><span /></button>
-        <Link href="/" className="mh-logo" aria-label="PreConstructionMiami home"><Logo /></Link>
+        <Link prefetch={ahead} href="/" className="mh-logo" aria-label="PreConstructionMiami home"><Logo /></Link>
         <nav className="mh-nav" aria-label="Main">
           {MAIN.map(item)}
           <button type="button" aria-expanded={hoods} aria-current={isActive('/new-condos-') ? 'page' : undefined} onClick={() => { setOpen(false); setHoods(!hoods); }}>
@@ -78,7 +81,7 @@ export default function Navbar() {
           </button>
           {REST.map(item)}
         </nav>
-        <Link href="/contact-us" className="mh-contact">Contact Us</Link>
+        <Link prefetch={ahead} href="/contact-us" className="mh-contact">Contact Us</Link>
       </div>
       {hoods && (
         <div className="mh-panel">
