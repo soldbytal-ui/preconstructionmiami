@@ -465,3 +465,6 @@ Local production build; every sitemap URL fetched, plus a full crawl from the ho
 
 ## 2027-01-01 10:01 UTC: thin listings, next batch
 - Six more listings carry their own text with named, dated sources; 82 done. Audit 957 pages, 0 errors.
+
+## 2027-01-01 16:09 UTC: thin listings, next batch
+- Six more listings carry their own text with named, dated sources; 88 done. Audit 958 pages, 0 errors.

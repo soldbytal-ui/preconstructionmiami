@@ -699,4 +699,56 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'Traded', date: 'November 13, 2026', url: 'https://traded.co/blog/fortune-international-group-and-kar-properties-break-ground-on-817m-faena-residences-miami-twin-towers/' }, { name: 'The Real Deal', date: 'November 18, 2025', url: 'https://therealdeal.com/miami/2025/11/18/kar-fortune-launch-sales-of-faena-residences-on-miami-river/' }],
   },
+  'pagani-residences-miami': {
+    sizes: 'About 2,000 to 3,300 sq ft inside',
+    text: [
+      'There are four homes on most floors, and every one of the 70 is a corner home. They have two to four bedrooms, with water-facing terraces of over 800 square feet. Most ceilings are 11 feet high, and the penthouses have 13-foot ceilings and private pools.',
+      'The car maker’s founder, Horacio Pagani, and its design arm worked on the building with the architects A++. It has a rooftop pool, a private marina and a 240-foot boardwalk along the bay. Near the top there is a wellness floor with a gym, a sauna and steam rooms.',
+      'A car service run by Prestige Imports is to store, service and deliver owners’ cars, and private garages are sold separately. Work began in May 2026, when prices started at $3.9 million.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'May 16, 2026', url: 'https://floridayimby.com/2026/05/construction-begins-on-30-story-pagani-residences-at-7940-west-drive-in-north-bay-village.html' }, { name: 'CondoBlackBook', date: 'read January 1, 2027', url: 'https://www.condoblackbook.com/north-bay-village/pagani-residences' }],
+  },
+  'rosewood-residences-hillsboro-beach': {
+    sizes: 'About 2,800 to 6,400 sq ft',
+    text: [
+      'The 12-acre site runs from the ocean to the Intracoastal Waterway, so the property has a beach on one side and a marina with 14 boat slips on the other. Arquitectonica designed the 10-story building and Studio Piet Boon the interiors.',
+      'There is a pool on each side, one facing the ocean and one facing the sunset. The wellness center has a spa, a hammam, saunas and cold plunge pools, and there are courts for tennis, paddle tennis, pickleball and bocce. Owners also get guest suites, a cocktail bar and a breakfast bar.',
+      'Rosewood is to run the building, with a butler and concierge, a house car, and dining at home. Prices started at $5.95 million in February 2026, when the building reached its full height.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'February 9, 2026', url: 'https://floridayimby.com/2026/02/vertical-construction-tops-out-at-rosewood-residences-hillsboro-beach.html' }],
+  },
+  'raleigh-at-rosewood-residences': {
+    text: [
+      'The plan for this three-acre oceanfront site joins the old Raleigh hotel and its two neighbors with a new condo tower. Nahla Capital bought the site for $270 million in October 2025, after the previous developer’s project stalled.',
+      'Nahla plans 52 homes, a hotel with fewer than 80 rooms and a private members club. The previous owner had planned 44 homes. The change in the building rules adds two floors to the tower and about 66,000 square feet.',
+      'This is an early project. The preservation board still had to approve the design when we last checked, and the developer’s target is to finish by the end of 2031. Older plans and prices from the previous developer no longer apply, so ask for the current ones.',
+    ],
+    src: [{ name: 'Haute Residence', date: 'November 6, 2026', url: 'https://www.hauteresidence.com/news/miami-beach-commission-gives-first-reading-approval-to-nahla-capitals-raleigh-plans/' }, { name: 'The Real Deal', date: 'March 11, 2026', url: 'https://therealdeal.com/miami/2026/03/11/phil-freedman-joins-compass-for-raleigh-miami-beach-sales' }],
+  },
+  'waldorf-astoria-pompano-beach': {
+    sizes: '2,100 to 6,100 sq ft',
+    text: [
+      'This is the first Waldorf Astoria building with homes only and no hotel. The 92 homes have two to five bedrooms, each with a private elevator entry, and look over the ocean and the Intracoastal Waterway.',
+      'The property has 200 feet of beach and its own marina for nearly two dozen boats. There is a 20,000-square-foot pool deck by the ocean, a spa with sauna and steam rooms, a fitness center, a billiards lounge and a sports simulator.',
+      'More than 85 percent of the homes were reported sold in June 2026, and prices started at $2.65 million. The penthouses were $16 million to $20 million. The finish was planned for summer 2027.',
+    ],
+    src: [{ name: 'Building Design + Construction', date: 'June 2, 2026', url: 'https://www.bdcnetwork.com/building-sector-reports/multifamily-housing/article/55381573/waldorf-astoria-residences-pompano-beach-tops-off' }, { name: 'Hilton', date: 'April 16, 2025', url: 'https://stories.hilton.com/releases/related-group-merrimac-ventures-break-ground-on-waldorf-astoria-residences-pompano-beach' }],
+  },
+  'andare-residences-by-pininfarina': {
+    sizes: '1,800 to over 4,300 sq ft; penthouse about 6,000 sq ft',
+    text: [
+      'Andare is a 46-story tower on East Las Olas Boulevard, more than 540 feet tall. Pininfarina, the Italian car design house, shaped the building. Homes have wraparound balconies, Italian cabinets, and Sub-Zero and Wolf appliances.',
+      'Shared space fills three levels and more than 35,000 square feet. The 10th floor has the gym, a pickleball court and a spa with hot and cold pools. The 11th has dining rooms, a lounge and meeting rooms. Two pools and cabanas are on the roof.',
+      'More than half of the homes were reported under contract when work began in May 2025, and most were priced from $2 million to $5 million. The finish was planned for 2027 at that time. A restaurant is planned on the ground floor.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'May 19, 2025', url: 'https://floridayimby.com/2025/05/46-story-andare-residences-breaks-ground-at-521-east-las-olas-boulevard-in-fort-lauderdale.html' }],
+  },
+  'delano-residences-miami': {
+    text: [
+      'Delano Residences is planned as a 90-story tower at 400 Biscayne Boulevard, with 421 homes from studios to three bedrooms. Some homes come with their own glass-walled office suite, which is part of the deed.',
+      'A public observation floor with a glass deck is planned about 850 feet up, with a pool for the building near 800 feet. The plan also has a members club, a wraparound pool deck, a cafe, a sky restaurant, and a wellness floor with a sauna, steam rooms and cold plunge.',
+      'The project was announced in February 2026, with sales due to start that March from $800,000. The Real Deal reported that the tower would likely take about five years to complete. Since visitors will use the observation floor, ask how their entrance is kept apart from the residents’.',
+    ],
+    src: [{ name: 'Ennismore, the brand’s owner', date: 'read January 1, 2027', url: 'https://ennismore.com/?p=13747' }, { name: 'Traded', date: 'February 19, 2026', url: 'https://traded.co/blog/pmg-and-ennismore-launch-90-story-delano-residences-marking-miami-s-next-supertall/' }, { name: 'The Real Deal', date: 'February 19, 2026', url: 'https://therealdeal.com/miami/2026/02/19/pmg-launches-delano-branded-supertall-in-miami' }],
+  },
 };

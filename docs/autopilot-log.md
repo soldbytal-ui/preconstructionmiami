@@ -2799,3 +2799,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Found on the way and fixed:** eleven listings still gave an old completion year in their written text and questions (Faena said 2029, its facts 2030). The text now matches the sourced year; list in data/corrections/2027-01-01-completion-years-in-text.json. `scripts/text-vs-facts.mjs` checks years too now. Faena's "from $6.9M" is right: it is for the homes left (CondoBlackBook, December 2026).
 - Checks: types, 62 tests, 958 pages, both listings at 1440/390, no page errors.
 - **Next round:** content or SEO: text for the next six listings.
+
+## 1 January 2027, 16:09 UTC round: text for six more listings
+- **"The homes and the building"** for Pagani, Rosewood Hillsboro Beach, The Raleigh, Waldorf Astoria Pompano Beach, Andare and Delano. 88 listings have it now; 70 unfinished projects are left.
+- Left out because sources disagree: Andare's bedroom range (2 to 4, or 1 to 5) and Delano's height (850 or about 985 feet in our facts). No database change.
+- **Recheck:** The Raleigh's design vote at the historic preservation board (early 2027).
+- **Research:** Haute Residence prints a monthly calendar of South Florida board votes. Ours could list the votes that touch projects on this site, from the cities' own agendas.
+- Checks: types, 62 tests, 958 pages, all six at 1440/390, no page errors.
+- **Next round:** towers still without a hand-built model, or the upcoming-votes list.
