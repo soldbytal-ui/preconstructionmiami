@@ -2843,3 +2843,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: types, 63 tests, 959 pages, 1440/390, no page errors.
 - **Research idea:** Haute Living answers "what happens to my deposit if the building is delayed?" Our buyer-rights page covers the law but has no section under that question. Add one from sections 718.202 and 718.503 and the federal two-year rule.
 - **Next round:** that section, or the city-votes list.
+
+## 2 January 2027, 07:16 UTC round: deposits when a building is late or cancelled
+- New section and two questions on /florida-condo-buyer-rights#late-or-cancelled. Key point: a late building does not by itself get a deposit back; the contract's wording decides. Sources: Florida Statutes 718.202, 718.504, 718.506; Parque Towers v. Pilac (January 17, 2024) and Pilac v. Parque Towers (October 14, 2026), Third District Court of Appeal; 15 U.S.C. 1702.
+- Linked from each listing's dates section, the deposit schedules page and llms.txt. General information only; a Florida lawyer has not reviewed it (same open item as the price and deposit wording).
+- Recheck: what the trial court decides after the October 2026 ruling.
+- Checks: types, 63 tests, 959 pages, 1440/390, no page errors.
+- **Research:** nothing new found in Mapbox releases; the smaller "modular" Mapbox build (up to 27% less code) is still the best speed idea for the daily map work.
+- **Next round:** the city-votes list, or text for six more listings.

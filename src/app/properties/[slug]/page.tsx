@@ -297,7 +297,7 @@ export default async function PropertyDetailPage({ params }: Props) {
 
         {steps.length > 1 && (
           <section className="time" id="timeline"><div className="in"><h2>{done ? 'How it got here.' : 'How far along it is.'}</h2><Steps steps={steps} now={Math.max(0, steps.length - 2)} />
-            <p className="fine">Dates as published by {source ? <a href={source.url} target="_blank" rel="noopener nofollow">{source.name}</a> : 'the press'} and in <Link href="/news">our development news</Link>. Checked {CHECKED}. Completion dates often move.</p></div></section>
+            <p className="fine">Dates as published by {source ? <a href={source.url} target="_blank" rel="noopener nofollow">{source.name}</a> : 'the press'} and in <Link href="/news">our development news</Link>. Checked {CHECKED}. Completion dates often move. <Link href="/florida-condo-buyer-rights#late-or-cancelled">What happens to your deposit if a building is late</Link></p></div></section>
         )}
       </div>
 

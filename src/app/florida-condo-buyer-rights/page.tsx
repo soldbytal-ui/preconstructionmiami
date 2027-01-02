@@ -4,13 +4,20 @@ import type { Metadata } from 'next';
 import { DEFAULT_OG, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo';
 
 // A buyer's guide to the 15-day right to cancel and deposit escrow rules for new Florida condos.
-// Every statement below comes from the 2026 Florida Statutes sections listed under Sources, checked on CHECKED.
+// Every statement below comes from the statutes and court rulings listed under Sources, checked on CHECKED.
+const UPDATED = { iso: '2027-01-02', long: 'January 2, 2027' };
 const CHECKED = { iso: '2026-12-15', long: 'December 15, 2026' };
 const URL = 'https://preconstructionmiami.net/florida-condo-buyer-rights';
 
 const SOURCES = [
   { label: 'Florida Statutes s. 718.503 (developer disclosure; voidability), 2026', href: 'https://www.flsenate.gov/Laws/Statutes/2026/718.503' },
   { label: 'Florida Statutes s. 718.202 (sales and reservation deposits), 2026', href: 'https://www.flsenate.gov/Laws/Statutes/2026/718.202' },
+  { label: 'Florida Statutes s. 718.504 (prospectus; estimated latest date of completion), 2026', href: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&Search_String=&URL=0700-0799/0718/Sections/0718.504.html' },
+  { label: 'Florida Statutes s. 718.506 (false and misleading information), 2026', href: 'https://m.flsenate.gov/Statutes/718.506' },
+  { label: 'Parque Towers Developers v. Pilac Management, Third District Court of Appeal, January 17, 2024', href: 'https://caselaw.findlaw.com/court/fl-district-court-of-appeal/115716062.html' },
+  { label: 'Florida Construction Legal Updates, summary of the 2024 Parque Towers ruling', href: 'https://www.floridaconstructionlegalupdates.com/the-word-estimate-in-a-contract-matters-as-to-a-completion-date/' },
+  { label: 'Pilac Management v. Parque Towers Developers, Third District Court of Appeal, October 14, 2026', href: 'https://app.midpage.ai/document/pilac-management-ltd-etc-et--021f926f-9ce8-4caa-8574-8f6a100f0c57' },
+  { label: '15 U.S. Code s. 1702 (federal land sales law, exemptions)', href: 'https://www.law.cornell.edu/uscode/text/15/1702' },
 ];
 
 const FAQS = [
@@ -29,6 +36,14 @@ const FAQS = [
   {
     question: 'Is a reservation deposit refundable?',
     answer: 'Yes. Reservation deposits must be paid to an escrow agent, and on written request by the prospective buyer they must be refunded in full, immediately and without qualification. Once a purchase contract is signed, the deposit falls under the ordinary contract deposit rules instead.',
+  },
+  {
+    question: 'What happens to my deposit if the condo is delayed?',
+    answer: 'Usually nothing changes at first: the deposit stays where it is and the contract goes on. A late building does not by itself give you the right to a refund. It depends on whether your contract promises a finish date or only estimates one. In January 2024 a Florida appeals court ruled that a developer in Sunny Isles Beach had not broken its contracts by missing a date the contracts called an estimate.',
+  },
+  {
+    question: 'What happens to my deposit if the project is cancelled?',
+    answer: 'Your contract says when the developer may cancel and what it must pay back. The first 10 percent of the price should still be in escrow. Money above 10 percent may already have been spent on construction if your contract allowed it, so getting that part back can depend on the developer. Ask a Florida real estate attorney to read the cancellation clause before you sign.',
   },
 ];
 
@@ -52,7 +67,7 @@ export default function Page() {
     headline: 'Florida pre-construction condo buyer rights: the 15-day right to cancel and deposit escrow',
     url: URL,
     datePublished: CHECKED.iso,
-    dateModified: CHECKED.iso,
+    dateModified: UPDATED.iso,
     inLanguage: 'en-US',
     author: { '@type': 'Organization', name: 'PreConstructionMiami.net', url: 'https://preconstructionmiami.net/about' },
     image: 'https://preconstructionmiami.net/og-image.png',
@@ -71,8 +86,8 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(FAQS)) }} />
 
-      <Guide crumb="Florida condo buyer rights" eyebrow="Florida · Buyer guide" title="Buying a new Florida condo: your 15-day right to cancel and how your deposit is protected" toc={[{ id: 'chapter-1', label: 'The 15-day right to cancel' }, { id: 'chapter-2', label: 'How deposits must be held' }, { id: 'chapter-3', label: 'Reservation deposits' }, { id: 'chapter-4', label: 'What to do before you sign' }, { id: 'chapter-5', label: 'Common questions' }, { id: 'chapter-6', label: 'Sources' }]}
-        note={<>Checked against the 2026 Florida Statutes on {CHECKED.long}. This is a plain-English summary, not legal advice.</>}
+      <Guide crumb="Florida condo buyer rights" eyebrow="Florida · Buyer guide" title="Buying a new Florida condo: your 15-day right to cancel and how your deposit is protected" toc={[{ id: 'chapter-1', label: 'The 15-day right to cancel' }, { id: 'chapter-2', label: 'How deposits must be held' }, { id: 'chapter-3', label: 'Reservation deposits' }, { id: 'late-or-cancelled', label: 'If the building is late or cancelled' }, { id: 'chapter-4', label: 'What to do before you sign' }, { id: 'chapter-5', label: 'Common questions' }, { id: 'chapter-6', label: 'Sources' }]}
+        note={<>Checked against the 2026 Florida Statutes on {CHECKED.long}. Section on late and cancelled buildings added {UPDATED.long}. This is a plain-English summary, not legal advice.</>}
         summary={<p><strong>In short:</strong> when you sign a contract with a developer for a new condo in Florida, you can cancel it by written notice within
             <strong> 15 days</strong> after signing and receiving the developer&rsquo;s required documents, and again within 15 days of any amendment that changes the offering
             against you. While the building is unfinished, your deposit up to <strong>10%</strong> of the price must sit in escrow with an agent independent of the developer; money above 10% may be spent on
@@ -103,6 +118,26 @@ export default function Page() {
 
         <GuideSection id="chapter-3" title="Reservation deposits">
           <p>Many Miami projects take a reservation before contracts are ready. Under section 718.202, reservation deposits must also be paid to an escrow agent, and on the prospective buyer&rsquo;s written request they must be refunded in full, immediately and without qualification. Once you sign a purchase contract, that money becomes a contract deposit and the rules above apply.</p>
+        </GuideSection>
+
+        <GuideSection id="late-or-cancelled" title="If the building is late or cancelled">
+          <p><strong>A late building does not by itself get your deposit back.</strong> What counts is the wording of your contract. Florida law makes the developer state an estimated latest date of completion, or point to where the contract gives one. An estimate is not a promise.</p>
+          <p>A Sunny Isles Beach case shows the difference. Buyers at Parque Towers had contracts saying the seller &ldquo;estimates&rdquo; it would finish by December 31, 2017. The homes were finished in early 2019. In January 2024 the appeals court ruled that the developer had not broken the contracts, because the date was only an estimate.</p>
+          <p>The same buyers went back to court over another clause. It said that a buyer who defaults gets back whatever was paid above 15% of the price, or above the seller&rsquo;s damages if those are higher. In October 2026 the appeals court let that claim go ahead. It did not order a refund. Look for a clause like this in your own contract.</p>
+          <p><strong>If the developer cancels the project,</strong> the two parts of your deposit stand differently:</p>
+          <ul>
+            <li><strong>The first 10%</strong> should still be in escrow while the building is unfinished. When a buyer properly ends the contract, that money goes back to the buyer with any interest earned.</li>
+            <li><strong>Anything above 10%</strong> may already have been spent on construction, if your contract allowed it. That part is no longer in escrow, so getting it back can depend on the contract and on the developer&rsquo;s own money.</li>
+          </ul>
+          <p><strong>If you were misled,</strong> section 718.506 lets a buyer who reasonably relied on false or misleading material from the developer cancel the contract or sue for damages before closing.</p>
+          <p>Find the answers to these five questions in the contract before you sign:</p>
+          <ul>
+            <li>Is the finish date a promise or an estimate?</li>
+            <li>What can push it back, and for how long? Look for the words &ldquo;force majeure&rdquo;.</li>
+            <li>Is there a last date after which you can cancel and get everything back? Some contracts promise a finish within two years of signing, a term that comes from a federal land sales law.</li>
+            <li>Can the developer cancel, for example if too few homes sell or no loan is found? By when, and what does it pay back?</li>
+            <li>How much of your deposit can be spent before closing? Our <Link href="/miami-condo-deposit-schedules">deposit schedules page</Link> shows how much each project asks for.</li>
+          </ul>
         </GuideSection>
 
         <GuideSection id="chapter-4" title="What to do before you sign">

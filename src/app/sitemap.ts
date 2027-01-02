@@ -57,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/condo-reserve-studies`, lastModified: '2026-12-28', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/monthly-cost-calculator`, lastModified: '2026-12-26', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/closing-cost-calculator`, lastModified: '2026-12-26', changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/florida-condo-buyer-rights`, lastModified: '2026-12-15', changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/florida-condo-buyer-rights`, lastModified: '2027-01-02', changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/construction`, lastModified: constructionChecked, changeFrequency: 'weekly', priority: 0.7 },
     ...constructionProjects.map((c) => ({ url: `${baseUrl}/construction/${c.slug}`, lastModified: constructionChecked, changeFrequency: 'monthly' as const, priority: 0.5 })),
     { url: `${baseUrl}/miami-condos-that-allow-airbnb`, lastModified: buildingsDate, changeFrequency: 'monthly', priority: 0.8 },

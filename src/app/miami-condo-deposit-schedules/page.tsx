@@ -85,6 +85,7 @@ export default async function DepositSchedulesPage() {
             <div className="sectitle"><div><h2>Before you sign</h2></div></div>
             <div className="chips">
               <Link href="/florida-condo-buyer-rights">Your right to cancel</Link>
+              <Link href="/florida-condo-buyer-rights#late-or-cancelled">If the building is late or cancelled</Link>
               <Link href="/blog/miami-pre-construction-deposit-structure-explained">How deposits work</Link>
               <Link href="/closing-cost-calculator">Closing cost calculator</Link>
               <Link href="/compare">Compare condos</Link>
