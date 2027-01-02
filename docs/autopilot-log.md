@@ -2872,3 +2872,11 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checked on the fictional city at 1200 and 390: one map opening per visit as before, the page does not scroll, no errors. 960 pages pass. Google openings by us: 0 today, 0 in January.
 - "Circle this tower" on the list turned out to be built already (Fly around).
 - **Next map day (speed):** the 54 KB of styles loaded before the city, or the modular Mapbox build.
+
+## 2 January 2027, 13:00 UTC: daily news check
+- **Published:** two Miami-Dade school sites (Little River, North Bay Village) pitched for 1,178 homes on 99-year leases; school board review 13 January.
+- **Held:** four warehouses on Beckman Coulter's 49-acre Kendall campus (no permitted photo). Facts in data/news-held.json.
+- **Photos:** Wikimedia answered 429 twice and Openverse's free limit was used up, so the school story uses the Edgewater photo we already hold, labelled as such. Better one when Wikimedia answers: "North Bay Village 20100813.jpg" (Averette, CC BY 3.0).
+- **Fixed on the way:** the dark "Following new development in Miami?" box under every news story had dark text on dark green; it is readable now.
+- The Real Deal's pages could not be read; Business Journal articles only as previews. Firecrawl: 4 credits today. Checks: 63 tests, 961 pages, no errors.
+- **Recheck:** school board vote on 13 January.

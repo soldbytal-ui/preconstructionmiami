@@ -2954,5 +2954,93 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brickell_neighborhood_skyline_(60062p).jpg",
       "modified": "cropped"
     }
+  },
+  {
+    "publishedAt": "2027-01-02",
+    "updatedAt": "2027-01-02",
+    "category": "Development",
+    "slug": "miami-dade-schools-housing-little-river-north-bay-village",
+    "title": "Two Miami-Dade schools pitched for 1,178 homes",
+    "summary": "Developers want 99-year leases on school sites in Little River and North Bay Village. District staff back one plan and not the other.",
+    "area": "Little River and North Bay Village",
+    "address": "Jesse J. McCrary Jr. Elementary and Treasure Island Elementary",
+    "eventDate": "2026-12-29",
+    "eventDateLabel": "Reported",
+    "status": "Proposals only; school board review due January 13",
+    "facts": [
+      {
+        "label": "Little River plan",
+        "value": "338 homes and a new school, Swerdlow Group"
+      },
+      {
+        "label": "North Bay Village plan",
+        "value": "840 homes and a new school, GranVita Realty Group"
+      },
+      {
+        "label": "Lease term",
+        "value": "99 years for each site"
+      },
+      {
+        "label": "Paid up front",
+        "value": "About $1.7 million (Little River); $4.2 million (North Bay Village)"
+      },
+      {
+        "label": "Staff advice",
+        "value": "Accept Little River, reject North Bay Village"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Little River",
+        "paragraphs": [
+          "Swerdlow Group wants to rebuild Jesse J. McCrary Jr. Elementary as a three-story school for up to 500 students. Seven three-story buildings on the same 8.3 acres would hold 338 income-restricted homes, and school district employees would get priority.",
+          "The developer would pay the district $5,000 per home at closing, plus 30% of certain developer fees and 10% of net cash flow during the lease, the Miami Herald reported. The site is part of Swerdlow's much larger Little River plan, which includes a Tri-Rail station."
+        ]
+      },
+      {
+        "heading": "North Bay Village",
+        "paragraphs": [
+          "GranVita Realty Group proposes three towers of up to 24 stories and an eight-story building on the Treasure Island Elementary site, with 840 homes in all. A new five-story marine science school would replace the current one. The offer is $4.2 million up front and $100,000 a year.",
+          "District staff recommend turning it down. Treasure Island is an active school and the only public elementary in North Bay Village."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "The school board is due to consider both offers on January 13. A yes would only let the superintendent negotiate. Any final deal would come back to the board for another vote."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Miami Herald via Yahoo News, Dec. 29, 2026",
+        "url": "https://www.yahoo.com/news/us/articles/developers-offer-millions-lease-redevelop-102500032.html"
+      },
+      {
+        "name": "WLRN, Dec. 30, 2026",
+        "url": "https://www.wlrn.org/education/2026-12-30/developers-eye-two-miami-dade-county-elementary-schools-for-unsolicited-real-estate-projects"
+      },
+      {
+        "name": "South Florida Business Journal, Dec. 30, 2026 (preview)",
+        "url": "https://www.bizjournals.com/southflorida/news/2026/12/30/granvita-swerdlow-mdcps-proposals-preview.html"
+      }
+    ],
+    "related": [
+      {
+        "name": "New condos in North Bay Village",
+        "href": "/new-condos-north-bay-village"
+      }
+    ],
+    "image": {
+      "src": "/news/edgewater-miami-2009.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Condo towers in Edgewater, on Biscayne Bay south of both school sites, in 2009",
+      "credit": "Edgewater, south of both school sites; not the schools. Averette (2009)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgewater_Miami_Florida_southern.jpg",
+      "modified": "cropped"
+    }
   }
 ]

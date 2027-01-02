@@ -86,6 +86,7 @@ body.menu-open{overflow:hidden}
 .mrg .g.page>.wrap{padding-bottom:clamp(56px,7vw,110px)}.mrg .g.page>.wrap:has(>.wide:last-child){padding-bottom:0}
 .mrg .g .answers>div{border-color:var(--line)}
 .mrg .g .story :is(p,li){color:#2f403a}.mrg .g .story h2{font-size:clamp(1.8rem,2.7vw,2.6rem);font-weight:600}
+.mrg .g .story .callout p { color: #e0e8ed; }
 .mrg .article-body h2{font-weight:600}
 .mrg .g .readgrid>aside{border-top:0}.mrg .g .readgrid>aside b{font:400 1.6rem/1.1 var(--serif);letter-spacing:-.04em;text-transform:none;color:var(--ink)}
 .mrg .g .values{border:0;padding-block:var(--space) 0}.mrg .g .values .ic{color:var(--green)}
