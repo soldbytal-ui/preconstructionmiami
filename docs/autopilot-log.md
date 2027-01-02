@@ -2851,3 +2851,8 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Checks: types, 63 tests, 959 pages, 1440/390, no page errors.
 - **Research:** nothing new found in Mapbox releases; the smaller "modular" Mapbox build (up to 27% less code) is still the best speed idea for the daily map work.
 - **Next round:** the city-votes list, or text for six more listings.
+
+## 2 January 2027, 07:55 UTC: weekly blog posts (Tal asked)
+- One new post every Friday from now on: scheduled task "Weekly blog post", runbook and topic list in docs/BLOG-WEEKLY.md.
+- First one is up: /blog/miami-new-condo-update-january-2027. The blog had nothing new since 11 December.
+- /blog cards for the 15 guides that rewrite themselves from the listings now show "Updated <date>", as the posts already did, instead of 21 November.

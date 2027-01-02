@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { thumbUrl } from '@/lib/utils';
 import type { Metadata } from 'next';
 import { freshGuides } from '@/lib/guide-projects';
+import { isLiveGuide } from '@/lib/live-guides';
 import { supabase } from '@/lib/supabase';
 import { generateBreadcrumbSchema, DEFAULT_OG } from '@/lib/seo';
 
@@ -26,6 +27,12 @@ export const metadata: Metadata = {
     title: 'Miami Pre-Construction Blog | Market Reports & Guides',
     description: 'Expert insights on Miami pre-construction condos. Buyer guides, market reports, and investment analysis.',
   },
+};
+
+// List guides are rewritten from the listings, so their card shows when those last changed, as the post itself does
+const cardDate = (p: any, year = false) => {
+  const live = isLiveGuide(p.slug), d = live ? p.updatedAt : p.publishedAt;
+  return d ? `${live ? 'Updated ' : ''}${new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(year ? { year: 'numeric' } : {}) })} · ` : '';
 };
 
 function getReadingTime(content: string | null) {
@@ -138,7 +145,7 @@ export default async function BlogPage() {
                 </figure>
               )}
               <div>
-                <span className="eyebrow">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' : ''}{getReadingTime(post.content)}</span>
+                <span className="eyebrow">{cardDate(post, true)}{getReadingTime(post.content)}</span>
                 <h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>
                 <p>{getExcerpt(post)}</p>
                 <Link href={`/blog/${post.slug}`} className="textlink">Read article<svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg></Link>
