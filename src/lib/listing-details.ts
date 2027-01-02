@@ -720,7 +720,7 @@ export const DETAILS: Record<string, Detail> = {
   'raleigh-at-rosewood-residences': {
     text: [
       'The plan for this three-acre oceanfront site joins the old Raleigh hotel and its two neighbors with a new condo tower. Nahla Capital bought the site for $270 million in October 2025, after the previous developer’s project stalled.',
-      'Nahla plans 52 homes, a hotel with fewer than 80 rooms and a private members club. The previous owner had planned 44 homes. The change in the building rules adds two floors to the tower and about 66,000 square feet.',
+      'Nahla plans 52 homes, a hotel with fewer than 80 rooms and a private members club. The previous owner had planned 44 homes. A change in the building rules would add two floors to the tower and about 66,000 square feet. The city commission still has to take its final vote on it.',
       'This is an early project. The preservation board still had to approve the design when we last checked, and the developer’s target is to finish by the end of 2031. Older plans and prices from the previous developer no longer apply, so ask for the current ones.',
     ],
     src: [{ name: 'Haute Residence', date: 'November 6, 2026', url: 'https://www.hauteresidence.com/news/miami-beach-commission-gives-first-reading-approval-to-nahla-capitals-raleigh-plans/' }, { name: 'The Real Deal', date: 'March 11, 2026', url: 'https://therealdeal.com/miami/2026/03/11/phil-freedman-joins-compass-for-raleigh-miami-beach-sales' }],

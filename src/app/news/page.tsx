@@ -48,7 +48,7 @@ export default function NewsPage() {
           <section className="gblock" id="next">
             <div className="sectitle"><div><h2>Follow the pipeline</h2></div></div>
             <p>The projects behind the headlines, with stage, height and completion for each.</p>
-            <div className="chips"><Link href="/new-condos">All new condos</Link><Link href="/construction">All construction in South Florida</Link><Link href="/miami-condo-pipeline">Condo pipeline</Link><Link href="/miami-3d">Miami 3D map</Link><Link href="/blog">Buyer guides</Link></div>
+            <div className="chips"><Link href="/new-condos">All new condos</Link><Link href="/construction">All construction in South Florida</Link><Link href="/miami-condo-pipeline">Condo pipeline</Link><Link href="/miami-condo-pipeline#votes">City votes to watch</Link><Link href="/miami-3d">Miami 3D map</Link><Link href="/blog">Buyer guides</Link></div>
           </section>
         </div>
       </div>

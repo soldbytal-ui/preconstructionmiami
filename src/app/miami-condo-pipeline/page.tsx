@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { throwIfOutage } from '@/lib/supabase';
 import { DEFAULT_OG, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo';
 import { getPipeline, yearOf, type PipeRow } from '@/lib/pipeline';
+import { DECIDED, upcomingVotes, VOTES_CHECKED, type Source } from '@/lib/votes';
 import { lastProjectUpdate, isoDay, longDay } from '@/lib/freshness';
 
 export const revalidate = 21600;
@@ -58,6 +59,11 @@ function BarTable({ caption, head, groups }: { caption: string; head: string; gr
   );
 }
 
+/** The sources behind a row, in small print with their dates. */
+const Sources = ({ list }: { list: Source[] }) => (
+  <small>{list.map((s, i) => <span key={s.url}><a href={s.url} target="_blank" rel="noopener nofollow">{s.name}</a>, {s.date}</span>)}</small>
+);
+
 export default async function PipelinePage() {
   const { rows, error } = await getPipeline();
   throwIfOutage(error);
@@ -82,11 +88,13 @@ export default async function PipelinePage() {
   const updated = longDay(changed);
   const iso = isoDay(changed);
 
+  const votes = upcomingVotes();
   const faqs = [
     { question: 'How many new condos are being built in Miami and South Florida?', answer: `PreConstructionMiami tracks ${rows.length} new condo projects that are planned or under construction across Miami-Dade, Broward and Palm Beach counties, with about ${num(units)} residences between them. About ${num(building)} of those residences are in buildings already under construction.` },
     peak && { question: 'Which year will the most new Miami condos be finished?', answer: `${peak.key}, on current schedules: ${peak.projects} projects with about ${num(peak.units)} residences are due that year. Completion dates are developer estimates and often slip.` },
     byArea[0] && { question: 'Which neighborhood has the most new condos coming?', answer: `${byArea[0].key} has the most, with about ${num(byArea[0].units)} residences across ${byArea[0].projects} projects${byArea[1] ? `, followed by ${byArea[1].key} with about ${num(byArea[1].units)}` : ''}.` },
     tall.length > 0 && { question: 'How many towers over 600 feet are planned in Miami?', answer: `${tall.length} planned or under-construction towers on our list have a published height of 600 feet or more. The tallest is ${tall[0].name} at about ${num(Math.round((tall[0].heightM || 0) * 3.28084))} feet.` },
+    votes[0]?.date && { question: 'Which Miami projects are waiting for a city vote?', answer: `${votes.filter((v) => v.date).map((v) => `${v.name} (${v.who}, ${longDay(new Date(`${v.date}T12:00:00Z`))})`).join('; ')}. Dates can move. We last checked on ${VOTES_CHECKED}.` },
   ].filter(Boolean) as { question: string; answer: string }[];
 
   const dataset = {
@@ -131,7 +139,7 @@ export default async function PipelinePage() {
             <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
           ))}
         </dl>
-        <div className="chips"><a href="#year">By year</a><a href="#stage">By stage</a><a href="#area">By area</a><a href="#developer">By developer</a><a href="#largest">Largest projects</a></div>
+        <div className="chips"><a href="#year">By year</a><a href="#stage">By stage</a><a href="#area">By area</a><a href="#developer">By developer</a><a href="#largest">Largest projects</a><a href="#votes">City votes</a></div>
 
         {sec('year', 'Residences by expected completion year', <BarTable caption="New condo projects and residences by expected completion year" head="Year" groups={byYear} />, 'Each project is counted in the year its developer expects to finish. Projects scheduled for a year that has passed are still open and are marked.')}
         {sec('stage', 'By construction stage', <BarTable caption="New condo projects and residences by construction stage" head="Stage" groups={byStage} />, 'Planned projects have been announced or approved but have not broken ground. On hold means work has stopped, or the site went to foreclosure before work began.')}
@@ -157,6 +165,41 @@ export default async function PipelinePage() {
           </div>
           <p>For height, see <Link href="/tallest-buildings">the tallest towers coming to Miami</Link>, drawn to scale.</p>
         </>)}
+        {sec('votes', 'City votes to watch', <>
+          <div className="overflow" tabIndex={0} role="region" aria-label="City votes to watch">
+            <table className="datatable stackrow">
+              <caption>Large South Florida projects waiting for a city decision</caption>
+              <thead><tr><th scope="col">Project</th><th scope="col">When</th><th scope="col">Who decides</th><th scope="col">What is being decided</th></tr></thead>
+              <tbody>
+                {votes.map((v) => (
+                  <tr key={v.name}>
+                    <th scope="row">{v.href ? <Link href={v.href}>{v.name}</Link> : v.name}<span>{v.area}</span></th>
+                    <td>{v.when}</td>
+                    <td>{v.who}</td>
+                    <td>{v.what} <Sources list={v.src} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h3>Decided in the last few months</h3>
+          <div className="overflow" tabIndex={0} role="region" aria-label="Recent city decisions">
+            <table className="datatable stackrow">
+              <caption>Recent city decisions on large South Florida projects</caption>
+              <thead><tr><th scope="col">Project</th><th scope="col">Date</th><th scope="col">Who decided</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                {DECIDED.map((d) => (
+                  <tr key={d.name}>
+                    <th scope="row">{d.href ? <Link href={d.href}>{d.name}</Link> : d.name}<span>{d.area}</span></th>
+                    <td>{longDay(new Date(`${d.date}T12:00:00Z`))}</td>
+                    <td>{d.who}</td>
+                    <td>{d.result} <Sources list={d.src} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>, `An approval is not a start: a project can be approved and never built. This is not every vote, only the larger ones we could confirm. Boards often move items to a later date, so check the city’s agenda before you go. Last checked ${VOTES_CHECKED}.`)}
         {sec('faq', 'Questions this data answers', <dl>{faqs.map((q) => <div key={q.question}><dt>{q.question}</dt><dd>{q.answer}</dd></div>)}</dl>)}
         {sec('method', 'How this is counted, and how to cite it', <>
           <ul>

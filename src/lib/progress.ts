@@ -8,6 +8,8 @@ import { DETAILS } from './listing-details';
 export const LOOKED = 'December 29, 2026';
 export type Stage = 'started' | 'waiting' | 'stopped';
 const MORE = {
+  herald619: { name: 'Miami Herald via Yahoo News', date: 'November 7, 2026', url: 'https://www.yahoo.com/news/us/articles/luxury-condos-clear-historic-church-100500702.html' },
+  hauteRal: { name: 'Haute Residence', date: 'December 11, 2026', url: 'https://www.hauteresidence.com/news/miami-beach-hotels-giving-way-to-condos-by-residence-count/' },
   mb: { name: 'Miami Builds', date: 'October 12, 2026', url: 'https://www.miamibuilds.com/blog/B7' },
   yRosewood: { name: 'Florida YIMBY', date: 'February 9, 2026', url: 'https://floridayimby.com/2026/02/vertical-construction-tops-out-at-rosewood-residences-hillsboro-beach.html' },
   loftyC: { name: 'Construction Owners, press release', date: 'June 25, 2026', url: 'https://www.constructionowners.com/ca/press-release/newgard-group-and-two-roads-development-mark-major-construction-milestone-at-one-brickell-riverfront' },
@@ -150,7 +152,7 @@ const ROWS: Record<string, Row> = {
   'the-avenue-coral-gables': ['started', 'The selling agent says the homes are ready to move into. Another guide found no proof, as of August 2026, that the building was finished. Ask to see the certificate of occupancy.', 'avenue'],
   // Not begun, as far as published reports say
   '1250-west-avenue-miami-beach': ['waiting', 'A $507 million loan was reported in November 2026, with sales to open in 2027. No start date was given.', 'nov'],
-  '619-brickell-by-nobu': ['waiting', 'The start is planned for 2027. A court has ordered a new hearing on the historic site. The report says the approvals already given still stand.', 'sep'],
+  '619-brickell-by-nobu': ['waiting', 'After a court ordered a new hearing, the historic preservation board approved the change to the church site again on November 3, 2026, 6 to 1. No other city approval is needed. Neighbors had 60 days to appeal. The start is planned for 2027, and the developer expects to finish in late 2030 to early 2031.', 'herald619'],
   '75-broadway': ['waiting', 'Sales opened in November 2026. We have found no start date for the building work.', 'nov'],
   'anantara-miami-resort-residences': ['waiting', 'The start is planned for the third quarter of 2027.', 'jul'],
   'bungalow-east-residences': ['waiting', 'The developer was preparing to break ground in December 2026. An earlier plan was to start in late 2025.', 'bDec'],
@@ -166,7 +168,7 @@ const ROWS: Record<string, Row> = {
   'ora-by-casa-tua': ['waiting', 'The start is planned for the first quarter of 2027, with completion in 2030.', 'dec'],
   'palm-tree-residences-miami': ['waiting', 'The start is planned for April 2027.', 'jun'],
   'raffles-residences-coconut-grove': ['waiting', 'It is planned. The developer has bought the old condo on the site, and sales had not opened in November 2026.', 'nov'],
-  'raleigh-at-rosewood-residences': ['waiting', 'The city commission has approved a larger plan by the new owner, Nahla Capital, and the historic preservation board still has to vote. Completion is expected by the end of 2031.', 'nov'],
+  'raleigh-at-rosewood-residences': ['waiting', 'The larger plan by the new owner, Nahla Capital, is not approved yet. The city commission passed it on a first vote in October 2026 and moved the final vote to its first meeting of 2027. The historic preservation board must approve the design too.', 'hauteRal'],
   'the-ritz-carlton-residences-fort-lauderdale-beach': ['waiting', 'The start is planned for the first quarter of 2027.', 'bAug'],
   'the-st-regis-resort-residences-bahia-mar': ['waiting', 'The start is planned for 2027, with completion in 2030.', 'bNov'],
   'the-william-residences': ['waiting', 'The start is planned for early 2027.', 'aug'],

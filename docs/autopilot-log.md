@@ -2880,3 +2880,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Fixed on the way:** the dark "Following new development in Miami?" box under every news story had dark text on dark green; it is readable now.
 - The Real Deal's pages could not be read; Business Journal articles only as previews. Firecrawl: 4 credits today. Checks: 63 tests, 961 pages, no errors.
 - **Recheck:** school board vote on 13 January.
+
+## 2 January 2027, 13:18 UTC round: city votes to watch
+- **New section /miami-condo-pipeline#votes** (`src/lib/votes.ts`): nine large projects waiting for a city decision (who decides, when, what, source) and five decided since October. Dated lines leave the page by themselves once the day has passed. On phones each row is one block. Also in the FAQ data, llms.txt, the chat's links and on /news.
+- **Two listings corrected, our progress line was wrong or old:** The Raleigh's larger plan is NOT approved yet (first vote in October, final vote moved to the first commission meeting of 2027, which the city's list gives as 3 February); 619 Brickell got its second historic-board approval on 3 November, 6 to 1.
+- Good sources: miamibeachagenda.com (Miami Beach agendas, item by item; a board's page must be opened from a search result first), apps.miami.gov/Calendar/publicmeetings.aspx (City of Miami dates), coralgablestoday.com.
+- **Recheck (results go to DECIDED):** HPB 12 Jan (is the Stanton moved to 9 Feb? then shorten its line), school board 13 Jan, Raleigh 3 Feb, Stanton 9 Feb. Not read yet: Miami Beach Planning Board 5 Jan (11 items), Design Review Board 14 Jan (13 items), City of Miami HEPB 5 Jan and UDRB 20 Jan agendas.
+- **Research:** the December CondoBlackBook page lists condos we do not have: a 55-story tower at 419 NE 19th Street (285 homes, approved), 14 ROC, a 12-story condo at 1008 East Ponce de Leon, 1771 West Avenue. Check them against All construction. The Downtown authority's 3D pipeline map is the only other 3D approvals tracker found.
+- Checks: types, 65 tests, 961 pages, 1440/390, no page errors.
+- **Next round:** those missing condos, or tower realism.
