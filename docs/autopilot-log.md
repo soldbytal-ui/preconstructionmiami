@@ -2825,3 +2825,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Research:** Million Luxury compares projects by when each deposit falls due. We hold sourced deposit plans for some projects, so a "what you pay and when" line for a chosen price could go on the compare pages.
 - Checks: types, 62 tests, 958 pages, seven listings at 1440/390, no page errors.
 - **Next round:** something other than listing text: the deposit dates idea on the compare pages, or the city-votes list.
+
+## 2 January 2027, 01:13 UTC round: deposit plans for 36 projects
+- **Deposit plans with a source went from 3 to 36** (src/lib/deposits.ts): each payment, when it is due, the source and its date. They show on the listing ("What you pay, and when"), in the compare tool with dollar amounts, as a "Deposits" line on comparison pages and in the chat.
+- **New page /miami-condo-deposit-schedules:** every plan side by side, grouped by the share paid before closing, with the amount at the starting price. In the sitemap, llms.txt, footer, new condos page and the deposit guide. Most common total: 40%.
+- Listings without a sourced price now show the plan in percentages.
+- Sources: duPont Registry Realty, Gaby Fruch Team (dated pages), WIRE Miami, The Alvarez Group, Luxury Folio, In Miami Real Estate, South Florida Agent Magazine. Left out: Atelier and Frida Kahlo (sources disagree), Mercedes-Benz Places (work stopped). Notes show where two sources differ (619 Brickell, Tropic, Olara).
+- Test added: every plan adds up to 100% and names a link and a date.
+- **Research / next batch:** the English index at gabyfruchteam.com/en/pre-construction/ still has plans to read for Ponce Park, The Standard Brickell, Viceroy Aventura, Edge House, Elle, Hub, Ella, Palma, 1428 Brickell, JEM, St. Regis Brickell, ONE W12, Season One, Parkside (too many fetches this round; fetch the index first). Its pages also give dated starting prices for listings that have none: Vista Harbor $590,000, Waldorf Astoria Miami $1,000,000, 888 Brickell $1,600,000.
+- **Next round:** that second batch of deposit plans, or the city-votes list.

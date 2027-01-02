@@ -64,6 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/compare`, lastModified: atLeast(projectsDate, '2026-12-27'), changeFrequency: 'weekly', priority: 0.8 },
     ...pairs.map((p) => ({ url: `${baseUrl}/compare/${pairSlug(p)}`, lastModified: atLeast(latest((projects || []).filter((q: any) => p.includes(q.slug))), '2026-12-27'), changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: `${baseUrl}/miami-condo-pipeline`, lastModified: projectsDate, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/miami-condo-deposit-schedules`, lastModified: atLeast(projectsDate, '2027-01-02'), changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${baseUrl}/new-condos/boutique`, lastModified: projectsDate, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${baseUrl}/new-condos/move-in-ready`, lastModified: projectsDate, changeFrequency: 'weekly' as const, priority: 0.8 },
     ...[2027, 2029, 2030].map((y) => ({ url: `${baseUrl}/new-condos/completing/${y}`, lastModified: projectsDate, changeFrequency: 'weekly' as const, priority: 0.7 })),

@@ -16,8 +16,8 @@ const SUPABASE_ANON_KEY =
 // deployment instead of over 6 hours. Change it only with `node scripts/bump-data-version.mjs`, which also records the version
 // now live: that one's saved answers are the safety net while the database is down. Use it sparingly: each change makes the
 // build re-read everything once.
-const DATA_VERSION = '2027-01-01T22:14';
-const PREVIOUS_VERSION = '2027-01-01T13:18';
+const DATA_VERSION = '2027-01-02T01:21';
+const PREVIOUS_VERSION = '2027-01-01T22:14';
 
 // The redesign shows a price only when lib/sourced.ts has its source, so stored ones are swapped here, once, for every page.
 const walk = (v: any): any => (Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? (() => { const o: any = {}; for (const k in v) o[k] = walk(v[k]); return 'priceMin' in o ? honest(o) : o; })() : v);

@@ -2,7 +2,7 @@ import Link from 'next/link';
 export type CompareRow = {
   slug: string; name: string; area: string; areaSlug: string | null; address: string | null; stage: string | null;
   from: number | null; price: string | null; priceNote: string | null; src: { name: string; date: string; url: string } | null;
-  due: string | null; homes: number | null; floors: number | null; /** metres */ h: number | null; about: boolean; types: string | null; deposits: string[] | null;
+  due: string | null; homes: number | null; floors: number | null; /** metres */ h: number | null; about: boolean; types: string | null; deposits: string[] | null; depositSrc: { name: string; date: string; url: string } | null;
   dev: { name: string; slug: string } | null; architect: string | null; rail: string | null; at: [number, number] | null; /** width and height of its picture in metres */ art: [number, number] | null;
 };
 /** The year the developer gave has passed; finished buildings are never in these rows. */
@@ -22,7 +22,7 @@ export default function CompareTable({ rows }: { rows: CompareRow[] }) {
     ['Height', (r) => (r.h ? `${r.about ? 'About ' : ''}${num(Math.round(r.h * 3.28084))} ft` : none)],
     ['Homes per floor, on average', (r) => (r.homes && r.floors ? (r.homes / r.floors < 10 ? (r.homes / r.floors).toFixed(1).replace(/\.0$/, '') : Math.round(r.homes / r.floors)) : none)],
     ['Home types', (r) => r.types || none],
-    ['Deposits', (r) => (r.deposits ? <ul>{r.deposits.map((d) => <li key={d}>{d}</li>)}</ul> : <i>Ask for the schedule</i>)],
+    ['Deposits', (r) => (r.deposits ? <><ul>{r.deposits.map((d) => <li key={d}>{d}</li>)}</ul>{r.depositSrc && <small><a href={r.depositSrc.url} target="_blank" rel="noopener nofollow">{r.depositSrc.name}</a>, {r.depositSrc.date}</small>}</> : <i>Ask for the schedule</i>)],
     ['Neighborhood', (r) => (r.areaSlug ? <Link href={`/new-condos-${r.areaSlug}`}>{r.area}</Link> : r.area)],
     ['Address', (r) => r.address?.split(',')[0] || none],
     ['Nearest rail station', (r) => r.rail || <i>None within a mile</i>],

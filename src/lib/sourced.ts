@@ -3,6 +3,7 @@
  * only when it is in this file: the starting prices stored with the listings have no source on record.
  * To add one: read the page, copy the figure as written, name the source. Never fill a gap with an estimate.
  */
+import { DEPOSITS, type Plan } from './deposits';
 export const CHECKED = 'December 27, 2026';
 type Src = { name: string; url: string; date: string };
 const CBB = 'https://www.condoblackbook.com/blog/';
@@ -52,7 +53,7 @@ export type Sourced = {
   /** What the price covers */ note?: string;
   src?: keyof typeof SRC;
   types?: [string, number][];
-  deposits?: { plan: [number, string][]; src: string; url: string };
+  /** From deposits.ts */ deposits?: Plan;
   /** Dated steps: [when, what] */ steps?: [string, string][];
 };
 const D = 'https://realestate.dupontregistry.com/new-development/';
@@ -63,7 +64,7 @@ export const FACTS: Record<string, Sourced> = {
   '75-broadway': { from: 3000000, src: 'broadway', steps: [['November 2026', 'Sales open.'], due('Late 2029')] },
   'alchemy-wynwood-residences': { from: 515000, src: 'dec' },
   'olin-palm-beach': { from: 15000000, src: 'olin', steps: [['Fall 2026', 'Demolition of the old buildings is finished.'], ['December 2026', 'Sales open.']] },
-  'tula-residences': { from: 1995000, src: 'tula', types: [['Two bedrooms', 1995000], ['Three bedrooms', 2995000], ['Five-bedroom penthouse', 5995000]], deposits: { plan: [[20, 'At contract'], [10, 'Six months later'], [70, 'At closing']], src: 'duPont Registry Realty and Miami Residential', url: 'https://miamiresidential.com/' },
+  'tula-residences': { from: 1995000, src: 'tula', types: [['Two bedrooms', 1995000], ['Three bedrooms', 2995000], ['Five-bedroom penthouse', 5995000]],
     steps: [['2015', 'Pacific & Orient Properties buys the site for $8.3 million.'], ['2018', 'The city gives its first approvals.'], ['2023', 'Construction starts, then stalls in December.'], ['Spring 2025', 'Bayshore Grove Capital takes over. Work resumes and sales launch.'], ['December 2025', 'S3 Capital lends $67 million to finish the tower.'], ['October 2026', 'The 21-story tower reaches its full height.'], ['Q3 2027', 'Completion is expected.']] },
   'lilli-miami-edgewater': { from: 1650000, src: 'nov', steps: [['May 2026', 'Sales launch.'], ['July 2026', 'The city’s Urban Development Review Board approves the design.'], ['2027', 'Construction is planned to begin.'], due('2030')] },
   'the-residences-at-mandarin-oriental': { from: 7000000, note: 'South Tower private residences', src: 'nov', steps: [['April 2026', 'The former hotel on the site is demolished.'], broke('October 2026'), due('2030')] },
@@ -74,7 +75,7 @@ export const FACTS: Record<string, Sourced> = {
   'ocean-terrace-residences': { from: 6000000, words: 'Over $6 million', src: 'nov', steps: [due('2029')] },
   'raffles-residences-coconut-grove': { from: 4500000, src: 'nov' },
   'seventeen-gables': { from: 635000, words: 'Mid-$600,000s', src: 'oct', steps: [broke('May 2026'), due('Q1 2028')] },
-  'cipriani-residences-miami': { from: 1800000, src: 'oct', deposits: { plan: [[20, 'At contract'], [10, 'Within 90 days'], [10, 'When the roof is reached'], [60, 'At closing']], src: 'duPont Registry Realty', url: D + 'cipriani-residences--brickell' }, steps: [broke('February 2024'), top('July 2026'), due('Summer 2027')] },
+  'cipriani-residences-miami': { from: 1800000, src: 'oct', steps: [broke('February 2024'), top('July 2026'), due('Summer 2027')] },
   'the-rider-residences': { from: 550000, words: 'Around $550,000', src: 'oct', steps: [broke('February 2025'), top('September 2026'), due('Second half of 2027')] },
   'the-lincoln-coconut-grove': { from: 1500000, src: 'oct', steps: [broke('June 2026'), ['September 2026', 'A $58 million construction loan closes.'], due('Late 2028')] },
   'edge-house-miami': { from: 550000, words: 'The $550,000s', src: 'oct', steps: [broke('March 2025'), ['August 2026', 'The foundation is complete.'], due('Late 2028')] },
@@ -112,7 +113,7 @@ export const FACTS: Record<string, Sourced> = {
   'rosewood-residences-hillsboro-beach': { from: 5950000, src: 'haute', steps: [due('2027')] },
   'st-regis-residences-brickell': { from: 5000000, src: 'haute', steps: [due('2027')] },
   'mr-c-residences-west-palm-beach': { from: 1400000, src: 'haute', steps: [due('2027')] },
-  'bentley-residences-sunny-isles': { from: 5800000, src: 'haute', deposits: { plan: [[10, 'At reservation'], [10, 'At contract'], [10, 'At groundbreaking'], [10, 'Mid-construction'], [10, 'At topping off'], [50, 'At delivery']], src: 'duPont Registry Realty', url: D + 'bentley-residences' }, steps: [due('2028')] },
+  'bentley-residences-sunny-isles': { from: 5800000, src: 'haute', steps: [due('2028')] },
   'the-ritz-carlton-residences-west-palm-beach': { from: 3000000, src: 'haute', steps: [due('2028')] },
   'ritz-carlton-residences-south-beach': { from: 4250000, src: 'haute', steps: [due('2028')] },
   'the-well-coconut-grove': { from: 1500000, src: 'haute', steps: [due('2028')] },
@@ -182,6 +183,8 @@ export const FACTS: Record<string, Sourced> = {
   'the-standard-residences-brickell': { from: 600000, note: 'as given at launch', src: 'lux' },
   'woma-wynwood': { from: 444000, note: 'as given at launch', src: 'lux' },
 };
+
+for (const [slug, d] of Object.entries(DEPOSITS)) FACTS[slug] = { ...FACTS[slug], deposits: d };
 
 const money = (n: number) => (n >= 1e6 ? `$${+(n / 1e6).toFixed(3)} million` : `$${n.toLocaleString('en-US')}`);
 /** "From $1.8 million", or the source's own words */

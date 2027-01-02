@@ -29,6 +29,7 @@ import { DETAILS } from '@/lib/listing-details';
 import { progressOf, HEAD, LOOKED } from '@/lib/progress';
 import { firstDate } from '@/lib/first-dates';
 import { ON_HOLD, SALES_PAUSED, holdWord } from '@/lib/on-hold';
+import { DEPOSITS } from '@/lib/deposits';
 import { FACTS, SRC, CHECKED, fromPrice, withoutPrices } from '@/lib/sourced';
 import FloorStory from '@/components/next/FloorStory';
 import TulaPicker from '@/components/next/TulaPicker';
@@ -282,10 +283,12 @@ export default async function PropertyDetailPage({ params }: Props) {
           <section className="band" id="price"><div className="in"><h2>What you pay, and when.</h2>
             {sourced?.from && source
               ? <Money types={sourced.types || [['Starting price', sourced.from]]} words={sourced.words || null} note={`starting price${sourced.note ? `, ${sourced.note}` : ''}`} plan={sourced.deposits?.plan || null} />
+              : sourced?.deposits ? <Money types={[['', 0]]} words="Ask for the current price." note="" plan={sourced.deposits.plan} />
               : <p className="big ask-price"><b>Ask for the current price.</b></p>}
             {sourced?.from && source
-              ? <p className="fine cite">Price as published by <a href={source.url} target="_blank" rel="noopener nofollow">{source.name}</a>, {source.date}.{sourced.deposits && <> Deposit plan as listed by <a href={sourced.deposits.url} target="_blank" rel="noopener nofollow">{sourced.deposits.src}</a>.</>} Checked {CHECKED}. Prices move as homes sell, so ask for the current list before you decide.</p>
+              ? <p className="fine cite">Price as published by <a href={source.url} target="_blank" rel="noopener nofollow">{source.name}</a>, {source.date}. Checked {CHECKED}. Prices move as homes sell, so ask for the current list before you decide.</p>
               : <p className="lead">We only show a price when we can name its source, and we have not found one for {project.name} yet.</p>}
+            {sourced?.deposits && <p className="fine cite">Deposit plan as listed by <a href={sourced.deposits.url} target="_blank" rel="noopener nofollow">{sourced.deposits.src}</a>, {sourced.deposits.date}. {sourced.deposits.note ? `${sourced.deposits.note} ` : ''}Plans can change, and if a step has already passed, ask whether that payment is due when you sign. <Link href="/miami-condo-deposit-schedules">Compare {Object.keys(DEPOSITS).length} deposit plans</Link></p>}
             {!sourced?.deposits && <p className="lead">The deposit plan for {project.name} is not published here yet. These Florida rules apply to every contract for a home that is not finished.</p>}
             <div className="law"><p><b>First 10%</b> of the price stays in escrow while the building is unfinished.</p><p><b>Above 10%</b> the developer may use your deposit for construction, but only if the contract says so in bold.</p><p><b>15 days</b> to cancel, counted from signing and receiving the developer’s documents.</p></div>
             <p className="fine">Florida Statutes 718.202 and 718.503 (2026), checked December 15, 2026. General information, not legal advice. <Link href="/florida-condo-buyer-rights">How Florida protects deposits</Link></p>

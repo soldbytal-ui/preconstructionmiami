@@ -52,6 +52,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Miami condo monthly cost calculator](${SITE}/monthly-cost-calculator): 2026 property tax rates for 20 South Florida cities, homestead rules after Amendment 3, association fee, insurance and mortgage`);
   L.push(`- [Miami condo closing cost calculator](${SITE}/closing-cost-calculator): deed tax, title insurance, mortgage taxes, recording and developer fee for Miami-Dade and other Florida counties, from published state rates`);
   L.push(`- [Florida condo buyer rights](${SITE}/florida-condo-buyer-rights): the 15-day right to cancel a developer contract and how pre-construction deposits must be held in escrow, from Florida Statutes 718.503 and 718.202`);
+  L.push(`- [Miami condo deposit schedules](${SITE}/miami-condo-deposit-schedules): the published deposit plan of each project that has one: every payment, when it falls due, the amount at the starting price, and the source with its date`);
   L.push(`- [Boutique new condos](${SITE}/new-condos/boutique): unfinished condo buildings with 50 residences or fewer, by number of homes, with area, storeys, completion and published starting price`);
   L.push(`- [Move-in ready new condos](${SITE}/new-condos/move-in-ready): condo buildings finished since 2022, by completion year, with area, developer, storeys and published starting price`);
   for (const y of [2027, 2029, 2030]) L.push(`- [New condos completing in ${y}](${SITE}/new-condos/completing/${y}): every project with a ${y} completion date published by its developer`);

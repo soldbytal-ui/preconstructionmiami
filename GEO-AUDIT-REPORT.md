@@ -17,6 +17,9 @@ Audit date: November 20, 2026. Method: every URL in the sitemap (359) plus three
 **Update, December 27, 2026, fourth round (coverage gaps).** Our listings were compared with four competitor lists. Five missing condos plus two other towers were added to All construction with sources, and that page now opens with a table of condos just announced or new to the market. 882 pages checked on a local build: 0 errors. No score change.
 
 
+## Update, 2 January 2027 (01:13 UTC): keyword gap
+New page for "Miami condo deposit schedule" searches: /miami-condo-deposit-schedules, 36 sourced plans with FAQ, ItemList and breadcrumb data. Linked from the footer, listings, new condos page and the deposit guide. Scores unchanged.
+
 ## Update, 1 January 2027 (22:11 UTC): thin content
 Sourced write-ups on six more listings (94 in total). Place names in the text of three listings corrected and now checked by script. Scores unchanged.
 
