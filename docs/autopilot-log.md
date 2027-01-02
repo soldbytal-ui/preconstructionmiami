@@ -2834,3 +2834,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - Test added: every plan adds up to 100% and names a link and a date.
 - **Research / next batch:** the English index at gabyfruchteam.com/en/pre-construction/ still has plans to read for Ponce Park, The Standard Brickell, Viceroy Aventura, Edge House, Elle, Hub, Ella, Palma, 1428 Brickell, JEM, St. Regis Brickell, ONE W12, Season One, Parkside (too many fetches this round; fetch the index first). Its pages also give dated starting prices for listings that have none: Vista Harbor $590,000, Waldorf Astoria Miami $1,000,000, 888 Brickell $1,600,000.
 - **Next round:** that second batch of deposit plans, or the city-votes list.
+
+## 2 January 2027, 04:15 UTC round: deposit plans, second batch
+- **58 projects now have a sourced deposit plan** (was 36). Added: 1428 Brickell, St. Regis Brickell, Baccarat, Mandarin Oriental on Brickell Key and in West Palm Beach, Pagani, Edge House (the developer's own fact sheet), Ponce Park, The Standard Brickell, Viceroy Aventura and Fort Lauderdale, Palma, Ella, JEM, Parkside, ONE W12, Rivage, South Flagler House, Four Seasons Coconut Grove, Armani Casa Pompano, Mr. C West Palm Beach, Andare.
+- **Vista Harbor** has a sourced starting price for the first time: $590,000, a studio.
+- Still none found: EDITION Edgewater and Villa Miami (their pages say to ask), 888 Brickell (on request), Smart Brickell III (page does not say which tower), Hub, Season One, Elle.
+- Note: pages must come up in a search before they can be opened; search the site by project name first.
+- Checks: types, 63 tests, 959 pages, 1440/390, no page errors.
+- **Research idea:** Haute Living answers "what happens to my deposit if the building is delayed?" Our buyer-rights page covers the law but has no section under that question. Add one from sections 718.202 and 718.503 and the federal two-year rule.
+- **Next round:** that section, or the city-votes list.

@@ -7,6 +7,7 @@ export type Plan = { plan: [number, string][]; src: string; url: string; /** whe
 const DP = 'https://realestate.dupontregistry.com/new-development/', GF = 'https://gabyfruchteam.com/en/preconstruction/', READ = 'read January 2, 2027';
 const dupont = (page: string, ...plan: [number, string][]): Plan => ({ plan, src: 'duPont Registry Realty', url: DP + page, date: READ });
 const gaby = (page: string, date: string, ...plan: [number, string][]): Plan => ({ plan, src: 'Gaby Fruch Team', url: `${GF}${page}/`, date });
+const page = (src: string, url: string, ...plan: [number, string][]): Plan => ({ plan, src, url, date: READ });
 const C = 'At contract', G = 'At groundbreaking', T = 'At topping off', R = 'At reservation', E = 'At closing';
 
 export const DEPOSITS: Record<string, Plan> = {
@@ -46,6 +47,29 @@ export const DEPOSITS: Record<string, Plan> = {
   'ombelle-residences': { plan: [[20, C], [5, 'At the amenity deck'], [5, T], [70, E]], src: 'The Alvarez Group', url: 'https://alvarezgroup.com/developments/ombelle', date: 'November 1, 2026' },
   'olara-west-palm-beach': { plan: [[20, C], [10, 'At the sixth floor'], [10, T], [60, E]], src: 'Luxury Folio', url: 'https://www.theluxuryfolio.com/developments/olara-residences-west-palm-beach/', date: 'July 9, 2026', note: 'Another broker listed 50% before closing in November 2026.' },
   'the-rider-residences': { plan: [[20, C], [10, 'During construction'], [10, 'Later in construction'], [60, E]], src: 'South Florida Agent Magazine', url: 'https://southfloridaagentmagazine.com/2024/11/04/the-rider-sales-contracts/', date: 'November 4, 2024' },
+  // Added January 2, 2027, second batch. Left out: Smart Brickell (the page does not say which tower).
+  'edge-house-miami': { plan: [[5, C], [5, '15 days after contract'], [10, '45 days after contract'], [10, '90 days after contract'], [10, 'At the 25th floor, expected late 2026'], [10, 'At topping off, expected late 2027'], [50, E]], src: 'the developer’s fact sheet', url: 'https://edgehousemiami.com/wp-content/uploads/2025/08/English-Fact-Sheet.pdf', date: 'August 2025' },
+  'ponce-park': gaby('ponce-park-coral-gables-photos-and-payment-plan', 'March 8, 2026', [10, R], [20, C], [10, G], [10, 'When the building reaches your floor'], [50, E]),
+  'the-standard-residences-brickell': gaby('the-standard-residences-photos-and-floor-plans', 'March 6, 2026', [20, C], [5, '90 days after contract'], [10, '120 days after contract'], [65, E]),
+  'viceroy-residences-aventura': gaby('viceroy-residences-aventura-prices-photos-floor-plans-and-payment-plans', 'March 8, 2026', [10, R], [10, C], [10, G], [10, T], [60, E]),
+  'palma-miami-beach': gaby('palma-miami-beach-payment-plan-and-photos', 'March 9, 2026', [10, R], [10, C], [10, G], [10, 'At the pool level'], [10, 'When construction is complete'], [50, E]),
+  'ella-miami-beach': gaby('ella-miami-beach-images-and-amenities', 'March 9, 2026', [20, C], [20, G], [10, 'When construction is complete'], [50, E]),
+  'jem-private-residences': gaby('jem-private-residences-photos-and-floor-plans', 'March 9, 2026', [10, R], [10, C], [10, G], [10, T], [60, E]),
+  'the-residences-at-1428-brickell': { ...gaby('1428-brickell-plans-photos-and-videos', 'March 9, 2026', [20, C], [10, G], [10, 'When construction is complete'], [60, E]), note: 'A second broker puts the last deposit at topping off, and a third lists 50% before closing.' },
+  'st-regis-residences-brickell': gaby('the-st-regis-residences-photos-and-videos', 'March 9, 2026', [20, C], [10, G], [10, 'When construction is complete'], [60, E]),
+  'parkside-brickell': gaby('parkside-images-plans-and-videos', 'March 9, 2026', [20, C], [10, G], [10, 'At the fourth floor'], [10, 'When construction is complete'], [50, E]),
+  'one-w12-residences': gaby('one-west-twelve-photos-and-videos', 'March 9, 2026', [10, R], [10, C], [20, 'During construction'], [60, E]),
+  'baccarat-residences-miami': page('Musa Realty', 'https://www.musarealty.com/new-development/baccarat-residences', [10, C], [10, '60 days after contract'], [10, G], [10, T], [60, E]),
+  'pagani-residences-miami': page('Musa Realty', 'https://www.musarealty.com/new-development/pagani-residences', [20, C], [10, G], [10, 'At the amenity deck'], [10, T], [50, E]),
+  'the-residences-at-mandarin-oriental': page('Camporesi Papeo Group', 'https://camporesipapeogroup.com/developments/mandarin-oriental-brickell-key', [5, R], [5, C], [10, '90 days after contract'], [10, G], [10, T], [60, E]),
+  'rivage-bal-harbour': page('Camporesi Papeo Group', 'https://camporesipapeogroup.com/developments/rivage', [20, C], [10, G], [10, T], [60, E]),
+  'south-flagler-house': page('Camporesi Papeo Group', 'https://camporesipapeogroup.com/developments/south-flagler-house', [20, C], [10, G], [10, 'When the building reaches your floor'], [60, E]),
+  'four-seasons-private-residences-coconut-grove': page('Santiago Ferreira, ONE Sotheby’s International Realty', 'https://ferreirare.com/developments/four-seasons-coconut-grove', [20, C], [20, G], [60, E]),
+  'mandarin-oriental-residences-west-palm-beach': { ...page('Santiago Ferreira, ONE Sotheby’s International Realty', 'https://ferreirare.com/developments/mandarin-oriental', [20, C], [10, G], [70, E]), note: 'The same page lists $100,000 to reserve a home.' },
+  'armani-casa-residences-pompano-beach': page('Santiago Ferreira, ONE Sotheby’s International Realty', 'https://ferreirare.com/developments/armani-casa-pompano', [5, R], [15, C], [10, G], [10, T], [60, E]),
+  'mr-c-residences-west-palm-beach': page('Santiago Ferreira, ONE Sotheby’s International Realty', 'https://ferreirare.com/developments/mr-c-residences-west-palm-beach', [10, C], [10, '120 days after contract'], [10, G], [10, 'Six months after groundbreaking'], [10, T], [50, E]),
+  'andare-residences-by-pininfarina': page('The Alvarez Group', 'https://alvarezgroup.com/developments/andare-residence', [15, C], [15, G], [10, T], [60, E]),
+  'viceroy-residences-fort-lauderdale': page('The Alvarez Group', 'https://alvarezgroup.com/developments/viceroy-residence', [10, C], [10, '120 days after contract'], [10, G], [10, T], [60, E]),
 };
 /** Percent of the price paid before closing */
 export const beforeClosing = (p: Plan) => 100 - p.plan[p.plan.length - 1][0];
