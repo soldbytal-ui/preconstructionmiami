@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27",
+ "checked": "2027-01-02",
  "note": "Big towers under way, approved or proposed across South Florida beyond the condos listed on this site: offices, condominiums we do not list yet, rental apartments, hotels, mixed-use and residential towers whose tenure is not stated or that we do not yet list. Every fact comes from the sources listed with it. Heights marked estimated are worked out from the storey count for the 3D illustration only.",
  "projects": [
   {
@@ -4798,7 +4798,7 @@
    "name": "B Residences Miami (Breitling), 11 SW 7th Street",
    "use": "condo",
    "status": "proposed",
-   "statusNote": "Plans went to the city’s Urban Development Review Board in November 2026. No sales launch or construction start has been announced.",
+   "statusNote": "The city’s design review board backed it 5-0 on 18 November 2026. The planning director makes the final decision. No sales launch or construction start has been announced.",
    "address": "11 SW 7th St, Miami, FL",
    "area": "Brickell",
    "latitude": 25.767694,
@@ -4814,6 +4814,11 @@
      "label": "Echo Fine Properties: Breitling-Branded Tower Proposed for Brickell",
      "url": "https://www.echofineproperties.com/b-residences-miami-breitling-branded-tower-proposed-for-brickell/",
      "date": "2 Dec 2026"
+    },
+    {
+     "label": "Haute Residence: condo projects approved this fall",
+     "url": "https://www.hauteresidence.com/news/south-florida-luxury-condo-projects-approved-this-fall-by-approval-date/",
+     "date": "read 2 Jan 2027"
     }
    ]
   },
@@ -4874,7 +4879,7 @@
    "name": "The Stanton Residences, 161 Ocean Drive",
    "use": "condo",
    "status": "proposed",
-   "statusNote": "The city’s Historic Preservation Board was due to consider it on 15 December 2026; we have not found the result.",
+   "statusNote": "In December 2026 the city’s Historic Preservation Board asked for clearer plans. City staff recommend hearing it again on 9 February 2027.",
    "address": "161 Ocean Dr, Miami Beach, FL",
    "area": "Miami Beach",
    "latitude": 25.770417,
@@ -4895,6 +4900,11 @@
      "label": "Connect CRE: Miami Hotel Owner Looking to Convert to Condos",
      "url": "https://www.connectcre.com/stories/miami-hotel-owner-looking-to-convert-to-condos/",
      "date": "23 Nov 2026"
+    },
+    {
+     "label": "Bisnow: Key International’s Stanton hotel condos",
+     "url": "https://www.bisnow.com/news/south-florida/hotel/miami-beach-key-international-stanton-hotel-condos",
+     "date": "15 Dec 2026"
     }
    ]
   },
@@ -4923,6 +4933,150 @@
      "label": "Florida YIMBY: Construction Starts on 17-Story Veneto Aventura",
      "url": "https://floridayimby.com/2026/12/construction-starts-on-17-story-veneto-aventura-at-2850-n-e-187th-st-miami-fl.html",
      "date": "26 Dec 2026"
+    }
+   ]
+  },
+  {
+   "slug": "mondrian-site-1100-west-avenue",
+   "name": "1100 West Avenue (Mondrian South Beach site)",
+   "use": "rental",
+   "status": "proposed",
+   "statusNote": "Early application filed under Florida's Live Local Act on 29 December 2026. The city has not approved it.",
+   "address": "1100 West Ave, Miami Beach, FL",
+   "area": "Miami Beach",
+   "latitude": 25.781942,
+   "longitude": -80.14281,
+   "floors": 36,
+   "units": 180,
+   "unitsNote": "homes, 72 of them workforce housing",
+   "developer": "GFO Investments and Oak Row Equities",
+   "architect": "Kohn Pedersen Fox (KPF)",
+   "heightNote": "Floridian Development reports 552 ft",
+   "summary": "A proposed 36-storey tower that would replace the Mondrian South Beach. It would have 180 rental homes, 72 of them priced as workforce housing, a 54-room hotel, a restaurant and a public bay walk.",
+   "sources": [
+    {
+     "label": "Commercial Observer: 36-Story Tower in Miami Beach Via Live Local",
+     "url": "https://commercialobserver.com/2026/12/russell-galbut-oak-row-equities-mondrian-south-beach-miami-gfo/",
+     "date": "30 Dec 2026"
+    },
+    {
+     "label": "Florida YIMBY: 36-Story Tower Proposed to Replace Mondrian South Beach",
+     "url": "https://floridayimby.com/2026/12/36-story-tower-proposed-to-replace-mondrian-south-beach-at-1100-west-avenue-in-miami-beach.html",
+     "date": "30 Dec 2026"
+    },
+    {
+     "label": "Floridian Development: Mondrian South Beach Could Be Replaced by 552-Foot Tower",
+     "url": "https://floridiandevelopment.com/mondrian-south-beach-could-be-replaced-by-552-foot-tower-at-1100-west-avenue-in-miami-beach/",
+     "date": "30 Dec 2026"
+    }
+   ],
+   "heightFt": 519
+  },
+  {
+   "slug": "1771-west-avenue",
+   "name": "1771 West Avenue",
+   "use": "condo",
+   "status": "proposed",
+   "statusNote": "Plans filed under Florida's Live Local Act in autumn 2026. We have found no approval.",
+   "address": "1771 West Ave, Miami Beach, FL",
+   "area": "Miami Beach",
+   "latitude": 25.793376,
+   "longitude": -80.142098,
+   "floors": 18,
+   "heightFt": 300,
+   "units": 26,
+   "unitsNote": "condos, plus 18 workforce homes",
+   "developer": "EOS Wellness Real Estate Miami",
+   "architect": "Foster + Partners and ODP",
+   "summary": "A proposed 300 ft tower in Sunset Harbour, on the former Office Depot site, with 26 condos, 18 workforce homes, shops on the ground floor and 117 parking spaces.",
+   "sources": [
+    {
+     "label": "Floridian Development: Second Live Local Act Tower Proposed in Sunset Harbour",
+     "url": "https://floridiandevelopment.com/second-live-local-act-tower-proposed-in-sunset-harbour-at-1771-west-avenue/",
+     "date": "28 Oct 2026"
+    },
+    {
+     "label": "Florida YIMBY: High-Rise Mixed-Income Project for 1771 West Ave",
+     "url": "https://floridayimby.com/2026/11/developer-proposes-high-rise-mixed-income-project-for-1771-west-ave-miami-beach-fl.html",
+     "date": "5 Nov 2026"
+    },
+    {
+     "label": "Condo Black Book: December 2026 preconstruction updates",
+     "url": "https://www.condoblackbook.com/blog/december-2026-miami-dade-luxury-preconstruction-condo-updates",
+     "date": "Dec 2026"
+    }
+   ],
+   "floorsNote": "About 18 to 20 storeys"
+  },
+  {
+   "slug": "mr-c-residences-boca-raton",
+   "name": "Mr. C Residences Boca Raton",
+   "use": "condo",
+   "status": "approved",
+   "statusNote": "The city council approved it on 26 October 2026. Construction has not been reported as started.",
+   "address": "41 SE 4th St, Boca Raton, FL",
+   "area": "Boca Raton",
+   "latitude": 26.346384,
+   "longitude": -80.08728,
+   "floors": 12,
+   "heightFt": 150,
+   "units": 133,
+   "unitsNote": "two- and three-bedroom condominiums",
+   "developer": "Key International and Wexford Real Estate Investors",
+   "architect": "Arquitectonica",
+   "priceNote": "From $2.2 million, half sold (October 2026)",
+   "summary": "A 12-storey Cipriani-branded condominium with 133 homes of 1,674 to 2,319 sq ft in downtown Boca Raton, between Dixie and Federal highways.",
+   "sources": [
+    {
+     "label": "The Coastal Star: 12-story Mr. C condo building gets green light",
+     "url": "https://thecoastalstar.com/profiles/blogs/boca-raton-12-story-mr-c-condo-building-gets-green-light",
+     "date": "4 Nov 2026"
+    },
+    {
+     "label": "Boca Post: Mr. C Residences half sold, from $2.2 million",
+     "url": "https://bocapost.com/boca-raton-news/mr-c-residences-boca-raton-half-sold-downtown-condo/",
+     "date": "24 Oct 2026"
+    },
+    {
+     "label": "Floridian Development: 12-Story Condo Proposal Advances in Downtown Boca Raton",
+     "url": "https://floridiandevelopment.com/12-story-condo-proposal-mr-c-residences-advances-in-downtown-boca-raton/",
+     "date": "13 Oct 2026"
+    }
+   ]
+  },
+  {
+   "slug": "portofino-hollywood",
+   "name": "Portofino Hollywood",
+   "use": "condo",
+   "status": "approved",
+   "statusNote": "The Hollywood city commission approved it 6 to 1 in October 2026. Residents are suing the city and the developer over the use of public land.",
+   "address": "1301 S Ocean Dr, Hollywood, FL",
+   "area": "Hollywood",
+   "latitude": 26.00398,
+   "longitude": -80.1173,
+   "floors": 30,
+   "heightFt": 375,
+   "units": 126,
+   "unitsNote": "condos, plus 84 workforce rentals",
+   "developer": "Related Group",
+   "architect": "Skidmore, Owings & Merrill (SOM)",
+   "priceNote": "Condos from $4 million, as reported (August 2026)",
+   "summary": "A 30-storey tower on Hollywood Beach, on city land leased for 99 years, with 126 condos and 84 workforce rentals. The site now holds Harry Berry Park, a community center and a library branch.",
+   "sources": [
+    {
+     "label": "Florida Bulldog: Hollywood commission green lights condo tower on public beach",
+     "url": "https://www.floridabulldog.org/2026/10/hollywood-commission-oks-divisive-condo-tower-public-will-hold-up-in-court/",
+     "date": "11 Oct 2026"
+    },
+    {
+     "label": "Sun Sentinel, republished by GovLaw Group: Hollywood vote coming on 30-story tower",
+     "url": "https://www.govlawgroup.com/hollywood-vote-coming-on-30-story-live-local-tower-slated-for-public-land-at-beach/",
+     "date": "30 Aug 2026"
+    },
+    {
+     "label": "Floridian Development: Hollywood Approves Next Step for Portofino",
+     "url": "https://floridiandevelopment.com/hollywood-approves-next-step-for-portofino-condo-project-amid-ongoing-opposition/",
+     "date": "2 Apr 2026"
     }
    ]
   }

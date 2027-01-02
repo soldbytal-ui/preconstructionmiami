@@ -24,7 +24,7 @@ export const VOTES: Vote[] = [
     src: [haute('December 11, 2026', 'miami-beach-hotels-giving-way-to-condos-by-residence-count'), { name: 'City of Miami Beach, meeting dates', date: 'read January 2, 2027', url: 'https://www.miamibeachfl.gov/city-hall/city-clerk/city-commission-meeting-dates/' }],
   },
   {
-    name: 'The Stanton Residences', area: 'South Beach, 161 Ocean Drive', who: 'Miami Beach Historic Preservation Board',
+    name: 'The Stanton Residences', href: '/construction/the-stanton-residences-161-ocean-drive', area: 'South Beach, 161 Ocean Drive', who: 'Miami Beach Historic Preservation Board',
     date: '2027-02-09', when: 'Expected February 9. It is on the January 12 agenda, where city staff recommend moving it.', what: 'Whether to let Key International replace the 10-story Stanton hotel with 27 condos. In December the board asked for clearer plans.',
     src: [{ name: 'Miami Beach Agendas', date: 'January 12, 2027 agenda', url: 'https://miamibeachagenda.com/hpb/january/12/2027' }, { name: 'Bisnow', date: 'December 15, 2026', url: 'https://www.bisnow.com/news/south-florida/hotel/miami-beach-key-international-stanton-hotel-condos' }],
   },
@@ -34,7 +34,7 @@ export const VOTES: Vote[] = [
     src: [{ name: 'Coral Gables Today', date: 'December 18, 2026', url: 'https://coralgablestoday.com/coral-gables-aragon-avenue-taller-buildings/' }],
   },
   {
-    name: 'B Residences Miami', area: 'Brickell, 11 SW 7th Street', who: 'City of Miami planning director', when: 'No date given',
+    name: 'B Residences Miami', href: '/construction/b-residences-miami-brickell', area: 'Brickell, 11 SW 7th Street', who: 'City of Miami planning director', when: 'No date given',
     what: 'The final design decision on a 369-home tower. The city’s design review board backed it 5-0 on November 18, but that vote is only advice.',
     src: [fall, { name: 'Echo Fine Properties', date: 'December 2, 2026', url: 'https://www.echofineproperties.com/b-residences-miami-breitling-branded-tower-proposed-for-brickell/' }],
   },
@@ -62,8 +62,8 @@ export const DECIDED: Decision[] = [
   { name: 'Miami Seaquarium site', href: '/news/virginia-key-seaquarium-lease-signed', area: 'Virginia Key', date: '2026-12-08', who: 'Miami-Dade County Commission', result: 'New 99-year lease approved, 9-2. A lawsuit is pending.', src: [{ name: 'NBC 6 Miami', date: 'December 8, 2026', url: 'https://www.nbcmiami.com/news/local/miami-dade-approves-99-year-lease-to-redevelop-former-miami-seaquarium/3897818/' }] },
   { name: 'Midtown Park', href: '/properties/midtown-park-residences-by-proper', area: 'Midtown Miami', date: '2026-11-19', who: 'Miami City Commission', result: 'Approved.', src: [fall] },
   { name: '619 Brickell by Nobu', href: '/properties/619-brickell-by-nobu', area: 'Brickell', date: '2026-11-03', who: 'Miami historic preservation board', result: 'Protected area around the church made smaller, 6-1, after a court ordered a new hearing. Neighbors had 60 days to appeal; we have found no report of one.', src: [{ name: 'Miami Herald via Yahoo News', date: 'November 7, 2026', url: 'https://www.yahoo.com/news/us/articles/luxury-condos-clear-historic-church-100500702.html' }] },
-  { name: 'Mr. C Residences Boca Raton', area: 'Boca Raton, 14 SE 4th Street', date: '2026-10-26', who: 'Boca Raton City Council', result: '12 stories and 133 condos approved.', src: [{ name: 'The Coastal Star', date: 'November 4, 2026', url: 'https://thecoastalstar.com/profiles/blogs/boca-raton-12-story-mr-c-condo-building-gets-green-light' }] },
-  { name: 'Portofino Hollywood', area: 'Hollywood', date: '2026-10-07', who: 'Hollywood City Commission', result: 'Height and site plan approved 6-1, and the lease of city land 5-2.', src: [fall] },
+  { name: 'Mr. C Residences Boca Raton', href: '/construction/mr-c-residences-boca-raton', area: 'Boca Raton, 14 SE 4th Street', date: '2026-10-26', who: 'Boca Raton City Council', result: '12 stories and 133 condos approved.', src: [{ name: 'The Coastal Star', date: 'November 4, 2026', url: 'https://thecoastalstar.com/profiles/blogs/boca-raton-12-story-mr-c-condo-building-gets-green-light' }] },
+  { name: 'Portofino Hollywood', href: '/construction/portofino-hollywood', area: 'Hollywood', date: '2026-10-07', who: 'Hollywood City Commission', result: 'Height and site plan approved 6-1, and the lease of city land 5-2.', src: [fall] },
 ];
 
 /** Dated first, soonest at the top; then the ones without a date. Passed dates are left out. `today` is YYYY-MM-DD in Miami. */

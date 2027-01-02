@@ -2889,3 +2889,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Research:** the December CondoBlackBook page lists condos we do not have: a 55-story tower at 419 NE 19th Street (285 homes, approved), 14 ROC, a 12-story condo at 1008 East Ponce de Leon, 1771 West Avenue. Check them against All construction. The Downtown authority's 3D pipeline map is the only other 3D approvals tracker found.
 - Checks: types, 65 tests, 961 pages, 1440/390, no page errors.
 - **Next round:** those missing condos, or tower realism.
+
+## 2 January 2027, 16:19 UTC round: four projects added to All construction
+- **Correction to the last round:** 419 NE 19th Street, 1008 East Ponce, B Residences and the Stanton were already on All construction, and 14ROC is a listing. Search data/construction.json and the projects table by address before calling something missing.
+- **Added, with sources, a page, a map tower and a picture each (118 in the list):** the Mondrian site (1100 West Avenue), 1771 West Avenue, Mr. C Residences Boca Raton, Portofino Hollywood. Towers are the plain illustration block, standing on the county's or state's own lots. The Stanton and B Residences were brought up to date; the city-votes table now links to these pages.
+- **Sources disagree:** Mondrian height 519 ft (Commercial Observer, used) or 552 ft (Floridian Development, shown beside it), and 179 or 180 homes; rental per Commercial Observer. Portofino's August to October reports (30 storeys, 126 condos and 84 rentals) replace the spring plan of 27 storeys and 111 condos. Mr. C: from $1.7M in January, $2.2M in October.
+- New pins only: fit one entry with the functions in scripts/construction/lots.py and do not rerun `--save` for all, which would nudge the other 114. Hollywood and Boca lots come from the state's parcel layer; search it by map box, address searches fail.
+- **Research:** the monthly CondoBlackBook pages remain the best competitor list; January's is not out yet.
+- Checks: types, 65 tests, 965 pages, 1440/390, no page errors.
+- **Next round:** tower realism (Portofino and the Mondrian tower have published designs), or a full listing for Mr. C Residences Boca Raton, which is on sale and half sold (needs the developer's own site and a permitted picture).
