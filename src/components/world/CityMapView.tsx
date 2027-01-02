@@ -33,7 +33,8 @@ const CSS = `
 .pcm-tag.other:hover span,.pcm-tag.other.sel span{color:#00453e}
 .solo .pcm-tag:not(.pin){border:2px solid var(--stage,#64F4D0);box-shadow:0 0 14px var(--stage,#64F4D0)}.solo .pcm-tag:not(.pin):not(:hover):not(.sel) span{color:var(--stage,#64F4D0)}
 .quiet .pcm-tag{height:32px;background:#fff;color:#081B30;border:0;box-shadow:0 3px 14px rgba(4,30,42,.28)}.quiet .pcm-tag{max-width:260px}.quiet .pcm-tag b{max-width:236px}.quiet .pcm-tag span{display:none}.quiet .pcm-tag:hover{background:#081B30;color:#fff}
-.pcm-tag.rail{height:26px}.pcm-tag.rail span{display:none}.pcm-tag.rail.on{pointer-events:none}`;
+.pcm-tag.rail{height:26px}.pcm-tag.rail span{display:none}.pcm-tag.rail.on{pointer-events:none}
+.city-box>canvas:focus-visible{outline:4px solid #64F4D0!important;outline-offset:-4px}.city-keys{display:none}.city-box:has(>canvas:focus-visible)+.city-keys{display:block}.city-box:has(>canvas:focus-visible)~.city-how{display:none}`;
 
 /** The home page's opening view, over Bayside marina towards the Waldorf Astoria: Tal's own view of 26 Dec 2026, a little lower so there is sky behind the headline */
 const HOME_VIEW = (small: boolean) => (small ? { lat: 25.7752, lng: -80.1884, from: 74, dist: 900, up: 330 } : { lat: 25.7755, lng: -80.1884, from: 63, dist: 1000, up: 300 });
@@ -211,7 +212,8 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
   return (
     <div ref={wrap} data-busy={busy} className="absolute inset-0 text-[#081B30]" onPointerDown={() => setTouched(true)}>
       <style>{CSS}</style>
-      <div ref={box} className="absolute inset-0" />
+      <div ref={box} className="city-box absolute inset-0" onKeyDown={(e) => { if (e.key !== 'Escape') return; if (inside) leave(); else if (card && !tower) close(); }} />
+      <p aria-hidden="true" className="city-keys pointer-events-none absolute bottom-24 left-1/2 z-10 w-max max-w-[calc(100%-32px)] -translate-x-1/2 rounded-2xl bg-[#081B30]/90 px-4 py-2.5 text-center text-[13px] leading-snug text-white shadow">{inside ? 'Arrows look around. Esc steps back.' : `Arrows move. Shift + arrows turn. + and − zoom. Enter opens a tower.${card && !tower ? ' Esc closes it.' : ''}`}</p>
 
       {/* On a phone the page must still scroll past an embedded map, so it takes a tap to start using it */}
       {backdrop && touch && <button type="button" aria-label="Explore the city in 3D" onClick={() => { setTouched(true); onUse?.(); }} className="absolute inset-0 z-20" style={{ touchAction: 'pan-y' }} />}
@@ -262,7 +264,7 @@ export default function CityMapView({ tower, focus, embed, onFail, onGround, gro
       )}
 
 {/* How to move around, until the map is first used */}
-      {!embed && ready && !touched && !card && <p className="pointer-events-none absolute bottom-24 left-1/2 z-10 w-max max-w-[calc(100%-32px)] -translate-x-1/2 rounded-2xl bg-[#081B30]/85 px-4 py-2.5 text-center text-[13px] leading-snug text-white shadow">{HOW(touch)}</p>}
+      {!embed && ready && !touched && !card && <p className="city-how pointer-events-none absolute bottom-24 left-1/2 z-10 w-max max-w-[calc(100%-32px)] -translate-x-1/2 rounded-2xl bg-[#081B30]/85 px-4 py-2.5 text-center text-[13px] leading-snug text-white shadow">{HOW(touch)}</p>}
       {busy && <p role="status" className={`pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#081B30]/85 px-4 py-2 text-[13px] text-white shadow ${ready ? 'sr-only' : 'top-1/2'}`}>Loading the city…</p>}
 
       {!tower && card && ready && !backdrop && (

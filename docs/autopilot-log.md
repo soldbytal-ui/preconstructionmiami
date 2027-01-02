@@ -2865,3 +2865,10 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - **Research:** buyers ask agents for monthly fees and few projects publish them. Cove's listed homes show real figures. A "published monthly fees" line on listings, with source and date, would be new; also feeds the condo-fee blog post.
 - Checks: types, 63 tests, 960 pages, six listings at 1440/390, no page errors.
 - **Next round:** something other than listing text: tower realism, or the city-votes list.
+
+## 2 January 2027, 11:10 UTC: daily 3D map work (functions): keyboard control
+- The 3D city can be used without a mouse: before, Tab skipped it and no key moved it; now Tab reaches it (6th stop on /miami-3d) and arrows, Shift + arrows, + and −, Enter and Esc work, also from a floor. A short hint and a clear outline show only for people using the keyboard. Same on the home page and on listings.
+- Turning goes the same way round as on Map and Satellite.
+- Checked on the fictional city at 1200 and 390: one map opening per visit as before, the page does not scroll, no errors. 960 pages pass. Google openings by us: 0 today, 0 in January.
+- "Circle this tower" on the list turned out to be built already (Fly around).
+- **Next map day (speed):** the 54 KB of styles loaded before the city, or the modular Mapbox build.

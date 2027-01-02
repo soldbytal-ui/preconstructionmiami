@@ -33,9 +33,10 @@ Speed
 Functions
 - Done 26 Dec: "Fly around" button (`spin` in realCity.ts).
 - Done 31 Dec: hours of direct sun while standing on a floor (`lib/sun.ts`), by floor and direction, with shade from the towers named on the map.
-- A "circle this tower" button in the 3D city: the camera goes once round the open tower, stops on touch, off for reduced motion, no new Google opening.
+- Done 2 Jan: keyboard control of the 3D city (`kd` and `press` in realCity.ts): arrows move, Shift + arrows turn and tilt, + and − zoom, Enter opens the tower nearest the middle, Esc closes it or steps back from a floor. Check with `scripts/city-speed/keys.js` (fictional city). "Circle this tower" was already there: it is the Fly around button.
 - Done 28 Dec: search by street address, any word order, and one typing slip (`lib/place-search.ts`, both map screens, nothing extra downloaded). Still open: a building's registered name, which needs a file of those names first.
-- Easier moving around on touch screens; keyboard control.
+- Easier moving around on touch screens.
+- Keyboard: Tab through the tower names on the map (they are left out of the Tab order now because there can be dozens).
 - Labels: fewer overlaps in Brickell and Downtown.
 
 ### 30 December 2026: other proposed towers

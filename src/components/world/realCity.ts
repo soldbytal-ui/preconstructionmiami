@@ -69,7 +69,8 @@ export function createRealCity(box: HTMLElement, o: {
   let ratio = Math.min(window.devicePixelRatio || 1, o.mobile ? 1.5 : 1.75); renderer.setPixelRatio(ratio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;          // for our towers; the photographs are shown untouched
   renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none';
-  renderer.domElement.setAttribute('role', 'img'); renderer.domElement.setAttribute('aria-label', 'Photographed 3D view of South Florida with planned towers added');
+  renderer.domElement.setAttribute('role', 'application'); renderer.domElement.setAttribute('aria-label', 'Photographed 3D view of South Florida with planned towers added. Arrow keys move, Shift with the arrows turns and tilts, plus and minus zoom, Enter opens the tower in the middle, Escape closes it.');
+  renderer.domElement.tabIndex = o.backdrop ? -1 : 0;
   box.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbfd8ea); scene.fog = new THREE.Fog(0xbfd8ea, 3000, 13000);   // same colour, so the land fades into the sky without an edge
@@ -460,6 +461,29 @@ export function createRealCity(box: HTMLElement, o: {
   };
   const cv = renderer.domElement; cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', pu);
 
+  // ---- the same moves from the keyboard, once the map has the focus (Tab, or a click). Keys are held, so the move is as long as the press.
+  const MOVES: Record<string, string> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', '+': 'in', '=': 'in', '-': 'out', _: 'out' }, held = new Map<string, number>();
+  const kd = (e: KeyboardEvent) => {
+    if (quiet || !ready || e.ctrlKey || e.metaKey || e.altKey) return;
+    const m = MOVES[e.key];
+    if (m) { e.preventDefault(); if (!held.size) { controls.dispatchEvent({ type: 'start' } as any); rethink = 0; } held.set(m, e.shiftKey ? 2 : 1); return; }
+    if (e.key !== 'Enter' || e.repeat || floor) return;
+    let best: Rec | null = null, d = 0.45; const v = new THREE.Vector3();       // the tower nearest the middle of the picture
+    for (const q of recs.values()) { if (q.up < 0.5 || camera.position.distanceTo(q.pos) > 2600) continue; v.set(q.pos.x, q.ground + q.top * 0.5, q.pos.z).project(camera); const k = Math.hypot(v.x * camera.aspect, v.y); if (v.z < 1 && k < d) { d = k; best = q; } }
+    if (best) { e.preventDefault(); const slug = best.site.profile.slug; select(slug); o.onPick(slug); }
+  };
+  const ku = (e: KeyboardEvent) => { const m = MOVES[e.key]; if (m) held.delete(m); }, letGo = () => held.clear();
+  function press(dt: number) {
+    const on = (k: string) => (held.has(k) ? 1 : 0), x = on('right') - on('left'), y = on('up') - on('down'), z = on('out') - on('in'), turn = [...held.values()].includes(2);
+    if (floor) { if (x || y) { floor.yaw += x * dt; floor.pitch = Math.max(-1.1, Math.min(0.6, floor.pitch + y * dt * 0.7)); o.onLook((((floor.yaw / DEG) % 360) + 360) % 360); } return; }
+    const c = controls.target, off = camera.position.clone().sub(c);
+    if (turn) { const q = new THREE.Spherical().setFromVector3(off); q.theta -= x * dt * 1.1; q.phi = Math.max(0.05, Math.min(controls.maxPolarAngle, q.phi + y * dt * 0.7)); off.setFromSpherical(q); }
+    else if (x || y) { const ahead = off.clone().setY(0).normalize().negate(), step = Math.min(1400, off.length() * 0.8) * dt; c.addScaledVector(ahead, y * step).addScaledVector(new THREE.Vector3(-ahead.z, 0, ahead.x), x * step); }
+    if (z) off.setLength(Math.max(controls.minDistance, Math.min(controls.maxDistance, off.length() * Math.exp(z * dt * 1.2))));
+    camera.position.copy(c).add(off);
+  }
+  cv.addEventListener('keydown', kd); cv.addEventListener('keyup', ku); cv.addEventListener('blur', letGo); window.addEventListener('blur', letGo);
+
   // ---- names on finished buildings, other construction and stations
   const pins: RealPin[] = []; let kinds: RealPin['kind'][] = [];
   function stockPins() {                                              // only the ones close by get an element on the page
@@ -585,7 +609,7 @@ export function createRealCity(box: HTMLElement, o: {
     if (document.hidden || !onScreen) { last = now; wake(); return; }
     const alone = now - Math.max(awake, moved) > REST; if (!alone) resting = false; else if (!resting) resting = settled();
     if (resting && now - drawn < 2000) { last = now; return; }        // one picture every two seconds, for names and details still being looked up
-    drawn = now; tick++; const active = !!fly || !!round || !!sway || !!floor || now - moved < 900 || busy;
+    drawn = now; tick++; const active = !!fly || !!round || !!sway || !!floor || held.size > 0 || now - moved < 900 || busy; if (held.size) wake();
     if (!active && !resting && tick % 2) return;                                 // at rest, half the frames are enough
     // speed: finding the next tiles takes one pass per level of detail, so on a slow machine most passes while loading
     // only look for tiles and leave out the drawing
@@ -605,7 +629,7 @@ export function createRealCity(box: HTMLElement, o: {
     if (fly) {
       fly.t = Math.min(1, fly.t + dt / 1.5); const k = fly.t * fly.t * (3 - 2 * fly.t);
       controls.target.lerpVectors(fly.a[0], fly.b[0], k); camera.position.lerpVectors(fly.a[1], fly.b[1], k); if (fly.t === 1) { fly = null; survey(); }
-    } else if (round) turnRound(dt); else if (sway) swayOn(dt);
+    } else if (round) turnRound(dt); else if (sway) swayOn(dt); if (held.size) press(dt);
     if (floor) {
       const f = floor, c = Math.cos(f.pitch); camera.position.set(f.rec.pos.x, f.rec.ground + f.h, f.rec.pos.z); dir.set(-Math.sin(f.yaw) * c, Math.sin(f.pitch), Math.cos(f.yaw) * c); camera.lookAt(dir.add(camera.position));
     } else {
@@ -646,10 +670,10 @@ export function createRealCity(box: HTMLElement, o: {
       list.map((s) => s.profile.slug as string).filter(hasHero).sort((a, b) => near.get(a)! - near.get(b)!).slice(0, 8).forEach((k) => { if (near.get(k)! < 5200) loadHero(k); }); },
     addPins: (list) => { pins.push(...list); stockPins(); }, showPins: (k) => { kinds = k; stockPins(); },
     solo: (on) => { newOnly = on; overlay.classList.toggle('solo', on); }, filter, others, select, go: (to) => { chosen = about = null; go(to); }, frame, floorView, spin, drift,
-    backdrop: (on) => { quiet = on; if (!on) holdStill(); overlay.classList.toggle('quiet', on); },
+    backdrop: (on) => { quiet = on; letGo(); cv.tabIndex = on ? -1 : 0; if (!on) holdStill(); overlay.classList.toggle('quiet', on); },
     rail: (lines) => { railLines = lines; drawRail(); },
     dispose() {
-      cancelAnimationFrame(raf); for (const k of STIRS) box.removeEventListener(k, wake); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();
+      cancelAnimationFrame(raf); window.removeEventListener('blur', letGo); for (const k of STIRS) box.removeEventListener(k, wake); ro.disconnect(); io.disconnect(); controls.dispose(); tiles.dispose(); draco.dispose();
       overlay.remove(); for (const r of recs.values()) free(r.model, r.site.profile); railLines = null; drawRail(); sea.geometry.dispose(); sky.geometry.dispose(); (sky.material as THREE.Material).dispose(); shafts.dispose(); rings.dispose(); shaft.dispose(); disc.dispose(); shaftMat.dispose(); ringMat.dispose();
       finish.dispose(); renderer.dispose(); renderer.domElement.remove();
     },
