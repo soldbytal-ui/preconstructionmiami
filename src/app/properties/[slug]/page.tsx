@@ -286,7 +286,7 @@ export default async function PropertyDetailPage({ params }: Props) {
               : sourced?.deposits ? <Money types={[['', 0]]} words="Ask for the current price." note="" plan={sourced.deposits.plan} />
               : <p className="big ask-price"><b>Ask for the current price.</b></p>}
             {sourced?.from && source
-              ? <p className="fine cite">Price as published by <a href={source.url} target="_blank" rel="noopener nofollow">{source.name}</a>, {source.date}. Checked {CHECKED}. Prices move as homes sell, so ask for the current list before you decide.</p>
+              ? <p className="fine cite">Price as published by <a href={source.url} target="_blank" rel="noopener nofollow">{source.name}</a>, {source.date}.{source.date.startsWith('read') ? '' : ` Checked ${CHECKED}.`} Prices move as homes sell, so ask for the current list before you decide.</p>
               : <p className="lead">We only show a price when we can name its source, and we have not found one for {project.name} yet.</p>}
             {sourced?.deposits && <p className="fine cite">Deposit plan as listed by <a href={sourced.deposits.url} target="_blank" rel="noopener nofollow">{sourced.deposits.src}</a>, {sourced.deposits.date}. {sourced.deposits.note ? `${sourced.deposits.note} ` : ''}Plans can change, and if a step has already passed, ask whether that payment is due when you sign. <Link href="/miami-condo-deposit-schedules">Compare {Object.keys(DEPOSITS).length} deposit plans</Link></p>}
             {!sourced?.deposits && <p className="lead">The deposit plan for {project.name} is not published here yet. These Florida rules apply to every contract for a home that is not finished.</p>}
