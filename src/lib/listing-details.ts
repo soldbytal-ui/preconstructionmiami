@@ -804,4 +804,58 @@ export const DETAILS: Record<string, Detail> = {
     ],
     src: [{ name: 'The Real Deal', date: 'June 4, 2026', url: 'https://therealdeal.com/miami/2026/06/04/nobu-residences-miami-tower-launches-sales/' }, { name: 'Construction Review', date: 'May 1, 2026', url: 'https://constructionreviewonline.com/nobu-residences-at-619-brickell-miami-75-story-foster-and-partners-tower-launches-sales/' }],
   },
+  'edition-residences-edgewater': {
+    sizes: '1,922 to 3,760 sq ft',
+    text: [
+      'The tower is planned on the bay, on the site of the old Biscayne 21 condo building. A long dispute with some of its owners ended in a settlement in September 2026, and demolition began in November. The finish is planned for 2029.',
+      'All the homes are large: one bedroom plus a den up to four bedrooms, and three penthouses on three levels. Ceilings are 10 to 14 feet. Arquitectonica designed the tower and Studio Munge the interiors.',
+      'Shared spaces cover about 45,000 square feet, with a pool deck, a spa, a screening room, a sports simulator and two pickleball courts. The public Baywalk will run along the water. We found no published deposit plan, monthly fees or rental rules, so ask for all three in writing.',
+    ],
+    src: [{ name: 'Multi-Housing News', date: 'November 12, 2026', url: 'https://www.multihousingnews.com/two-roads-starts-work-on-miami-condo-tower-after-yearslong-delay/' }, { name: 'CondoBlackBook', date: 'read January 2, 2027', url: 'https://www.condoblackbook.com/edgewater/edition-residences' }, { name: 'Josh Stein Realtor', date: 'December 27, 2026', url: 'https://joshsteinrealtor.com/new-construction/edition-residences-miami-edgewater/' }],
+  },
+  'ora-by-casa-tua': {
+    sizes: '487 to about 2,400 sq ft',
+    text: [
+      'Every home is sold furnished and finished, from studios to four bedrooms, with larger suites and penthouses on the top floors. Arquitectonica designed the tower and m2atelier the interiors.',
+      'Short-term, seasonal and long-term rentals are all allowed, and short stays get their own check-in lobby. The restaurant and club company Casa Tua runs the dining. There are pools with cabanas, a fitness center on two floors, work spaces, a library, a children’s room and a private members club.',
+      'A Romanian developer, One United Properties, and its partners committed $43 million to the project in November 2026. Building is expected to start in the first quarter of 2027. Ask what happens to your deposit if that date moves.',
+    ],
+    src: [{ name: 'Multi-Housing News', date: 'November 11, 2026', url: 'https://www.multihousingnews.com/fortune-one-united-partner-at-1b-miami-condo-project/' }, { name: 'CondoBlackBook', date: 'read January 2, 2027', url: 'https://www.condoblackbook.com/brickell/ora-by-casa-tua' }],
+  },
+  'lofty-brickell': {
+    sizes: '575 to 930 sq ft in the published plans; penthouses are larger',
+    text: [
+      'LOFTY stands on the Miami River beside The Standard Residences, a tower by the same developers. It topped out in January 2026, and its crown was added in June. Delivery is planned for August 2027.',
+      'The homes are studios, one-bedrooms, two-bedrooms and penthouses, sold fully furnished with interiors by INC. Owners may rent them short term on the platform they choose, such as Airbnb or Vrbo.',
+      'In June 2026 only seven penthouses were left to buy from the developers, at $2.4 million to $3.5 million. Shared spaces cover 40,000 square feet, with a private marina, a pool deck, a gym, a spa, a cigar lounge and work spaces. A Greek restaurant is planned on the ground floor.',
+    ],
+    src: [{ name: 'Construction Owners, press release', date: 'June 25, 2026', url: 'https://www.constructionowners.com/ca/press-release/newgard-group-and-two-roads-development-mark-major-construction-milestone-at-one-brickell-riverfront' }, { name: 'CondoBlackBook', date: 'read January 2, 2027', url: 'https://condoblackbook.com/brickell/lofty-brickell/' }],
+  },
+  'okan-tower': {
+    sizes: 'Condo-hotel suites 450 to 1,060 sq ft; condos 695 to 2,075 sq ft',
+    text: [
+      'Two kinds of home are sold here. The 236 condo-hotel suites on floors 36 to 50 are run by Hilton under a rental program. The 163 condos, called Sky Residences, are above them. A Hilton hotel and about 64,000 square feet of offices fill the floors below.',
+      'The pool is on the 70th floor. There is also a pool deck with cabanas, a gym, a yoga studio, a spa with sauna and steam room, a theater, a wine cellar and a children’s playroom.',
+      'The tower passed its 50th floor in April 2026. We have found no report that it has reached full height. For a suite, read the Hilton agreement first: it sets the fees and how rental income is split. Published starting prices differ widely, so ask for the current list.',
+    ],
+    src: [{ name: 'RehubMiami', date: 'October 27, 2026', url: 'https://www.rehubmiami.com/blog/okan-tower-miami-guide' }, { name: 'AOL', date: 'read January 2, 2027', url: 'https://www.aol.com/articles/tulip-shaped-tower-rise-tallest-150000476.html' }],
+  },
+  'jem-private-residences': {
+    sizes: 'About 469 to 2,052 sq ft at launch; Sky Villas are larger',
+    text: [
+      'JEM is part of Miami Worldcenter. Its condos start on the 43rd floor, above about 530 rental apartments and shops. Homes run from studios to four bedrooms. Reports give 259 or 273 condos.',
+      'Arquitectonica designed the tower and Rockwell Group the interiors. The Sky Villas at the top have interiors by Fendi Casa. Condo owners have their own amenity level on the 50th floor. Shared spaces include a 60-foot pool, a gym, a boxing room, a spa with steam, salt and sauna rooms, and a spirits tasting room.',
+      'At launch, short-term rentals were not allowed: a home could be rented up to four times a year, for at least 30 days each time. Check that rule in the condo documents. The base of the building was finished in February 2026, and the developer aims to finish in the fourth quarter of 2027.',
+    ],
+    src: [{ name: 'RehubMiami', date: 'October 27, 2026', url: 'https://www.rehubmiami.com/blog/jem-private-residences-downtown-miami-guide' }, { name: 'PROFILEmiami', date: 'read January 2, 2027', url: 'https://profilemiamire.com/jem-private-residences' }],
+  },
+  'cove-miami': {
+    sizes: '868 to 2,763 sq ft',
+    text: [
+      'Now also called The Cove Residences, this tower is on the bay in Edgewater. Homes have one to four bedrooms: about 868 square feet for one bedroom, 1,231 to 1,472 for two, 2,142 to 2,304 for three and 2,763 for four.',
+      'Shared spaces include a pool by the water, a gym, work spaces, a billiards lounge and a theater. There is private docking for getting out on the bay.',
+      'Ground was broken in March 2026, with a $170 million loan, and completion is planned for 2028. Homes listed for sale in late 2026 showed monthly fees of about $1,053 to $3,547. Ask the developer for the budget behind those numbers.',
+    ],
+    src: [{ name: 'Florida YIMBY', date: 'March 22, 2026', url: 'https://floridayimby.com/2026/03/the-cove-residences-breaks-ground-at-456-ne-29th-street-in-edgewater-miami.html' }, { name: 'Josh Stein Realtor', date: 'read January 2, 2027', url: 'https://joshsteinrealtor.com/new-construction/cove-miami/' }],
+  },
 };

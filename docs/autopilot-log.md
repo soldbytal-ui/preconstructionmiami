@@ -2856,3 +2856,12 @@ Changes made today outside the autopilot. Please do not undo them; details and s
 - One new post every Friday from now on: scheduled task "Weekly blog post", runbook and topic list in docs/BLOG-WEEKLY.md.
 - First one is up: /blog/miami-new-condo-update-january-2027. The blog had nothing new since 11 December.
 - /blog cards for the 15 guides that rewrite themselves from the listings now show "Updated <date>", as the posts already did, instead of 21 November.
+
+## 2 January 2027, 10:17 UTC round: text for six much-searched listings
+- **"The homes and the building"** for EDITION Edgewater, ORA by Casa Tua, LOFTY Brickell, Okan Tower, JEM and Cove Miami. 100 listings have it now; 57 unfinished projects are left.
+- **LOFTY:** sourced price and dates for the first time (seven penthouses left, $2.4M to $3.5M, June 2026; delivery August 2027). **JEM:** newer progress line. Useful finds for buyers: JEM's condos sit above about 530 rental apartments; Okan's 236 suites are run by Hilton.
+- Sources disagree, said on the page: JEM 259 or 273 condos; Okan starting prices.
+- Recheck: Okan full height (expected late 2026 to early 2027), ORA and EDITION groundbreaking (first quarter 2027), JEM tower progress.
+- **Research:** buyers ask agents for monthly fees and few projects publish them. Cove's listed homes show real figures. A "published monthly fees" line on listings, with source and date, would be new; also feeds the condo-fee blog post.
+- Checks: types, 63 tests, 960 pages, six listings at 1440/390, no page errors.
+- **Next round:** something other than listing text: tower realism, or the city-votes list.
